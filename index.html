@@ -701,6 +701,10 @@ function isChainSpot(s){
 }
 function buildCourse(cands, base, wd, minutes, mode, variant, origin){
   var t = snap30(base), last = null, out = [], used = {}, cats = {};
+  var prevMap = {};
+  if(variant > 0 && state.course && state.course.steps){
+    state.course.steps.forEach(function(st){ if(st && st.spot) prevMap[st.spot.id] = 1; });
+  }
   var skipped = {closed:0, late:0, open:0, night:0};
   var need = Math.min(cands.length, Math.max(needCount(minutes), 6));
   while(out.length < need){
@@ -712,6 +716,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       var ref = last || origin;
       var d = ref ? distM(ref, s) / 1000 : 0;
       var score = d;
+      if(prevMap[s.id]) score += 20;
       /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 */
       if(isChainSpot(s)) score += 12;
       /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
@@ -723,7 +728,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       if(s.cat === 'play') score -= 1.2;
       if(/박물관|미술관|기념관|과학관/.test((s.name||'') + ' ' + (s.category_name||''))) score += 2.5;
       score += partyScore(s, state.party);
-      score += ((hashStr(s.id) + variant * 17) % 100) / 260;
+      score += (variant > 0 ? (hashStr(s.id + ':' + variant) % 100) / 35 : (hashStr(s.id) % 100) / 260);
       ranked.push({s:s, score:score});
     }
     if(!ranked.length) break;
@@ -1961,7 +1966,9 @@ document.addEventListener('click', function(ev){
   if(act==='reroll'){
     state.variant++;
     if(state.seoulMode && state.when==='now'){ goRealtime(nextSeoulHub()); return; }
-    if(state.custom){ render(); } else if(state.when==='now') runNow(); else runTrip();
+    if(RT && state.when==='now'){ runNow(); return; }
+    if(state.custom){ runNow(); return; }
+    if(state.when==='now') runNow(); else runTrip();
     return;
   }
   if(act==='back'){
