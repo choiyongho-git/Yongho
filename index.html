@@ -93,6 +93,9 @@
   .locbtn:hover{border-color:var(--sign)}
   .locbtn[aria-pressed="true"]{border-color:var(--sign); background:var(--accent-soft); color:var(--accent)}
   .locbtn:disabled{opacity:.6; cursor:wait}
+  .radbar{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:12px 0 0}
+  .radbar span{font-size:12px; font-weight:700; color:var(--muted); margin-right:4px}
+  .radbar .chip{padding:5px 11px; font-size:12.5px}
   .searchbox{display:flex; align-items:center; gap:8px; padding:11px 12px; border:1.5px solid var(--line);
     border-radius:13px; background:var(--paper2)}
   .searchbox:focus-within{border-color:var(--sign)}
@@ -506,6 +509,7 @@ var RT = null;          /* 실시간 API로 등록한 동네 {query, regionId, a
 var RT_LOADING = null;  /* {name} 실시간 검색 중 화면 */
 var RT_SEQ = 0;
 var GEO = { loading:false, lat:null, lng:null, label:'', err:'' };
+var RT_RADIUS = 2000;
 
 /* ---------- 유틸 ---------- */
 function byId(id){ for(var i=0;i<SPOTS.length;i++){ if(SPOTS[i].id===id) return SPOTS[i]; } return null; }
@@ -736,7 +740,7 @@ function planNow(opts){
   var iso = isoOf(at);
   var notice = null;
   var pool = poolFor(anchor.region, cat, iso);
-  var loads = [1000, 3000, 10000];
+  var loads = anchor.rt ? [Math.max(1000, RT_RADIUS)] : [1000, 3000, 10000];
   var counts = [];
   for(var i=0;i<loads.length;i++){
     counts.push({r:loads[i], n:pool.filter(function(s){ return distM(anchor,s) <= loads[i] && !closedOn(s,wd); }).length});
@@ -1153,7 +1157,9 @@ function rtLoadingHTML(name){
     '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(name)+' 실제 가게를 찾고 있어요</b>'+
     '<span>맛집 · 카페 · 놀거리 · 볼거리를 불러오고 있어요. 잠시만 기다려 주세요.</span></div>';
 }
-function goRealtimeCoords(lat, lng, fallbackName){
+function goRealtimeCoords(lat, lng, fallbackName, radius){
+  if(radius) RT_RADIUS = radius;
+  var rad = RT_RADIUS || 2000;
   var label = fallbackName || '현위치';
   RT_LOADING = {name:label};
   state.custom = label; state.customPlan = null;
@@ -1164,7 +1170,7 @@ function goRealtimeCoords(lat, lng, fallbackName){
   if(typeof fetch !== 'function'){
     RT_LOADING = null; if(seq === RT_SEQ) rtFail(label, 'network'); return;
   }
-  var url = apiEndpoint() + '?lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=2000';
+  var url = apiEndpoint() + '?lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=' + rad;
   var timer = null;
   var timeout = new Promise(function(resolve){
     timer = setTimeout(function(){ resolve({_fail:'network'}); }, 9000);
@@ -1232,7 +1238,9 @@ function requestGeo(){
   }, { enableHighAccuracy:false, timeout:8000, maximumAge:120000 });
 }
 
-function goRealtime(name){
+function goRealtime(name, radius){
+  if(radius) RT_RADIUS = radius;
+  var rad = RT_RADIUS || 2000;
   name = String(name || '').trim();
   if(!name) return;
   RT_LOADING = {name:name};
@@ -1244,7 +1252,7 @@ function goRealtime(name){
   if(typeof fetch !== 'function'){
     RT_LOADING = null; if(seq === RT_SEQ) rtFail(name, 'network'); return;
   }
-  var url = apiEndpoint() + '?q=' + encodeURIComponent(name) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=2000';
+  var url = apiEndpoint() + '?q=' + encodeURIComponent(name) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=' + rad;
   var timer = null;
   var timeout = new Promise(function(resolve){
     timer = setTimeout(function(){ resolve({_fail:'network'}); }, 9000);
@@ -1286,6 +1294,12 @@ function goRealtime(name){
 }
 
 /* ---------- 렌더: 탭 ---------- */
+function radiusChipsHTML(prefix){
+  var opts = [{v:1000,l:'1km'},{v:2000,l:'2km'},{v:5000,l:'5km'},{v:10000,l:'10km'},{v:20000,l:'20km'}];
+  return '<div class="radbar"><span>'+(prefix||'검색 반경')+'</span>'+opts.map(function(o){
+    return '<button type="button" class="chip" data-act="rt-rad" data-v="'+o.v+'" aria-pressed="'+(RT_RADIUS===o.v)+'">'+o.l+'</button>';
+  }).join('')+'</div>';
+}
 function renderTabs(){
   var el = document.getElementById('tabs');
   if(!el) return;
@@ -1382,9 +1396,9 @@ function setupHTML(){
     picked += '<div class="customcard"><b>위치 확인 실패</b><span>'+esc(GEO.err)+'</span></div>';
   }
   if(GEO.lat !== null && GEO.lng !== null && !state.custom){
-    picked += '<div class="customcard"><b>📍 '+esc(GEO.label || '현위치')+' 선택됨</b><span>‘바로 추천 보기’를 누르면 현재 위치 반경 2km 안의 실제 맛집·카페·놀거리를 불러와요.</span></div>';
+    picked += '<div class="customcard"><b>📍 '+esc(GEO.label || '현위치')+' 선택됨</b><span>‘바로 추천 보기’를 누르면 현재 위치 반경 '+Math.round((RT_RADIUS||2000)/1000)+'km 안의 실제 맛집·카페·놀거리를 불러와요.</span>'+radiusChipsHTML('반경')+'</div>';
   } else if(state.custom){
-    picked += '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>‘바로 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</span></div>';
+    picked += '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>‘바로 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</span>'+radiusChipsHTML('반경')+'</div>';
   } else if(now){
     var a = currentAnchor(), r = regionById(a.region);
     picked += '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b><span>'+esc(r ? r.name : '')+'</span></div>' + anchorChipsHTML();
@@ -1488,7 +1502,8 @@ function nowResultHTML(c){
       '<div>오늘('+wdName(c.wd)+'요일) 쉬는 곳 <b>'+c.excludedClosed+'곳</b>은 먼저 뺐어요.</div></div>' : '';
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">'+esc(a.name+' · '+fmtDur(c.minutes))+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
+    '<h1 class="rtitle">'+esc(a.name+' · '+fmtDur(c.minutes))+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p>'+
+    (isRt ? radiusChipsHTML('반경 넓히기') : '')+'</div>'+
     courseMapHTML(a, c.steps, c.move)+
     '<div class="result"><div class="side">'+
       '<div class="radar">'+radarSVG(a, pool, c.radius, picked)+
@@ -1778,6 +1793,23 @@ document.addEventListener('click', function(ev){
   if(act==='map'){ setMapPref(el.getAttribute('data-v')); renderSetup(); show('setup'); return; }
   if(act==='go'){ go(); return; }
   if(act==='geo'){ requestGeo(); return; }
+  if(act==='rt-rad'){
+    var rv = parseInt(el.getAttribute('data-v'), 10);
+    if(!rv || isNaN(rv)) return;
+    RT_RADIUS = rv;
+    if(state.screen === 'result'){
+      if(GEO.lat !== null && GEO.lng !== null && RT && String(RT.query||'').indexOf('현위치') === 0){
+        goRealtimeCoords(GEO.lat, GEO.lng, '현위치', rv);
+      } else if(RT && RT.center && isFinite(+RT.center.lat) && isFinite(+RT.center.lng) && GEO.lat !== null && GEO.lng !== null && Math.abs(RT.center.lat - GEO.lat) < 0.001){
+        goRealtimeCoords(GEO.lat, GEO.lng, '현위치', rv);
+      } else if(state.custom){
+        goRealtime(state.custom, rv);
+      }
+    } else {
+      renderSetup(); show('setup');
+    }
+    return;
+  }
   if(act==='pick-anchor'){
     var pa = anchorById(el.getAttribute('data-id'));
     if(pa){ state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = ''; state.now.anchor = pa.id; state.trip.regions = [pa.region]; }
