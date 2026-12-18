@@ -1023,13 +1023,64 @@ function linksHTML(s){
   return '<div class="links">'+order+
     '<button type="button" class="fav '+(isWish(s.id)?'on':'')+'" data-act="wish" data-id="'+s.id+'" aria-pressed="'+(isWish(s.id)?'true':'false')+'" aria-label="찜">'+heartIcon()+'</button></div>';
 }
+function photoQueryOf(s){
+  var area = (s.sub || '').split('·')[0].trim();
+  if(!area && s.addr) area = s.addr.split(' ').slice(0,2).join(' ');
+  return (s.name + (area ? ' ' + area : '')).trim();
+}
+var PHOTO_CACHE = {};
+function photoEndpoint(){
+  var ep = (typeof apiEndpoint === 'function') ? apiEndpoint() : '/api/places';
+  return ep.replace(/\/places(\?.*)?$/, '/photo');
+}
+function applyPhotoToImg(img, data){
+  if(!img || !data || !data.url) return;
+  var fb = img.getAttribute('data-fallback') || img.getAttribute('src') || '';
+  img.onerror = function(){
+    img.onerror = null;
+    if(fb && img.src !== fb) img.src = fb;
+  };
+  img.src = data.url;
+  var wrap = img.parentNode;
+  if(wrap){
+    var tag = wrap.querySelector('.phototag');
+    if(tag) tag.textContent = '실제 검색 사진';
+  }
+}
+function hydrateRealPhotos(){
+  if(typeof fetch !== 'function') return;
+  var imgs = document.querySelectorAll('#s-result img.thumbimg[data-photo-q]');
+  if(!imgs || !imgs.length) return;
+  var ep = photoEndpoint();
+  Array.prototype.forEach.call(imgs, function(img){
+    var q = img.getAttribute('data-photo-q');
+    if(!q) return;
+    if(PHOTO_CACHE[q]){
+      if(PHOTO_CACHE[q].ok) applyPhotoToImg(img, PHOTO_CACHE[q]);
+      return;
+    }
+    fetch(ep + '?q=' + encodeURIComponent(q), { headers:{'Accept':'application/json'} })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !d.ok || !d.url){ PHOTO_CACHE[q] = {ok:false}; return; }
+        PHOTO_CACHE[q] = d;
+        var cur = document.querySelectorAll('#s-result img.thumbimg[data-photo-q]');
+        Array.prototype.forEach.call(cur, function(el){
+          if(el.getAttribute('data-photo-q') === q) applyPhotoToImg(el, d);
+        });
+      })
+      .catch(function(){});
+  });
+}
+
 function cardHTML(step, idx, compact){
   var s = step.spot;
+  var pq = photoQueryOf(s);
   var legHTML = step.leg && step.leg.min > 0
     ? '<div class="leg">'+(step.leg.walk?'도보':'차량')+' '+step.leg.min+'분 · '+(step.leg.m>=1000?(step.leg.m/1000).toFixed(1)+'km':step.leg.m+'m')+'</div>' : '';
   if(compact){
     return legHTML + '<div class="spot compact"><div class="tcol"><b>'+fmtClock(step.arrive)+'</b></div><div class="body">'+
-      '<div class="cwrap"><div class="cthumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" alt="'+esc(s.name)+'" loading="lazy"></div>'+
+      '<div class="cwrap"><div class="cthumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" data-fallback="'+esc(s.img||'')+'" data-photo-q="'+esc(pq)+'" alt="'+esc(s.name)+'" loading="lazy"></div>'+
       '<div class="ctext">'+
         '<div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+'</div>'+
         '<h3>'+esc(s.name)+'</h3>'+
@@ -1044,7 +1095,7 @@ function cardHTML(step, idx, compact){
       linksHTML(s)+'</div></div>';
   }
   return legHTML + '<div class="spot">'+
-    '<div class="thumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" alt="'+esc(s.name)+' 대표 사진" loading="lazy"><span class="phototag">대표 이미지</span></div>'+
+    '<div class="thumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" data-fallback="'+esc(s.img||'')+'" data-photo-q="'+esc(pq)+'" alt="'+esc(s.name)+' 사진" loading="lazy"><span class="phototag">대표 이미지</span></div>'+
     '<div class="spotrow"><div class="tcol"><span class="pin">'+(idx+1)+'</span><b>'+fmtClock(step.arrive)+'</b><span>'+fmtStay(step.stay)+'</span></div>'+
     '<div class="body"><div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+' · '+esc(s.sub||'')+'</div>'+
     '<h3>'+esc(s.name)+'</h3>'+
@@ -1490,6 +1541,7 @@ function renderResult(){
   if(state.custom && state.customPlan){ el.innerHTML = customResultHTML(state.customPlan); return; }
   if(state.when==='now' && state.course) el.innerHTML = nowResultHTML(state.course);
   else el.innerHTML = tripResultHTML(state.plan);
+  hydrateRealPhotos();
 }
 function courseMapHTML(anchor, steps, mode){
   var pref = getMapPref();
