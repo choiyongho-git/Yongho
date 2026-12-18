@@ -695,16 +695,19 @@ function partyScore(s, p){
   return 0;
 }
 
-var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|할리스|탐앤탐스|엔제리너스|파스쿠찌|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소/;
+var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소/;
+var REROLL_SEEN = {};
 function isChainSpot(s){
   return CHAIN_RE.test((s.name||'') + ' ' + (s.category_name||''));
 }
 function buildCourse(cands, base, wd, minutes, mode, variant, origin){
   var t = snap30(base), last = null, out = [], used = {}, cats = {};
-  var prevMap = {};
+  if(variant === 0) REROLL_SEEN = {};
   if(variant > 0 && state.course && state.course.steps){
-    state.course.steps.forEach(function(st){ if(st && st.spot) prevMap[st.spot.id] = 1; });
+    state.course.steps.forEach(function(st){ if(st && st.spot) REROLL_SEEN[st.spot.id] = 1; });
   }
+  var unseenCount = cands.filter(function(s){ return !REROLL_SEEN[s.id]; }).length;
+  if(variant > 0 && unseenCount < 6) REROLL_SEEN = {};
   var skipped = {closed:0, late:0, open:0, night:0};
   var need = Math.min(cands.length, Math.max(needCount(minutes), 6));
   while(out.length < need){
@@ -716,7 +719,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       var ref = last || origin;
       var d = ref ? distM(ref, s) / 1000 : 0;
       var score = d;
-      if(prevMap[s.id]) score += 20;
+      if(variant > 0 && REROLL_SEEN[s.id]) score += 40;
       /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 */
       if(isChainSpot(s)) score += 12;
       /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
