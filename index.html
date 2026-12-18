@@ -1034,17 +1034,20 @@ function photoEndpoint(){
   return ep.replace(/\/places(\?.*)?$/, '/photo');
 }
 function applyPhotoToImg(img, data){
-  if(!img || !data || !data.url) return;
+  if(!img || !data || !(data.imageUrl || data.url)) return;
   var fb = img.getAttribute('data-fallback') || img.getAttribute('src') || '';
+  var primary = data.imageUrl || data.url;
+  var secondary = (data.url && data.url !== primary) ? data.url : '';
   img.onerror = function(){
+    if(secondary && img.src !== secondary){ img.src = secondary; return; }
     img.onerror = null;
     if(fb && img.src !== fb) img.src = fb;
   };
-  img.src = data.url;
+  img.src = primary;
   var wrap = img.parentNode;
   if(wrap){
     var tag = wrap.querySelector('.phototag');
-    if(tag) tag.textContent = '실제 검색 사진';
+    if(tag) tag.textContent = data.source ? (data.source + ' · 실제 사진') : '실제 검색 사진';
   }
 }
 function hydrateRealPhotos(){
