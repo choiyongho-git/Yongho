@@ -720,6 +720,8 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       if(cats[s.cat]) score += (s.cat === 'food' ? 4 : 1.6);
       if(last && last.cat === s.cat) score += 1.4;
       if(s.cat === 'event') score -= 0.2;
+      if(s.cat === 'play') score -= 1.2;
+      if(/박물관|미술관|기념관|과학관/.test((s.name||'') + ' ' + (s.category_name||''))) score += 2.5;
       score += partyScore(s, state.party);
       score += ((hashStr(s.id) + variant * 17) % 100) / 260;
       ranked.push({s:s, score:score});
