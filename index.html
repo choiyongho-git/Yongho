@@ -497,7 +497,7 @@ var REGION_KEYS = {
 /* ---------- 상태 ---------- */
 var state = {
   mode:'setup', screen:'setup', prev:'setup',
-  when:'now',
+  when:'now', party:'duo',
   now:{ anchor:'a_seoul', minutes:120, move:'walk' },
   trip:{ regions:['cheorwon'], nights:1, start:'', move:'car' },
   custom:null,
@@ -676,6 +676,25 @@ function fmtStay(m){
   return h ? (r ? h + '시간 ' + r + '분' : h + '시간') : (m + '분');
 }
 
+function partyLabel(p){
+  return p==='solo'?'혼자':p==='group'?'3~4명':p==='large'?'5명 이상':'둘이';
+}
+function partyScore(s, p){
+  if(!p || p==='duo') return 0;
+  var txt = (s.name+' '+(s.note||'')+' '+(s.menu||'')+' '+(s.badges||[]).join(' ')).toLowerCase();
+  if(p==='group' || p==='large'){
+    var grpBonus = /고기|구이|삼겹|갈비|전골|찌개|한식|중식|뷔페|해물|닭갈비|막국수|체험|공원|미술관|박물관|복합|시장|광장|볼링|방탈출|보드|테마/.test(txt);
+    var soloOnly = /혼밥|1인|오마카세|바|칵테일|협소/.test(txt);
+    return (grpBonus ? -1.4 : 0) + (soloOnly ? 1.8 : 0);
+  }
+  if(p==='solo'){
+    var soloBonus = /로스터리|드립|서점|전시|미술관|박물관|산책|국수|덮밥|카페|공원/.test(txt);
+    var grpOnly = /삼겹|전골|단체|뷔페|갈비|가족/.test(txt);
+    return (soloBonus ? -1.2 : 0) + (grpOnly ? 1.6 : 0);
+  }
+  return 0;
+}
+
 function buildCourse(cands, base, wd, minutes, mode, variant, origin){
   var t = snap30(base), last = null, out = [], left = minutes, used = {}, cats = {};
   var skipped = {closed:0, late:0, open:0, night:0};
@@ -696,6 +715,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       if(cats[s.cat]) score += (s.cat === 'food' ? 25 : 1.6);
       if(last && last.cat === s.cat) score += 1.4;
       if(s.cat === 'event') score -= 0.2;
+      score += partyScore(s, state.party);
       score += ((hashStr(s.id) + variant * 17) % 100) / 260;
       ranked.push({s:s, score:score});
     }
@@ -1358,6 +1378,12 @@ function anchorChipsHTML(){
     searchChip +
     '</div></div>';
 }
+function partyChipsHTML(){
+  var opts = [{v:'solo',l:'혼자'},{v:'duo',l:'둘이'},{v:'group',l:'3~4명'},{v:'large',l:'5명 이상'}].map(function(o){
+    return '<button type="button" class="chip tiny" data-act="party" data-v="'+o.v+'" aria-pressed="'+(state.party===o.v)+'"><b>'+o.l+'</b></button>';
+  }).join('');
+  return '<div class="optrow"><span class="optlabel">인원</span><div class="chips">'+opts+'</div></div>';
+}
 function nowOptionsHTML(){
   var mins = [{v:30,l:'30분'},{v:60,l:'1시간'},{v:120,l:'2시간'},{v:180,l:'3시간'}].map(function(o){
     return '<button type="button" class="chip tiny" data-act="minutes" data-v="'+o.v+'" aria-pressed="'+(state.now.minutes===o.v)+'"><b>'+o.l+'</b></button>';
@@ -1365,7 +1391,8 @@ function nowOptionsHTML(){
   var moves = [{v:'walk',l:'도보'},{v:'car',l:'차·버스'}].map(function(o){
     return '<button type="button" class="chip tiny" data-act="move" data-v="'+o.v+'" aria-pressed="'+(state.now.move===o.v)+'"><b>'+o.l+'</b></button>';
   }).join('');
-  return '<div class="optrow"><span class="optlabel">얼마나</span><div class="chips">'+mins+'</div></div>'+
+  return partyChipsHTML()+
+         '<div class="optrow"><span class="optlabel">얼마나</span><div class="chips">'+mins+'</div></div>'+
          '<div class="optrow"><span class="optlabel">어떻게</span><div class="chips">'+moves+'</div></div>';
 }
 function tripOptionsHTML(){
@@ -1384,7 +1411,8 @@ function tripOptionsHTML(){
   var moves = [{v:'car',l:'차 중심'},{v:'walk',l:'도보 중심'}].map(function(o){
     return '<button type="button" class="chip tiny" data-act="tmode" data-v="'+o.v+'" aria-pressed="'+(state.trip.move===o.v)+'"><b>'+o.l+'</b></button>';
   }).join('');
-  return '<div class="optrow"><span class="optlabel">몇 박</span><div class="chips">'+nights+stepper+'</div></div>'+
+  return partyChipsHTML()+
+    '<div class="optrow"><span class="optlabel">몇 박</span><div class="chips">'+nights+stepper+'</div></div>'+
     '<div class="optrow"><span class="optlabel">출발일</span>'+
       '<div class="datefield"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="10.5" rx="2"/><path d="M2 6.5h12M5.5 2v3M10.5 2v3"/></svg>'+
       '<input type="date" id="startDate" value="'+esc(state.trip.start)+'"></div></div>'+
@@ -1494,7 +1522,7 @@ function nowResultHTML(c){
     : '<b>반경 10km 안에</b> 지금 갈 만한 곳이 없었어요. 아래 바로 할 수 있는 대안을 봐 주세요.';
   else if(expanded) line = '가까운 곳부터 찾다가 <b>반경 '+(c.radius/1000)+'km</b>까지 넓혀 '+c.steps.length+'곳을 골랐어요.';
   else line = '<b>반경 1km 안에서</b> '+c.steps.length+'곳을 골랐어요.';
-  var sub = wdName(c.wd)+'요일 '+fmtClock(c.base)+' · '+(c.move==='walk'?'도보':'차·버스')+' · '+(c.cat==='all'?'전체':catTabLabel(c.cat))+(isRt?' · 실시간 카카오 검색':'');
+  var sub = wdName(c.wd)+'요일 '+fmtClock(c.base)+' · '+partyLabel(state.party)+' · '+(c.move==='walk'?'도보':'차·버스')+' · '+(c.cat==='all'?'전체':catTabLabel(c.cat))+(isRt?' · 실시간 카카오 검색':'');
   var body;
   if(!c.steps.length){
     body = (isRt ? rtEmptyHTML(c) : fallbackHTML(c)) + upcomingHTML(c);
@@ -1795,6 +1823,7 @@ document.addEventListener('click', function(ev){
   var act = el.getAttribute('data-act');
   if(act==='group'){ state.group = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='when'){ state.when = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
+  if(act==='party'){ state.party = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='map'){ setMapPref(el.getAttribute('data-v')); renderSetup(); show('setup'); return; }
   if(act==='go'){ go(); return; }
   if(act==='geo'){ requestGeo(); return; }
