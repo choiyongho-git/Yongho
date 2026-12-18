@@ -445,8 +445,7 @@ var GROUPS = [
 ];
 
 var REGIONS = [
-  {id:'seongsu', name:'서울 · 성수', short:'성수', county:'서울 성동구', group:'capital'},
-  {id:'jongno',  name:'서울 · 종로', short:'종로', county:'서울 종로구', group:'capital'},
+  {id:'seoul',    name:'서울', short:'서울', county:'서울특별시', group:'capital'},
   {id:'cheorwon',name:'강원 · 철원', short:'철원', county:'강원특별자치도 철원군', group:'gangwon'},
   {id:'gangneung',name:'강원 · 강릉', short:'강릉', county:'강원특별자치도 강릉시', group:'gangwon'},
   {id:'gyeongju',name:'경북 · 경주', short:'경주', county:'경상북도 경주시', group:'yeongnam'},
@@ -456,8 +455,9 @@ var REGIONS = [
 ];
 
 var ANCHORS = [
-  {id:'a_seongsu', region:'seongsu', name:'성수역', sub:'서울 성동구 · 2호선', lat:37.54458, lng:127.05585},
-  {id:'a_jongno',  region:'jongno',  name:'광화문광장', sub:'서울 종로구 · 5호선', lat:37.572389, lng:126.976912},
+  {id:'a_seoul',   region:'seoul', name:'서울', sub:'서울특별시 · 도심/전역', lat:37.5700, lng:126.9775},
+  {id:'a_jongno',  region:'seoul', name:'광화문광장', sub:'서울 종로구 · 5호선', lat:37.572389, lng:126.976912},
+  {id:'a_seongsu', region:'seoul', name:'성수역', sub:'서울 성동구 · 2호선', lat:37.54458, lng:127.05585},
   {id:'a_gyeongju',region:'gyeongju',name:'황리단길 · 대릉원', sub:'경북 경주시 · 시내', lat:35.838128, lng:129.210821},
   {id:'a_bomun',   region:'gyeongju',name:'보문단지', sub:'경북 경주시 · 보문', lat:35.842587, lng:129.283954},
   {id:'a_dongson', region:'cheorwon',name:'동송 이평리', sub:'철원군 동송읍 · 터미널', lat:38.208599, lng:127.218927},
@@ -476,8 +476,7 @@ var ANCHORS = [
 ];
 
 var REGION_KEYS = {
-  seongsu: ['성수', '성수동', '성동구', '성수역', '서울숲', '연무장길'],
-  jongno: ['종로', '광화문', '안국', '북촌', '인사동', '삼청', '경복궁'],
+  seoul: ['서울', '종로', '광화문', '안국', '북촌', '인사동', '삼청', '경복궁', '성수', '성수동', '성동구', '성수역', '서울숲', '연무장길'],
   gyeongju: ['경주', '황리단길', '보문', '대릉원', '첨성대', '금리단길'],
   cheorwon: ['철원', '동송', '이평리', '신철원', '갈말', '와수리', '정연리', '서면'],
   busan: ['부산', '해운대', '전포', '서면', '해리단길', '부산진구', '해운대역', '전포역'],
@@ -490,7 +489,7 @@ var REGION_KEYS = {
 var state = {
   mode:'setup', screen:'setup', prev:'setup',
   when:'now',
-  now:{ anchor:'a_seongsu', minutes:120, move:'walk' },
+  now:{ anchor:'a_seoul', minutes:120, move:'walk' },
   trip:{ regions:['cheorwon'], nights:1, start:'', move:'car' },
   custom:null,
   group:'all', cat:'all',
@@ -554,15 +553,19 @@ function ongoing(spot, iso){
   if(spot.cat!=='event') return true;
   return (!spot.from || spot.from <= iso) && (!spot.to || spot.to >= iso);
 }
+function matchZone(sZone, zone){
+  if(zone === 'seoul') return sZone === 'seoul' || sZone === 'seongsu' || sZone === 'jongno';
+  return sZone === zone;
+}
 function poolFor(zone, cat, iso){
   return SPOTS.filter(function(s){
-    if(s.zone !== zone) return false;
+    if(!matchZone(s.zone, zone)) return false;
     if(cat !== 'all' && s.cat !== cat) return false;
     return ongoing(s, iso);
   });
 }
 function ongoingEvents(zone, iso){
-  return SPOTS.filter(function(s){ return s.zone===zone && s.cat==='event' && ongoing(s, iso); });
+  return SPOTS.filter(function(s){ return matchZone(s.zone, zone) && s.cat==='event' && ongoing(s, iso); });
 }
 
 /* ---------- 저장소 ---------- */
