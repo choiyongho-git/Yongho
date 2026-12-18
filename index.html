@@ -1802,6 +1802,8 @@ document.addEventListener('click', function(ev){
         goRealtimeCoords(GEO.lat, GEO.lng, '현위치', rv);
       } else if(RT && RT.center && isFinite(+RT.center.lat) && isFinite(+RT.center.lng) && GEO.lat !== null && GEO.lng !== null && Math.abs(RT.center.lat - GEO.lat) < 0.001){
         goRealtimeCoords(GEO.lat, GEO.lng, '현위치', rv);
+      } else if(RT && RT.query){
+        goRealtime(RT.query, rv);
       } else if(state.custom){
         goRealtime(state.custom, rv);
       }
