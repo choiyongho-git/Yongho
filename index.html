@@ -554,7 +554,7 @@ function openAt(spot, t, wd){
   if(closedOn(spot, wd)) return false;
   if(spot.open===null || spot.open===undefined){
     var xu = ((t%1440)+1440)%1440;
-    return xu >= 540 && xu < 1200;
+    return xu >= 540 && xu < 1380;
   }
   var x = ((t%1440)+1440)%1440;
   if(spot.close <= 1440) return x >= spot.open && x < spot.close;
@@ -1346,12 +1346,17 @@ function regionsHTML(){
 function anchorChipsHTML(){
   var r = currentRegion();
   var list = anchorsOf(r.id);
-  if(list.length <= 1) return '';
+  var geoOn = (GEO.lat !== null && GEO.lng !== null && !state.custom);
+  var geoChip = '<button type="button" class="chip" data-act="geo" aria-pressed="'+geoOn+'"><b>📍 현위치</b><span>내 위치에서 출발</span></button>';
+  var searchChip = '<button type="button" class="chip" data-act="focus-search"><b>🔍 직접 검색</b><span>역 · 동네 · 건물명</span></button>';
   return '<div class="substep"><div class="subhead">출발 지점</div><div class="anchor-grid">'+
+    geoChip +
     list.map(function(a){
       return '<button type="button" class="chip" data-act="anchor" data-anchor="'+a.id+'" aria-pressed="'+(state.now.anchor===a.id)+'">'+
         '<b>'+esc(a.name)+'</b><span>'+esc(a.sub)+'</span></button>';
-    }).join('')+'</div></div>';
+    }).join('') +
+    searchChip +
+    '</div></div>';
 }
 function nowOptionsHTML(){
   var mins = [{v:30,l:'30분'},{v:60,l:'1시간'},{v:120,l:'2시간'},{v:180,l:'3시간'}].map(function(o){
@@ -1419,7 +1424,7 @@ function setupHTML(){
       '<div class="stephead"><span class="stepnum">1</span><b>어디 갈까요?</b></div>'+
       '<div class="searchrow">'+
         '<div class="searchbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'+
-          '<input id="regionSearch" type="search" autocomplete="off" placeholder="예: 연희동, 속초, 정자동, 해운대, 전주, 제주" aria-label="지역 검색">'+
+          '<input id="regionSearch" type="search" autocomplete="off" placeholder="동네·역·출발 지점 검색 (예: 강남역, 연희동, 고석정)" aria-label="지역 및 출발 지점 검색">'+
         '</div>'+
         '<button type="button" class="locbtn" data-act="geo" aria-pressed="'+geoOn+'"'+(GEO.loading?' disabled':'')+'>'+(GEO.loading?'찾는 중…':'📍 현위치')+'</button>'+
       '</div>'+
@@ -1516,7 +1521,7 @@ function nowResultHTML(c){
         '<button type="button" class="ab-ghost" data-act="reroll">다른 조합</button></div>'
       : '<div class="actionbar"><button type="button" class="ab-primary" data-act="back">출발 지점 바꾸기</button></div>')+
     (isRt
-      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>을 기준으로 골랐어요. 카카오 검색에는 영업시간이 없어 <b>09:00~20:00</b> 영업으로 계산했으니 방문 전에 꼭 확인해 주세요.</p>'
+      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>을 기준으로 골랐어요. 카카오 검색에는 영업시간이 없어 <b>09:00~23:00</b> 영업으로 계산했으니 방문 전에 꼭 확인해 주세요.</p>'
       : '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>');
 }
 
@@ -1615,7 +1620,7 @@ function tripResultHTML(p){
     '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-trip">이 일정 담기</button>'+
     '<button type="button" class="ab-ghost" data-act="reroll">다시 짜기</button></div>'+
     (isRt
-      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과로 짠 일정이에요. 검색 결과에 영업시간이 없어 <b>09:00~20:00</b> 영업으로 배치했으니 방문 전에 확인해 주세요.</p>'
+      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과로 짠 일정이에요. 검색 결과에 영업시간이 없어 <b>09:00~23:00</b> 영업으로 배치했으니 방문 전에 확인해 주세요.</p>'
       : '<p class="fineprint">하루 3~5곳을 골라 카테고리를 섞어 배치했어요. 그날의 <b>요일 휴무</b>는 미리 빼고, 닫는 시간에 맞춰 마지막 코스를 줄입니다.</p>');
 }
 
@@ -1793,10 +1798,16 @@ document.addEventListener('click', function(ev){
   if(act==='map'){ setMapPref(el.getAttribute('data-v')); renderSetup(); show('setup'); return; }
   if(act==='go'){ go(); return; }
   if(act==='geo'){ requestGeo(); return; }
+  if(act==='focus-search'){
+    var si = document.getElementById('regionSearch');
+    if(si){ si.focus(); si.scrollIntoView({behavior:'smooth', block:'center'}); }
+    return;
+  }
   if(act==='rt-rad'){
     var rv = parseInt(el.getAttribute('data-v'), 10);
     if(!rv || isNaN(rv)) return;
     RT_RADIUS = rv;
+    if(rv >= 5000 && state.when === 'now' && state.now.move === 'walk'){ state.now.move = 'car'; }
     if(state.screen === 'result'){
       if(GEO.lat !== null && GEO.lng !== null && RT && String(RT.query||'').indexOf('현위치') === 0){
         goRealtimeCoords(GEO.lat, GEO.lng, '현위치', rv);
