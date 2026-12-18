@@ -1800,7 +1800,8 @@ function renderSaved(){
 }
 
 /* ---------- 화면 전환 ---------- */
-function show(screen){
+function show(screen, fromPop){
+  var prev = state.screen;
   state.screen = screen;
   ['setup','result','saved'].forEach(function(s){
     var el = document.getElementById('s-'+s);
@@ -1809,7 +1810,20 @@ function show(screen){
   renderTabs();
   updateBadge();
   if(screen!=='saved') window.scrollTo(0,0);
+  if(!fromPop && window.history && history.pushState){
+    if(screen !== 'setup' && prev !== screen){
+      try { history.pushState({screen: screen}, '', '#' + screen); } catch(e){}
+    } else if(screen === 'setup' && location.hash && location.hash !== '#setup'){
+      try { history.replaceState({screen: 'setup'}, '', '#setup'); } catch(e){}
+    }
+  }
 }
+window.addEventListener('popstate', function(){
+  if(state.screen !== 'setup'){
+    renderSetup();
+    show('setup', true);
+  }
+});
 function render(){
   if(state.screen==='result'){ renderResult(); }
   else if(state.screen==='saved'){ renderSaved(); }
