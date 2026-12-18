@@ -331,6 +331,21 @@
   .customnote{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--paper2); border:1px dashed var(--line);
     font-size:11.5px; color:var(--muted); line-height:1.6}
 
+  /* ---------- realtime api ---------- */
+  .rtnotice{margin:0 0 12px; padding:11px 13px; border-radius:13px; background:var(--paper2); border:1px dashed var(--sign);
+    font-size:11.5px; color:var(--muted); line-height:1.55}
+  .rtnotice b{display:block; color:var(--ink); font-size:12.5px; font-weight:700; margin-bottom:2px}
+  .rtnotice .rtbtn{margin-top:8px; display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border-radius:9px;
+    border:1px solid var(--line); background:var(--card); font-size:11.5px; font-weight:600; color:var(--ink)}
+  .rtbadge{display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:var(--sign); color:var(--sign-ink);
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; vertical-align:3px}
+  .rtloading{display:flex; flex-direction:column; align-items:center; gap:6px; padding:34px 16px; border:1px dashed var(--line);
+    border-radius:15px; color:var(--muted); font-size:12px; text-align:center; background:var(--card); margin-top:4px}
+  .rtloading b{color:var(--ink); font-family:var(--display); font-size:16px; font-weight:400}
+  .rtspinner{width:26px; height:26px; border-radius:50%; border:2.5px solid var(--line); border-top-color:var(--mark);
+    animation:rtspin .8s linear infinite; margin-bottom:4px}
+  @keyframes rtspin{to{transform:rotate(360deg)}}
+
   /* ---------- saved ---------- */
   .item{display:flex; gap:10px; align-items:flex-start; padding:11px 12px; border:1px solid var(--line);
     border-radius:13px; background:var(--card); margin-bottom:7px}
@@ -482,6 +497,9 @@ var state = {
   course:null, plan:null, customPlan:null, variant:0
 };
 var _mapPref = 'naver';
+var RT = null;          /* 실시간 API로 등록한 동네 {query, regionId, anchorId, count, center} */
+var RT_LOADING = null;  /* {name} 실시간 검색 중 화면 */
+var RT_SEQ = 0;
 
 /* ---------- 유틸 ---------- */
 function byId(id){ for(var i=0;i<SPOTS.length;i++){ if(SPOTS[i].id===id) return SPOTS[i]; } return null; }
@@ -587,7 +605,7 @@ function googlePlaceURL(s){
   var q = s.name + ' ' + (s.addr || s.sub || '');
   return googleSearchURL(q);
 }
-function kakaoLink(s){ return 'https://map.kakao.com/link/search/' + encodeURIComponent(s.name + ' ' + (s.sub||'')); }
+function kakaoLink(s){ return s.place_url || ('https://map.kakao.com/link/search/' + encodeURIComponent(s.name + ' ' + (s.sub||''))); }
 function naverPoint(p){ return p.lng.toFixed(6)+','+p.lat.toFixed(6)+','+encodeURIComponent(p.name)+',,'; }
 function naverCourseURL(origin, steps, mode){
   if(!steps.length) return null;
@@ -1001,6 +1019,7 @@ function searchItems(q){
   if(!q) return [];
   var items = [];
   ANCHORS.forEach(function(a){
+    if(a.rt) return;
     var r = regionById(a.region);
     if(!r) return;
     var keys = [a.name, a.sub, r.name, r.short, r.county].concat(REGION_KEYS[a.region] || []);
@@ -1009,6 +1028,7 @@ function searchItems(q){
     }
   });
   REGIONS.forEach(function(r){
+    if(r.rt) return;
     var keys = [r.name, r.short, r.county].concat(REGION_KEYS[r.id] || []);
     if(keys.some(function(k){ return String(k).toLowerCase().indexOf(q) >= 0; })){
       items.push({type:'region', id:r.id, label:r.name, sub:r.county + ' · 지역 전체'});
@@ -1030,7 +1050,7 @@ function renderDrop(q){
       '<b>'+esc(it.label)+'</b><span>'+esc(it.sub)+'</span></button>';
   });
   html += '<button type="button" class="ditem custom" data-act="pick-custom" data-name="'+esc(q)+'">'+
-    '<b>‘'+esc(q)+'’를 지도에서 바로 찾기</b><span>목록에 없어도 5개 카테고리로 바로 검색해요</span></button>';
+    '<b>‘'+esc(q)+'’ 실시간으로 찾기</b><span>실제 가게를 불러오고, 안 되면 지도 검색으로 이어 드려요</span></button>';
   el.innerHTML = html; el.hidden = false;
 }
 function clearSearch(){
@@ -1040,11 +1060,137 @@ function clearSearch(){
   if(d){ d.hidden = true; d.innerHTML = ''; }
 }
 
+/* ---------- 실시간 API (카카오 로컬 · /api/places) ---------- */
+function apiEndpoint(){
+  var v = '';
+  try {
+    if(typeof location !== 'undefined' && location.search){
+      var m = /[?&]api=([^&]+)/.exec(location.search);
+      if(m){
+        var fromUrl = '';
+        try { fromUrl = decodeURIComponent(m[1].replace(/\+/g,' ')); } catch(e){ fromUrl = ''; }
+        if(/^https?:\/\//i.test(fromUrl)){ lsSet('akg.api', fromUrl); v = fromUrl; }
+      }
+    }
+  } catch(e){}
+  if(!v) v = lsGet('akg.api') || '';
+  v = String(v).trim();
+  if(!v) return '/api/places';
+  if(!/^https?:\/\//i.test(v) && v.charAt(0) !== '/') v = '/' + v;
+  v = v.replace(/\/+$/, '');
+  if(/\/api\/places$/i.test(v)) return v;
+  if(/\/api$/i.test(v)) return v + '/places';
+  if(/^https?:\/\/[^\/]+$/i.test(v)) return v + '/api/places';
+  return v || '/api/places';
+}
+function rtClear(){
+  REGIONS = REGIONS.filter(function(r){ return !r.rt; });
+  ANCHORS = ANCHORS.filter(function(a){ return !a.rt; });
+  SPOTS = SPOTS.filter(function(s){ return !s.rt; });
+  if(state.trip && state.trip.regions){
+    state.trip.regions = state.trip.regions.filter(function(id){ return !/^rt_/.test(String(id)); });
+  }
+  RT = null;
+}
+function rtApply(name, center, places){
+  rtClear();
+  var rid = 'rt_' + hashStr(name).toString(36);
+  var aid = rid + '_a';
+  var addr = (center && center.addr) ? center.addr : '';
+  REGIONS.push({id:rid, name:name, short:name, county:addr || name, group:'rt', rt:true});
+  ANCHORS.push({id:aid, region:rid, name:name, sub:(addr || '실시간 검색 중심'), lat:+center.lat, lng:+center.lng, rt:true});
+  places.forEach(function(p){ p.rt = true; p.zone = rid; SPOTS.push(p); });
+  RT = {query:name, regionId:rid, anchorId:aid, count:places.length, center:center};
+  state.now.anchor = aid;
+  if(state.custom === name) state.custom = null;
+  state.customPlan = null;
+  if(state.when === 'trip'){
+    state.trip.regions = [rid].concat((state.trip.regions || []).filter(function(x){ return x !== rid; }));
+  } else {
+    state.trip.regions = [rid];
+  }
+}
+function rtFail(name, reason){
+  rtClear();
+  state.custom = name;
+  state.customPlan = buildCustomPlan(name, state.when, state.now, state.trip);
+  state.customPlan._fail = reason || 'error';
+  state.course = null; state.plan = null;
+  state.screen = 'result';
+  render();
+}
+function rtFailCopy(reason){
+  if(reason === 'no_api_key') return '실시간 서버는 준비됐지만 카카오 REST API 키가 아직 연결되지 않았어요. 키를 연결하면 여기에 바로 실제 가게가 뜹니다.';
+  if(reason === 'not_found' || reason === 'bad_json') return '지금 주소에서는 실시간 서버(/api/places)를 찾을 수 없어요. Vercel 주소로 열거나 실시간 서버 주소를 연결하면 여기에 바로 뜹니다.';
+  if(reason === 'network') return '실시간 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+  if(reason === 'empty' || reason === 'no_result') return '실시간 검색에서 이 동네 장소를 찾지 못했어요. 「연희동」처럼 동·읍·면 이름으로 다시 검색해 보세요.';
+  if(reason === 'invalid_api_key') return '카카오 REST API 키가 올바르지 않아요. 서버 환경변수를 확인해 주세요.';
+  return '지금은 실시간 결과를 불러오지 못했어요. 아래 지도 검색으로 바로 찾아볼 수 있어요.';
+}
+function rtLoadingHTML(name){
+  return '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
+    '<h1 class="rtitle">'+esc(name)+' 찾는 중</h1><p class="rsub">실시간 카카오 로컬 검색</p></div>'+
+    '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(name)+' 실제 가게를 찾고 있어요</b>'+
+    '<span>맛집 · 카페 · 놀거리 · 볼거리를 불러오고 있어요. 잠시만 기다려 주세요.</span></div>';
+}
+function goRealtime(name){
+  name = String(name || '').trim();
+  if(!name) return;
+  RT_LOADING = {name:name};
+  state.custom = name; state.customPlan = null;
+  state.course = null; state.plan = null;
+  state.screen = 'result';
+  render();
+  var seq = ++RT_SEQ;
+  if(typeof fetch !== 'function'){
+    RT_LOADING = null; if(seq === RT_SEQ) rtFail(name, 'network'); return;
+  }
+  var url = apiEndpoint() + '?q=' + encodeURIComponent(name) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=2000';
+  var timer = null;
+  var timeout = new Promise(function(resolve){
+    timer = setTimeout(function(){ resolve({_fail:'network'}); }, 9000);
+  });
+  var req;
+  try {
+    req = fetch(url, { headers:{'Accept':'application/json'} }).then(function(res){
+      if(!res.ok){
+        return res.json().catch(function(){ return null; }).then(function(j){
+          if(j && j.reason) return {_fail: j.reason};
+          if(res.status === 404) return {_fail: 'not_found'};
+          if(res.status === 503) return {_fail: 'no_api_key'};
+          return {_fail: 'http_' + res.status};
+        });
+      }
+      return res.json().catch(function(){ return {_fail: 'bad_json'}; });
+    }, function(){ return {_fail: 'network'}; });
+  } catch(e){
+    req = Promise.resolve({_fail: 'network'});
+  }
+  Promise.race([req, timeout]).then(function(data){
+    if(timer) clearTimeout(timer);
+    if(seq !== RT_SEQ) return;
+    RT_LOADING = null;
+    if(Array.isArray(data)) data = {ok:true, places:data};
+    if(!data || data._fail || data.ok !== true){
+      rtFail(name, (data && (data.reason || data._fail)) || 'error');
+      return;
+    }
+    var places = data.places || data.items || data.spots || [];
+    if(!Array.isArray(places)) places = [];
+    places = places.filter(function(p){ return p && p.name && isFinite(+p.lat) && isFinite(+p.lng) && p.cat; });
+    if(!places.length){ rtFail(name, 'empty'); return; }
+    var center = (data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng))
+      ? data.center : {lat:+places[0].lat, lng:+places[0].lng, addr:''};
+    rtApply(name, center, places);
+    if(state.when === 'now') runNow(); else runTrip();
+  });
+}
+
 /* ---------- 렌더: 탭 ---------- */
 function renderTabs(){
   var el = document.getElementById('tabs');
   if(!el) return;
-  if(state.screen !== 'result' || (state.custom && state.customPlan)){
+  if(state.screen !== 'result' || RT_LOADING || (state.custom && state.customPlan)){
     el.hidden = true; el.innerHTML = ''; return;
   }
   el.hidden = false;
@@ -1078,7 +1224,7 @@ function isRegionSelected(r){
   return state.trip.regions.indexOf(r.id) >= 0;
 }
 function regionsHTML(){
-  var list = state.group==='all' ? REGIONS : REGIONS.filter(function(r){ return r.group===state.group; });
+  var list = (state.group==='all' ? REGIONS : REGIONS.filter(function(r){ return r.group===state.group; })).filter(function(r){ return !r.rt; });
   return list.map(function(r){
     return '<button type="button" class="rchip" data-act="region" data-region="'+r.id+'" aria-pressed="'+isRegionSelected(r)+'">'+
       '<b>'+esc(r.name)+'</b><span>'+esc(r.county)+'</span></button>';
@@ -1134,7 +1280,7 @@ function setupHTML(){
   }).join('');
   var picked = '';
   if(state.custom){
-    picked = '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>아직 이 앱에 정리된 장소는 없어요. 지도에서 바로 찾아볼 수 있게 준비했어요.</span></div>';
+    picked = '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>‘바로 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</span></div>';
   } else if(now){
     var a = currentAnchor(), r = regionById(a.region);
     picked = '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b><span>'+esc(r ? r.name : '')+'</span></div>' + anchorChipsHTML();
@@ -1153,7 +1299,7 @@ function setupHTML(){
     '<section class="step">'+
       '<div class="stephead"><span class="stepnum">1</span><b>어디 갈까요?</b></div>'+
       '<div class="searchbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'+
-        '<input id="regionSearch" type="search" autocomplete="off" placeholder="예: 철원, 성수동, 해운대, 전주, 강릉, 제주" aria-label="지역 검색">'+
+        '<input id="regionSearch" type="search" autocomplete="off" placeholder="예: 연희동, 속초, 정자동, 해운대, 전주, 제주" aria-label="지역 검색">'+
       '</div>'+
       '<div id="searchDrop" class="drop" hidden></div>'+
       '<div class="grouprow">'+groupsHTML+'</div>'+
@@ -1185,6 +1331,7 @@ function setupHTML(){
 function renderResult(){
   var el = document.getElementById('s-result');
   if(!el) return;
+  if(RT_LOADING){ el.innerHTML = rtLoadingHTML(RT_LOADING.name); return; }
   if(state.custom && state.customPlan){ el.innerHTML = customResultHTML(state.customPlan); return; }
   if(state.when==='now' && state.course) el.innerHTML = nowResultHTML(state.course);
   else el.innerHTML = tripResultHTML(state.plan);
@@ -1204,19 +1351,26 @@ function courseMapHTML(anchor, steps, mode){
   if(!out.length) return '';
   return '<div class="maplinks"><div class="maplinks-t">지도로 바로 열기</div><div class="maplinks-b">'+out.join('')+'</div></div>';
 }
+function rtEmptyHTML(c){
+  var a = c.anchor;
+  return '<div class="empty"><b>'+esc(a.name)+'</b> 주변에서 「'+(c.cat==='all'?'전체':catTabLabel(c.cat))+'」 조건에 맞는 곳을 찾지 못했어요.<br>다른 카테고리를 누르거나 시간대를 바꿔 보세요.</div>';
+}
 function nowResultHTML(c){
   var a = c.anchor;
+  var isRt = !!a.rt;
   var picked = c.steps.map(function(s){ return s.spot.id; });
   var pool = poolFor(a.region, c.cat, isoOf(c.at));
   var expanded = c.radius > 1000;
   var line;
-  if(!c.steps.length) line = '<b>반경 10km 안에</b> 지금 갈 만한 곳이 없었어요. 아래 바로 할 수 있는 대안을 봐 주세요.';
+  if(!c.steps.length) line = isRt
+    ? '<b>'+esc(a.name)+'</b> 주변 실시간 결과 중 지금 조건에 맞는 곳이 없었어요.'
+    : '<b>반경 10km 안에</b> 지금 갈 만한 곳이 없었어요. 아래 바로 할 수 있는 대안을 봐 주세요.';
   else if(expanded) line = '가까운 곳부터 찾다가 <b>반경 '+(c.radius/1000)+'km</b>까지 넓혀 '+c.steps.length+'곳을 골랐어요.';
   else line = '<b>반경 1km 안에서</b> '+c.steps.length+'곳을 골랐어요.';
-  var sub = wdName(c.wd)+'요일 '+fmtClock(c.base)+' · '+(c.move==='walk'?'도보':'차·버스')+' · '+(c.cat==='all'?'전체':catTabLabel(c.cat));
+  var sub = wdName(c.wd)+'요일 '+fmtClock(c.base)+' · '+(c.move==='walk'?'도보':'차·버스')+' · '+(c.cat==='all'?'전체':catTabLabel(c.cat))+(isRt?' · 실시간 카카오 검색':'');
   var body;
   if(!c.steps.length){
-    body = fallbackHTML(c) + upcomingHTML(c);
+    body = (isRt ? rtEmptyHTML(c) : fallbackHTML(c)) + upcomingHTML(c);
   } else {
     body = '<div class="timeline">'+stepsHTML(c.steps,false)+'</div>';
   }
@@ -1226,7 +1380,7 @@ function nowResultHTML(c){
       '<div>오늘('+wdName(c.wd)+'요일) 쉬는 곳 <b>'+c.excludedClosed+'곳</b>은 먼저 뺐어요.</div></div>' : '';
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">'+esc(a.name+' · '+fmtDur(c.minutes))+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
+    '<h1 class="rtitle">'+esc(a.name+' · '+fmtDur(c.minutes))+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
     courseMapHTML(a, c.steps, c.move)+
     '<div class="result"><div class="side">'+
       '<div class="radar">'+radarSVG(a, pool, c.radius, picked)+
@@ -1238,7 +1392,9 @@ function nowResultHTML(c){
       ? '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-now">이 코스 담기</button>'+
         '<button type="button" class="ab-ghost" data-act="reroll">다른 조합</button></div>'
       : '<div class="actionbar"><button type="button" class="ab-primary" data-act="back">출발 지점 바꾸기</button></div>')+
-    '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>';
+    (isRt
+      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>을 기준으로 골랐어요. 카카오 검색에는 영업시간이 없어 <b>09:00~20:00</b> 영업으로 계산했으니 방문 전에 꼭 확인해 주세요.</p>'
+      : '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>');
 }
 
 function fallbackHTML(c){
@@ -1301,11 +1457,12 @@ function dayMapHTML(origin, steps, move){
 }
 function tripResultHTML(p){
   if(!p) return '';
-  var rnames = p.regions.map(function(r){ return regionById(r).short; }).join(' · ');
+  var isRt = p.regions.some(function(id){ var r = regionById(id); return !!(r && r.rt); });
+  var rnames = p.regions.map(function(r){ var rr = regionById(r); return rr ? rr.short : r; }).join(' · ');
   var title = rnames + ' · ' + p.nights + '박' + p.days + '일';
-  var sub = p.start.getFullYear()+'.'+pad2(p.start.getMonth()+1)+'.'+pad2(p.start.getDate())+'('+wdName(p.start.getDay())+') 출발 · '+(p.move==='car'?'차 중심':'도보 중심');
+  var sub = p.start.getFullYear()+'.'+pad2(p.start.getMonth()+1)+'.'+pad2(p.start.getDate())+'('+wdName(p.start.getDay())+') 출발 · '+(p.move==='car'?'차 중심':'도보 중심')+(isRt?' · 실시간 카카오 검색':'');
   var daysHTML = p.plan.map(function(d, i){
-    var reg = regionById(d.zone);
+    var reg = regionById(d.zone) || {short:d.zone};
     var wkc = d.wd===0?'sun':(d.wd===6?'sat':'');
     var origin = anchorById(d.cluster) || anchorsOf(d.zone)[0] || null;
     var skipped = d.skipped.closed.length
@@ -1330,11 +1487,13 @@ function tripResultHTML(p){
   }
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">'+esc(title)+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
+    '<h1 class="rtitle">'+esc(title)+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
     startBox + daysHTML +
     '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-trip">이 일정 담기</button>'+
     '<button type="button" class="ab-ghost" data-act="reroll">다시 짜기</button></div>'+
-    '<p class="fineprint">하루 3~5곳을 골라 카테고리를 섞어 배치했어요. 그날의 <b>요일 휴무</b>는 미리 빼고, 닫는 시간에 맞춰 마지막 코스를 줄입니다.</p>';
+    (isRt
+      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과로 짠 일정이에요. 검색 결과에 영업시간이 없어 <b>09:00~20:00</b> 영업으로 배치했으니 방문 전에 확인해 주세요.</p>'
+      : '<p class="fineprint">하루 3~5곳을 골라 카테고리를 섞어 배치했어요. 그날의 <b>요일 휴무</b>는 미리 빼고, 닫는 시간에 맞춰 마지막 코스를 줄입니다.</p>');
 }
 
 /* ---------- 내장 DB에 없는 지역 결과 ---------- */
@@ -1390,13 +1549,18 @@ function customResultHTML(cp){
     frame = '<div class="frame"><div class="framehead"><b>'+cp.nights+'박'+cp.days+'일 플랜 틀</b><span>'+esc(name)+'에서 하루마다 이 순서로 지도 검색을 눌러 보세요.</span></div>'+daysHTML+'</div>';
   }
   var mapBox = '<div class="maplinks"><div class="maplinks-t">'+esc(name)+' 지도로 바로 열기</div><div class="maplinks-b">'+searchMapLinks(name)+'</div></div>';
+  var failReason = cp._fail || 'error';
+  var notice = '<div class="rtnotice"><b>실시간 API 연결 시 이 화면에 '+esc(name)+' 실제 가게들이 바로 뜹니다</b>'+
+    '<span>'+esc(rtFailCopy(failReason))+'</span>'+
+    '<button type="button" class="rtbtn" data-act="retry-rt">실시간으로 다시 찾기</button></div>';
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">'+esc(title)+'</h1><p class="rsub">'+esc(sub)+' · 아직 이 앱에 정리된 장소는 없는 지역이에요</p></div>'+
+    '<h1 class="rtitle">'+esc(title)+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
+    notice+
     mapBox+
     '<div class="sec"><div class="sech"><b>5개 카테고리로 바로 찾기</b><span>SEARCH</span></div>'+catsHTML+'</div>'+
     frame+
-    '<p class="customnote">이 지역은 아직 앱에 정리된 장소가 없어서, 지도 앱에서 바로 검색하도록 연결했어요. 마음에 드는 곳을 찾으면 다음에 앱에 추가해 둘게요.</p>'+
+    '<p class="customnote">지금은 실시간 서버에 연결되지 않아 지도 앱에서 바로 검색하도록 연결했어요. 실시간 API가 연결되면 이 화면 대신 '+esc(name)+' 실제 가게들로 코스를 바로 짜 드립니다.</p>'+
     '<div class="actionbar"><button type="button" class="ab-primary" data-act="back">조건 바꾸기</button></div>';
 }
 
@@ -1474,10 +1638,7 @@ function runTrip(){
 }
 function go(){
   state.variant = 0; state.cat = 'all';
-  if(state.custom){
-    state.customPlan = buildCustomPlan(state.custom, state.when, state.now, state.trip);
-    state.course = null; state.plan = null; state.screen = 'result'; render(); return;
-  }
+  if(state.custom){ goRealtime(state.custom); return; }
   if(state.when === 'now') runNow(); else runTrip();
 }
 function saveNow(){
@@ -1491,8 +1652,10 @@ function saveTrip(){
   var p = state.plan; if(!p) return;
   var ids = [];
   p.plan.forEach(function(d){ d.steps.forEach(function(s){ ids.push(s.spot.id); }); });
-  var o = {kind:'trip', created:Date.now(), regionNames:p.regions.map(function(r){ return regionById(r).short; }).join('·'),
-           regions:p.regions, nights:p.nights, start:isoOf(p.start), move:p.move, cat:p.cat, ids:ids};
+  var firstReg = regionById(p.regions[0]);
+  var o = {kind:'trip', created:Date.now(), regionNames:p.regions.map(function(r){ var rr = regionById(r); return rr ? rr.short : r; }).join('·'),
+           regions:p.regions, nights:p.nights, start:isoOf(p.start), move:p.move, cat:p.cat, ids:ids,
+           rtName:(firstReg && firstReg.rt) ? firstReg.name : null};
   lsSet(tripKey(), JSON.stringify(o));
   updateBadge(); toast('일정을 담았어요');
 }
@@ -1550,6 +1713,7 @@ document.addEventListener('click', function(ev){
   if(act==='cat'){
     state.cat = el.getAttribute('data-cat');
     if(state.screen==='result'){
+      if(RT_LOADING) return;
       if(state.custom && state.customPlan) return;
       if(state.when==='now') runNow(); else runTrip();
     } else { renderTabs(); }
@@ -1563,6 +1727,11 @@ document.addEventListener('click', function(ev){
   }
   if(act==='saved'){ if(state.screen!=='saved') state.prev = state.screen; state.screen='saved'; render(); return; }
   if(act==='retry-car'){ state.now.move = 'car'; runNow(); return; }
+  if(act==='retry-rt'){
+    var rn = (state.customPlan && state.customPlan.name) || state.custom;
+    if(rn) goRealtime(rn);
+    return;
+  }
   if(act==='move-anchor'){ state.now.anchor = el.getAttribute('data-anchor'); state.now.move = 'car'; runNow(); return; }
   if(act==='wish'){
     var id = el.getAttribute('data-id');
@@ -1582,13 +1751,15 @@ document.addEventListener('click', function(ev){
         state.custom=null; state.customPlan=null; state.when='now';
         state.now.minutes=o.minutes||120; state.now.move=o.move||'walk'; state.cat=o.cat||'all';
         var a = ANCHORS.filter(function(x){ return x.name===o.anchorName; })[0];
-        if(a) state.now.anchor = a.id;
-        runNow(); toast('코스를 열었어요');
+        if(a){ state.now.anchor = a.id; runNow(); toast('코스를 열었어요'); }
+        else if(o.anchorName){ goRealtime(o.anchorName); toast('실시간으로 다시 불러오는 중이에요'); }
       } else {
         state.custom=null; state.customPlan=null; state.when='trip';
         state.trip.nights=o.nights||1; state.trip.move=o.move||'car';
-        state.trip.regions=o.regions||['cheorwon'];
         state.trip.start=o.start||isoOf(new Date()); state.cat=o.cat||'all';
+        var regs = (o.regions||['cheorwon']).filter(function(x){ return !!regionById(x); });
+        if(o.rtName){ state.trip.regions = regs; goRealtime(o.rtName); toast('실시간으로 다시 불러오는 중이에요'); return; }
+        state.trip.regions = regs.length ? regs : ['cheorwon'];
         state.plan = planTrip({regions:state.trip.regions, nights:o.nights||1, start:state.trip.start,
                                move:o.move||'car', cat:state.cat});
         state.course=null; state.screen='result'; render(); toast('일정을 열었어요');
