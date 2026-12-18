@@ -271,7 +271,7 @@ function normalize(doc, cat, dist) {
   var roadAddr = String(doc.road_address_name || '').trim();
   var addr = roadAddr || rawAddr;
   var sub = shortSub(rawAddr, roadAddr);
-  var menu = menuOf(cn);
+  var menu = '';
   var leaf = leafOf(cn);
   var img = pickImg(cat, cn + ' ' + name);
 
@@ -282,7 +282,7 @@ function normalize(doc, cat, dist) {
   if (dTxt) badges.push(dTxt);
 
   var cnTxt = cn ? cn.replace(/\s*>\s*/g, ' · ') : (cat === 'cafe' ? '카페' : cat === 'food' ? '음식점' : cat === 'play' ? '놀거리' : cat === 'event' ? '행사' : '볼거리');
-  var note = cnTxt + '. 실시간 카카오 검색 결과 · 영업시간과 휴무는 방문 전에 확인해 주세요.';
+  var note = cnTxt + ' · 방문 전 영업시간을 확인해 주세요.';
 
   return {
     id: 'k' + String(doc.id),

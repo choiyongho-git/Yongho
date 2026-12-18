@@ -695,6 +695,10 @@ function partyScore(s, p){
   return 0;
 }
 
+var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|할리스|탐앤탐스|엔제리너스|파스쿠찌|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소/;
+function isChainSpot(s){
+  return CHAIN_RE.test((s.name||'') + ' ' + (s.category_name||''));
+}
 function buildCourse(cands, base, wd, minutes, mode, variant, origin){
   var t = snap30(base), last = null, out = [], used = {}, cats = {};
   var skipped = {closed:0, late:0, open:0, night:0};
@@ -708,6 +712,8 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       var ref = last || origin;
       var d = ref ? distM(ref, s) / 1000 : 0;
       var score = d;
+      /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 */
+      if(isChainSpot(s)) score += 12;
       /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
       if(dayTime && isNightOnly(s)) score += 30;
       /* 한 코스 안에서 카테고리가 다양하게 나오도록 가중치 */
@@ -1532,14 +1538,11 @@ function renderResult(){
 }
 function courseMapHTML(anchor, steps, mode){
   var pref = getMapPref();
-  var startQ = anchor.name + ' ' + (anchor.sub || '');
   var out = [];
   if(pref==='naver' || pref==='both'){
-    out.push('<a class="mapbtn naver primary" href="'+esc(naverSearchURL(startQ))+'" target="_blank" rel="noopener">네이버지도에서 출발지 열기</a>');
     if(steps.length) out.push('<a class="mapbtn naver primary" href="'+esc(naverCourseURL(anchor, steps, mode))+'" target="_blank" rel="noopener">네이버지도에서 코스 열기</a>');
   }
   if(pref==='google' || pref==='both'){
-    out.push('<a class="mapbtn google primary" href="'+esc(googleSearchURL(startQ))+'" target="_blank" rel="noopener">구글지도에서 출발지 열기</a>');
     if(steps.length) out.push('<a class="mapbtn google primary" href="'+esc(googleCourseURL(anchor, steps, mode))+'" target="_blank" rel="noopener">구글지도에서 코스 열기</a>');
   }
   if(!out.length) return '';
