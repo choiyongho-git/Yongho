@@ -411,8 +411,14 @@ module.exports = async function handler(req, res) {
       } else {
         /* 좌표만 넘어온 현위치 검색이면 역지오코딩으로 동네 이름을 보강한다 */
         try {
-          var rg = await kakao('coord2regioncode', { x: lng, y: lat }, key);
-          var rd = docList(rg);
+          var rgUrl = 'https://dapi.kakao.com/v2/local/geo/coord2regioncode.json?' + buildQuery({ x: lng, y: lat });
+          var rgRes = await withTimeout(fetch(rgUrl, {
+            method: 'GET',
+            headers: { Authorization: 'KakaoAK ' + key, Accept: 'application/json' }
+          }), 3000);
+          var rgBody = null;
+          try { rgBody = await rgRes.json(); } catch (e) { rgBody = null; }
+          var rd = (rgBody && Array.isArray(rgBody.documents)) ? rgBody.documents : [];
           if (rd.length) {
             var reg = rd.find(function(x) { return x.region_type === 'H'; }) || rd[0];
             var shortName = [reg.region_2depth_name, reg.region_3depth_name].filter(Boolean).join(' ');
