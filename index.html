@@ -654,8 +654,16 @@ function isNightOnly(s){
   return s.open===null || s.open===undefined || hasNightBadge(s);
 }
 
+function snap30(m){ return Math.round(m / 30) * 30; }
+function snapStay30(m){ return Math.max(30, Math.round(m / 30) * 30); }
+function fmtStay(m){
+  m = snapStay30(m);
+  var h = Math.floor(m / 60), r = m % 60;
+  return h ? (r ? h + '시간 ' + r + '분' : h + '시간') : (m + '분');
+}
+
 function buildCourse(cands, base, wd, minutes, mode, variant, origin){
-  var t = base, last = null, out = [], left = minutes, used = {}, cats = {};
+  var t = snap30(base), last = null, out = [], left = minutes, used = {}, cats = {};
   var skipped = {closed:0, late:0, open:0, night:0};
   var need = needCount(minutes);
   while(out.length < need){
@@ -682,14 +690,15 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
     for(var j=0;j<ranked.length;j++){
       var sp = ranked[j].s;
       var leg = last ? travelLeg(last, sp, mode) : {min:0, m:0, walk:mode==='walk', d:0};
-      var arrive = t + leg.min;
+      var arrive = last ? Math.max(t, snap30(t + leg.min)) : t;
       var fair = Math.floor((left - leg.min) / slotsLeft);
-      var stay = Math.min(sp.stay, Math.max(20, fair));
-      if(leg.min + stay > left + 6){ skipped.late++; continue; }
+      var stay = snapStay30(Math.min(sp.stay, Math.max(30, fair)));
+      if((arrive - t) + stay > left + 15){ stay = 30; }
+      if((arrive - t) + stay > left + 15){ skipped.late++; continue; }
       if(!openAt(sp, arrive, wd)){
         if(sp.open!==null && sp.open!==undefined){
           var toOpen = sp.open - (arrive%1440);
-          if(toOpen > 0 && toOpen <= 25){ arrive += toOpen; }
+          if(toOpen > 0 && toOpen <= 30){ arrive = snap30(arrive + toOpen); }
           else { skipped.open++; continue; }
         } else { skipped.open++; continue; }
       }
@@ -702,7 +711,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
     cats[picked.spot.cat] = (cats[picked.spot.cat]||0) + 1;
     out.push(picked);
     t = picked.arrive + picked.stay;
-    left -= (picked.leg.min + picked.stay);
+    left -= (picked.arrive - (out.length > 1 ? out[out.length-2].arrive + out[out.length-2].stay : snap30(base)) + picked.stay);
     last = picked.spot;
   }
   return {steps:out, skipped:skipped, end:t};
@@ -712,7 +721,7 @@ function planNow(opts){
   var anchor = anchorById(opts.anchor) || ANCHORS[0];
   var cat = opts.cat || 'all';
   var at = opts.at ? new Date(opts.at.getTime()) : new Date();
-  var base = at.getHours()*60 + at.getMinutes();
+  var base = Math.round((at.getHours()*60 + at.getMinutes() + 10) / 30) * 30;
   var wd = at.getDay();
   var iso = isoOf(at);
   var notice = null;
@@ -820,22 +829,23 @@ function planDay(zone, type, date, cat, move, prevAnchor, cluster, usedGlobal){
       var s = cands[i];
       if(closedOn(s, wd)){ if(skipped.closed.indexOf(s.name)<0 && s.cat!=='event') skipped.closed.push(s.name); continue; }
       var leg = last ? travelLeg(last, s, move) : {min:0,m:0,walk:move==='walk',d:0};
-      var arrive = t + leg.min, stay = s.stay;
-      if(arrive + 20 > dayEnd) { skipped.late++; continue; }
+      var arrive = last ? Math.max(t, snap30(t + leg.min)) : snap30(t);
+      var stay = snapStay30(s.stay);
+      if(arrive + 30 > dayEnd) { skipped.late++; continue; }
       if(!openAt(s, arrive, wd)){
         if(s.open!==null && s.open!==undefined){
           var toOpen = s.open - (arrive%1440);
           var waitCap = (s.cat==='event') ? 540 : 70;
-          if(toOpen > 0 && toOpen <= waitCap && arrive + toOpen <= dayEnd - 20){ arrive += toOpen; }
+          if(toOpen > 0 && toOpen <= waitCap && arrive + toOpen <= dayEnd - 30){ arrive = Math.ceil((arrive + toOpen) / 30) * 30; }
           else { skipped.open++; continue; }
         } else { skipped.open++; continue; }
       }
       if(s.close!==null && s.close!==undefined && s.close<=1440){
         var closeAbs = s.close;
-        if(arrive%1440 + Math.min(stay,20) >= closeAbs) { skipped.late++; continue; }
-        stay = Math.min(stay, Math.max(20, closeAbs - (arrive%1440)));
+        if(arrive%1440 + 30 > closeAbs) { skipped.late++; continue; }
+        stay = Math.max(30, Math.floor(Math.min(stay, closeAbs - (arrive%1440)) / 30) * 30);
       }
-      if(arrive + stay > dayEnd) stay = Math.max(20, dayEnd - arrive);
+      if(arrive + stay > dayEnd) stay = Math.max(30, Math.floor((dayEnd - arrive) / 30) * 30);
       picked = {spot:s, arrive:arrive, stay:stay, leg:leg};
       break;
     }
@@ -1001,7 +1011,7 @@ function cardHTML(step, idx, compact){
   }
   return legHTML + '<div class="spot">'+
     '<div class="thumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" alt="'+esc(s.name)+' 대표 사진" loading="lazy"><span class="phototag">대표 이미지</span></div>'+
-    '<div class="spotrow"><div class="tcol"><span class="pin">'+(idx+1)+'</span><b>'+fmtClock(step.arrive)+'</b><span>'+step.stay+'분</span></div>'+
+    '<div class="spotrow"><div class="tcol"><span class="pin">'+(idx+1)+'</span><b>'+fmtClock(step.arrive)+'</b><span>'+fmtStay(step.stay)+'</span></div>'+
     '<div class="body"><div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+' · '+esc(s.sub||'')+'</div>'+
     '<h3>'+esc(s.name)+'</h3>'+
     menuHTML(s)+
