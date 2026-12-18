@@ -1489,7 +1489,7 @@ function setupHTML(){
     picked += '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>‘바로 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</span>'+radiusChipsHTML('반경')+'</div>';
   } else if(now){
     var a = currentAnchor(), r = regionById(a.region);
-    picked += '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b><span>'+esc(r ? r.name : '')+'</span></div>' + anchorChipsHTML();
+    picked += '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b><span>'+esc(r ? r.name : '')+'</span></div>';
   } else {
     var names = state.trip.regions.map(function(id){ var r = regionById(id); return r ? r.name : ''; }).filter(Boolean).join(' · ');
     picked += '<div class="pickedline">선택한 지역 <b>'+esc(names)+'</b><span>여러 지역을 고를 수 있어요</span></div>';
@@ -1507,7 +1507,7 @@ function setupHTML(){
       '<div class="stephead"><span class="stepnum">1</span><b>어디 갈까요?</b></div>'+
       '<div class="searchrow">'+
         '<div class="searchbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'+
-          '<input id="regionSearch" type="search" autocomplete="off" placeholder="동네·역·출발 지점 검색 (예: 강남역, 연희동, 고석정)" aria-label="지역 및 출발 지점 검색">'+
+          '<input id="regionSearch" type="search" autocomplete="off" placeholder="동네·역·장소 검색 (예: 연희동, 강남역, 철원)" aria-label="지역 및 동네 검색">'+
         '</div>'+
         '<button type="button" class="locbtn" data-act="geo" aria-pressed="'+geoOn+'"'+(GEO.loading?' disabled':'')+'>'+(GEO.loading?'찾는 중…':'📍 현위치')+'</button>'+
       '</div>'+
@@ -1603,7 +1603,7 @@ function nowResultHTML(c){
     (c.steps.length
       ? '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-now">이 코스 담기</button>'+
         '<button type="button" class="ab-ghost" data-act="reroll">다른 조합</button></div>'
-      : '<div class="actionbar"><button type="button" class="ab-primary" data-act="back">출발 지점 바꾸기</button></div>')+
+      : '<div class="actionbar"><button type="button" class="ab-primary" data-act="back">지역 바꾸기</button></div>')+
     (isRt
       ? '<p class="fineprint">실시간 카카오 로컬 검색 결과 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>을 기준으로 골랐어요. 카카오 검색에는 영업시간이 없어 <b>09:00~23:00</b> 영업으로 계산했으니 방문 전에 꼭 확인해 주세요.</p>'
       : '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>');
