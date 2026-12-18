@@ -151,7 +151,7 @@ var BAR_RE = /술집|호프|맥주|와인바|와인 ?바|칵테일|이자카야|
 var CAFE_RE = /카페|커피|베이커리|제과|디저트|빙수|아이스크림|찻집|전통차|다방|케이크/;
 var FOOD_RE = /음식점|한식|중식|일식|양식|분식|국밥|설렁탕|곰탕|해물|해산물|횟집|고기|구이|치킨|피자|파스타|레스토랑|뷔페|죽|떡볶이|돈까스|초밥|라멘|국수|냉면|족발|보쌈|감자탕|찌개|백반/;
 var SEE_RE = /문화시설|박물관|미술관|전시|갤러리|도서관|공연장|극장|과학관|관광|명소|공원|해변|해수욕장|유적|사찰|전망대|폭포|생태|수목원|정원/;
-var PLAY_RE = /테마파크|유원지|놀이공원|체험|레저|스포츠|캠핑|수상|스키|골프|랜드|방탈출|보드게임|클라이밍|볼링|당구|사격|양궁|오락실|아케이드|VR|만화카페|만화방|노래방|공방|원데이|클래스|스케이트|카트|탁구|낚시|시장|마켓/;
+var PLAY_RE = /테마파크|유원지|놀이공원|이색|체험|공방|원데이|클래스|향수|도자기|터프팅|베이킹|레저|스포츠|캠핑|수상|스키|골프|랜드|방탈출|보드게임|클라이밍|볼링|당구|사격|양궁|오락실|아케이드|VR|만화카페|만화방|동물카페|고양이카페|강아지카페|노래방|스케이트|카트|탁구|낚시|스파|찜질|LP바|재즈바|시장|마켓/;
 var SKIP_RE = /부동산|중개|병원|의원|약국|주차|주유|충전소|은행|ATM|학교|대학교|학원|어린이집|유치원|편의점|마트|백화점|숙박|호텔|모텔|펜션|리조트|공공기관|주민센터|우체국|경찰|소방|세탁|미용|이발|네일|사진관|통신|휴대폰|보험|증권|정비|카센터|세차|택배|우편/;
 
 function catOf(doc, hint) {
@@ -159,21 +159,21 @@ function catOf(doc, hint) {
   var cn = String(doc.category_name || '');
   var pn = String(doc.place_name || '');
 
-  if (code === 'CE7') return 'cafe';
-  if (code === 'FD6') return BAR_RE.test(cn) ? 'cafe' : 'food';
-  if (code === 'AT4') return PLAY_RE.test(cn) ? 'play' : 'see';
-  if (code === 'CT1') return PLAY_RE.test(cn) ? 'play' : 'see';
-  if (code === 'AD5') return null; /* 숙박 */
-  if (code && code !== 'FD6' && code !== 'CE7' && code !== 'AT4' && code !== 'CT1') return null;
-
   if (SKIP_RE.test(cn + ' ' + pn)) return null;
   if (hint === 'event') {
     return /축제|행사|공연|전시|페스티벌/.test(cn + ' ' + pn) ? 'event' : null;
   }
+  if (PLAY_RE.test(cn + ' ' + pn)) return 'play';
+  if (code === 'CE7') return 'cafe';
+  if (code === 'FD6') return BAR_RE.test(cn) ? 'cafe' : 'food';
+  if (code === 'AT4') return 'see';
+  if (code === 'CT1') return 'see';
+  if (code === 'AD5') return null; /* 숙박 */
+  if (code && code !== 'FD6' && code !== 'CE7' && code !== 'AT4' && code !== 'CT1') return null;
+
   if (BAR_RE.test(cn)) return 'cafe';
   if (CAFE_RE.test(cn)) return 'cafe';
   if (FOOD_RE.test(cn)) return 'food';
-  if (PLAY_RE.test(cn)) return 'play';
   if (SEE_RE.test(cn)) return 'see';
   return null;
 }
@@ -324,13 +324,9 @@ function buildJobs(cat, q, center, radius) {
 
   if (wantFood) {
     jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'FD6', page: 1, sort: 'distance' }, c) });
-    if (cat === 'all' || cat === 'food') {
-      jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'FD6', page: 2, sort: 'distance' }, c) });
-    }
   }
   if (wantCafe) {
     jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'CE7', page: 1, sort: 'distance' }, c) });
-    jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'CE7', page: 2, sort: 'distance' }, c) });
   }
   if (wantSee) {
     jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'AT4', page: 1, sort: 'distance' }, c) });
@@ -340,8 +336,8 @@ function buildJobs(cat, q, center, radius) {
   }
   if (wantPlay) {
     var actPrefix = q ? (q + ' ') : '';
-    ['방탈출', '보드게임', '볼링장', '클라이밍', '공방', '오락실'].forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'play', params: { query: actPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+    ['이색체험', '원데이클래스 공방', '향수 도자기', '만화카페', '사격 양궁 VR', '방탈출', '보드게임', '볼링장', '클라이밍'].forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: 'play', params: { query: actPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 6, page: 1, sort: 'distance' } });
     });
   }
   if (q) {
