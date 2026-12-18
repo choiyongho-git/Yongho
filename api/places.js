@@ -408,6 +408,18 @@ module.exports = async function handler(req, res) {
           var ad = docList(ar);
           if (ad.length) center.addr = ad[0].address_name || ad[0].road_address_name || '';
         } catch (e) { /* optional */ }
+      } else {
+        /* 좌표만 넘어온 현위치 검색이면 역지오코딩으로 동네 이름을 보강한다 */
+        try {
+          var rg = await kakao('coord2regioncode', { x: lng, y: lat }, key);
+          var rd = docList(rg);
+          if (rd.length) {
+            var reg = rd.find(function(x) { return x.region_type === 'H'; }) || rd[0];
+            var shortName = [reg.region_2depth_name, reg.region_3depth_name].filter(Boolean).join(' ');
+            center.addr = reg.address_name || shortName || '';
+            center.matched = shortName || reg.address_name || '';
+          }
+        } catch (e) { /* optional */ }
       }
     } else {
       center = await resolveCenter(q, key);

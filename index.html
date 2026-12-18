@@ -87,6 +87,12 @@
   .stephead b{font-family:var(--display); font-size:16px; letter-spacing:-.01em}
   .micro{margin:8px 0 0; font-size:11px; color:var(--muted); line-height:1.5}
 
+  .searchrow{display:flex; gap:8px; align-items:stretch}
+  .searchrow .searchbox{flex:1; min-width:0}
+  .locbtn{flex:none; display:inline-flex; align-items:center; gap:6px; padding:0 13px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; transition:border-color .15s, background .15s}
+  .locbtn:hover{border-color:var(--sign)}
+  .locbtn[aria-pressed="true"]{border-color:var(--sign); background:var(--accent-soft); color:var(--accent)}
+  .locbtn:disabled{opacity:.6; cursor:wait}
   .searchbox{display:flex; align-items:center; gap:8px; padding:11px 12px; border:1.5px solid var(--line);
     border-radius:13px; background:var(--paper2)}
   .searchbox:focus-within{border-color:var(--sign)}
@@ -499,6 +505,7 @@ var _mapPref = 'naver';
 var RT = null;          /* 실시간 API로 등록한 동네 {query, regionId, anchorId, count, center} */
 var RT_LOADING = null;  /* {name} 실시간 검색 중 화면 */
 var RT_SEQ = 0;
+var GEO = { loading:false, lat:null, lng:null, label:'', err:'' };
 
 /* ---------- 유틸 ---------- */
 function byId(id){ for(var i=0;i<SPOTS.length;i++){ if(SPOTS[i].id===id) return SPOTS[i]; } return null; }
@@ -1146,6 +1153,85 @@ function rtLoadingHTML(name){
     '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(name)+' 실제 가게를 찾고 있어요</b>'+
     '<span>맛집 · 카페 · 놀거리 · 볼거리를 불러오고 있어요. 잠시만 기다려 주세요.</span></div>';
 }
+function goRealtimeCoords(lat, lng, fallbackName){
+  var label = fallbackName || '현위치';
+  RT_LOADING = {name:label};
+  state.custom = label; state.customPlan = null;
+  state.course = null; state.plan = null;
+  state.screen = 'result';
+  render();
+  var seq = ++RT_SEQ;
+  if(typeof fetch !== 'function'){
+    RT_LOADING = null; if(seq === RT_SEQ) rtFail(label, 'network'); return;
+  }
+  var url = apiEndpoint() + '?lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=2000';
+  var timer = null;
+  var timeout = new Promise(function(resolve){
+    timer = setTimeout(function(){ resolve({_fail:'network'}); }, 9000);
+  });
+  var req;
+  try {
+    req = fetch(url, { headers:{'Accept':'application/json'} }).then(function(res){
+      if(!res.ok){
+        return res.json().catch(function(){ return null; }).then(function(j){
+          if(j && j.reason) return {_fail: j.reason};
+          return {_fail: 'http_' + res.status};
+        });
+      }
+      return res.json().catch(function(){ return {_fail: 'bad_json'}; });
+    }, function(){ return {_fail: 'network'}; });
+  } catch(e){
+    req = Promise.resolve({_fail: 'network'});
+  }
+  Promise.race([req, timeout]).then(function(data){
+    if(timer) clearTimeout(timer);
+    if(seq !== RT_SEQ) return;
+    RT_LOADING = null;
+    if(Array.isArray(data)) data = {ok:true, places:data};
+    if(!data || data._fail || data.ok !== true){
+      rtFail(label, (data && (data.reason || data._fail)) || 'error');
+      return;
+    }
+    var places = data.places || data.items || data.spots || [];
+    if(!Array.isArray(places)) places = [];
+    places = places.filter(function(p){ return p && p.name && isFinite(+p.lat) && isFinite(+p.lng) && p.cat; });
+    if(!places.length){ rtFail(label, 'empty'); return; }
+    var center = (data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng))
+      ? data.center : {lat:lat, lng:lng, addr:''};
+    var areaName = (center.name || center.addr || '').trim();
+    var displayName = areaName ? ('현위치 · ' + areaName) : '현위치';
+    GEO.label = displayName;
+    state.custom = displayName;
+    rtApply(displayName, center, places);
+    if(state.when === 'now') runNow(); else runTrip();
+  });
+}
+
+function requestGeo(){
+  if(GEO.loading) return;
+  if(!navigator || !navigator.geolocation){
+    GEO.err = '이 브라우저에서는 현위치 기능을 지원하지 않아요. 위 검색창에 동네 이름을 입력해 주세요.';
+    renderSetup(); show('setup');
+    return;
+  }
+  GEO.loading = true; GEO.err = '';
+  renderSetup(); show('setup');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    GEO.loading = false;
+    GEO.lat = +(pos.coords.latitude.toFixed(6));
+    GEO.lng = +(pos.coords.longitude.toFixed(6));
+    GEO.label = '현위치';
+    GEO.err = '';
+    state.custom = null;
+    goRealtimeCoords(GEO.lat, GEO.lng, '현위치');
+  }, function(err){
+    GEO.loading = false;
+    if(err && err.code === 1) GEO.err = '위치 권한이 거부됐어요. 브라우저 설정에서 위치를 허용하거나 위 검색창에 동네를 입력해 주세요.';
+    else GEO.err = '현재 위치를 가져오지 못했어요. 위 검색창에 동네 이름을 입력해 주세요.';
+    renderSetup(); show('setup');
+  }, { enableHighAccuracy:false, timeout:8000, maximumAge:120000 });
+}
+
 function goRealtime(name){
   name = String(name || '').trim();
   if(!name) return;
@@ -1292,18 +1378,24 @@ function setupHTML(){
     return '<button type="button" class="pill" data-act="group" data-v="'+g.id+'" aria-pressed="'+(state.group===g.id)+'">'+g.label+'</button>';
   }).join('');
   var picked = '';
-  if(state.custom){
-    picked = '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>‘바로 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</span></div>';
+  if(GEO.err){
+    picked += '<div class="customcard"><b>위치 확인 실패</b><span>'+esc(GEO.err)+'</span></div>';
+  }
+  if(GEO.lat !== null && GEO.lng !== null && !state.custom){
+    picked += '<div class="customcard"><b>📍 '+esc(GEO.label || '현위치')+' 선택됨</b><span>‘바로 추천 보기’를 누르면 현재 위치 반경 2km 안의 실제 맛집·카페·놀거리를 불러와요.</span></div>';
+  } else if(state.custom){
+    picked += '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>‘바로 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</span></div>';
   } else if(now){
     var a = currentAnchor(), r = regionById(a.region);
-    picked = '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b><span>'+esc(r ? r.name : '')+'</span></div>' + anchorChipsHTML();
+    picked += '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b><span>'+esc(r ? r.name : '')+'</span></div>' + anchorChipsHTML();
   } else {
     var names = state.trip.regions.map(function(id){ var r = regionById(id); return r ? r.name : ''; }).filter(Boolean).join(' · ');
-    picked = '<div class="pickedline">선택한 지역 <b>'+esc(names)+'</b><span>여러 지역을 고를 수 있어요</span></div>';
+    picked += '<div class="pickedline">선택한 지역 <b>'+esc(names)+'</b><span>여러 지역을 고를 수 있어요</span></div>';
   }
   var mapBtns = [{v:'naver',l:'네이버지도'},{v:'google',l:'구글지도'},{v:'both',l:'둘 다'}].map(function(o){
     return '<button type="button" data-act="map" data-v="'+o.v+'" aria-pressed="'+(pref===o.v)+'">'+o.l+'</button>';
   }).join('');
+  var geoOn = (GEO.lat !== null && GEO.lng !== null && !state.custom);
   return ''+
     '<p class="eyebrow">전국 놀거리 가이드</p>'+
     '<h1 class="hero">어디로 <em>갈까요?</em></h1>'+
@@ -1311,8 +1403,11 @@ function setupHTML(){
 
     '<section class="step">'+
       '<div class="stephead"><span class="stepnum">1</span><b>어디 갈까요?</b></div>'+
-      '<div class="searchbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'+
-        '<input id="regionSearch" type="search" autocomplete="off" placeholder="예: 연희동, 속초, 정자동, 해운대, 전주, 제주" aria-label="지역 검색">'+
+      '<div class="searchrow">'+
+        '<div class="searchbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'+
+          '<input id="regionSearch" type="search" autocomplete="off" placeholder="예: 연희동, 속초, 정자동, 해운대, 전주, 제주" aria-label="지역 검색">'+
+        '</div>'+
+        '<button type="button" class="locbtn" data-act="geo" aria-pressed="'+geoOn+'"'+(GEO.loading?' disabled':'')+'>'+(GEO.loading?'찾는 중…':'📍 현위치')+'</button>'+
       '</div>'+
       '<div id="searchDrop" class="drop" hidden></div>'+
       '<div class="grouprow">'+groupsHTML+'</div>'+
@@ -1651,6 +1746,7 @@ function runTrip(){
 }
 function go(){
   state.variant = 0; state.cat = 'all';
+  if(GEO.lat !== null && GEO.lng !== null && !state.custom){ goRealtimeCoords(GEO.lat, GEO.lng, GEO.label || '현위치'); return; }
   if(state.custom){ goRealtime(state.custom); return; }
   if(state.when === 'now') runNow(); else runTrip();
 }
@@ -1681,15 +1777,16 @@ document.addEventListener('click', function(ev){
   if(act==='when'){ state.when = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='map'){ setMapPref(el.getAttribute('data-v')); renderSetup(); show('setup'); return; }
   if(act==='go'){ go(); return; }
+  if(act==='geo'){ requestGeo(); return; }
   if(act==='pick-anchor'){
     var pa = anchorById(el.getAttribute('data-id'));
-    if(pa){ state.custom = null; state.now.anchor = pa.id; state.trip.regions = [pa.region]; }
+    if(pa){ state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = ''; state.now.anchor = pa.id; state.trip.regions = [pa.region]; }
     clearSearch(); renderSetup(); show('setup'); return;
   }
   if(act==='pick-region'){
     var pr = regionById(el.getAttribute('data-id'));
     if(pr){
-      state.custom = null;
+      state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = '';
       var als = anchorsOf(pr.id);
       if(als.length) state.now.anchor = als[0].id;
       if(state.when === 'trip'){ if(state.trip.regions.indexOf(pr.id) < 0) state.trip.regions.push(pr.id); }
@@ -1699,12 +1796,12 @@ document.addEventListener('click', function(ev){
   }
   if(act==='pick-custom'){
     var nm = (el.getAttribute('data-name') || '').trim();
-    if(nm){ state.custom = nm; }
+    if(nm){ state.custom = nm; GEO.lat = null; GEO.lng = null; GEO.err = ''; }
     clearSearch(); renderSetup(); show('setup'); return;
   }
   if(act==='region'){
     var r = el.getAttribute('data-region'), idx;
-    state.custom = null;
+    state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = '';
     if(state.when === 'now'){
       var al = anchorsOf(r);
       if(al.length) state.now.anchor = al[0].id;
