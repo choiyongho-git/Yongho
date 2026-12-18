@@ -142,6 +142,7 @@
   .stepbtn{width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:700; color:var(--ink); background:var(--card); border:1px solid var(--line)}
   .stepbtn:active{transform:scale(.95)}
   .stepinput{width:36px; text-align:center; border:0; outline:0; background:none; font-family:var(--mono); font-size:13px; font-weight:700; color:var(--ink)}
+  .timeinput{height:34px; padding:0 10px; border-radius:10px; border:1px solid var(--line); background:#fff; font-family:var(--mono); font-size:13px; font-weight:600; color:var(--ink)}
   .steplbl{font-size:12px; font-weight:600; color:var(--muted); padding:0 8px 0 2px; white-space:nowrap}
 
   .pickedline{margin-top:11px; padding:9px 11px; border-radius:11px; background:var(--paper2); border:1px dashed var(--line);
@@ -498,7 +499,7 @@ var REGION_KEYS = {
 var state = {
   mode:'setup', screen:'setup', prev:'setup',
   when:'now', party:'duo',
-  now:{ anchor:'a_seoul', minutes:120, move:'walk' },
+  now:{ anchor:'a_seoul', minutes:120, time:'', move:'walk' },
   trip:{ regions:['cheorwon'], nights:1, start:'', move:'car' },
   custom:null,
   group:'all', cat:'all',
@@ -754,7 +755,11 @@ function planNow(opts){
   var anchor = anchorById(opts.anchor) || ANCHORS[0];
   var cat = opts.cat || 'all';
   var at = opts.at ? new Date(opts.at.getTime()) : new Date();
-  var base = Math.round((at.getHours()*60 + at.getMinutes() + 10) / 30) * 30;
+  if(opts.time && /^\d{1,2}:\d{2}$/.test(opts.time)){
+    var hm = opts.time.split(':');
+    at.setHours(parseInt(hm[0],10), parseInt(hm[1],10), 0, 0);
+  }
+  var base = opts.time ? (at.getHours()*60 + at.getMinutes()) : Math.round((at.getHours()*60 + at.getMinutes() + 10) / 30) * 30;
   var wd = at.getDay();
   var iso = isoOf(at);
   var notice = null;
@@ -1439,14 +1444,18 @@ function partyChipsHTML(){
   return '<div class="optrow"><span class="optlabel">인원</span><div class="chips">'+opts+'</div></div>';
 }
 function nowOptionsHTML(){
-  var mins = [{v:30,l:'30분'},{v:60,l:'1시간'},{v:120,l:'2시간'},{v:180,l:'3시간'}].map(function(o){
-    return '<button type="button" class="chip tiny" data-act="minutes" data-v="'+o.v+'" aria-pressed="'+(state.now.minutes===o.v)+'"><b>'+o.l+'</b></button>';
+  var curT = state.now.time || '';
+  var times = [{v:'',l:'지금'},{v:'11:00',l:'11:00'},{v:'14:00',l:'14:00'},{v:'18:00',l:'18:00'},{v:'20:00',l:'20:00'}].map(function(o){
+    return '<button type="button" class="chip tiny" data-act="nowtime" data-v="'+o.v+'" aria-pressed="'+(curT===o.v)+'"><b>'+o.l+'</b></button>';
   }).join('');
+  var dNow = new Date();
+  var defT = curT || (pad2(dNow.getHours())+':'+pad2(dNow.getMinutes()));
+  var timePick = '<input type="time" id="nowTimeInput" class="timeinput" value="'+esc(defT)+'" aria-label="출발 시간 직접 선택">';
   var moves = [{v:'walk',l:'도보'},{v:'car',l:'차·버스'}].map(function(o){
     return '<button type="button" class="chip tiny" data-act="move" data-v="'+o.v+'" aria-pressed="'+(state.now.move===o.v)+'"><b>'+o.l+'</b></button>';
   }).join('');
   return partyChipsHTML()+
-         '<div class="optrow"><span class="optlabel">얼마나</span><div class="chips">'+mins+'</div></div>'+
+         '<div class="optrow"><span class="optlabel">시간</span><div class="chips">'+times+timePick+'</div></div>'+
          '<div class="optrow"><span class="optlabel">어떻게</span><div class="chips">'+moves+'</div></div>';
 }
 function tripOptionsHTML(){
@@ -1519,7 +1528,7 @@ function setupHTML(){
     '<section class="step">'+
       '<div class="stephead"><span class="stepnum">2</span><b>언제 갈까요?</b></div>'+
       '<div class="whenrow">'+
-        '<button type="button" class="bigopt" data-act="when" data-v="now" aria-pressed="'+now+'"><b>지금 바로</b><span>30분 ~ 3시간</span></button>'+
+        '<button type="button" class="bigopt" data-act="when" data-v="now" aria-pressed="'+now+'"><b>지금 바로</b><span>시간 직접 선택</span></button>'+
         '<button type="button" class="bigopt" data-act="when" data-v="trip" aria-pressed="'+(!now)+'"><b>휴가</b><span>원하는 박 수 선택</span></button>'+
       '</div>'+
       (now ? nowOptionsHTML() : tripOptionsHTML())+
@@ -1587,7 +1596,7 @@ function nowResultHTML(c){
       '<div>오늘('+wdName(c.wd)+'요일) 쉬는 곳 <b>'+c.excludedClosed+'곳</b>은 먼저 뺐어요.</div></div>' : '';
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">'+esc(a.name+' · '+fmtDur(c.minutes))+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p>'+
+    '<h1 class="rtitle">'+esc(a.name+' · '+(state.now.time ? state.now.time + ' 출발' : '지금 출발'))+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p>'+
     (isRt ? radiusChipsHTML('반경 넓히기') : '')+'</div>'+
     courseMapHTML(a, c.steps, c.move)+
     '<div class="result"><div class="side">'+
@@ -1842,7 +1851,7 @@ function toast(msg){
 /* ---------- 동작 ---------- */
 function runNow(){
   state.custom = null; state.customPlan = null; state.when = 'now';
-  state.course = planNow({anchor:state.now.anchor, minutes:state.now.minutes, move:state.now.move,
+  state.course = planNow({anchor:state.now.anchor, minutes:state.now.minutes, time:state.now.time, move:state.now.move,
                           cat:state.cat, variant:state.variant});
   state.plan = null;
   state.screen = 'result';
@@ -1965,6 +1974,7 @@ document.addEventListener('click', function(ev){
     renderSetup(); show('setup'); return;
   }
   if(act==='anchor'){ state.now.anchor = el.getAttribute('data-anchor'); state.custom = null; renderSetup(); show('setup'); return; }
+  if(act==='nowtime'){ state.now.time = el.getAttribute('data-v') || ''; renderSetup(); show('setup'); return; }
   if(act==='minutes'){ state.now.minutes = +el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='move'){ state.now.move = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='nights'){ state.trip.nights = +el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
@@ -2050,6 +2060,13 @@ document.addEventListener('input', function(ev){
 });
 document.addEventListener('change', function(ev){
   if(ev.target && ev.target.id==='startDate'){ state.trip.start = ev.target.value; return; }
+  if(ev.target && ev.target.id==='nowTimeInput'){
+    state.now.time = ev.target.value || '';
+    document.querySelectorAll('[data-act="nowtime"]').forEach(function(b){
+      b.setAttribute('aria-pressed', (b.getAttribute('data-v')===state.now.time)?'true':'false');
+    });
+    return;
+  }
   if(ev.target && ev.target.id==='nightsInput'){
     var v = parseInt(ev.target.value, 10);
     state.trip.nights = isNaN(v) ? 1 : Math.max(0, Math.min(30, v));
