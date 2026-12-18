@@ -696,56 +696,39 @@ function partyScore(s, p){
 }
 
 function buildCourse(cands, base, wd, minutes, mode, variant, origin){
-  var t = snap30(base), last = null, out = [], left = minutes, used = {}, cats = {};
+  var t = snap30(base), last = null, out = [], used = {}, cats = {};
   var skipped = {closed:0, late:0, open:0, night:0};
-  var need = needCount(minutes);
+  var need = Math.min(cands.length, Math.max(needCount(minutes), 6));
   while(out.length < need){
-    var slotsLeft = Math.max(1, need - out.length);
     var dayTime = (((t % 1440) + 1440) % 1440) < 1020; /* 17:00 이전 */
     var ranked = [];
     for(var i=0;i<cands.length;i++){
       var s = cands[i];
-      if(used[s.id] || closedOn(s, wd)) continue;
+      if(used[s.id]) continue;
       var ref = last || origin;
       var d = ref ? distM(ref, s) / 1000 : 0;
       var score = d;
-      /* 낮에는 영업시간 미등록·한잔류(칵테일·와인바)를 크게 뒤로 */
+      /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
       if(dayTime && isNightOnly(s)) score += 30;
-      /* 한 코스 안에서 카테고리가 겹치지 않게. 특히 food는 두 번 넣지 않는다 */
-      if(cats[s.cat]) score += (s.cat === 'food' ? 25 : 1.6);
+      /* 한 코스 안에서 카테고리가 다양하게 나오도록 가중치 */
+      if(cats[s.cat]) score += (s.cat === 'food' ? 4 : 1.6);
       if(last && last.cat === s.cat) score += 1.4;
       if(s.cat === 'event') score -= 0.2;
       score += partyScore(s, state.party);
       score += ((hashStr(s.id) + variant * 17) % 100) / 260;
       ranked.push({s:s, score:score});
     }
+    if(!ranked.length) break;
     ranked.sort(function(a,b){ return a.score - b.score; });
-    var picked = null;
-    for(var j=0;j<ranked.length;j++){
-      var sp = ranked[j].s;
-      var leg = last ? travelLeg(last, sp, mode) : {min:0, m:0, walk:mode==='walk', d:0};
-      var arrive = last ? Math.max(t, snap30(t + leg.min)) : t;
-      var fair = Math.floor((left - leg.min) / slotsLeft);
-      var stay = snapStay30(Math.min(sp.stay, Math.max(30, fair)));
-      if((arrive - t) + stay > left + 15){ stay = 30; }
-      if((arrive - t) + stay > left + 15){ skipped.late++; continue; }
-      if(!openAt(sp, arrive, wd)){
-        if(sp.open!==null && sp.open!==undefined){
-          var toOpen = sp.open - (arrive%1440);
-          if(toOpen > 0 && toOpen <= 30){ arrive = snap30(arrive + toOpen); }
-          else { skipped.open++; continue; }
-        } else { skipped.open++; continue; }
-      }
-      if(!openAt(sp, arrive + Math.min(stay,15), wd)){ skipped.open++; continue; }
-      picked = {spot:sp, arrive:arrive, stay:stay, leg:leg};
-      break;
-    }
-    if(!picked) break;
+    var sp = ranked[0].s;
+    var leg = last ? travelLeg(last, sp, mode) : {min:0, m:0, walk:mode==='walk', d:0};
+    var arrive = last ? Math.max(t, snap30(t + leg.min)) : t;
+    var stay = snapStay30(sp.stay || 30);
+    var picked = {spot:sp, arrive:arrive, stay:stay, leg:leg};
     used[picked.spot.id] = 1;
     cats[picked.spot.cat] = (cats[picked.spot.cat]||0) + 1;
     out.push(picked);
     t = picked.arrive + picked.stay;
-    left -= (picked.arrive - (out.length > 1 ? out[out.length-2].arrive + out[out.length-2].stay : snap30(base)) + picked.stay);
     last = picked.spot;
   }
   return {steps:out, skipped:skipped, end:t};
@@ -769,7 +752,7 @@ function planNow(opts){
   for(i=0;i<loads.length;i++){
     var near = pool.filter(function(s){ return distM(anchor,s) <= loads[i]; });
     var attempt = buildCourse(near, base, wd, opts.minutes, opts.move, opts.variant||0, anchor);
-    if(attempt.steps.length >= needCount(opts.minutes)){ res = attempt; usedR = loads[i]; break; }
+    if(attempt.steps.length >= 6){ res = attempt; usedR = loads[i]; break; }
     if(!res || attempt.steps.length > res.steps.length){ res = attempt; usedR = loads[i]; }
   }
   if(!res || res.steps.length === 0){
@@ -1605,8 +1588,8 @@ function nowResultHTML(c){
         '<button type="button" class="ab-ghost" data-act="reroll">다른 조합</button></div>'
       : '<div class="actionbar"><button type="button" class="ab-primary" data-act="back">지역 바꾸기</button></div>')+
     (isRt
-      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>을 기준으로 골랐어요. 카카오 검색에는 영업시간이 없어 <b>09:00~23:00</b> 영업으로 계산했으니 방문 전에 꼭 확인해 주세요.</p>'
-      : '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>');
+      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>에서 시간 제한 없이 추천 장소를 뽑았어요. 방문 전에 영업시간만 확인해 주세요.</p>'
+      : '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 시간 제한 없이 보여 드리며, 영업시간은 방문 전에 확인해 주세요.</p>');
 }
 
 function fallbackHTML(c){
