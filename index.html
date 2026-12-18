@@ -1811,7 +1811,7 @@ function show(screen, fromPop){
   updateBadge();
   if(screen!=='saved') window.scrollTo(0,0);
   if(!fromPop && window.history && history.pushState){
-    if(screen !== 'setup' && prev !== screen){
+    if(screen !== 'setup' && location.hash !== '#' + screen){
       try { history.pushState({screen: screen}, '', '#' + screen); } catch(e){}
     } else if(screen === 'setup' && location.hash && location.hash !== '#setup'){
       try { history.replaceState({screen: 'setup'}, '', '#setup'); } catch(e){}
