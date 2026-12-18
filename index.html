@@ -1834,10 +1834,21 @@ function runTrip(){
   state.screen = 'result';
   render();
 }
+var SEOUL_HUBS = ['홍대입구', '연남동', '한남동', '강남역', '잠실 송리단길', '을지로', '여의도', '압구정 로데오', '익선동', '북촌', '망원동', '신촌', '대학로', '성수동'];
+var SEOUL_HUB_IDX = Math.floor(Math.random() * SEOUL_HUBS.length);
+function nextSeoulHub(){
+  SEOUL_HUB_IDX = (SEOUL_HUB_IDX + 1) % SEOUL_HUBS.length;
+  return SEOUL_HUBS[SEOUL_HUB_IDX];
+}
 function go(){
-  state.variant = 0; state.cat = 'all';
+  state.variant = 0; state.cat = 'all'; state.seoulMode = false;
   if(GEO.lat !== null && GEO.lng !== null && !state.custom){ goRealtimeCoords(GEO.lat, GEO.lng, GEO.label || '현위치'); return; }
   if(state.custom){ goRealtime(state.custom); return; }
+  if(state.when === 'now' && state.now.anchor === 'a_seoul'){
+    state.seoulMode = true;
+    goRealtime(nextSeoulHub());
+    return;
+  }
   if(state.when === 'now') runNow(); else runTrip();
 }
 function saveNow(){
@@ -1945,7 +1956,12 @@ document.addEventListener('click', function(ev){
     } else { renderTabs(); }
     return;
   }
-  if(act==='reroll'){ state.variant++; if(state.custom){ render(); } else if(state.when==='now') runNow(); else runTrip(); return; }
+  if(act==='reroll'){
+    state.variant++;
+    if(state.seoulMode && state.when==='now'){ goRealtime(nextSeoulHub()); return; }
+    if(state.custom){ render(); } else if(state.when==='now') runNow(); else runTrip();
+    return;
+  }
   if(act==='back'){
     if(state.screen==='saved' && state.prev && state.prev!=='saved'){ state.screen = state.prev; }
     else { state.screen = 'setup'; }
