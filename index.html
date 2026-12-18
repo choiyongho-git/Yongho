@@ -1024,6 +1024,7 @@ function linksHTML(s){
     '<button type="button" class="fav '+(isWish(s.id)?'on':'')+'" data-act="wish" data-id="'+s.id+'" aria-pressed="'+(isWish(s.id)?'true':'false')+'" aria-label="찜">'+heartIcon()+'</button></div>';
 }
 function photoQueryOf(s){
+  if(s.cat === 'event' || s.cat === 'see') return s.name;
   var area = (s.sub || '').split('·')[0].trim();
   if(!area && s.addr) area = s.addr.split(' ').slice(0,2).join(' ');
   return (s.name + (area ? ' ' + area : '')).trim();
