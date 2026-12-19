@@ -11,9 +11,15 @@
 'use strict';
 
 var KAKAO_BASE = 'https://dapi.kakao.com/v2/local/search/';
-var VALID_CATS = ['all', 'cafe', 'food', 'play', 'see', 'event'];
-var STAY = { food: 60, cafe: 45, play: 50, see: 40, event: 60 };
-var CAT_ORDER = { food: 0, cafe: 1, play: 2, see: 3, event: 4 };
+var VALID_CATS = ['all', 'cafe', 'food', 'play', 'see', 'event', 'stay'];
+var STAY = { food: 60, cafe: 45, play: 50, see: 40, event: 60, stay: 120 };
+var CAT_ORDER = { stay: 0, food: 1, cafe: 2, play: 3, see: 4, event: 5 };
+var STAY_TIERS = {
+  budget: { label: '가성비', words: ['게스트하우스', '모텔', '호스텔'] },
+  mid: { label: '적당히', words: ['펜션', '비즈니스호텔', '부티크 호텔', '감성숙소'] },
+  premium: { label: '프리미엄', words: ['특급호텔', '리조트', '풀빌라'] }
+};
+var STAY_RE = /숙박|호텔|모텔|펜션|리조트|게스트하우스|게스트 ?하우스|호스텔|풀빌라|민박|콘도|글램핑|캠핑장|스테이|풀리조트/;
 
 var CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -85,12 +91,12 @@ function withTimeout(promise, ms) {
   });
 }
 
-async function kakao(endpoint, params, key) {
+async function kakao(endpoint, params, key, ms) {
   var url = KAKAO_BASE + endpoint + '.json?' + buildQuery(params);
   var r = await withTimeout(fetch(url, {
     method: 'GET',
     headers: { Authorization: 'KakaoAK ' + key, Accept: 'application/json' }
-  }), 5000);
+  }), ms || 5000);
   var body = null;
   try { body = await r.json(); } catch (e) { body = null; }
   return { status: r.status, ok: !!r.ok, body: body };
@@ -159,6 +165,11 @@ function catOf(doc, hint) {
   var cn = String(doc.category_name || '');
   var pn = String(doc.place_name || '');
 
+  if (hint === 'stay') {
+    /* 숙박(AD5) 또는 숙소 키워드 매칭만 소개한다 */
+    if (code === 'AD5' || STAY_RE.test(cn + ' ' + pn)) return 'stay';
+    return null;
+  }
   if (SKIP_RE.test(cn + ' ' + pn)) return null;
   if (hint === 'event') {
     return /축제|행사|공연|전시|페스티벌/.test(cn + ' ' + pn) ? 'event' : null;
@@ -213,6 +224,10 @@ function leafOf(cn) {
 
 function pickImg(cat, text) {
   var t = String(text || '');
+  if (cat === 'stay') {
+    if (/풀빌라|리조트|호텔/.test(t)) return './assets/see_night.jpg';
+    return './assets/see_nature.jpg';
+  }
   if (cat === 'cafe') {
     if (BAR_RE.test(t) || /와인|칵테일/.test(t)) return './assets/cafe_wine.jpg';
     if (/베이커리|빵|제과|디저트|케이크|도넛/.test(t)) return './assets/cafe_bakery.jpg';
@@ -266,6 +281,7 @@ function haversine(a, b) {
 
 function normalize(doc, cat, dist) {
   var name = String(doc.place_name || '').trim();
+  var isStay = (cat === 'stay');
   var cn = String(doc.category_name || '').trim();
   var rawAddr = String(doc.address_name || '').trim();
   var roadAddr = String(doc.road_address_name || '').trim();
@@ -276,13 +292,15 @@ function normalize(doc, cat, dist) {
   var img = pickImg(cat, cn + ' ' + name);
 
   var badges = ['실시간'];
+  if (isStay) badges.push('숙소');
   if (cat === 'cafe' && (BAR_RE.test(cn) || /와인|칵테일/.test(cn))) badges.push('한잔');
-  if (leaf && leaf !== '음식점' && leaf !== '카페' && badges.indexOf(leaf) < 0) badges.push(leaf);
+  if (leaf && leaf !== '음식점' && leaf !== '카페' && leaf !== '숙박' && badges.indexOf(leaf) < 0) badges.push(leaf);
   var dTxt = fmtDist(dist);
   if (dTxt) badges.push(dTxt);
 
-  var cnTxt = cn ? cn.replace(/\s*>\s*/g, ' · ') : (cat === 'cafe' ? '카페' : cat === 'food' ? '음식점' : cat === 'play' ? '놀거리' : cat === 'event' ? '행사' : '볼거리');
-  var note = cnTxt + ' · 방문 전 영업시간을 확인해 주세요.';
+  var cnTxt = cn ? cn.replace(/\s*>\s*/g, ' · ') : (cat === 'cafe' ? '카페' : cat === 'food' ? '음식점' : cat === 'play' ? '놀거리' : cat === 'event' ? '행사' : cat === 'stay' ? '숙소' : '볼거리');
+  var note = isStay ? (cnTxt + ' · 숙소 유형·등급 기준 추천이며 실시간 요금은 지도·예약처에서 확인해 주세요.')
+                    : (cnTxt + ' · 방문 전 영업시간을 확인해 주세요.');
 
   return {
     id: 'k' + String(doc.id),
@@ -312,10 +330,43 @@ function normalize(doc, cat, dist) {
   };
 }
 
+/* ---------- 2-b) 지자체·모범음식점·리뷰 참고 검색 ---------- */
+function adminOf(addr, q) {
+  var toks = String(addr || '').trim().split(/\s+/).filter(Boolean);
+  for (var i = 0; i < toks.length; i++) { if (/(구|군)$/.test(toks[i])) return toks[i]; }
+  for (var j = 0; j < toks.length; j++) { if (/시$/.test(toks[j])) return toks[j]; }
+  return String(q || '').replace(/\s+/g, ' ').trim();
+}
+async function kakaoWebSearch(type, params, key, ms) {
+  try {
+    var url = 'https://dapi.kakao.com/v2/search/' + type + '.json?' + buildQuery(params);
+    var r = await withTimeout(fetch(url, {
+      method: 'GET',
+      headers: { Authorization: 'KakaoAK ' + key, Accept: 'application/json' }
+    }), ms || 2200);
+    var body = null;
+    try { body = await r.json(); } catch (e) { body = null; }
+    return (body && Array.isArray(body.documents)) ? body.documents : [];
+  } catch (e) { return []; }
+}
+function flattenDoc(d) {
+  return [d.title, d.contents, d.url].join(' ').replace(/<[^>]+>/g, ' ');
+}
+
 /* ---------- 3) 검색 작업 목록 ---------- */
-function buildJobs(cat, q, center, radius) {
+function buildJobs(cat, q, center, radius, tier, admin) {
   var jobs = [];
   var c = { x: center.lng, y: center.lat, radius: radius, size: 15 };
+
+  if (cat === 'stay') {
+    var t = STAY_TIERS[tier] || STAY_TIERS.mid;
+    var stayPrefix = q ? (q + ' ') : '';
+    t.words.forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: 'stay', params: { query: stayPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+    });
+    jobs.push({ endpoint: 'category', hint: 'stay', params: { category_group_code: 'AD5', x: center.lng, y: center.lat, radius: radius, size: 10, page: 1, sort: 'distance' } });
+    return jobs;
+  }
   var wantFood = (cat === 'all' || cat === 'food' || cat === 'cafe'); /* 맛집·한잔(술집) 포함 */
   var wantCafe = (cat === 'all' || cat === 'cafe');
   var wantSee = (cat === 'all' || cat === 'see' || cat === 'play');
@@ -348,6 +399,19 @@ function buildJobs(cat, q, center, radius) {
       jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: q + ' 축제', x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'accuracy' } });
       jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: q + ' 행사', x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'accuracy' } });
     }
+  }
+  /* 맛집 조회에는 해당 구·군의 모범음식점·현지인/공무원 언급 식당을 보조 풀로 병렬 조회한다 */
+  if ((cat === 'food' || cat === 'all') && admin) {
+    var gr = Math.max(radius, 3000);
+    [
+      { tag: 'model', kw: '모범음식점' },
+      { tag: 'gov', kw: '현지인 맛집' },
+      { tag: 'gov', kw: '공무원 맛집' },
+      { tag: 'gov', kw: '업무추진비' }
+    ].forEach(function(sx) {
+      jobs.push({ endpoint: 'keyword', hint: null, tag: sx.tag, timeout: 2500,
+        params: { query: admin + ' ' + sx.kw, x: center.lng, y: center.lat, radius: gr, size: 10, page: 1, sort: 'accuracy' } });
+    });
   }
   return jobs;
 }
@@ -385,6 +449,8 @@ module.exports = async function handler(req, res) {
 
   var cat = String(qp.cat || 'all').trim().toLowerCase();
   if (VALID_CATS.indexOf(cat) < 0) cat = 'all';
+  var tier = String(qp.tier || 'mid').trim().toLowerCase();
+  if (!STAY_TIERS[tier]) tier = 'mid';
   var mode = String(qp.mode || '').trim();
   if (mode !== 'now' && mode !== 'trip') mode = '';
 
@@ -442,9 +508,10 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    var jobs = buildJobs(cat, q, center, radius);
+    var admin = adminOf(center.addr, q);
+    var jobs = buildJobs(cat, q, center, radius, tier, admin);
     var settled = await Promise.all(jobs.map(function(job) {
-      return kakao(job.endpoint, job.params, key).then(function(r) {
+      return kakao(job.endpoint, job.params, key, job.timeout).then(function(r) {
         return { job: job, r: r };
       }, function() {
         return { job: job, r: null };
@@ -463,49 +530,121 @@ module.exports = async function handler(req, res) {
     }
 
     var seen = {};
+    var outById = {};
+    var forcedTier = (cat === 'stay') ? tier : null;
     var rawCount = 0;
     var out = [];
     settled.forEach(function(item) {
       var docs = docList(item.r);
+      var limitDist = item.job.tag ? Math.max(radius, 3000) + 300 : radius + 300;
       docs.forEach(function(doc) {
         if (!doc || !doc.id) return;
         rawCount++;
-        if (seen[doc.id]) return;
+        var tag = item.job.tag || '';
+        if (seen[doc.id]) {
+          var ex = outById['k' + String(doc.id)];
+          if (ex && tag && ex.place.cat === 'food') { if (tag === 'model') ex.model = true; else ex.gov = true; }
+          return;
+        }
         seen[doc.id] = 1;
         var dc = catOf(doc, item.job.hint);
         if (!dc) return;
         if (cat !== 'all' && dc !== cat) return;
+        if (cat === 'stay') {
+          /* 이름·분류에 티어 키워드가 맞는 곳만 남긴다(AD5 전체도 키워드 매칭 시만) */
+          var tName = String(doc.place_name || '') + ' ' + String(doc.category_name || '');
+          var tKeys = STAY_TIERS[forcedTier].words;
+          var hit = item.job.hint !== 'stay' ? false : (item.job.params && item.job.params.query ? tKeys.some(function(k) { return tName.indexOf(k) >= 0 || String(item.job.params.query).indexOf(k) >= 0; }) : false);
+          if (!hit) return;
+        }
         var dLat = parseFloat(doc.y), dLng = parseFloat(doc.x);
         if (!isFinite(dLat) || !isFinite(dLng)) return;
         var dist = (doc.distance !== undefined && doc.distance !== null && doc.distance !== '')
           ? parseFloat(doc.distance) : haversine(center, { lat: dLat, lng: dLng });
         if (!isFinite(dist)) dist = haversine(center, { lat: dLat, lng: dLng });
-        if (dist > radius + 300) return;
-        out.push(normalize(doc, dc, dist));
+        if (dist > limitDist) return;
+        var place = normalize(doc, dc, dist);
+        out.push(place);
+        outById[place.id] = { place: place, model: (tag === 'model'), gov: (tag === 'gov'), review: false, score: 0 };
       });
     });
+
+    /* 지자체 회계·모범음식점·리뷰 언급을 짧은 타임아웃으로 병렬 확인 (실패해도 기본 결과 유지) */
+    var foodRecs = out.filter(function(p) { return p.cat === 'food'; });
+    if (foodRecs.length && admin) {
+      var blogDocs = [];
+      try {
+        var blogQueries = [
+          kakaoWebSearch('blog', { query: admin + ' 모범음식점', size: 20, sort: 'accuracy' }, key, 2200),
+          kakaoWebSearch('blog', { query: admin + ' 업무추진비 맛집', size: 20, sort: 'accuracy' }, key, 2200)
+        ];
+        var blogRes = await Promise.allSettled(blogQueries);
+        blogRes.forEach(function(r) {
+          if (r.status === 'fulfilled' && Array.isArray(r.value)) blogDocs = blogDocs.concat(r.value);
+        });
+      } catch (e) { blogDocs = []; }
+      if (blogDocs.length) {
+        blogDocs.forEach(function(d) {
+          var txt = flattenDoc(d);
+          var hasModel = /모범\s*음식점|모범음식점/.test(txt);
+          var hasGov = /업무추진비|공무원|구청|군청|시청/.test(txt);
+          if (!hasModel && !hasGov) return;
+          foodRecs.forEach(function(p) {
+            if (p.name.length < 2 || txt.indexOf(p.name) < 0) return;
+            var meta = outById[p.id]; if (!meta) return;
+            meta.review = true;
+            if (hasModel) meta.model = true;
+            if (hasGov) meta.gov = true;
+          });
+        });
+      }
+      out.forEach(function(p) {
+        if (p.cat !== 'food') return;
+        var meta = outById[p.id]; if (!meta) return;
+        var refBadges = [];
+        if (meta.gov) refBadges.push('🏛️ 지자체·공무원 참고');
+        if (meta.model || meta.review) refBadges.push('🏅 모범·리뷰 참고');
+        if (refBadges.length) {
+          p.refBadges = refBadges;
+          p.govRef = !!meta.gov;
+          p.modelRef = !!(meta.model || meta.review);
+          p.badges = refBadges.concat((p.badges || []).filter(function(b) { return b !== '실시간'; }));
+          p.refNote = '지자체 회계·모범음식점·리뷰 언급을 참고한 곳이에요. 방문 전 영업시간·운영 여부를 확인해 주세요.';
+          p.note = p.refNote + ' ' + (p.note || '');
+        }
+        p._refScore = (meta.gov ? 2 : 0) + (meta.model ? 2 : 0) + (meta.review ? 1 : 0);
+      });
+    } else {
+      out.forEach(function(p) { var meta = outById[p.id]; if (meta) p._refScore = (meta.model ? 2 : 0) + (meta.gov ? 2 : 0); });
+    }
 
     out.sort(function(a, b) {
       var ca = CAT_ORDER[a.cat] === undefined ? 9 : CAT_ORDER[a.cat];
       var cb = CAT_ORDER[b.cat] === undefined ? 9 : CAT_ORDER[b.cat];
       if (ca !== cb) return ca - cb;
+      var ra = a._refScore || 0, rb = b._refScore || 0;
+      if (ra !== rb) return rb - ra;
       var da = a.distance === null ? 1e9 : a.distance;
       var db = b.distance === null ? 1e9 : b.distance;
       if (da !== db) return da - db;
       return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
     });
     if (out.length > limit) out = out.slice(0, limit);
-    out.forEach(function(s, i) { s.rank = i + 1; });
+    out.forEach(function(s, i) { delete s._refScore; s.rank = i + 1; });
 
     send(res, 200, {
       ok: true,
       query: q || null,
       cat: cat,
+      tier: forcedTier,
+      tierLabel: forcedTier ? STAY_TIERS[forcedTier].label : null,
       mode: mode || null,
       center: { lat: center.lat, lng: center.lng, addr: center.addr || '', name: center.matched || q || '' },
       radius: radius,
       count: out.length,
       rawCount: rawCount,
+      admin: admin || null,
+      refInfo: '식당 배지(🏛️·🏅)는 해당 지자체 공개자료·모범음식점·리뷰 언급이 실제로 검색된 곳에만 표시되며, 참고용이에요. 방문 전 영업시간을 확인해 주세요.',
       generatedAt: new Date().toISOString(),
       places: out
     }, 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');

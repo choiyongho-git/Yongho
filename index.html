@@ -3,38 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2eee1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1311" media="(prefers-color-scheme: dark)">
-<title>놀거리 레이더 · 전국 놀거리·휴가 가이드</title>
+<meta name="theme-color" content="#090B12">
+<title>놀거리 레이더 · 전국 놀거리 가이드</title>
 <style>
   :root{
-    --paper:#f2eee1; --paper2:#faf6ea; --card:#fffdf4;
-    --ink:#18211d; --muted:#69726c; --line:rgba(24,33,29,.14);
-    --sign:#0f5f41; --sign-ink:#ecf6ef; --mark:#c94f28; --mark-soft:#f7ded2;
-    --cafe:#96601f; --food:#ac3527; --play:#56439c; --see:#1f6079; --event:#0f6b45;
-    --shadow:0 1px 2px rgba(24,33,29,.06),0 16px 30px -24px rgba(24,33,29,.55);
+    --paper:#090B12; --paper2:#0E1320; --card:#151A28; --card2:#1C2336;
+    --ink:#F8FAFC; --muted:#94A3B8; --line:rgba(255,255,255,.10);
+    --sign:#00F5A0; --sign-ink:#03130C; --mark:#FF4D6D; --mark-soft:rgba(255,77,109,.16);
+    --cyan:#22D3EE; --lime:#00F5A0; --orange:#FF6B35;
+    --cafe:#FBBF24; --food:#FF6B6B; --play:#A78BFA; --see:#22D3EE; --event:#00F5A0;
+    --accent:#22D3EE; --accent-soft:rgba(34,211,238,.12);
+    --on-accent:#04110C;
+    --glow-mint:0 0 0 1px rgba(0,245,160,.38),0 0 20px -4px rgba(0,245,160,.6);
+    --glow-coral:0 0 0 1px rgba(255,77,109,.4),0 0 22px -4px rgba(255,77,109,.65);
+    --shadow:0 1px 2px rgba(0,0,0,.55),0 18px 34px -22px rgba(0,0,0,.95);
     --display:"Do Hyeon","Black Han Sans",system-ui,sans-serif;
     --sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
     --mono:"Barlow Condensed","Pretendard",ui-monospace,SFMono-Regular,Menlo,monospace;
-    --r:15px; --bar:rgba(242,238,225,.93);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --paper:#0e1311; --paper2:#141b18; --card:#19211d;
-      --ink:#e8efe8; --muted:#94a09a; --line:rgba(232,239,232,.16);
-      --sign:#4fae86; --sign-ink:#08150f; --mark:#ef7f57; --mark-soft:#3a2620;
-      --cafe:#e0a55f; --food:#e88a76; --play:#b1a1ef; --see:#84bfd6; --event:#5fc295;
-      --shadow:0 1px 2px rgba(0,0,0,.5),0 18px 34px -24px rgba(0,0,0,.9);
-      --bar:rgba(14,19,17,.92);
-    }
+    --r:15px; --bar:rgba(9,11,18,.9);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
     background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.45;
     -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; text-rendering:optimizeLegibility;
-    background-image:radial-gradient(circle at 12% -8%, rgba(15,95,65,.10), transparent 40%);
-    background-repeat:no-repeat; background-size:100% 360px;
+    background-image:radial-gradient(circle at 12% -6%, rgba(0,245,160,.16), transparent 42%),
+      radial-gradient(circle at 92% 4%, rgba(255,77,109,.14), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(34,211,238,.10), transparent 46%);
+    background-repeat:no-repeat; background-size:100% 520px,100% 480px,100% 600px;
   }
   button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
   a{color:inherit}
@@ -468,7 +464,7 @@
     .actionbar .ab-primary{max-width:320px}
     .ai-inputbar{margin:6px 0 0; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
   }
-  /* ---------- 🔥 극한 룰렛 · 🎱 내기 핀볼 ---------- */
+  /* ---------- 🔥 극한 룰렛 · 🔮 마블 룰렛 ---------- */
   .roubtn{display:inline-flex; align-items:center; gap:3px; border:1px solid var(--mark); background:var(--mark); color:#fff8f2;
     border-radius:999px; padding:7px 9px; font-size:11px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
   .roubtn:active{transform:translateY(1px)}
@@ -584,13 +580,179 @@
     .roubtn{padding:6px 7px; font-size:10.5px}
     .savedbtn{padding:6px 8px; font-size:11px; gap:4px}
   }
+  /* ========== 🖤 다크·네온 도파민 톤 ========== */
+  ::selection{background:rgba(0,245,160,.35); color:#F8FAFC}
+  .brand .mark{background:linear-gradient(135deg,#00F5A0,#22D3EE); color:#04110C; box-shadow:0 0 18px -2px rgba(0,245,160,.65)}
+  .savedbtn{background:var(--card2); border-color:var(--line)}
+  .roubtn{background:linear-gradient(135deg,#FF4D6D,#FF6B35); border-color:transparent; color:#16050A; font-weight:800; box-shadow:0 0 18px -4px rgba(255,77,109,.7)}
+  .aibtn{background:linear-gradient(135deg,#00F5A0,#22D3EE); border-color:transparent; color:#03130C; font-weight:800; box-shadow:0 0 18px -4px rgba(0,245,160,.65)}
+  .aibanner{background:linear-gradient(135deg,rgba(0,245,160,.18),rgba(34,211,238,.10)); color:var(--ink); border:1px solid rgba(0,245,160,.4); box-shadow:var(--glow-mint)}
+  .aibanner .abi{background:rgba(0,245,160,.16)}
+  .aimsg.user{background:linear-gradient(135deg,#00F5A0,#22D3EE); color:#03130C; font-weight:600}
+  .aimsg.bot.error{border-color:rgba(255,77,109,.5); background:rgba(255,77,109,.08)}
+  .ai-send{background:linear-gradient(135deg,#FF4D6D,#FF6B35); color:#16050A; box-shadow:0 0 18px -4px rgba(255,77,109,.7)}
+  .aip .aip-num{background:linear-gradient(135deg,#FF4D6D,#FF6B35); color:#16050A}
+  .aip .fav{background:var(--card2)}
+  .tab{background:var(--card); border-color:var(--line)}
+  .tab[aria-pressed="true"]{background:linear-gradient(135deg,#00F5A0,#22D3EE); border-color:transparent; color:#03130C; box-shadow:0 0 16px -4px rgba(0,245,160,.6)}
+  .tab[aria-pressed="true"] small{color:#03130C; opacity:.75}
+  .pill{background:var(--card); border-color:var(--line)}
+  .pill[aria-pressed="true"]{background:var(--sign); border-color:var(--sign); color:var(--sign-ink); box-shadow:0 0 14px -3px rgba(0,245,160,.55)}
+  .rchip[aria-pressed="true"],.chip[aria-pressed="true"],.mappref button[aria-pressed="true"]{background:linear-gradient(135deg,rgba(0,245,160,.24),rgba(34,211,238,.16)); border-color:rgba(0,245,160,.75); box-shadow:0 0 16px -4px rgba(0,245,160,.55)}
+  .rchip[aria-pressed="true"] b,.chip[aria-pressed="true"] b{color:#F8FAFC}
+  .rchip[aria-pressed="true"] span,.chip[aria-pressed="true"] span{color:var(--sign)}
+  .mappref button[aria-pressed="true"]{color:#F8FAFC}
+  .timeinput{background:var(--card2)}
+  .locbtn[aria-pressed="true"]{border-color:rgba(34,211,238,.7); background:var(--accent-soft); color:var(--accent)}
+  .bigopt[aria-pressed="true"]{background:linear-gradient(135deg,rgba(0,245,160,.24),rgba(34,211,238,.16)); border-color:rgba(0,245,160,.8); color:#F8FAFC; box-shadow:0 0 16px -4px rgba(0,245,160,.5)}
+  .bigopt[aria-pressed="true"] span{color:var(--sign); opacity:.95}
+  .stepnum{background:linear-gradient(135deg,#00F5A0,#22D3EE); color:#03130C; box-shadow:0 0 12px -2px rgba(0,245,160,.6)}
+  h1.hero em{color:var(--sign); text-shadow:0 0 18px rgba(0,245,160,.45)}
+  h1.hero em:after{background:repeating-linear-gradient(90deg,#FF4D6D 0 8px,transparent 8px 13px); opacity:.85}
+  .cta{background:linear-gradient(135deg,#FF4D6D,#FF6B35); color:#16050A; font-weight:800; box-shadow:0 12px 26px -12px rgba(255,77,109,.85),0 0 22px -8px rgba(255,107,53,.7)}
+  .back{background:var(--card2)}
+  .dayhead,.spot .tcol,.framehead,.roucard{background:var(--card2)}
+  .menu{background:rgba(255,77,109,.14); color:#F8FAFC}
+  .menu span{color:#FF8FA3}
+  .badge{background:var(--card2); border-color:var(--line); color:var(--muted)}
+  .badge.br{border-color:rgba(251,191,36,.45); color:#FBBF24; background:rgba(251,191,36,.10)}
+  .badge.free{border-color:rgba(34,211,238,.45); color:#22D3EE; background:rgba(34,211,238,.10)}
+  .badge.closed{border-color:rgba(255,107,107,.45); color:#FF6B6B; background:rgba(255,107,107,.10)}
+  .badge.event{border-color:rgba(0,245,160,.45); color:#00F5A0; background:rgba(0,245,160,.10)}
+  .spot .tcol .pin,.altcard .altnum{background:linear-gradient(135deg,#FF4D6D,#FF6B35); color:#16050A}
+  .links a{border-color:var(--line); background:var(--card2)}
+  .links a.primary{background:linear-gradient(135deg,#00F5A0,#22D3EE); color:#03130C}
+  .links a.primary.google{background:linear-gradient(135deg,#22D3EE,#6EA8FF); color:#03130C}
+  .fav{background:var(--card2)}
+  .fav.on{color:#FF4D6D; border-color:rgba(255,77,109,.6); background:rgba(255,77,109,.14); box-shadow:0 0 12px -4px rgba(255,77,109,.7)}
+  .thumbfallback.cat-cafe{background:linear-gradient(135deg,#3a2a05,#8a5a10)}
+  .thumbfallback.cat-food{background:linear-gradient(135deg,#3b0f14,#a11d2d)}
+  .thumbfallback.cat-play{background:linear-gradient(135deg,#241a45,#5b45b8)}
+  .thumbfallback.cat-see{background:linear-gradient(135deg,#082a38,#12708c)}
+  .thumbfallback.cat-event{background:linear-gradient(135deg,#043228,#0b8f68)}
+  .warn{background:rgba(255,77,109,.08); border-color:rgba(255,77,109,.35); color:#FF8FA3}
+  .expandline{background:var(--card2); border-color:var(--line)}
+  .rtbadge{background:linear-gradient(135deg,#00F5A0,#22D3EE); color:#03130C}
+  .rtnotice{background:var(--card2); border-color:rgba(0,245,160,.4)}
+  .rtnotice .rtbtn{background:var(--card)}
+  .actionbar{background:linear-gradient(to top,var(--paper) 62%,transparent)}
+  .ab-primary{background:linear-gradient(135deg,#00F5A0,#22D3EE); color:#03130C; box-shadow:0 0 18px -4px rgba(0,245,160,.6)}
+  .ab-ghost{background:var(--card2); border-color:var(--line)}
+  .toast{background:#F8FAFC; color:#090B12; font-weight:700; box-shadow:0 0 22px -4px rgba(0,245,160,.5)}
+  .roubanner{background:linear-gradient(135deg,#FF4D6D,#FF6B35); border-color:transparent; color:#16050A; box-shadow:0 0 24px -8px rgba(255,77,109,.7)}
+  .roubanner .abi{background:rgba(0,0,0,.14)}
+  .roumode{color:var(--muted)}
+  .roumode[aria-pressed="true"]{background:linear-gradient(135deg,#00F5A0,#22D3EE); color:#03130C; box-shadow:0 0 16px -4px rgba(0,245,160,.6)}
+  .rouchip{background:var(--card2); border-color:var(--line); color:var(--ink)}
+  .rouchip[aria-pressed="true"]{background:linear-gradient(135deg,#FF4D6D,#FF6B35); border-color:transparent; color:#16050A; box-shadow:0 0 14px -4px rgba(255,77,109,.65)}
+  .rousml{background:var(--card2); border-color:var(--line); color:var(--ink)}
+  .roucard.done{border-color:rgba(0,245,160,.6); box-shadow:0 0 20px -8px rgba(0,245,160,.45)}
+  .roucard.spinning{border-color:rgba(255,77,109,.75); box-shadow:0 0 20px -8px rgba(255,77,109,.5)}
+  .roulock[aria-pressed="true"]{background:linear-gradient(135deg,#00F5A0,#22D3EE); border-color:transparent; color:#03130C}
+  .rouspinbtn{background:linear-gradient(135deg,#FF4D6D,#FF6B35); color:#16050A; font-weight:800; box-shadow:0 12px 26px -12px rgba(255,77,109,.85),0 0 22px -8px rgba(255,107,53,.7)}
+  .rousum{border-color:rgba(0,245,160,.5); box-shadow:0 0 24px -12px rgba(0,245,160,.55),var(--shadow)}
+  .rousum-t{color:var(--sign)}
+  .roucopy{background:var(--card2); border-color:var(--line)}
+  .roumsg{background:var(--card2); border-color:var(--line)}
+  .pincanvas-wrap{background:radial-gradient(circle at 50% 0%,#121a30,#05070D 72%); border-color:rgba(34,211,238,.3); box-shadow:0 0 30px -14px rgba(34,211,238,.6) inset}
+  .pinresult{border-color:rgba(255,77,109,.6); background:rgba(255,77,109,.12); box-shadow:0 0 26px -14px rgba(255,77,109,.7)}
+  .pinresult .pr-k{color:#FF8FA3}
+  .pinresult .pr-w{color:#F8FAFC}
+  .dartboard{border-color:rgba(34,211,238,.5); box-shadow:0 0 26px -10px rgba(34,211,238,.55),var(--shadow);
+    background:conic-gradient(from 0deg,#FF4D6D 0 30deg,#11151f 30deg 60deg,#00C98A 60deg 90deg,#11151f 90deg 120deg,#FF6B35 120deg 150deg,#11151f 150deg 180deg,#22D3EE 180deg 210deg,#11151f 210deg 240deg,#FF4D6D 240deg 270deg,#11151f 270deg 300deg,#00F5A0 300deg 330deg,#11151f 330deg 360deg)}
+  .dartboard.hit{box-shadow:0 0 0 6px rgba(0,245,160,.25),0 0 26px -6px rgba(0,245,160,.6)}
+  .dartring{border-color:rgba(255,255,255,.22)}
+  .dartcenter{background:#0E1320; box-shadow:inset 0 0 0 1px rgba(34,211,238,.35),0 0 22px -8px rgba(34,211,238,.5)}
+  .dartneedle:after{background:linear-gradient(to top,#00F5A0 0 62%,#F8FAFC 62% 100%); box-shadow:0 0 12px rgba(0,245,160,.8)}
+
+  /* ---------- 🔮 마블 룰렛 HUD · 미니맵 ---------- */
+  .pin-hud{display:flex; flex-wrap:wrap; gap:4px; margin-top:10px}
+  .pin-hud-chip{display:inline-flex; align-items:center; gap:4px; padding:4px 7px; border-radius:999px; border:1px solid var(--line); background:var(--card2); font-size:10.5px; font-weight:700; color:var(--ink); white-space:nowrap; max-width:100%}
+  .pin-hud-chip.lead{border-color:rgba(0,245,160,.6); box-shadow:0 0 12px -4px rgba(0,245,160,.55)}
+  .pin-hud-chip.tail{border-color:rgba(255,77,109,.6); box-shadow:0 0 12px -4px rgba(255,77,109,.55)}
+  .pin-hud-chip i{width:7px; height:7px; border-radius:50%; flex:none}
+  .pin-hud-chip b{font-family:var(--mono); font-weight:700; color:var(--sign); font-size:10px}
+  .pin-hud-chip em{font-style:normal; color:var(--muted); font-family:var(--mono); font-size:9.5px}
+  .pin-hud-chip .phb{position:relative; width:22px; height:4px; border-radius:2px; background:rgba(255,255,255,.12); overflow:hidden; flex:none}
+  .pin-hud-chip .phb span{display:block; height:100%; background:linear-gradient(90deg,#00F5A0,#22D3EE)}
+  .pincanvas-wrap canvas#pinCanvas{display:block; width:100%; height:500px}
+  .pincanvas-wrap canvas.pin-minimap{position:absolute; right:5px; top:6px; width:24px; height:calc(100% - 12px); pointer-events:none; border-radius:10px; background:rgba(5,8,15,.55); border:1px solid rgba(255,255,255,.12)}
+  .rouextra{margin-top:8px}
+  .rouextra:empty{display:none}
+  .roupl{display:flex; gap:9px; align-items:flex-start}
+  .roupl-ph{flex:none; width:58px; height:58px; border-radius:11px; overflow:hidden; position:relative; background:var(--card2); border:1px solid var(--line)}
+  .roupl-ph img{display:block; width:100%; height:100%; object-fit:cover}
+  .roupl-ph.failed{display:flex; align-items:center; justify-content:center}
+  .roupl-ph.failed img{display:none}
+  .roupl-main{min-width:0; flex:1}
+  .roupl-k{display:flex; align-items:center; gap:5px; font-family:var(--mono); font-size:9.5px; letter-spacing:.05em; color:var(--muted); flex-wrap:wrap}
+  .roupl-k i{width:6px; height:6px; border-radius:50%; display:inline-block; flex:none}
+  .roupl-name{font-family:var(--display); font-size:19px; line-height:1.2; letter-spacing:-.01em; margin-top:2px; word-break:keep-all; color:#F8FAFC}
+  .roupl-links{display:flex; flex-wrap:wrap; gap:4px; margin-top:7px}
+  .roupl-links a{display:inline-flex; align-items:center; padding:4px 8px; border-radius:8px; border:1px solid var(--line); background:var(--card2); font-size:10.5px; font-weight:700; text-decoration:none; color:var(--ink); white-space:nowrap}
+  .roupl-links a.naver{color:#3BE08B; border-color:rgba(3,199,90,.45)}
+  .roupl-links a.google{color:#7CB1FF; border-color:rgba(26,115,232,.5)}
+  .roupl-links a.kakao{color:#FFD166; border-color:rgba(255,209,102,.45)}
+  .rouspin-note{display:flex; align-items:center; gap:8px; padding:4px 2px 0; font-size:11.5px; color:var(--muted); line-height:1.5}
+  .rouspin-note .rtspinner{width:14px; height:14px; margin:0; border-width:2px; flex:none}
+  .rousum-big{font-family:var(--display); font-size:19px; line-height:1.42; letter-spacing:-.01em; word-break:keep-all}
+  .rousum-big b{color:var(--sign); font-weight:400}
+  .rousum-place{display:flex; align-items:center; gap:5px; margin-top:7px; font-size:11.5px; color:var(--muted); flex-wrap:wrap}
+  .rousum-links{display:flex; flex-wrap:wrap; gap:4px; margin-top:7px}
+
+  :root{ --stay:#F472B6; }
+  .brand{background:none; border:0; padding:0; text-align:left; cursor:pointer}
+  .brand:active{transform:translateY(1px)}
+  .staybanner{display:flex; align-items:center; gap:11px; width:100%; margin:8px 0 0; padding:12px 14px; border-radius:16px;
+    background:linear-gradient(135deg,rgba(0,245,160,.18),rgba(34,211,238,.10)); color:var(--ink); border:1px solid rgba(0,245,160,.42); box-shadow:var(--glow-mint); text-align:left}
+  .staybanner .abi{display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:rgba(0,245,160,.16); font-size:19px; flex:none}
+  .staybanner .abitxt{min-width:0; flex:1}
+  .staybanner b{display:block; font-family:var(--display); font-size:16.5px; font-weight:400; letter-spacing:-.01em; line-height:1.2}
+  .staybanner .abitxt span{display:block; margin-top:2px; font-size:11.5px; color:var(--muted); line-height:1.45}
+  .staybanner .abgo{flex:none; font-size:15px; color:var(--sign)}
+  .region-grid.open{max-height:372px; overflow-y:auto; padding-right:3px; -webkit-overflow-scrolling:touch}
+  .rchip.rmore{border-style:dashed; border-color:rgba(0,245,160,.5); background:rgba(0,245,160,.08)}
+  .rchip.rmore b{color:var(--sign)}
+  .rouselect{width:100%; min-height:38px; padding:8px 10px; border-radius:11px; border:1.5px solid var(--line); background:var(--card2); color:var(--ink); font:inherit; font-size:12.5px; font-weight:600}
+  .rouselect:focus{outline:none; border-color:var(--sign)}
+  .rouselect optgroup{background:#0E1320; color:#94A3B8}
+  .rouselect option{background:#0E1320; color:#F8FAFC}
+  .mapbtn.kakao{color:#FFD166}
+  .thumbfallback.cat-stay{background:linear-gradient(135deg,#3a1030,#a1276d)}
+  .staynote{margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--card2); border:1px dashed rgba(0,245,160,.4); font-size:11.5px; line-height:1.55; color:var(--muted)}
+  .staynote b{color:var(--ink)}
+  .staywrap .rouplaces-h{display:flex; align-items:baseline; gap:7px; margin:12px 0 7px; flex-wrap:wrap}
+  .staywrap .rouplaces-h b{font-family:var(--display); font-size:15.5px; font-weight:400; color:var(--ink)}
+  .staywrap .rouplaces-h span{font-size:11px; color:var(--muted)}
+  .staycard{margin-bottom:8px; padding:11px 12px; border:1px solid var(--line); border-radius:15px; background:var(--card); box-shadow:var(--shadow)}
+  .staycard .cthumb{width:78px; height:78px}
+  .staycard h3{font-family:var(--display); font-size:16.5px; line-height:1.22; letter-spacing:-.01em; margin:3px 0 0; word-break:keep-all}
+  .staycard .sub{font-size:10.5px; color:var(--muted); margin-top:2px}
+  .staycard .note{font-size:11.5px; color:var(--muted); line-height:1.55; margin:6px 0 0; word-break:keep-all}
+  .staycard .links a{padding:5px 8px; font-size:10.5px}
+  .staycard .badges .badge{font-size:9.5px}
+  .staycard .links{margin-top:7px}
+  .staycard .fav{width:26px; height:26px; flex:none}
+  .stier-sub{font-size:10px; opacity:.72; font-weight:600}
+  .staybtns{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
+  .extbtn{display:inline-flex; align-items:center; gap:3px; padding:6px 10px; border-radius:9px; font-size:11px; font-weight:800; text-decoration:none; border:1px solid var(--line); white-space:nowrap}
+  .extbtn.agoda{background:linear-gradient(135deg,#FF4D6D,#FF6B35); color:#16050A; border-color:transparent; box-shadow:0 0 14px -5px rgba(255,77,109,.8)}
+  .extbtn.trip{background:linear-gradient(135deg,#22D3EE,#6EA8FF); color:#03130C; border-color:transparent; box-shadow:0 0 14px -5px rgba(34,211,238,.8)}
+
+  .recentrow{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:9px}
+  .recentlbl{font-size:10.5px; font-weight:700; color:var(--muted); flex:none; letter-spacing:-.01em}
+  .recentchip{display:inline-flex; align-items:center; border-radius:999px; border:1px solid rgba(34,211,238,.45); background:rgba(34,211,238,.10); overflow:hidden}
+  .recentchip .recentgo{display:inline-flex; align-items:center; min-height:30px; padding:4px 4px 4px 11px; font-size:11.5px; font-weight:700; color:#F8FAFC; white-space:nowrap}
+  .recentchip .recentx{display:inline-flex; align-items:center; justify-content:center; width:28px; min-height:30px; font-size:14px; line-height:1; color:var(--muted); border-left:1px solid rgba(34,211,238,.28)}
+  .recentchip .recentx:active{background:rgba(255,77,109,.25); color:#fff}
+  .recentchip .recentgo:active{color:var(--cyan)}
   @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="brand">
+    <button type="button" class="brand" data-act="home" aria-label="놀거리 레이더 홈으로 이동" title="홈으로">
       <span class="mark" aria-hidden="true">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.1 5.2-5.2 2.1 2.1-5.2z"/><path d="M12 3v1.6M12 19.4V21M3 12h1.6M19.4 12H21"/>
@@ -600,7 +762,7 @@
         <b>놀거리 레이더</b>
         <span>전국 가이드</span>
       </div>
-    </div>
+    </button>
     <div class="topactions">
       <button type="button" class="roubtn" data-act="open-roulette" aria-label="극한 룰렛 열기">🔥 룰렛</button>
       <button type="button" class="aibtn" data-act="open-ai" aria-label="AI에게 질문하기">✨ AI 질문</button>
@@ -619,13 +781,14 @@
     <section id="s-ai" hidden></section>
     <section id="s-result" hidden></section>
     <section id="s-saved" hidden></section>
+    <section id="s-stay" hidden></section>
   </main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ============================================================
-   놀거리 레이더 — 전국 놀거리·휴가 가이드 (V2)
+   놀거리 레이더 — 전국 놀거리 가이드 (V3)
    · 8개 권역(서울 성수·종로 / 강원 철원·강릉 / 경북 경주 / 부산 / 전북 전주 / 제주)
    · 지역 검색 + 내장 DB에 없는 지역도 지도 검색으로 이어 줌
    · 네이버지도 / 구글지도 / 둘 다 선택(localStorage)
@@ -646,19 +809,67 @@ var GROUPS = [
   {id:'all', label:'전체'},
   {id:'capital', label:'수도권'},
   {id:'gangwon', label:'강원'},
-  {id:'yeongnam', label:'영남'},
-  {id:'honam', label:'호남·제주'}
+  {id:'chungcheong', label:'충청'},
+  {id:'jeolla', label:'전라'},
+  {id:'gyeongsang', label:'경상'},
+  {id:'jeju', label:'제주'}
 ];
 
 var REGIONS = [
-  {id:'seoul',    name:'서울', short:'서울', county:'서울특별시', group:'capital'},
-  {id:'cheorwon',name:'강원 · 철원', short:'철원', county:'강원특별자치도 철원군', group:'gangwon'},
-  {id:'gangneung',name:'강원 · 강릉', short:'강릉', county:'강원특별자치도 강릉시', group:'gangwon'},
-  {id:'gyeongju',name:'경북 · 경주', short:'경주', county:'경상북도 경주시', group:'yeongnam'},
-  {id:'busan',   name:'부산', short:'부산', county:'부산광역시', group:'yeongnam'},
-  {id:'jeonju',  name:'전북 · 전주', short:'전주', county:'전북특별자치도 전주시', group:'honam'},
-  {id:'jeju',    name:'제주', short:'제주', county:'제주특별자치도', group:'honam'}
+  {id:'seoul',    name:'서울', short:'서울', county:'서울특별시', group:'capital', q:'서울'},
+  {id:'cheorwon', name:'강원 · 철원', short:'철원', county:'강원특별자치도 철원군', group:'gangwon', q:'철원군'},
+  {id:'gangneung',name:'강원 · 강릉', short:'강릉', county:'강원특별자치도 강릉시', group:'gangwon', q:'강릉시'},
+  {id:'gyeongju', name:'경북 · 경주', short:'경주', county:'경상북도 경주시', group:'gyeongsang', q:'경주시'},
+  {id:'busan',    name:'부산', short:'부산', county:'부산광역시', group:'gyeongsang', q:'부산'},
+  {id:'jeonju',   name:'전북 · 전주', short:'전주', county:'전북특별자치도 전주시', group:'jeolla', q:'전주시'},
+  {id:'jeju',     name:'제주', short:'제주', county:'제주특별자치도', group:'jeju', q:'제주'}
 ];
+
+/* 전국 모든 시·군·구 (권역별 빠짐없이) */
+var ALL_AREA_ROWS = [
+  ['capital','서울특별시','seoul_', ['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구']],
+  ['capital','인천광역시','incheon_', ['중구','동구','미추홀구','연수구','남동구','부평구','계양구','서구','강화군','옹진군']],
+  ['capital','경기도','gg_', ['수원시','성남시','의정부시','안양시','부천시','광명시','평택시','동두천시','안산시','고양시','과천시','구리시','남양주시','오산시','시흥시','군포시','의왕시','하남시','용인시','파주시','이천시','안성시','김포시','화성시','광주시','양주시','포천시','여주시','연천군','가평군','양평군']],
+  ['gangwon','강원특별자치도','gw_', ['춘천시','원주시','강릉시','동해시','태백시','속초시','삼척시','홍천군','횡성군','영월군','평창군','정선군','철원군','화천군','양구군','인제군','고성군','양양군']],
+  ['chungcheong','대전광역시','dj_', ['동구','중구','서구','유성구','대덕구']],
+  ['chungcheong','세종특별자치시','sj_', ['세종시']],
+  ['chungcheong','충청북도','cb_', ['청주시','충주시','제천시','보은군','옥천군','영동군','증평군','진천군','괴산군','음성군','단양군']],
+  ['chungcheong','충청남도','cn_', ['천안시','공주시','보령시','아산시','서산시','논산시','계룡시','당진시','금산군','부여군','서천군','청양군','홍성군','예산군','태안군']],
+  ['jeolla','광주광역시','gj_', ['동구','서구','남구','북구','광산구']],
+  ['jeolla','전북특별자치도','jb_', ['전주시','군산시','익산시','정읍시','남원시','김제시','완주군','진안군','무주군','장수군','임실군','순창군','고창군','부안군']],
+  ['jeolla','전라남도','jn_', ['목포시','여수시','순천시','나주시','광양시','담양군','곡성군','구례군','고흥군','보성군','화순군','장흥군','강진군','해남군','영암군','무안군','함평군','영광군','장성군','완도군','진도군','신안군']],
+  ['gyeongsang','부산광역시','busan_', ['중구','서구','동구','영도구','부산진구','동래구','남구','북구','해운대구','사하구','금정구','강서구','연제구','수영구','사상구','기장군']],
+  ['gyeongsang','대구광역시','dg_', ['중구','동구','서구','남구','북구','수성구','달서구','달성군','군위군']],
+  ['gyeongsang','울산광역시','us_', ['중구','남구','동구','북구','울주군']],
+  ['gyeongsang','경상북도','gb_', ['포항시','경주시','김천시','안동시','구미시','영주시','영천시','상주시','문경시','경산시','의성군','청송군','영양군','영덕군','청도군','고령군','성주군','칠곡군','예천군','봉화군','울진군','울릉군']],
+  ['gyeongsang','경상남도','gn_', ['창원시','진주시','통영시','사천시','김해시','밀양시','거제시','양산시','의령군','함안군','창녕군','고성군','남해군','하동군','산청군','함양군','거창군','합천군']],
+  ['jeju','제주특별자치도','jeju_', ['제주시','서귀포시']]
+];
+(function(){
+  var metro = { '서울특별시':'서울', '인천광역시':'인천', '부산광역시':'부산', '대구광역시':'대구', '울산광역시':'울산', '광주광역시':'광주', '대전광역시':'대전' };
+  var have = {};
+  REGIONS.forEach(function(r){ have[r.id] = 1; });
+  ALL_AREA_ROWS.forEach(function(row){
+    var group = row[0], county = row[1], prefix = row[2], names = row[3];
+    var mc = metro[county] || '';
+    names.forEach(function(nm){
+      var isDup = REGIONS.some(function(r){ return r.name === nm || r.short === nm && r.county === county; });
+      var q = (mc ? mc + ' ' : '') + nm;
+      var disp = mc ? (mc + ' ' + nm) : nm;
+      var id = prefix + nm;
+      if (have[id]) return;
+      /* 기존 대표 지역(철원·강릉·경주·전주·제주·서귀포)은 중복 생성하지 않는다 */
+      var dupCurated = REGIONS.some(function(r){
+        if(!r.county || r.county !== county) return false;
+        return r.name === nm || r.name.indexOf(nm) >= 0 || r.short === nm || (r.q && (r.q === q || r.q === nm));
+      });
+      if (dupCurated) return;
+      have[id] = 1;
+      REGIONS.push({ id:id, name:disp, short:nm, county:county, group:group, q:q });
+    });
+  });
+  REGIONS.push({ id:'jeju_서귀포시', name:'서귀포시', short:'서귀포시', county:'제주특별자치도', group:'jeju', q:'서귀포시' });
+})();
 
 var ANCHORS = [
   {id:'a_seoul',   region:'seoul', name:'서울', sub:'서울특별시 · 도심/전역', lat:37.5700, lng:126.9775},
@@ -788,6 +999,43 @@ function ongoingEvents(zone, iso){
 var LS = (function(){ try{ localStorage.setItem('akg.t','1'); localStorage.removeItem('akg.t'); return true; }catch(e){ return false; } })();
 function lsGet(k){ if(!LS) return null; try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ if(!LS) return; try{ localStorage.setItem(k,v); }catch(e){} }
+/* ---------- 🕒 최근 찾은 지역 (최대 3개) ---------- */
+var RECENT_KEY = 'akg.recent';
+function recentList(){
+  try{
+    var raw = lsGet(RECENT_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    if(!Array.isArray(arr)) return [];
+    var out = [], seen = {};
+    arr.forEach(function(x){
+      if(!x || !x.q || !x.label || seen[x.q]) return;
+      seen[x.q] = 1; out.push({ label:String(x.label), q:String(x.q) });
+    });
+    return out.slice(0, 3);
+  }catch(e){ return []; }
+}
+function recentSave(arr){ lsSet(RECENT_KEY, JSON.stringify((arr || []).slice(0, 3))); }
+function recentAdd(label, q){
+  q = String(q || label || '').trim(); label = String(label || q).trim();
+  if(!q) return;
+  var arr = recentList().filter(function(x){ return x.q !== q; });
+  arr.unshift({ label:label, q:q });
+  recentSave(arr.slice(0, 3));
+}
+function recentRemove(q){
+  recentSave(recentList().filter(function(x){ return x.q !== q; }));
+}
+function recentHTML(){
+  var arr = recentList();
+  if(!arr.length) return '';
+  return '<div class="recentrow" aria-label="최근 찾은 지역"><span class="recentlbl">🕒 최근 찾은 지역</span>'+
+    arr.map(function(x){
+      return '<span class="recentchip">'+
+        '<button type="button" class="recentgo" data-act="recent" data-q="'+esc(x.q)+'" data-label="'+esc(x.label)+'" aria-label="'+esc(x.label)+' 다시 찾기">'+esc(x.label)+'</button>'+
+        '<button type="button" class="recentx" data-act="recent-rm" data-q="'+esc(x.q)+'" data-label="'+esc(x.label)+'" aria-label="'+esc(x.label)+' 최근 목록에서 삭제">×</button>'+
+      '</span>';
+    }).join('')+'</div>';
+}
 function lsDel(k){ if(!LS) return; try{ localStorage.removeItem(k); }catch(e){} }
 function lsKeys(){ if(!LS) return []; var o=[]; try{ for(var i=0;i<localStorage.length;i++){ o.push(localStorage.key(i)); } }catch(e){} return o; }
 function wishKey(id){ return 'akg.wish.'+id; }
@@ -1182,9 +1430,13 @@ function radarSVG(anchor, pool, usedR, picked){
     '</svg>';
 }
 function catColor(cat){
+  if(cat==='stay') return 'var(--stay)';
   return cat==='cafe'?'var(--cafe)': cat==='food'?'var(--food)': cat==='play'?'var(--play)': cat==='see'?'var(--see)': 'var(--event)';
 }
-function catTabLabel(cat){ for(var i=0;i<CATS.length;i++){ if(CATS[i].id===cat) return CATS[i].label; } return cat; }
+function catTabLabel(cat){
+  if(cat==='stay') return '숙소';
+  for(var i=0;i<CATS.length;i++){ if(CATS[i].id===cat) return CATS[i].label; } return cat;
+}
 
 /* ---------- 카드 ---------- */
 function badgeClass(t){
@@ -1268,7 +1520,7 @@ function applyPhotoToImg(img, data){
 }
 function hydrateRealPhotos(){
   if(typeof fetch !== 'function') return;
-  var imgs = document.querySelectorAll('#s-result img.thumbimg[data-photo-q], #s-roulette img.thumbimg[data-photo-q]');
+  var imgs = document.querySelectorAll('#s-result img.thumbimg[data-photo-q], #s-roulette img.thumbimg[data-photo-q], #s-stay img.thumbimg[data-photo-q]');
   if(!imgs || !imgs.length) return;
   var ep = photoEndpoint();
   Array.prototype.forEach.call(imgs, function(img){
@@ -1283,7 +1535,7 @@ function hydrateRealPhotos(){
       .then(function(d){
         if(!d || !d.ok || !d.url){ PHOTO_CACHE[q] = {ok:false}; return; }
         PHOTO_CACHE[q] = d;
-        var cur = document.querySelectorAll('#s-result img.thumbimg[data-photo-q], #s-roulette img.thumbimg[data-photo-q]');
+        var cur = document.querySelectorAll('#s-result img.thumbimg[data-photo-q], #s-roulette img.thumbimg[data-photo-q], #s-stay img.thumbimg[data-photo-q]');
         Array.prototype.forEach.call(cur, function(el){
           if(el.getAttribute('data-photo-q') === q) applyPhotoToImg(el, d);
         });
@@ -1528,11 +1780,12 @@ function requestGeo(){
   }, { enableHighAccuracy:false, timeout:8000, maximumAge:120000 });
 }
 
-function goRealtime(name, radius){
+function goRealtime(name, radius, recentLabel){
   if(radius) RT_RADIUS = radius;
   var rad = RT_RADIUS || 2000;
   name = String(name || '').trim();
   if(!name) return;
+  recentAdd(recentLabel || name, name);
   RT_LOADING = {name:name};
   state.custom = name; state.customPlan = null;
   state.course = null; state.plan = null;
@@ -1597,12 +1850,11 @@ function renderTabs(){
     el.hidden = true; el.innerHTML = ''; return;
   }
   el.hidden = false;
-  var zone = state.when==='now' ? currentAnchor().region : state.trip.regions[0];
+  var zone = currentAnchor().region;
   var todayIso = isoOf(new Date());
   var html = CATS.map(function(c){
     var n = SPOTS.filter(function(s){
-      if(state.when==='now'){ if(s.zone!==zone) return false; }
-      else { if(state.trip.regions.indexOf(s.zone)<0) return false; }
+      if(s.zone!==zone) return false;
       if(s.cat==='event' && !ongoing(s, todayIso)) return false;
       if(c.id!=='all' && s.cat!==c.id) return false;
       return true;
@@ -1623,15 +1875,21 @@ function renderSetup(){
 }
 function isRegionSelected(r){
   if(state.custom) return false;
-  if(state.when==='now') return currentRegion().id === r.id;
-  return state.trip.regions.indexOf(r.id) >= 0;
+  return currentRegion().id === r.id;
 }
 function regionsHTML(){
-  var list = (state.group==='all' ? REGIONS : REGIONS.filter(function(r){ return r.group===state.group; })).filter(function(r){ return !r.rt; });
-  return list.map(function(r){
+  var all = REGIONS.filter(function(r){ return !r.rt && (state.group==='all' || r.group===state.group); });
+  var open = !!state.regionOpen;
+  var list = open ? all : all.slice(0, 12);
+  var html = list.map(function(r){
     return '<button type="button" class="rchip" data-act="region" data-region="'+r.id+'" aria-pressed="'+isRegionSelected(r)+'">'+
       '<b>'+esc(r.name)+'</b><span>'+esc(r.county)+'</span></button>';
   }).join('');
+  if(all.length > 12){
+    html += '<button type="button" class="rchip rmore" data-act="region-expand" aria-expanded="'+(open?'true':'false')+'">'+
+      '<b>'+(open ? '▴ 접기' : '▾ '+(all.length - list.length)+'개 더 보기')+'</b><span>'+all.length+'개 시·군·구 전체</span></button>';
+  }
+  return html;
 }
 function anchorChipsHTML(){
   var r = currentRegion();
@@ -1669,31 +1927,7 @@ function nowOptionsHTML(){
          '<div class="optrow"><span class="optlabel">시간</span><div class="chips">'+times+timePick+'</div></div>'+
          '<div class="optrow"><span class="optlabel">어떻게</span><div class="chips">'+moves+'</div></div>';
 }
-function tripOptionsHTML(){
-  var nCur = state.trip.nights;
-  var nights = [0,1,2,3,4,5].map(function(n){
-    var lbl = n===0 ? '당일치기' : (n+'박'+(n+1)+'일');
-    return '<button type="button" class="chip tiny" data-act="nights" data-v="'+n+'" aria-pressed="'+(nCur===n)+'"><b>'+lbl+'</b></button>';
-  }).join('');
-  var customLabel = nCur===0 ? '0박 1일(당일)' : (nCur+'박 '+(nCur+1)+'일');
-  var stepper = '<div class="stepper" aria-label="직접 박 수 선택">'+
-    '<button type="button" class="stepbtn" data-act="nights-dec" aria-label="1박 줄이기">-</button>'+
-    '<input type="number" id="nightsInput" class="stepinput" min="0" max="30" value="'+nCur+'" aria-label="박 수 입력">'+
-    '<button type="button" class="stepbtn" data-act="nights-inc" aria-label="1박 늘리기">+</button>'+
-    '<span class="steplbl" id="nightsLabel">'+customLabel+'</span>'+
-  '</div>';
-  var moves = [{v:'car',l:'차 중심'},{v:'walk',l:'도보 중심'}].map(function(o){
-    return '<button type="button" class="chip tiny" data-act="tmode" data-v="'+o.v+'" aria-pressed="'+(state.trip.move===o.v)+'"><b>'+o.l+'</b></button>';
-  }).join('');
-  return partyChipsHTML()+
-    '<div class="optrow"><span class="optlabel">몇 박</span><div class="chips">'+nights+stepper+'</div></div>'+
-    '<div class="optrow"><span class="optlabel">출발일</span>'+
-      '<div class="datefield"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="10.5" rx="2"/><path d="M2 6.5h12M5.5 2v3M10.5 2v3"/></svg>'+
-      '<input type="date" id="startDate" value="'+esc(state.trip.start)+'"></div></div>'+
-    '<div class="optrow"><span class="optlabel">이동</span><div class="chips">'+moves+'</div></div>';
-}
 function setupHTML(){
-  var now = state.when === 'now';
   var pref = getMapPref();
   var groupsHTML = GROUPS.map(function(g){
     return '<button type="button" class="pill" data-act="group" data-v="'+g.id+'" aria-pressed="'+(state.group===g.id)+'">'+g.label+'</button>';
@@ -1706,20 +1940,19 @@ function setupHTML(){
     picked += '<div class="customcard"><b>📍 '+esc(GEO.label || '현위치')+' 선택됨</b><span>‘바로 추천 보기’를 누르면 현재 위치 반경 '+Math.round((RT_RADIUS||2000)/1000)+'km 안의 실제 맛집·카페·놀거리를 불러와요.</span>'+radiusChipsHTML('반경')+'</div>';
   } else if(state.custom){
     picked += '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>‘바로 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</span>'+radiusChipsHTML('반경')+'</div>';
-  } else if(now){
+  } else {
     var a = currentAnchor(), r = regionById(a.region);
     var subTxt = '';
     if(r && r.name && r.name !== a.name) subTxt = r.name;
     else if(r && r.county && r.county !== a.name) subTxt = r.county;
     picked += '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b>'+(subTxt ? '<span>'+esc(subTxt)+'</span>' : '')+'</div>';
-  } else {
-    var names = state.trip.regions.map(function(id){ var r = regionById(id); return r ? r.name : ''; }).filter(Boolean).join(' · ');
-    picked += '<div class="pickedline">선택한 지역 <b>'+esc(names)+'</b><span>여러 지역을 고를 수 있어요</span></div>';
   }
   var mapBtns = [{v:'naver',l:'네이버지도'},{v:'google',l:'구글지도'},{v:'both',l:'둘 다'}].map(function(o){
     return '<button type="button" data-act="map" data-v="'+o.v+'" aria-pressed="'+(pref===o.v)+'">'+o.l+'</button>';
   }).join('');
   var geoOn = (GEO.lat !== null && GEO.lng !== null && !state.custom);
+  var curGroup = GROUPS.filter(function(g){ return g.id === state.group; })[0];
+  var groupCount = REGIONS.filter(function(r){ return !r.rt && (state.group==='all' || r.group===state.group); }).length;
   return ''+
     '<p class="eyebrow">전국 놀거리 가이드</p>'+
     '<h1 class="hero">어디로 <em>갈까요?</em></h1>'+
@@ -1733,9 +1966,11 @@ function setupHTML(){
 
     '<button type="button" class="roubanner" data-act="open-roulette">'+
       '<span class="abi" aria-hidden="true">🔥</span>'+
-      '<span class="abitxt"><b>🔥 극한 룰렛 · 내기 핀볼 · 전국 다트</b><span>3칸 슬롯으로 “어디로 + 얼마로 + 무슨 미션”을 뽑고, 친구들 내기 핀볼과 전국 다트까지 한 번에</span></span>'+
+      '<span class="abitxt"><b>🔥 극한 룰렛 · 🔮 마블 룰렛 · 전국 다트</b><span>2칸 슬롯으로 “실제 장소 + 무슨 미션”을 뽑고, 친구들 마블 룰렛과 전국 다트까지 한 번에</span></span>'+
       '<span class="abgo" aria-hidden="true">→</span>'+
     '</button>'+
+
+    stayEntryHTML()+
 
     '<section class="step">'+
       '<div class="stephead"><span class="stepnum">1</span><b>어디 갈까요?</b></div>'+
@@ -1745,19 +1980,17 @@ function setupHTML(){
         '</div>'+
         '<button type="button" class="locbtn" data-act="geo" aria-pressed="'+geoOn+'"'+(GEO.loading?' disabled':'')+'>'+(GEO.loading?'찾는 중…':'📍 현위치')+'</button>'+
       '</div>'+
+      recentHTML()+
       '<div id="searchDrop" class="drop" hidden></div>'+
       '<div class="grouprow">'+groupsHTML+'</div>'+
-      '<div class="region-grid">'+regionsHTML()+'</div>'+
+      '<div class="subhead" style="margin:2px 0 6px">'+(curGroup?curGroup.label:'전체')+' 시·군·구 <b>'+groupCount+'곳</b> · 누르면 바로 실시간 코스를 뽑아요</div>'+
+      '<div class="region-grid'+(state.regionOpen?' open':'')+'">'+regionsHTML()+'</div>'+
       picked+
     '</section>'+
 
     '<section class="step">'+
-      '<div class="stephead"><span class="stepnum">2</span><b>언제 갈까요?</b></div>'+
-      '<div class="whenrow">'+
-        '<button type="button" class="bigopt" data-act="when" data-v="now" aria-pressed="'+now+'"><b>지금 바로</b><span>시간 직접 선택</span></button>'+
-        '<button type="button" class="bigopt" data-act="when" data-v="trip" aria-pressed="'+(!now)+'"><b>휴가</b><span>원하는 박 수 선택</span></button>'+
-      '</div>'+
-      (now ? nowOptionsHTML() : tripOptionsHTML())+
+      '<div class="stephead"><span class="stepnum">2</span><b>언제 어떻게 갈까요?</b></div>'+
+      nowOptionsHTML()+
     '</section>'+
 
     '<section class="step">'+
@@ -1768,7 +2001,13 @@ function setupHTML(){
 
     '<button type="button" class="cta" data-act="go">바로 추천 보기'+
       '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg></button>'+
-    '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>';
+    '<p class="fineprint">장소 정보는 실시간 카카오 로컬 검색 기준이며, 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>';
+}
+function stayEntryHTML(){
+  return '<button type="button" class="staybanner" data-act="open-stay">'+
+    '<span class="abi" aria-hidden="true">🧳</span>'+
+    '<span class="abitxt"><b>🧳 만약 여행이라면? · 가격별 숙소 &amp; 식당 추천</b><span>가성비부터 프리미엄까지 실제 숙소 3곳과 주변 식당 3곳을 한 번에</span></span>'+
+    '<span class="abgo" aria-hidden="true">→</span></button>';
 }
 
 /* ---------- 렌더: 결과 ---------- */
@@ -1776,9 +2015,11 @@ function renderResult(){
   var el = document.getElementById('s-result');
   if(!el) return;
   if(RT_LOADING){ el.innerHTML = rtLoadingHTML(RT_LOADING.name); return; }
-  if(state.custom && state.customPlan){ el.innerHTML = customResultHTML(state.customPlan); return; }
-  if(state.when==='now' && state.course) el.innerHTML = nowResultHTML(state.course);
-  else el.innerHTML = tripResultHTML(state.plan);
+  var html;
+  if(state.custom && state.customPlan) html = customResultHTML(state.customPlan);
+  else if(state.when==='now' && state.course) html = nowResultHTML(state.course);
+  else html = tripResultHTML(state.plan);
+  el.innerHTML = html + stayEntryHTML();
   hydrateRealPhotos();
 }
 function courseMapHTML(anchor, steps, mode){
@@ -2252,69 +2493,17 @@ function openAI(){
 }
 
 /* ============================================================
-   🔥 극한 룰렛 · 🎱 내기 핀볼 · 🗺️ 전국 다트
+   🔥 극한 룰렛 · 🔮 마블 룰렛 · 🗺️ 전국 다트
    ============================================================ */
 var ROU_INT = { mild:'가볍게', spicy:'매운맛', extreme:'극한 🔥' };
 var ROU_AREAS = ['홍대입구','연남동','한남동','강남역','잠실 송리단길','을지로','여의도','압구정 로데오','익선동','북촌','망원동','신촌','대학로','성수동','연희동','철원 동송읍','강릉 안목','경주 황리단길','부산 전포동','전주 객리단길','제주 서귀포'];
-var ROU_WHERE = {
-  mild: [
-    {t:'반경 1km 안 아무 곳', n:'기준 동네에서 가까운 곳', mode:'near', radius:1000},
-    {t:'반경 2km 끝자락', n:'기준점에서 2km 떨어진 쪽', mode:'point', dist:2000, radius:1200},
-    {t:'버스·지하철 3정거장 뒤', n:'3정거장쯤 떨어진 동네', mode:'point', dist:1600, radius:1200},
-    {t:'반경 3km 아무 곳', n:'조금 넓게 3km', mode:'near', radius:3000},
-    {t:'동네 큰길 옆 골목', n:'큰길에서 한 블록 안쪽 카페·가게', mode:'near', radius:1200, cat:'cafe'},
-    {t:'가까운 공원·전망', n:'걸어서 닿는 볼거리', mode:'near', radius:2000, cat:'see'}
-  ],
-  spicy: [
-    {t:'반경 5km 끝점', n:'기준점에서 5km 떨어진 방향', mode:'point', dist:5000, radius:1500},
-    {t:'아무 버스·지하철 5정거장 뒤', n:'5정거장쯤 떨어진 동네', mode:'point', dist:2800, radius:1500},
-    {t:'낯선 골목', n:'큰길 말고 골목 안쪽 카페·가게', mode:'near', radius:2000, cat:'cafe'},
-    {t:'반경 7km 아무 곳', n:'아무 방향 7km', mode:'near', radius:7000},
-    {t:'동네 제일 높은 곳', n:'전망·공원·산 쪽', mode:'near', radius:4000, cat:'see'},
-    {t:'이 동네 제일 먼 끝', n:'반경 끝자락 아무 곳', mode:'point', dist:6500, radius:1500},
-    {t:'역에서 제일 먼 출구 쪽', n:'역 뒤편 동네', mode:'point', dist:2200, radius:1200}
-  ],
-  extreme: [
-    {t:'반경 10km 끝점', n:'기준점에서 10km 떨어진 방향', mode:'point', dist:10000, radius:2000},
-    {t:'아무 버스·지하철 10정거장 뒤', n:'10정거장쯤 떨어진 동네', mode:'point', dist:5000, radius:2000},
-    {t:'낯선 골목 깊숙이', n:'골목 안쪽 아무 가게', mode:'near', radius:2500, cat:'cafe'},
-    {t:'동네 제일 높은 곳', n:'전망·공원·산 쪽', mode:'near', radius:5000, cat:'see'},
-    {t:'반경 15km 아무 곳', n:'아무 방향 15km', mode:'point', dist:15000, radius:2500},
-    {t:'서울 랜덤 생활권', n:'서울 14개 생활권 중 무작위', mode:'randomSeoul'},
-    {t:'가장 먼 쪽 끝', n:'기준점에서 8km 떨어진 방향', mode:'point', dist:8000, radius:2000}
-  ]
-};
-var ROU_MONEY = {
-  mild: [
-    {t:'3,000원 이하', n:'커피 한 잔 값으로 버티기'},
-    {t:'10,000원 한도', n:'만 원 안에서 끝내기'},
-    {t:'5,000원 이하', n:'5천 원의 행복'},
-    {t:'편한 만큼 쓰기', n:'정해진 한도 없이'}
-  ],
-  spicy: [
-    {t:'0원 챌린지', n:'지갑 닫고 돈 안 쓰기'},
-    {t:'3,000원 이하', n:'커피 한 잔 값으로 버티기'},
-    {t:'10,000원 한도', n:'만 원 안에서 끝내기'},
-    {t:'오늘만 5만 원 플렉스', n:'한 번쯤 질러 보기'},
-    {t:'현금 5,000원만', n:'카드 두고 현금 5천 원만'},
-    {t:'1,000원 이하', n:'동전으로만 버티기'}
-  ],
-  extreme: [
-    {t:'0원 챌린지', n:'지갑 닫고 돈 안 쓰기'},
-    {t:'오늘만 5만 원 플렉스', n:'한 번쯤 질러 보기'},
-    {t:'10만 원 플렉스', n:'오늘은 아끼지 않는다'},
-    {t:'1,000원 이하', n:'동전으로만 버티기'},
-    {t:'딱 10,000원 한도', n:'만 원 안에서 끝내기'},
-    {t:'전액 몰빵', n:'오늘 쓸 돈 전부 걸기'}
-  ]
-};
 var ROU_MISSION = {
   mild: [
     {t:'가장 낯선 간판 들어가기', n:'눈에 안 익은 간판 아무 가게나'},
     {t:'사장님 추천 메뉴 그대로 먹기', n:'“뭐가 제일 맛있어요?” 묻고 그대로', cat:'food'},
     {t:'이어폰 빼고 30분 걷기', n:'음악 없이 동네 소리만 듣기'},
     {t:'평소 안 가는 길로 20분', n:'직진 금지, 오른쪽만 따라가기'},
-    {t:'가게에서 제일 싼 메뉴 시키기', n:'가성비 1순위', cat:'food'},
+    {t:'가게에서 제일 안쪽 자리 앉기', n:'창가·바 좌석부터 차례로'},
     {t:'사진 3장 찍고 제일 못 찍은 것 남기기', n:'보정 없이 그대로 올리기'}
   ],
   spicy: [
@@ -2334,7 +2523,7 @@ var ROU_MISSION = {
     {t:'무조건 도보 40분 이동', n:'교통은 없다'},
     {t:'이어폰 빼고 30분 걷기', n:'음악 없이 동네 소리만 듣기'},
     {t:'가장 낯선 간판 들어가기', n:'눈에 안 익은 간판 아무 가게나'},
-    {t:'아무 가게 들어가 “제일 비싼 메뉴” 가격만 묻고 나오기', n:'멘탈 1회 소모'},
+    {t:'아무 가게 들어가 오늘의 추천 메뉴만 묻고 나오기', n:'멘탈 1회 소모'},
     {t:'가게 이름에 내 이름 글자 들어간 곳 찾기', n:'보이면 무조건 들어가기'},
     {t:'가장 좁아 보이는 골목 끝까지 걸어가기', n:'막다른 길이면 다시 나오기'}
   ]
@@ -2342,10 +2531,10 @@ var ROU_MISSION = {
 var ROU = {
   mode:'slot', intensity:'spicy',
   area:null, geoLoading:false,
-  locks:[false,false,false], result:[null,null,null], lastPicks:['','',''],
-  spinning:false, round:0, seq:0,
-  places:[], placesState:'', placesNote:'', placesLabel:'',
-  centerCache:{}, lastHub:'', timers:[]
+  locks:[false,false], result:[null,null], lastPicks:['',''],
+  spinning:false, phase:'', round:0, seq:0,
+  pool:null, poolKey:'', poolAt:0, placesState:'', placesNote:'',
+  centerCache:{}, timers:[]
 };
 function rouAreaInfo(){
   if(ROU.area) return ROU.area;
@@ -2356,37 +2545,85 @@ function rouAreaInfo(){
   if(state.custom) return {type:'query', q: state.custom, label: state.custom};
   var a = currentAnchor(), r = regionById(a.region);
   var rl = (r && r.name && r.name !== a.name) ? ' · ' + r.name : '';
+  if(r && r.q && r.q !== a.name) return {type:'query', q:r.q, label:r.name + (a.name && a.name !== r.name ? ' · ' + a.name : '')};
   return {type:'query', q:a.name, label:a.name + rl, anchorId:a.id};
 }
 function rouClearTimers(){ ROU.timers.forEach(function(t){ clearInterval(t); clearTimeout(t); }); ROU.timers = []; }
-function rouPool(i){
-  var k = ROU.intensity;
-  if(i === 0) return ROU_WHERE[k];
-  if(i === 1) return ROU_MONEY[k];
-  return ROU_MISSION[k];
-}
-function rouPick(i){
-  var pool = rouPool(i);
-  var cands = pool.filter(function(x){ return x.t !== ROU.lastPicks[i]; });
+function rouPickMission(){
+  var pool = ROU_MISSION[ROU.intensity] || ROU_MISSION.spicy;
+  var cands = pool.filter(function(x){ return x.t !== ROU.lastPicks[1]; });
   if(!cands.length) cands = pool;
   return cands[Math.floor(Math.random() * cands.length)];
 }
+function rouDistTxt(m){ return m >= 1000 ? (m/1000).toFixed(1) + 'km' : Math.round(m) + 'm'; }
+function rouPlaceSub(p){
+  if(!p) return '';
+  var parts = [];
+  if(catTabLabel(p.cat)) parts.push(catTabLabel(p.cat));
+  if(p.sub) parts.push(String(p.sub).replace(/\s*·\s*/g, ' · '));
+  if(p.distance !== null && p.distance !== undefined && isFinite(+p.distance)) parts.push(rouDistTxt(+p.distance));
+  return parts.join(' · ');
+}
+function rouPlaceEntry(p){ return { t:p.name, n:rouPlaceSub(p), place:p }; }
+function rouPoolEntries(places){
+  var seen = {}, out = [];
+  (places || []).forEach(function(p){
+    if(!p || !p.name || !p.cat || !isFinite(+p.lat) || !isFinite(+p.lng)) return;
+    if(seen[p.name]) return; seen[p.name] = 1;
+    out.push(rouPlaceEntry(p));
+  });
+  return out;
+}
+function rouAreaParams(area, extra){
+  var params = { cat:'all', mode:'now', radius:2000, limit:80 };
+  if(extra) Object.keys(extra).forEach(function(k){ params[k] = extra[k]; });
+  if(area && area.type === 'geo'){ params.lat = area.lat; params.lng = area.lng; }
+  else if(area) params.q = area.q;
+  return params;
+}
+function rouAreaSelectHTML(selId, labelNow){
+  var html = '<div class="rourow"><span class="rlbl">시·군</span><div class="rouarea"><select id="'+selId+'" class="rouselect" aria-label="시·군 선택">'+
+    '<option value="">— 시·군 고르기 (현재: '+esc(labelNow||'')+') —</option>';
+  ['capital','gangwon','chungcheong','jeolla','gyeongsang','jeju'].forEach(function(gid){
+    var g = GROUPS.filter(function(x){ return x.id === gid; })[0];
+    var list = REGIONS.filter(function(r){ return !r.rt && r.group === gid; });
+    if(!list.length) return;
+    html += '<optgroup label="'+esc(g ? g.label : gid)+'">';
+    list.forEach(function(r){
+      html += '<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>';
+    });
+    html += '</optgroup>';
+  });
+  html += '</select></div></div>';
+  return html;
+}
+function rouSelectArea(rid){
+  var r = regionById(rid); if(!r) return;
+  ROU.area = {type:'query', q:(r.q || r.name), label:r.name};
+  ROU.pool = null; ROU.poolKey = '';
+  if(!ROU.locks[0]){ ROU.result[0] = null; }
+  ROU.placesState = ''; ROU.placesNote = '';
+  renderRouControls(); renderRouSlots(); renderRouResult();
+  toast('동네: ' + r.name);
+}
 function rouShellHTML(){
-  var labels = ['📍 어디로','💸 얼마로','🎲 무슨 미션'];
-  var cards = [0,1,2].map(function(i){
+  var labels = ['📍 어디로','🎲 무슨 미션'];
+  var phs = ['어디로?','무슨 미션?'];
+  var cards = [0,1].map(function(i){
     return '<div class="roucard" id="rouCard'+i+'">'+
       '<div class="roucard-top"><span class="roulabel">'+labels[i]+'</span>'+
         '<button type="button" class="roulock" id="rouLock'+i+'" data-act="rou-lock" data-i="'+i+'" aria-pressed="false">🔓 고정</button></div>'+
-      '<div class="rouval" id="rouVal'+i+'">'+(i===0?'어디로?':(i===1?'얼마로?':'무슨 미션?'))+'</div>'+
-      '<div class="rounote" id="rouNote'+i+'">룰렛을 돌려 정해요</div>'+
+      '<div class="rouval" id="rouVal'+i+'">'+phs[i]+'</div>'+
+      '<div class="rounote" id="rouNote'+i+'">'+(i===0 ? '룰렛을 돌리면 이 동네 실제 장소가 꽂혀요' : '룰렛을 돌려 정해요')+'</div>'+
+      (i===0 ? '<div class="rouextra" id="rouExtra0"></div>' : '')+
     '</div>';
   }).join('');
   return '<div class="rouwrap">'+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>첫 화면으로</button>'+
-      '<h1 class="rtitle">🔥 극한 룰렛</h1><p class="rsub">3칸 슬롯으로 오늘을 걸거나 · 친구 내기 핀볼 · 전국 다트까지</p></div>'+
+      '<h1 class="rtitle">🔥 극한 룰렛</h1><p class="rsub">2칸 슬롯으로 오늘을 걸거나 · 친구 마블 룰렛 · 전국 다트까지</p></div>'+
     '<div class="roumodes" role="tablist" aria-label="룰렛 모드">'+
       '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="slot" aria-pressed="true">🎲 미션 슬롯</button>'+
-      '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="pin" aria-pressed="false">🎱 내기 핀볼</button>'+
+      '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="pin" aria-pressed="false">🔮 마블 룰렛</button>'+
       '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="dart" aria-pressed="false">🗺️ 전국 다트</button>'+
     '</div>'+
     '<div class="roupanel" id="rouSlotPanel">'+
@@ -2399,6 +2636,7 @@ function rouShellHTML(){
           '<button type="button" class="rousml" data-act="rou-random-area">🎲 랜덤 동네</button>'+
           '<button type="button" class="rousml" data-act="rou-geo" id="rouGeoBtn">📍 현위치</button>'+
         '</div></div>'+
+        '<div id="rouAreaSelectWrap"></div>'+
         '<div class="rounow" id="rouNowArea"></div>'+
       '</div>'+
       '<div class="roucards">'+cards+'</div>'+
@@ -2420,8 +2658,9 @@ function rouShellHTML(){
           '<button type="button" class="rouchip" data-act="pin-rule" data-v="first" aria-pressed="false">1등이 당첨</button>'+
         '</div></div>'+
       '</div>'+
-      '<div class="pincanvas-wrap" id="pinWrap"><canvas id="pinCanvas" aria-label="내기 핀볼 보드"></canvas></div>'+
-      '<button type="button" class="rouspinbtn" id="pinStartBtn" data-act="pin-start">🎱 핀볼 시작</button>'+
+      '<div class="pin-hud" id="pinHud" aria-live="off"></div>'+
+      '<div class="pincanvas-wrap" id="pinWrap"><canvas id="pinCanvas" aria-label="마블 룰렛 레이스 트랙"></canvas><canvas class="pin-minimap" id="pinMinimap" aria-hidden="true"></canvas></div>'+
+      '<button type="button" class="rouspinbtn" id="pinStartBtn" data-act="pin-start">🔮 마블 룰렛 시작</button>'+
       '<div id="pinResult"></div>'+
     '</div>'+
     '<div class="roupanel" id="rouDartPanel" hidden>'+
@@ -2462,95 +2701,203 @@ function renderRouControls(){
       return '<button type="button" class="rouchip" data-act="rou-intensity" data-v="'+k+'" aria-pressed="'+(ROU.intensity===k)+'">'+ROU_INT[k]+'</button>';
     }).join('');
   }
+  var ai = rouAreaInfo();
+  var selWrap = document.getElementById('rouAreaSelectWrap');
+  if(selWrap && !selWrap.getAttribute('data-built')){
+    selWrap.innerHTML = rouAreaSelectHTML('rouAreaSelect', ai.label);
+    selWrap.setAttribute('data-built', '1');
+  }
+  var sel = document.getElementById('rouAreaSelect');
+  if(sel){
+    var cur = (ROU.area && ROU.area.regionId) ? ROU.area.regionId : '';
+    sel.value = cur;
+    var opt0 = sel.querySelector('option');
+    if(opt0) opt0.textContent = '— 시·군 고르기 (현재: ' + ai.label + ') —';
+  }
   var na = document.getElementById('rouNowArea');
   if(na){
-    var ai = rouAreaInfo();
     na.innerHTML = '지금 기준 동네 <b>'+esc(ai.label)+'</b> · 강도 <b>'+ROU_INT[ROU.intensity]+'</b>' + (ai.type === 'geo' ? ' (현위치 좌표 기준)' : '');
   }
   var gb = document.getElementById('rouGeoBtn');
   if(gb) gb.textContent = ROU.geoLoading ? '찾는 중…' : '📍 현위치';
 }
+function rouPlaceExtraHTML(p){
+  if(!p) return '';
+  var pq = photoQueryOf(p);
+  var img = p.img || './assets/see_nature.jpg';
+  return '<div class="roupl">'+
+    '<div class="roupl-ph" data-cat="'+esc(p.cat||'see')+'"><img class="thumbimg" src="'+esc(img)+'" data-fallback="'+esc(img)+'" data-photo-q="'+esc(pq)+'" alt="'+esc(p.name)+' 사진" loading="lazy"></div>'+
+    '<div class="roupl-main">'+
+      '<div class="roupl-k"><i style="background:'+catColor(p.cat)+'"></i>'+esc(rouPlaceSub(p))+'</div>'+
+      '<div class="roupl-links">'+
+        '<a class="naver" href="'+esc(naverPlaceURL(p))+'" target="_blank" rel="noopener">네이버지도</a>'+
+        '<a class="google" href="'+esc(googlePlaceURL(p))+'" target="_blank" rel="noopener">구글지도</a>'+
+        '<a class="kakao" href="'+esc(kakaoLink(p))+'" target="_blank" rel="noopener">카카오맵</a>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
 function renderRouSlots(){
-  for(var i=0;i<3;i++){
+  for(var i=0;i<2;i++){
     var card = document.getElementById('rouCard'+i);
     var val = document.getElementById('rouVal'+i);
     var note = document.getElementById('rouNote'+i);
+    var extra = document.getElementById('rouExtra'+i);
     var lock = document.getElementById('rouLock'+i);
     if(!card) continue;
     card.classList.toggle('locked', !!ROU.locks[i]);
     if(lock){ lock.setAttribute('aria-pressed', String(!!ROU.locks[i])); lock.textContent = ROU.locks[i] ? '🔒 고정됨' : '🔓 고정'; }
     if(ROU.spinning) continue;
     var r = ROU.result[i];
-    if(r){ val.textContent = r.t; note.textContent = r.n || ''; card.classList.add('done'); }
-    else { val.textContent = i===0?'어디로?':(i===1?'얼마로?':'무슨 미션?'); note.textContent = '룰렛을 돌려 정해요'; card.classList.remove('done'); }
+    if(i === 0 && ROU.placesState === 'loading' && !r){
+      val.textContent = '주변 장소 찾는 중…';
+      note.textContent = '실시간으로 실제 가게를 불러오고 있어요';
+      card.classList.add('done'); card.classList.remove('spinning');
+      if(extra) extra.innerHTML = '<div class="rouspin-note"><span class="rtspinner" aria-hidden="true"></span><span>'+esc(rouAreaInfo().label)+' 주변 실제 장소를 찾고 있어요</span></div>';
+      continue;
+    }
+    if(i === 0 && ROU.placesState === 'error' && !r){
+      val.textContent = '장소를 못 불러왔어요';
+      note.textContent = ROU.placesNote || '잠시 뒤 다시 돌려보거나 다른 동네로 바꿔 보세요';
+      card.classList.remove('done'); card.classList.remove('spinning');
+      if(extra) extra.innerHTML = '';
+      continue;
+    }
+    if(r){
+      if(i === 0 && r.place){
+        val.textContent = r.place.name;
+        note.textContent = r.n || rouPlaceSub(r.place);
+        if(extra) extra.innerHTML = rouPlaceExtraHTML(r.place);
+      } else {
+        val.textContent = r.t; note.textContent = r.n || '';
+        if(extra) extra.innerHTML = '';
+      }
+      card.classList.add('done');
+    } else {
+      val.textContent = i===0 ? '어디로?' : '무슨 미션?';
+      note.textContent = i===0 ? '룰렛을 돌리면 이 동네 실제 장소가 꽂혀요' : '룰렛을 돌려 정해요';
+      if(extra) extra.innerHTML = '';
+      card.classList.remove('done');
+    }
   }
   var btn = document.getElementById('rouSpinBtn');
-  if(btn){ btn.disabled = !!ROU.spinning; btn.textContent = ROU.spinning ? '🎰 돌아가는 중…' : '🎰 룰렛 돌리기'; }
+  if(btn){
+    btn.disabled = !!ROU.spinning;
+    btn.textContent = ROU.spinning ? (ROU.phase === 'loading' ? '🏪 주변 장소 찾는 중…' : '🎰 돌아가는 중…') : ((ROU.result[0] || ROU.result[1]) ? '🎰 다시 돌리기' : '🎰 룰렛 돌리기');
+  }
 }
 function rouSpin(){
   if(ROU.spinning) return;
-  for(var i=0;i<3;i++){ if(ROU.locks[i] && !ROU.result[i]) ROU.locks[i] = false; }
-  if(ROU.locks[0] && ROU.locks[1] && ROU.locks[2]){ toast('세 칸 다 고정돼 있어요. 하나는 풀어 주세요'); return; }
-  ROU.spinning = true;
-  ROU.round++;
-  ROU.seq++;
-  ROU.places = []; ROU.placesState = ''; ROU.placesNote = '';
+  for(var i=0;i<2;i++){ if(ROU.locks[i] && !ROU.result[i]) ROU.locks[i] = false; }
+  if(ROU.locks[0] && ROU.locks[1]){ toast('두 칸 다 고정돼 있어요. 하나는 풀어 주세요'); return; }
+  ROU.spinning = true; ROU.round++; ROU.seq++;
+  var seq = ROU.seq;
   var res = document.getElementById('rouRes'); if(res) res.innerHTML = '';
   rouClearTimers();
-  var nOpen = [0,1,2].filter(function(k){ return !ROU.locks[k]; }).length;
+  var needPlace = !ROU.locks[0];
+  if(needPlace){
+    ROU.placesState = 'loading'; ROU.placesNote = ''; ROU.phase = 'loading';
+    renderRouSlots();
+    rouLoadPool(rouAreaInfo()).then(function(entries){
+      if(seq !== ROU.seq || !ROU.spinning) return;
+      rouStartRoll(entries, seq);
+    }, function(reason){
+      if(seq !== ROU.seq) return;
+      ROU.spinning = false; ROU.phase = ''; ROU.placesState = 'error'; ROU.placesNote = rouErrCopy(reason, true);
+      renderRouSlots(); renderRouResult(); toast('장소를 불러오지 못했어요');
+    });
+  } else rouStartRoll(null, seq);
+}
+function rouPoolKey(area){
+  return area.type === 'geo' ? ('geo:' + (+area.lat).toFixed(3) + ',' + (+area.lng).toFixed(3)) : ('q:' + area.q);
+}
+function rouLoadPool(area){
+  var key = rouPoolKey(area);
+  if(ROU.pool && ROU.poolKey === key && (Date.now() - ROU.poolAt) < 120000 && ROU.pool.length) return Promise.resolve(ROU.pool);
+  var url = rouApiUrl(rouAreaParams(area));
+  return rouFetchJSON(url, 9000).then(function(d){
+    if(!d || d.ok !== true) return Promise.reject((d && d.reason) || 'error');
+    var entries = rouPoolEntries(d.places || []);
+    if(!entries.length) return Promise.reject('empty');
+    ROU.pool = entries; ROU.poolKey = key; ROU.poolAt = Date.now();
+    return entries;
+  }, function(){ return Promise.reject('network'); });
+}
+function rouStartRoll(entries, seq){
+  ROU.phase = 'rolling'; ROU.placesState = '';
+  var locks = ROU.locks.slice();
+  var pickPlaceEntry = null;
+  if(!locks[0]){
+    var pool = entries || ROU.pool || [];
+    if(!pool.length){ ROU.spinning = false; ROU.phase=''; ROU.placesState='error'; ROU.placesNote='주변 장소가 없어요. 다른 동네로 바꿔 보세요.'; renderRouSlots(); return; }
+    var cands = pool.filter(function(x){ return x.t !== ROU.lastPicks[0]; });
+    if(!cands.length) cands = pool;
+    pickPlaceEntry = cands[Math.floor(Math.random() * cands.length)];
+  }
+  var missionPick = locks[1] ? null : rouPickMission();
+  var nOpen = (locks[0] ? 0 : 1) + (locks[1] ? 0 : 1);
   var finished = 0;
   var reduce = false;
   try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
-  [0,1,2].forEach(function(i){
-    if(ROU.locks[i]) return;
-    var pick = rouPick(i);
-    var pool = rouPool(i);
-    var val = document.getElementById('rouVal'+i), note = document.getElementById('rouNote'+i), card = document.getElementById('rouCard'+i);
+  [0,1].forEach(function(i){
+    if(locks[i]) return;
+    var card = document.getElementById('rouCard'+i), val = document.getElementById('rouVal'+i), note = document.getElementById('rouNote'+i), extra = document.getElementById('rouExtra'+i);
+    if(extra) extra.innerHTML = '';
     if(card){ card.classList.add('spinning'); card.classList.remove('done'); }
     var startDelay = reduce ? 0 : i * 220;
-    var stopAfter = reduce ? 120 : (900 + i * 180 + Math.floor(Math.random() * 160));
+    var stopAfter = reduce ? 120 : (900 + i * 200 + Math.floor(Math.random() * 160));
+    var pool = i === 0 ? (entries || ROU.pool || []) : (ROU_MISSION[ROU.intensity] || ROU_MISSION.spicy);
     var cyc = setInterval(function(){
+      if(seq !== ROU.seq) return;
       var c = pool[Math.floor(Math.random() * pool.length)];
+      if(!c) return;
       if(val) val.textContent = c.t;
-      if(note) note.textContent = c.n || '';
+      if(note) note.textContent = (i === 0 && c.place) ? rouPlaceSub(c.place) : (c.n || '');
     }, 65);
     ROU.timers.push(cyc);
     var st = setTimeout(function(){
       clearInterval(cyc);
-      if(val) val.textContent = pick.t;
-      if(note) note.textContent = pick.n || '';
+      if(seq !== ROU.seq) return;
+      if(i === 0){
+        ROU.result[0] = pickPlaceEntry; ROU.lastPicks[0] = pickPlaceEntry ? pickPlaceEntry.t : '';
+        if(val) val.textContent = pickPlaceEntry.place.name;
+        if(note) note.textContent = pickPlaceEntry.n || rouPlaceSub(pickPlaceEntry.place);
+        if(extra) extra.innerHTML = rouPlaceExtraHTML(pickPlaceEntry.place);
+        hydrateRealPhotos();
+      } else {
+        ROU.result[1] = missionPick; ROU.lastPicks[1] = missionPick.t;
+        if(val) val.textContent = missionPick.t;
+        if(note) note.textContent = missionPick.n || '';
+      }
       if(card){ card.classList.remove('spinning'); card.classList.add('done'); }
-      ROU.result[i] = pick;
-      ROU.lastPicks[i] = pick.t;
       finished++;
       if(finished === nOpen) rouSpinDone();
     }, startDelay + stopAfter);
     ROU.timers.push(st);
   });
   renderRouSlots();
+  if(nOpen === 0){ ROU.spinning = false; ROU.phase = ''; }
 }
 function rouSpinDone(){
-  ROU.spinning = false;
+  ROU.spinning = false; ROU.phase = '';
   renderRouSlots();
-  ROU.placesState = 'loading';
-  ROU.places = []; ROU.placesNote = ''; ROU.placesLabel = '';
   renderRouResult();
   try { var rr = document.getElementById('rouRes'); if(rr && rr.scrollIntoView) rr.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){}
-  fetchRouPlaces();
 }
 function rouSummary(){
-  var w = ROU.result[0], m = ROU.result[1], mi = ROU.result[2];
-  if(!w || !m || !mi) return null;
-  return { where:w, money:m, mission:mi, area:rouAreaInfo() };
+  var w = ROU.result[0], mi = ROU.result[1];
+  if(!w || !w.place || !mi) return null;
+  return { place:w.place, where:w, mission:mi, area:rouAreaInfo() };
 }
 function rouCopyText(){
   var s = rouSummary(); if(!s) return '';
-  var lines = ['🔥 극한 룰렛 결과 (' + ROU_INT[ROU.intensity] + ')'];
-  lines.push('📍 동네: ' + (ROU.placesLabel || s.area.label));
-  lines.push('📍 어디로: ' + s.where.t + (s.where.n ? ' — ' + s.where.n : ''));
-  lines.push('💸 얼마로: ' + s.money.t + (s.money.n ? ' — ' + s.money.n : ''));
-  lines.push('🎲 무슨 미션: ' + s.mission.t + (s.mission.n ? ' — ' + s.mission.n : ''));
-  if(ROU.places.length) lines.push('🏁 추천 장소: ' + ROU.places.map(function(p){ return p.name; }).join(', '));
+  var p = s.place;
+  var lines = ['🎰 미션 슬롯 결과 (' + ROU_INT[ROU.intensity] + ')'];
+  lines.push('오늘의 한 줄: 오늘 ' + p.name + ' 가서 ' + s.mission.t + ' 하기!');
+  lines.push('📍 장소: ' + p.name + (rouPlaceSub(p) ? ' (' + rouPlaceSub(p) + ')' : ''));
+  if(p.addr) lines.push('🏠 주소: ' + p.addr);
+  lines.push('🗺️ 지도: ' + naverPlaceURL(p));
+  lines.push('🎲 미션: ' + s.mission.t + (s.mission.n ? ' — ' + s.mission.n : ''));
   return lines.join('\n');
 }
 function copyText(t, okMsg){
@@ -2570,47 +2917,23 @@ function fallbackCopy(t, okMsg){
     toast(ok ? (okMsg || '복사했어요') : '복사가 막혔어요. 길게 눌러 복사해 주세요');
   }catch(e){ toast('복사가 막혔어요'); }
 }
-function rouDistTxt(m){ return m >= 1000 ? (m/1000).toFixed(1) + 'km' : Math.round(m) + 'm'; }
-function rouPlaceCardHTML(p, i){
-  var s = aiSpotOf(p) || p;
-  var dist = (p.distance !== null && p.distance !== undefined) ? ' · ' + rouDistTxt(p.distance) : '';
-  var pq = photoQueryOf(s);
-  return '<div class="spot rouplace"><div class="cwrap">'+
-    '<div class="cthumb" data-cat="'+esc(s.cat||'see')+'"><img class="thumbimg" src="'+esc(p.img||'')+'" data-fallback="'+esc(p.img||'')+'" data-photo-q="'+esc(pq)+'" alt="'+esc(s.name)+' 사진" loading="lazy"></div>'+
-    '<div class="ctext">'+
-      '<div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+' · '+(i+1)+'번 후보'+esc(dist)+'</div>'+
-      '<h3>'+esc(s.name)+'</h3>'+
-      '<div class="sub">'+esc(s.sub || s.addr || '')+'</div>'+
-      (p.note ? '<div class="note">'+esc(p.note)+'</div>' : '')+
-      linksHTML(s)+
-    '</div>'+
-  '</div></div>';
-}
 function renderRouResult(){
   var el = document.getElementById('rouRes'); if(!el) return;
   var s = rouSummary();
   if(!s){ el.innerHTML = ''; return; }
-  var html = '<div class="rousum">'+
-    '<div class="rousum-t">🎰 룰렛 결과 · ' + esc(ROU_INT[ROU.intensity]) + (ROU.placesLabel ? ' · ' + esc(ROU.placesLabel) : '') + '</div>'+
-    '<div class="rousum-l">'+
-      '<div>📍 <b>어디로</b> · ' + esc(s.where.t) + '</div>'+
-      '<div>💸 <b>얼마로</b> · ' + esc(s.money.t) + '</div>'+
-      '<div>🎲 <b>무슨 미션</b> · ' + esc(s.mission.t) + '</div>'+
+  var p = s.place;
+  var sub = rouPlaceSub(p);
+  el.innerHTML = '<div class="rousum">'+
+    '<div class="rousum-t">🎰 오늘의 미션 · ' + esc(ROU_INT[ROU.intensity]) + ' · ' + esc(s.area.label) + '</div>'+
+    '<div class="rousum-big">오늘 <b>' + esc(p.name) + '</b> 가서<br><b>' + esc(s.mission.t) + '</b> 하기!</div>'+
+    '<div class="rousum-place"><span style="color:'+catColor(p.cat)+'">●</span> ' + esc(sub || catTabLabel(p.cat)) + '</div>'+
+    '<div class="rousum-links">'+
+      '<a class="mapbtn naver" href="'+esc(naverPlaceURL(p))+'" target="_blank" rel="noopener">네이버지도</a>'+
+      '<a class="mapbtn google" href="'+esc(googlePlaceURL(p))+'" target="_blank" rel="noopener">구글지도</a>'+
+      '<a class="mapbtn kakao" href="'+esc(kakaoLink(p))+'" target="_blank" rel="noopener">카카오맵</a>'+
     '</div>'+
     '<button type="button" class="roucopy" data-act="rou-copy">📋 미션 결과 복사</button>'+
   '</div>';
-  var ph = '<div class="rouplaces" id="rouPlaces">';
-  if(ROU.placesState === 'loading'){
-    ph += '<div class="roumsg"><span class="rtspinner" aria-hidden="true"></span><div><b>이 동네 실제 장소를 찾고 있어요</b>미션 분위기에 맞는 곳을 실시간 카카오 검색으로 불러옵니다</div></div>';
-  } else if(ROU.placesState === 'ok'){
-    ph += '<div class="rouplaces-h"><b>🏁 여기서 미션!</b><span>' + esc(ROU.placesLabel) + ' 주변 실제 장소 ' + ROU.places.length + '곳</span></div>';
-    ph += ROU.places.map(function(p, i){ return rouPlaceCardHTML(p, i); }).join('');
-    if(ROU.placesNote) ph += '<div class="expandline"><div>' + esc(ROU.placesNote) + '</div></div>';
-  } else if(ROU.placesState === 'error'){
-    ph += '<div class="roumsg"><div><b>장소를 불러오지 못했어요</b>' + esc(ROU.placesNote || '잠시 뒤 다시 돌려보거나 다른 동네로 바꿔 보세요.') + '</div></div>';
-  }
-  ph += '</div>';
-  el.innerHTML = html + ph;
   hydrateRealPhotos();
 }
 function rouApiUrl(params){
@@ -2634,106 +2957,22 @@ function rouErrCopy(reason, empty){
   if(reason === 'no_api_key') return '실시간 서버에 카카오 키가 아직 연결되지 않았어요.';
   if(reason === 'not_found' || reason === 'bad_json') return '지금 주소에서는 실시간 서버를 찾을 수 없어요. Vercel 주소에서 열어 주세요.';
   if(reason === 'network') return '실시간 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
-  if(empty || reason === 'empty' || reason === 'no_result') return '이 주변에서 조건에 맞는 장소를 찾지 못했어요. 다른 동네나 강도로 다시 돌려보세요.';
+  if(empty || reason === 'empty' || reason === 'no_result') return '이 주변에서 조건에 맞는 장소를 찾지 못했어요. 다른 동네로 다시 돌려보세요.';
   return '지금은 장소를 불러오지 못했어요. 잠시 뒤 다시 돌려보세요.';
-}
-function offsetPoint(lat, lng, distM, bearingDeg){
-  var R0 = 6371000, br = bearingDeg * Math.PI / 180, d = distM / R0;
-  var la1 = lat * Math.PI / 180, lo1 = lng * Math.PI / 180;
-  var la2 = Math.asin(Math.sin(la1) * Math.cos(d) + Math.cos(la1) * Math.sin(d) * Math.cos(br));
-  var lo2 = lo1 + Math.atan2(Math.sin(br) * Math.sin(d) * Math.cos(la1), Math.cos(d) - Math.sin(la1) * Math.sin(la2));
-  return { lat: la2 * 180 / Math.PI, lng: lo2 * 180 / Math.PI };
-}
-function rouResolveCenter(area){
-  var key = area.type === 'geo' ? ('geo:' + area.lat.toFixed(3) + ',' + area.lng.toFixed(3)) : ('q:' + area.q);
-  if(ROU.centerCache[key] && ROU.centerCache[key].center) return Promise.resolve(ROU.centerCache[key]);
-  var url = area.type === 'geo'
-    ? rouApiUrl({lat:area.lat, lng:area.lng, cat:'all', mode:'now', radius:1200, limit:20})
-    : rouApiUrl({q:area.q, cat:'all', mode:'now', radius:1200, limit:20});
-  return rouFetchJSON(url).then(function(d){
-    if(d && d.ok && d.center && isFinite(+d.center.lat) && isFinite(+d.center.lng)){
-      var rec = {center:{lat:+d.center.lat, lng:+d.center.lng, addr:d.center.addr||'', name:d.center.name||''}, key:key};
-      ROU.centerCache[key] = rec;
-      return rec;
-    }
-    return {error:(d && d.reason) || 'error'};
-  });
-}
-function finishRouPlaces(all, seq){
-  if(seq !== ROU.seq) return;
-  var list = (all || []).filter(function(p){ return p && p.name && p.cat && isFinite(+p.lat) && isFinite(+p.lng); });
-  if(!list.length){ ROU.placesState = 'error'; ROU.placesNote = rouErrCopy('', true); renderRouResult(); return; }
-  var nonEvent = list.filter(function(p){ return p.cat !== 'event'; });
-  var pool = nonEvent.length >= 3 ? nonEvent : list;
-  var seen = {}, uniq = [];
-  pool.forEach(function(p){ if(!seen[p.name]){ seen[p.name] = 1; uniq.push(p); } });
-  var top = uniq.slice(0, 24), picked = [], copy = top.slice();
-  while(picked.length < 3 && copy.length){
-    picked.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
-  }
-  ROU.places = picked;
-  ROU.placesState = 'ok';
-  renderRouResult();
-}
-function fetchRouPlaces(){
-  var s = rouSummary(); if(!s) return;
-  var seq = ROU.seq;
-  var where = s.where, area = s.area;
-  ROU.placesState = 'loading'; ROU.placesLabel = '';
-  renderRouResult();
-  var targetArea = area;
-  if(where.mode === 'randomSeoul'){
-    var hub = SEOUL_HUBS[Math.floor(Math.random() * SEOUL_HUBS.length)];
-    if(hub === ROU.lastHub) hub = SEOUL_HUBS[(SEOUL_HUBS.indexOf(hub) + 1) % SEOUL_HUBS.length];
-    ROU.lastHub = hub;
-    targetArea = {type:'query', q:hub, label:'서울 · ' + hub};
-  }
-  var areaTxt = targetArea.type === 'geo' ? '현위치' : targetArea.q;
-  ROU.placesLabel = areaTxt + (where.mode === 'point' ? ' · ' + where.t : (where.mode === 'randomSeoul' ? ' (랜덤 생활권)' : ''));
-  var cat = where.cat || (s.mission && s.mission.cat) || 'all';
-  rouResolveCenter(targetArea).then(function(rec){
-    if(seq !== ROU.seq) return;
-    if(rec.error || !rec.center){ ROU.placesState = 'error'; ROU.placesNote = rouErrCopy(rec.error, true); renderRouResult(); return; }
-    var c = rec.center;
-    function nearParams(){ return targetArea.type === 'geo' ? {lat:targetArea.lat, lng:targetArea.lng} : {q:targetArea.q}; }
-    var req;
-    if(where.mode === 'point'){
-      var pt = offsetPoint(c.lat, c.lng, where.dist, Math.floor(Math.random() * 360));
-      req = rouFetchJSON(rouApiUrl({lat:pt.lat.toFixed(6), lng:pt.lng.toFixed(6), cat:cat, mode:'now', radius:where.radius || 1500, limit:30}))
-        .then(function(d){
-          if(d && d.ok && Array.isArray(d.places) && d.places.length) return d;
-          var p2 = nearParams();
-          p2.cat = cat; p2.mode = 'now'; p2.radius = Math.max(2500, where.radius || 1500); p2.limit = 30;
-          return rouFetchJSON(rouApiUrl(p2)).then(function(d2){
-            if(d2 && d2.ok && Array.isArray(d2.places) && d2.places.length){ d2._fallback = true; return d2; }
-            return d2 || d;
-          });
-        });
-    } else {
-      var p1 = nearParams();
-      p1.cat = cat; p1.mode = 'now'; p1.radius = where.radius || 1500; p1.limit = 30;
-      req = rouFetchJSON(rouApiUrl(p1));
-    }
-    return req.then(function(d){
-      if(seq !== ROU.seq) return;
-      var places = (d && d.ok && Array.isArray(d.places)) ? d.places : [];
-      if(!places.length){ ROU.placesState = 'error'; ROU.placesNote = rouErrCopy(d && d.reason, true); renderRouResult(); return; }
-      ROU.placesNote = (d && d._fallback) ? '그 끝점에 가게가 없어서, 기준 동네에서 대신 골랐어요.' : '';
-      finishRouPlaces(places, seq);
-    });
-  }).catch(function(){
-    if(seq !== ROU.seq) return;
-    ROU.placesState = 'error'; ROU.placesNote = rouErrCopy('network'); renderRouResult();
-  });
 }
 function rouRandomArea(){
   var cur = rouAreaInfo();
-  var pool = ROU_AREAS.filter(function(x){ return cur.type !== 'query' || (x.indexOf(cur.q) < 0 && cur.q.indexOf(x) < 0); });
-  if(!pool.length) pool = ROU_AREAS;
-  var pick = pool[Math.floor(Math.random() * pool.length)];
-  ROU.area = {type:'query', q:pick, label:pick};
-  renderRouControls();
-  toast('동네: ' + pick);
+  var list = REGIONS.filter(function(r){ return !r.rt; });
+  var curKey = cur.type === 'query' ? cur.q : '';
+  var pool = list.filter(function(r){ return (r.q || r.name) !== curKey; });
+  if(!pool.length) pool = list;
+  var r = pool[Math.floor(Math.random() * pool.length)];
+  ROU.area = {type:'query', q:(r.q || r.name), label:r.name, regionId:r.id};
+  ROU.pool = null; ROU.poolKey = '';
+  if(!ROU.locks[0]) ROU.result[0] = null;
+  ROU.placesState = ''; ROU.placesNote = '';
+  renderRouControls(); renderRouSlots(); renderRouResult();
+  toast('동네: ' + r.name);
 }
 function rouApplyArea(){
   var inp = document.getElementById('rouAreaInput');
@@ -2741,7 +2980,10 @@ function rouApplyArea(){
   if(!v){ toast('동네 이름을 입력해 주세요'); return; }
   ROU.area = {type:'query', q:v, label:v};
   if(inp) inp.value = '';
-  renderRouControls();
+  ROU.pool = null; ROU.poolKey = '';
+  if(!ROU.locks[0]) ROU.result[0] = null;
+  ROU.placesState = ''; ROU.placesNote = '';
+  renderRouControls(); renderRouSlots(); renderRouResult();
   toast('동네: ' + v);
 }
 function rouGeo(){
@@ -2751,7 +2993,8 @@ function rouGeo(){
   navigator.geolocation.getCurrentPosition(function(pos){
     ROU.geoLoading = false;
     ROU.area = {type:'geo', lat:+pos.coords.latitude.toFixed(6), lng:+pos.coords.longitude.toFixed(6), label:'현위치'};
-    renderRouControls(); toast('현위치를 기준으로 잡았어요');
+    ROU.pool = null; ROU.poolKey = '';
+    renderRouControls(); renderRouSlots(); toast('현위치를 기준으로 잡았어요');
   }, function(){
     ROU.geoLoading = false; renderRouControls(); toast('위치 권한이 없어 현위치를 못 잡았어요');
   }, {enableHighAccuracy:false, timeout:8000, maximumAge:120000});
@@ -2762,8 +3005,8 @@ function openRoulette(){
   show('roulette');
 }
 
-/* ---------- 🎱 내기 핀볼 ---------- */
-var PIN_COLORS = ['#ef7f57','#4fae86','#6ea8ff','#ffd166','#c792ea','#ff6b9d','#3ddad7','#b5e655','#ff9f43','#a0a8ff'];
+/* ---------- 🔮 마블 룰렛 ---------- */
+var PIN_COLORS = ['#00F5A0','#22D3EE','#FF4D6D','#FF6B35','#FFD166','#A78BFA','#FF6B9D','#3DDAD7','#B5E655','#A0A8FF'];
 var PIN_BETS = [
   {id:'food', emoji:'💸', label:'음식값 몰빵'},
   {id:'taxi', emoji:'🚕', label:'택시 1명 낙오'},
@@ -2776,34 +3019,95 @@ var PIN = {
   names:PIN_DEFAULT.slice(),
   rule:'last', running:false, raf:0, seq:0, board:null, result:null
 };
-function pinBuildBoard(w, h){
-  var b = { w:w, h:h, finishY: h - 58, pegs:[], bars:[], balls:[], order:[], time:0, winner:null };
-  b.bars.push({x1:w*0.13, y1:h*0.29, x2:w*0.36, y2:h*0.355, r:4});
-  b.bars.push({x1:w*0.87, y1:h*0.29, x2:w*0.64, y2:h*0.355, r:4});
-  b.bars.push({x1:w*0.15, y1:h*0.56, x2:w*0.37, y2:h*0.52, r:4});
-  b.bars.push({x1:w*0.85, y1:h*0.56, x2:w*0.63, y2:h*0.52, r:4});
-  b.bars.push({x1:w*0.33, y1:h*0.73, x2:w*0.455, y2:h*0.79, r:4});
-  b.bars.push({x1:w*0.67, y1:h*0.73, x2:w*0.545, y2:h*0.79, r:4});
-  var row = 0, top = 62, bottom = b.finishY - 46, rowGap = 30, colGap = 31;
-  for(var y = top; y <= bottom; y += rowGap, row++){
-    var offset = (row % 2) ? colGap / 2 : 0;
-    for(var x = 18 + offset; x <= w - 14; x += colGap){
-      var nearBar = false;
-      for(var j=0;j<b.bars.length;j++){
-        if(distToSeg(x, y, b.bars[j].x1, b.bars[j].y1, b.bars[j].x2, b.bars[j].y2).d < 12){ nearBar = true; break; }
-      }
-      if(nearBar) continue;
-      b.pegs.push({x:x, y:y, r:3.2, glow: (row % 4 === 2 && Math.round(x) % 3 === 0) ? 1 : 0});
-    }
-  }
-  return b;
-}
-function distToSeg(px, py, x1, y1, x2, y2){
+var PIN_WORLD_H = 2600;
+var PIN_WALL = 6;
+function pinDistSeg(px, py, x1, y1, x2, y2){
   var dx = x2 - x1, dy = y2 - y1, l2 = dx*dx + dy*dy;
   var t = l2 ? ((px - x1)*dx + (py - y1)*dy) / l2 : 0;
   t = Math.max(0, Math.min(1, t));
   var cx = x1 + t*dx, cy = y1 + t*dy;
-  return { d: Math.sqrt((px - cx)*(px - cx) + (py - cy)*(py - cy)), cx:cx, cy:cy };
+  return { d: Math.sqrt((px - cx)*(px - cx) + (py - cy)*(py - cy)), cx:cx, cy:cy, t:t };
+}
+function pinAddBar(b, x1, y1, x2, y2, r, kind){
+  b.bars.push({ x1:x1, y1:y1, x2:x2, y2:y2, r:r, kind:kind || 'ramp' });
+}
+function pinBuildBoard(w, h){
+  var WH = PIN_WORLD_H, W = PIN_WALL;
+  var b = { w:w, viewH:h, worldH:WH, finishY: WH - 74,
+    pegs:[], bars:[], spinners:[], bumpers:[], balls:[], order:[], time:0, seconds:0, finishedAt:0, firstAt:0,
+    winner:null, camY:0, camTarget:0, sections:[] };
+  var cx = w * 0.5;
+  b.sections = [
+    { y0:0,    y1:720,  label:'① 핀 숲',        color:'#22D3EE' },
+    { y0:720,  y1:1420, label:'② 회전 프로펠러', color:'#FF4D6D' },
+    { y0:1420, y1:2080, label:'③ 깔때기·범퍼',  color:'#00F5A0' },
+    { y0:2080, y1:WH,   label:'④ 최종 슬라이드', color:'#FFD166' }
+  ];
+  /* 구간 1: 출발 게이트 & 핀 숲 */
+  pinAddBar(b, w*0.18, 22, w*0.18, 56, 4, 'gate');
+  pinAddBar(b, w*0.82, 22, w*0.82, 56, 4, 'gate');
+  pinAddBar(b, W, 196, w*0.42, 238, 4, 'ramp');
+  pinAddBar(b, w-W, 300, w*0.58, 342, 4, 'ramp');
+  pinAddBar(b, W, 404, w*0.42, 446, 4, 'ramp');
+  pinAddBar(b, w-W, 508, w*0.58, 550, 4, 'ramp');
+  pinAddBar(b, W, 612, w*0.36, 652, 4, 'ramp');
+  pinAddBar(b, w-W, 662, w*0.64, 702, 4, 'ramp');
+  var row = 0;
+  for(var y = 88; y < 706; y += 32, row++){
+    var off = (row % 2) ? 15 : 0;
+    for(var x = W + 12 + off; x <= w - W - 10; x += 30){
+      var near = false;
+      for(var j=0;j<b.bars.length;j++){
+        if(pinDistSeg(x, y, b.bars[j].x1, b.bars[j].y1, b.bars[j].x2, b.bars[j].y2).d < 13){ near = true; break; }
+      }
+      if(near) continue;
+      b.pegs.push({ x:x, y:y, r:3.1, hue:(row % 4 === 1 && (b.pegs.length % 3 === 0)) ? 1 : 0 });
+    }
+  }
+  /* 구간 2: 회전 프로펠러 3개 */
+  pinAddBar(b, w-W, 760, w*0.56, 806, 4, 'ramp');
+  pinAddBar(b, W, 990, w*0.44, 1036, 4, 'ramp');
+  pinAddBar(b, W, 1190, w*0.30, 1232, 4, 'ramp');
+  pinAddBar(b, w-W, 1190, w*0.70, 1232, 4, 'ramp');
+  b.spinners = [
+    { hx:w*0.36, hy:858,  len:Math.min(78, w*0.23), arms:3, thick:5.5, ang:0.35, omega: 0.038, dir: 1, color:'#FF4D6D' },
+    { hx:w*0.64, hy:1090, len:Math.min(82, w*0.24), arms:3, thick:5.5, ang:1.10, omega:-0.042, dir:-1, color:'#FF6B35' },
+    { hx:w*0.50, hy:1310, len:Math.min(88, w*0.26), arms:3, thick:6.0, ang:2.05, omega: 0.046, dir: 1, color:'#FF4D6D' }
+  ];
+  for(var y2 = 748; y2 < 1400; y2 += 72){
+    b.pegs.push({ x: W + 14, y:y2, r:3.0, hue:1 });
+    b.pegs.push({ x: w - W - 14, y:y2, r:3.0, hue:1 });
+    b.pegs.push({ x: w*0.5 + ((y2/72|0) % 2 ? -1 : 1) * w*0.36, y:y2 + 30, r:2.8, hue:0 });
+  }
+  /* 구간 3: 깔때기 병목 & 탄성 범퍼 */
+  var neckL = cx - w*0.115, neckR = cx + w*0.115;
+  pinAddBar(b, W, 1452, neckL, 1690, 4, 'funnel');
+  pinAddBar(b, w-W, 1452, neckR, 1690, 4, 'funnel');
+  pinAddBar(b, neckL, 1690, neckL, 1732, 4, 'funnel');
+  pinAddBar(b, neckR, 1690, neckR, 1732, 4, 'funnel');
+  pinAddBar(b, neckL, 1732, W, 1916, 4, 'funnel');
+  pinAddBar(b, neckR, 1732, w-W, 1916, 4, 'funnel');
+  b.bumpers = [
+    { x:w*0.27, y:1540, r:19, color:'#00F5A0', hit:0 },
+    { x:w*0.73, y:1540, r:19, color:'#22D3EE', hit:0 },
+    { x:cx,     y:1608, r:17, color:'#FF4D6D', hit:0 },
+    { x:w*0.28, y:1832, r:20, color:'#FF6B35', hit:0 },
+    { x:w*0.72, y:1832, r:20, color:'#00F5A0', hit:0 },
+    { x:cx,     y:1892, r:18, color:'#22D3EE', hit:0 }
+  ];
+  for(var y3 = 1950; y3 < 2070; y3 += 40){
+    var r3 = 0;
+    for(var x3 = W + 22; x3 <= w - W - 16; x3 += 38){
+      b.pegs.push({ x:x3 + ((r3 % 2) ? 19 : 0), y:y3, r:2.8, hue:0 });
+    }
+    r3++;
+  }
+  /* 구간 4: 최종 슬라이드 & 결승선 */
+  pinAddBar(b, W, 2110, w*0.70, 2158, 4, 'slide');
+  pinAddBar(b, w-W, 2222, w*0.30, 2270, 4, 'slide');
+  pinAddBar(b, W, 2334, w*0.64, 2380, 4, 'slide');
+  pinAddBar(b, w-W, 2442, w*0.40, 2482, 4, 'slide');
+  return b;
 }
 function pinEnsure(){
   var wrap = document.getElementById('pinWrap');
@@ -2812,12 +3116,15 @@ function pinEnsure(){
   if(PIN.running) return PIN.board;
   var w = Math.round(wrap.clientWidth);
   if(!w) return PIN.board;
-  var h = Math.round(Math.min(540, Math.max(360, w * 1.34)));
+  var h = Math.round(Math.min(520, Math.max(480, w * 1.4)));
   var dpr = Math.min(2, window.devicePixelRatio || 1);
-  if(!PIN.board || PIN.board.w !== w || PIN.board.h !== h){
+  if(!PIN.board || PIN.board.w !== w || PIN.board.viewH !== h){
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     canvas.style.height = h + 'px';
+    var mc = document.getElementById('pinMinimap');
+    if(mc){ mc.width = Math.round(24 * dpr); mc.height = Math.round((h - 12) * dpr); }
     PIN.board = pinBuildBoard(w, h);
+    pinRenderHud(PIN.board);
     pinDraw();
   }
   return PIN.board;
@@ -2844,7 +3151,7 @@ function renderPinUI(){
     btn.setAttribute('aria-pressed', String(btn.getAttribute('data-v') === PIN.rule));
   });
   var sb = document.getElementById('pinStartBtn');
-  if(sb){ sb.disabled = !!PIN.running; sb.textContent = PIN.running ? '🎱 공이 떨어지는 중…' : (PIN.result ? '🎱 다시 돌리기' : '🎱 핀볼 시작'); }
+  if(sb){ sb.disabled = !!PIN.running; sb.textContent = PIN.running ? '🔮 구슬이 굴러가는 중…' : (PIN.result ? '🔮 다시 돌리기' : '🔮 마블 룰렛 시작'); }
   var rEl = document.getElementById('pinResult');
   if(rEl){
     if(PIN.result && !PIN.running){
@@ -2853,9 +3160,9 @@ function renderPinUI(){
       var col = PIN_COLORS[r.idx % PIN_COLORS.length];
       var orderTxt = r.order.map(function(i){ return PIN.names[i]; }).join(' → ');
       rEl.innerHTML = '<div class="pinresult">'+
-        '<div class="pr-k">🎱 핀볼 결과 · ' + ruleTxt + '</div>'+
+        '<div class="pr-k">🔮 마블 룰렛 결과 · ' + ruleTxt + '</div>'+
         '<div class="pr-w"><span style="color:'+col+'">●</span> ' + esc(r.bet.emoji + ' ' + r.bet.label + ' 당첨: ' + r.name) + '</div>'+
-        '<div class="pr-s">' + esc(PIN.names.length + '명 중 ' + (r.rule === 'first' ? '가장 먼저 결승선 통과한 1등' : '가장 늦게 결승선에 도착한 꼴찌')) + '<br>결승 순서: ' + esc(orderTxt) + '</div>'+
+        '<div class="pr-s">' + esc(PIN.names.length + '명 중 ' + (r.rule === 'first' ? '가장 먼저 결승선 통과한 1등' : '가장 늦게 결승선에 도착한 꼴찌')) + ' · 전원 완주 ' + esc(String(r.elapsed)) + '초<br>결승 순서: ' + esc(orderTxt) + '</div>'+
         '<button type="button" class="roucopy" data-act="pin-copy">📋 결과 복사</button>'+
       '</div>';
     } else rEl.innerHTML = '';
@@ -2864,145 +3171,358 @@ function renderPinUI(){
 function pinCopyText(){
   if(!PIN.result) return '';
   var r = PIN.result;
-  var lines = ['🎱 내기 핀볼 결과'];
+  var lines = ['🔮 마블 룰렛 결과'];
   lines.push('내기: ' + r.bet.emoji + ' ' + r.bet.label);
   lines.push('규칙: ' + (r.rule === 'first' ? '1등이 당첨' : '꼴찌가 당첨'));
   lines.push('당첨: ' + r.name);
   lines.push('결승 순서: ' + r.order.map(function(i){ return PIN.names[i]; }).join(' → '));
+  lines.push('전원 완주: ' + r.elapsed + '초');
   return lines.join('\n');
+}
+function pinRenderHud(b){
+  var hud = document.getElementById('pinHud'); if(!hud || !b) return;
+  if(!b.balls.length){ hud.innerHTML = ''; return; }
+  var list = b.balls.slice().sort(function(a, c){
+    if(a.finished && c.finished) return a.rank - c.rank;
+    if(a.finished) return -1;
+    if(c.finished) return 1;
+    return c.y - a.y;
+  });
+  var n = list.length;
+  var total = b.finishY - 60;
+  var html = '';
+  for(var i=0;i<n;i++){
+    var ball = list[i];
+    var pct = Math.max(0, Math.min(100, Math.round((ball.y - 60) / total * 100)));
+    if(ball.finished) pct = 100;
+    var cls = 'pin-hud-chip' + (i === 0 ? ' lead' : '') + ((i === n - 1 && PIN.rule === 'last') ? ' tail' : '');
+    html += '<span class="'+cls+'"><b>'+esc(String(i+1)+'위')+'</b><i style="background:'+ball.color+'"></i>'+esc(ball.name)+
+      '<span class="phb"><span style="width:'+pct+'%"></span></span><em>'+pct+'%</em></span>';
+  }
+  hud.innerHTML = html;
 }
 function pinDraw(){
   var canvas = document.getElementById('pinCanvas');
   var b = PIN.board;
   if(!canvas || !b) return;
-  var ctx = canvas.getContext('2d');
-  if(!ctx) return;
+  var ctx = canvas.getContext('2d'); if(!ctx) return;
   var dpr = canvas.width / b.w;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  var w = b.w, h = b.h;
-  var g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, '#16352a'); g.addColorStop(1, '#0c1b15');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(255,255,255,.045)'; ctx.fillRect(0, 0, w, 44);
-  ctx.fillStyle = 'rgba(255,248,242,.62)'; ctx.font = '600 11px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('출발선', w/2, 10);
-  var fh = h - b.finishY;
-  for(var i=0;i<Math.ceil(w/12);i++){
-    ctx.fillStyle = (i % 2 === 0) ? 'rgba(255,248,242,.13)' : 'rgba(255,248,242,.035)';
-    ctx.fillRect(i*12, b.finishY, 12, fh);
-  }
-  ctx.strokeStyle = 'rgba(239,127,87,.95)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, b.finishY); ctx.lineTo(w, b.finishY); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,248,242,.55)'; ctx.font = '600 9.5px Pretendard, system-ui, sans-serif';
-  ctx.fillText('결승선', w/2, b.finishY + 8);
-  b.pegs.forEach(function(p){
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-    ctx.fillStyle = p.glow ? '#ffd166' : 'rgba(255,248,242,.78)'; ctx.fill();
-    if(p.glow){
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 2.6, 0, Math.PI*2);
-      ctx.strokeStyle = 'rgba(255,209,102,.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+  var w = b.w, vh = b.viewH;
+  var cam = b.camY;
+  function sy(y){ return y - cam; }
+  var top = cam - 24, bot = cam + vh + 24;
+  var g = ctx.createLinearGradient(0, 0, 0, vh);
+  g.addColorStop(0, '#0B1024'); g.addColorStop(0.5, '#070B16'); g.addColorStop(1, '#05070D');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, vh);
+  /* 구간 배경과 라벨 */
+  b.sections.forEach(function(sec){
+    if(sec.y1 < top || sec.y0 > bot) return;
+    var y0 = Math.max(sec.y0, top), y1 = Math.min(sec.y1, bot);
+    ctx.fillStyle = sec.color; ctx.globalAlpha = 0.055; ctx.fillRect(0, sy(y0), w, y1 - y0); ctx.globalAlpha = 1;
+    if(sec.y0 > top - 4 && sec.y0 < bot){
+      ctx.save(); ctx.strokeStyle = sec.color; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5; ctx.setLineDash([6,6]);
+      ctx.beginPath(); ctx.moveTo(0, sy(sec.y0)); ctx.lineTo(w, sy(sec.y0)); ctx.stroke(); ctx.restore();
+    }
+    var ly = Math.max(sy(sec.y0) + 16, 28);
+    if(ly < vh - 14){
+      ctx.font = '800 10.5px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      var tw = ctx.measureText(sec.label).width;
+      ctx.fillStyle = 'rgba(5,8,15,.72)';
+      if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(8, ly - 10, tw + 14, 20, 8); ctx.fill(); } else ctx.fillRect(8, ly - 10, tw + 14, 20);
+      ctx.fillStyle = sec.color; ctx.fillText(sec.label, 15, ly + 0.5);
     }
   });
+  /* 출발 표시 */
+  if(sy(14) > -20 && sy(14) < vh + 20){
+    ctx.fillStyle = '#00F5A0'; ctx.font = '800 10.5px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('START', w/2, sy(12));
+  }
+  /* 좌우 네온 벽 */
+  ctx.save();
+  ctx.strokeStyle = 'rgba(34,211,238,.78)'; ctx.lineWidth = 2.5; ctx.shadowColor = '#22D3EE'; ctx.shadowBlur = 8;
+  ctx.beginPath(); ctx.moveTo(PIN_WALL, 0); ctx.lineTo(PIN_WALL, vh); ctx.moveTo(w - PIN_WALL, 0); ctx.lineTo(w - PIN_WALL, vh); ctx.stroke();
+  ctx.restore();
+  /* 못 */
+  for(var i=0;i<b.pegs.length;i++){
+    var p = b.pegs[i];
+    if(p.y < top || p.y > bot) continue;
+    var py = sy(p.y);
+    ctx.beginPath(); ctx.arc(p.x, py, p.r + 2.2, 0, Math.PI*2); ctx.fillStyle = p.hue ? 'rgba(255,209,102,.22)' : 'rgba(34,211,238,.18)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, py, p.r, 0, Math.PI*2); ctx.fillStyle = p.hue ? '#FFD166' : '#D6ECF7'; ctx.fill();
+  }
+  /* 경사로·벽 */
   b.bars.forEach(function(bar){
-    ctx.strokeStyle = '#ef7f57'; ctx.lineCap = 'round'; ctx.lineWidth = bar.r*2;
-    ctx.beginPath(); ctx.moveTo(bar.x1, bar.y1); ctx.lineTo(bar.x2, bar.y2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,248,242,.28)'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(bar.x1, bar.y1 - 1.6); ctx.lineTo(bar.x2, bar.y2 - 1.6); ctx.stroke();
+    if(Math.max(bar.y1, bar.y2) < top || Math.min(bar.y1, bar.y2) > bot) return;
+    var col = bar.kind === 'ramp' ? '#22D3EE' : bar.kind === 'gate' ? '#00F5A0' : bar.kind === 'funnel' ? '#00F5A0' : '#FFD166';
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineWidth = bar.r * 2; ctx.strokeStyle = col;
+    ctx.shadowColor = col; ctx.shadowBlur = 9; ctx.globalAlpha = 0.95;
+    ctx.beginPath(); ctx.moveTo(bar.x1, sy(bar.y1)); ctx.lineTo(bar.x2, sy(bar.y2)); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.4; ctx.strokeStyle = '#F8FAFC';
+    ctx.beginPath(); ctx.moveTo(bar.x1, sy(bar.y1) - 1.2); ctx.lineTo(bar.x2, sy(bar.y2) - 1.2); ctx.stroke();
+    ctx.restore();
   });
+  /* 탄성 범퍼 */
+  b.bumpers.forEach(function(bm){
+    if(bm.y < top - 30 || bm.y > bot + 30) return;
+    var by = sy(bm.y);
+    if(bm.hit) bm.hit = Math.max(0, bm.hit - 0.08);
+    var pulse = 1 + bm.hit * 0.28;
+    ctx.save();
+    ctx.shadowColor = bm.color; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(bm.x, by, bm.r * pulse, 0, Math.PI*2);
+    var rg = ctx.createRadialGradient(bm.x - bm.r*0.3, by - bm.r*0.3, bm.r*0.15, bm.x, by, bm.r);
+    rg.addColorStop(0, 'rgba(255,255,255,.9)'); rg.addColorStop(0.35, bm.color); rg.addColorStop(1, 'rgba(5,8,15,.95)');
+    ctx.fillStyle = rg; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = bm.color; ctx.stroke();
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(bm.x, by, bm.r * 0.45, 0, Math.PI*2); ctx.strokeStyle = 'rgba(248,250,252,.75)'; ctx.lineWidth = 1.2; ctx.stroke();
+  });
+  /* 회전 프로펠러 */
+  b.spinners.forEach(function(sp){
+    if(sp.hy < top - sp.len - 20 || sp.hy > bot + sp.len + 20) return;
+    var hy = sy(sp.hy);
+    ctx.save();
+    ctx.shadowColor = sp.color; ctx.shadowBlur = 14;
+    for(var a=0;a<sp.arms;a++){
+      var ang = sp.ang + a * Math.PI * 2 / sp.arms;
+      var tx = sp.hx + Math.cos(ang) * sp.len, ty = hy + Math.sin(ang) * sp.len;
+      ctx.strokeStyle = a === 0 ? '#FF6B35' : sp.color;
+      ctx.lineWidth = sp.thick * 2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(sp.hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
+    }
+    ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(248,250,252,.55)'; ctx.lineWidth = 1.3;
+    for(var a2=0;a2<sp.arms;a2++){
+      var ang2 = sp.ang + a2 * Math.PI * 2 / sp.arms;
+      ctx.beginPath(); ctx.moveTo(sp.hx, hy); ctx.lineTo(sp.hx + Math.cos(ang2)*sp.len, hy + Math.sin(ang2)*sp.len); ctx.stroke();
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(sp.hx, hy, 8, 0, Math.PI*2); ctx.fillStyle = '#0B1020'; ctx.fill();
+    ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(sp.hx, hy, 2.5, 0, Math.PI*2); ctx.fillStyle = '#FFD166'; ctx.fill();
+  });
+  /* 결승선 */
+  if(b.finishY < bot + 30 && b.finishY + 30 > top){
+    var fy = sy(b.finishY);
+    var sq = 10;
+    for(var ci=0; ci<Math.ceil(w/sq); ci++){
+      for(var rj=0; rj<2; rj++){
+        ctx.fillStyle = ((ci + rj) % 2 === 0) ? 'rgba(0,245,160,.92)' : 'rgba(248,250,252,.92)';
+        ctx.fillRect(ci*sq, fy + rj*sq, sq, sq);
+      }
+    }
+    ctx.save(); ctx.strokeStyle = '#00F5A0'; ctx.shadowColor = '#00F5A0'; ctx.shadowBlur = 14; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(0, fy); ctx.lineTo(w, fy); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = 'rgba(5,8,15,.72)'; ctx.fillRect(w/2 - 34, fy - 21, 68, 17);
+    ctx.fillStyle = '#00F5A0'; ctx.font = '800 11px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('FINISH', w/2, fy - 12);
+  }
+  /* 구슬 */
   var n = b.balls.length;
   b.balls.forEach(function(ball){
     var x = ball.x, y = ball.y;
-    var labelBelow = false;
     if(ball.finished){
       var slot = n <= 1 ? 0.5 : ball.rank / (n + 1);
-      x = w * slot; y = b.finishY + 15;
-      labelBelow = true;
+      x = PIN_WALL + 12 + (w - PIN_WALL*2 - 24) * slot;
+      y = b.finishY + 42;
     }
+    var syy = sy(y);
+    if(!ball.finished && (syy < -30 || syy > vh + 30)) return;
     if(b.winner !== null && b.winner === ball.idx && ball.finished){
-      ctx.beginPath(); ctx.arc(x, y, ball.r + 8, 0, Math.PI*2); ctx.fillStyle = 'rgba(255,209,102,.20)'; ctx.fill();
-      ctx.beginPath(); ctx.arc(x, y, ball.r + 4, 0, Math.PI*2); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, syy, ball.r + 9, 0, Math.PI*2); ctx.fillStyle = 'rgba(255,209,102,.22)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, syy, ball.r + 5, 0, Math.PI*2); ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 2; ctx.stroke();
     }
-    ctx.beginPath(); ctx.arc(x, y, ball.r, 0, Math.PI*2); ctx.fillStyle = ball.color; ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.save();
+    ctx.shadowColor = ball.color; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.arc(x, syy, ball.r, 0, Math.PI*2);
+    var bg = ctx.createRadialGradient(x - ball.r*0.35, syy - ball.r*0.35, ball.r*0.1, x, syy, ball.r);
+    bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(0.32, ball.color); bg.addColorStop(1, ball.color);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(5,8,15,.55)'; ctx.lineWidth = 1.4; ctx.stroke();
     if(ball.finished){
-      ctx.fillStyle = '#0e1311'; ctx.font = '800 ' + Math.round(ball.r * 0.95) + 'px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(String(ball.rank), x, y + 0.5);
-    } else {
-      ctx.beginPath(); ctx.arc(x - ball.r*0.3, y - ball.r*0.35, ball.r*0.28, 0, Math.PI*2); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+      ctx.fillStyle = '#04110C'; ctx.font = '800 ' + Math.round(ball.r) + 'px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(ball.rank), x, syy + 0.5);
     }
     var fsz = 10.5;
-    ctx.font = '700 ' + fsz + 'px Pretendard, system-ui, sans-serif';
-    var tw = ctx.measureText(ball.name).width;
-    var lw = tw + 9, lh = fsz + 5.5;
+    ctx.font = '800 ' + fsz + 'px Pretendard, system-ui, sans-serif';
+    var tw2 = ctx.measureText(ball.name).width;
+    var lw = tw2 + 10, lh = fsz + 6;
     var lx = Math.max(2, Math.min(w - lw - 2, x - lw/2));
-    var ly = labelBelow ? (y + ball.r + 2) : (y - ball.r - lh - 2);
-    if(ly + lh > h - 2) ly = h - lh - 2;
-    if(ly < 2) ly = 2;
-    if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(lx, ly, lw, lh, 5); ctx.fillStyle = 'rgba(14,19,17,.88)'; ctx.fill(); ctx.strokeStyle = ball.color; ctx.lineWidth = 1.2; ctx.stroke(); }
-    else { ctx.fillStyle = 'rgba(14,19,17,.88)'; ctx.fillRect(lx, ly, lw, lh); }
-    ctx.fillStyle = '#fff8f2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(ball.name, lx + lw/2, ly + lh/2 + 0.5);
+    var lyy = ball.finished ? (syy + ball.r + 3) : (syy - ball.r - lh - 3);
+    if(lyy < 2) lyy = syy + ball.r + 3;
+    if(lyy + lh > vh - 2) lyy = syy - ball.r - lh - 3;
+    if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(lx, lyy, lw, lh, 5); ctx.fillStyle = 'rgba(5,8,15,.86)'; ctx.fill(); ctx.strokeStyle = ball.color; ctx.lineWidth = 1.3; ctx.stroke(); }
+    else { ctx.fillStyle = 'rgba(5,8,15,.86)'; ctx.fillRect(lx, lyy, lw, lh); }
+    ctx.fillStyle = '#F8FAFC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ball.name, lx + lw/2, lyy + lh/2 + 0.5);
   });
   if(!b.balls.length){
-    ctx.fillStyle = 'rgba(255,248,242,.62)'; ctx.font = '600 13px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('참가자를 정하고 「🎱 핀볼 시작」을 누르면', w/2, h/2 - 10);
-    ctx.fillText('공이 동시에 떨어집니다', w/2, h/2 + 12);
+    ctx.fillStyle = 'rgba(5,8,15,.42)'; ctx.fillRect(0, vh*0.42, w, 90);
+    ctx.fillStyle = 'rgba(248,250,252,.9)'; ctx.font = '700 13px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('참가자를 정하고 「🔮 마블 룰렛 시작」을 누르면', w/2, vh*0.52 - 8);
+    ctx.fillStyle = 'rgba(148,163,184,.95)'; ctx.font = '600 11.5px Pretendard, system-ui, sans-serif';
+    ctx.fillText('구슬이 4구간 2,600px 네온 트랙을 달려요', w/2, vh*0.52 + 14);
   }
+  pinDrawMinimap(b);
+}
+function pinDrawMinimap(b){
+  var mc = document.getElementById('pinMinimap'); if(!mc || !b) return;
+  var mctx = mc.getContext('2d'); if(!mctx) return;
+  var mw = 24, mh = b.viewH - 12;
+  var mdpr = (mc.width / mw) || 1;
+  mctx.setTransform(mdpr, 0, 0, mdpr, 0, 0);
+  mctx.clearRect(0, 0, mw, mh);
+  var padT = 5, padB = 5, trackH = mh - padT - padB;
+  b.sections.forEach(function(sec){
+    var y0 = padT + trackH * (sec.y0 / b.worldH), y1 = padT + trackH * (sec.y1 / b.worldH);
+    mctx.fillStyle = sec.color; mctx.globalAlpha = 0.32; mctx.fillRect(4, y0, mw - 8, Math.max(1, y1 - y0)); mctx.globalAlpha = 1;
+  });
+  var cy = padT + trackH * (b.camY / b.worldH);
+  var ch = trackH * (b.viewH / b.worldH);
+  mctx.fillStyle = 'rgba(248,250,252,.16)'; mctx.fillRect(2, cy, mw - 4, ch);
+  mctx.strokeStyle = 'rgba(248,250,252,.65)'; mctx.lineWidth = 1; mctx.strokeRect(2.5, cy + 0.5, mw - 5, Math.max(2, ch - 1));
+  var fy = padT + trackH * (b.finishY / b.worldH);
+  mctx.fillStyle = '#00F5A0'; mctx.fillRect(4, fy - 1, mw - 8, 2);
+  b.balls.forEach(function(ball){
+    var bx = mw/2 + (ball.x / b.w - 0.5) * (mw - 12);
+    var by = padT + trackH * (Math.min(ball.y, b.finishY) / b.worldH);
+    mctx.beginPath(); mctx.arc(bx, by, 2.5, 0, Math.PI*2);
+    mctx.fillStyle = ball.color; mctx.fill();
+  });
+}
+function pinCameraUpdate(b, f){
+  var viewH = b.viewH;
+  var unf = b.balls.filter(function(x){ return !x.finished; });
+  var targetY;
+  if(unf.length){
+    var focusY;
+    if(PIN.rule === 'first'){
+      var maxY = -1e9;
+      unf.forEach(function(x){ if(x.y > maxY) maxY = x.y; });
+      focusY = maxY;
+      targetY = focusY - viewH * 0.55;
+    } else {
+      var minY = 1e9;
+      unf.forEach(function(x){ if(x.y < minY) minY = x.y; });
+      var near = unf.filter(function(x){ return x.y <= minY + 80; });
+      var sum = 0; near.forEach(function(x){ sum += x.y; });
+      focusY = near.length ? sum / near.length : minY;
+      targetY = focusY - viewH * 0.38;
+    }
+  } else {
+    targetY = b.worldH - viewH;
+  }
+  var maxCam = b.worldH - viewH;
+  if(targetY < 0) targetY = 0;
+  if(targetY > maxCam) targetY = maxCam;
+  b.camTarget = targetY;
+  b.camY += (targetY - b.camY) * Math.min(1, 0.09 * f);
+  if(b.camY < 0) b.camY = 0;
+  if(b.camY > maxCam) b.camY = maxCam;
 }
 function pinStep(b, f){
   if(f > 2.5) f = 2.5;
-  var G = 0.155, maxV = 8.5;
-  b.time += f;
+  b.time += f; b.seconds = (b.seconds || 0) + f / 60;
+  var G = 0.19, maxV = 9.5;
+  for(var si=0; si<b.spinners.length; si++) b.spinners[si].ang += b.spinners[si].omega * f;
+  var late = b.seconds > 15.0;
+  if(late){
+    b.balls.forEach(function(ball){ if(!ball.finished && !ball.finale) ball.finale = true; });
+  }
   b.balls.forEach(function(ball){
     if(ball.finished) return;
-    ball.vy += G * f;
-    var sp = Math.sqrt(ball.vx*ball.vx + ball.vy*ball.vy);
-    if(sp > maxV){ ball.vx *= maxV/sp; ball.vy *= maxV/sp; }
-    var steps = Math.max(1, Math.ceil(f * 1.5));
+    ball.vy += G * (ball.finale ? 1.15 : 1) * f;
+    if(ball.seconds > 12.0 && !ball.finale && ball.y < b.finishY - 700) ball.vy += 0.05 * f;
+    if(ball.finale && b.seconds > 16.0 && ball.vy < 5.8) ball.vy = 5.8;
+    var limV = ball.finale ? 12.5 : maxV;
+    var spd = Math.sqrt(ball.vx*ball.vx + ball.vy*ball.vy);
+    if(spd > limV){ ball.vx *= limV/spd; ball.vy *= limV/spd; }
+    var steps = Math.max(1, Math.ceil(f * 2));
     var sf = f / steps;
     for(var s=0; s<steps && !ball.finished; s++){
+      if(ball.finale){ ball.vx *= 0.94; }
       ball.x += ball.vx * sf;
       ball.y += ball.vy * sf;
-      if(ball.x < ball.r){ ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.6; }
-      if(ball.x > b.w - ball.r){ ball.x = b.w - ball.r; ball.vx = -Math.abs(ball.vx) * 0.6; }
-      if(ball.finale){
-        /* 마지막 단계: 남은 공은 장애물을 뚫고 아래로 내려가 순위를 정한다 */
-        ball.vy = Math.max(ball.vy, 3.4);
-      }
+      var minX = PIN_WALL + ball.r, maxX = b.w - PIN_WALL - ball.r;
+      if(ball.x < minX){ ball.x = minX; if(ball.vx < 0) ball.vx = -ball.vx * 0.55; }
+      if(ball.x > maxX){ ball.x = maxX; if(ball.vx > 0) ball.vx = -ball.vx * 0.55; }
       if(!ball.finale){
+        /* 경사로·벽 */
+        for(var j=0;j<b.bars.length;j++){
+          var bar = b.bars[j];
+          var ds = pinDistSeg(ball.x, ball.y, bar.x1, bar.y1, bar.x2, bar.y2);
+          var rr = ball.r + bar.r;
+          if(ds.d < rr){
+            var nx, ny;
+            if(ds.d < 0.0001){ nx = 0; ny = -1; } else { nx = (ball.x - ds.cx)/ds.d; ny = (ball.y - ds.cy)/ds.d; }
+            ball.x = ds.cx + nx * rr; ball.y = ds.cy + ny * rr;
+            var vn = ball.vx*nx + ball.vy*ny;
+            if(vn < 0){ ball.vx -= 1.35 * vn * nx; ball.vy -= 1.35 * vn * ny; }
+            ball.vx += -ny * ((Math.random()*2 - 1) * 0.16);
+          }
+        }
+        /* 못 */
         for(var i=0;i<b.pegs.length;i++){
           var p = b.pegs[i];
           var dx = ball.x - p.x, dy = ball.y - p.y;
-          var rr = ball.r + p.r;
-          if(dy > rr || dy < -rr || dx > rr || dx < -rr) continue;
+          var prr = ball.r + p.r;
+          if(dy > prr || dy < -prr || dx > prr || dx < -prr) continue;
           var d2 = dx*dx + dy*dy;
-          if(d2 < rr*rr){
-            var d = Math.sqrt(d2) || 0.001;
-            var nx = dx/d, ny = dy/d;
-            ball.x = p.x + nx*rr; ball.y = p.y + ny*rr;
-            var vn = ball.vx*nx + ball.vy*ny;
-            if(vn < 0){ ball.vx -= 1.62*vn*nx; ball.vy -= 1.62*vn*ny; }
-            var kick = (Math.random()*2 - 1) * 0.9;
-            ball.vx += -ny*kick; ball.vy += nx*kick*0.35;
-            if(p.glow){ ball.vx *= 1.08; ball.vy *= 1.08; }
+          if(d2 < prr*prr){
+            var pd = Math.sqrt(d2) || 0.001;
+            var pnx = dx/pd, pny = dy/pd;
+            ball.x = p.x + pnx*prr; ball.y = p.y + pny*prr;
+            var pvn = ball.vx*pnx + ball.vy*pny;
+            if(pvn < 0){ ball.vx -= 1.55*pvn*pnx; ball.vy -= 1.55*pvn*pny; }
+            ball.vx += -pny * ((Math.random()*2 - 1) * 0.5);
+            if(p.hue){ ball.vx *= 1.05; ball.vy *= 1.04; }
           }
         }
-        for(var j=0;j<b.bars.length;j++){
-          var bar = b.bars[j];
-          var ds = distToSeg(ball.x, ball.y, bar.x1, bar.y1, bar.x2, bar.y2);
-          var brr = ball.r + bar.r;
-          if(ds.d < brr){
-            var nx2, ny2;
-            if(ds.d < 0.001){ nx2 = 0; ny2 = -1; } else { nx2 = (ball.x - ds.cx)/ds.d; ny2 = (ball.y - ds.cy)/ds.d; }
-            ball.x = ds.cx + nx2*brr; ball.y = ds.cy + ny2*brr;
-            var vn2 = ball.vx*nx2 + ball.vy*ny2;
-            if(vn2 < 0){ ball.vx -= 1.7*vn2*nx2; ball.vy -= 1.7*vn2*ny2; }
-            var k2 = (Math.random()*2 - 1) * 0.5;
-            ball.vx += -ny2*k2;
+        /* 탄성 범퍼 */
+        for(var bi=0; bi<b.bumpers.length; bi++){
+          var bm = b.bumpers[bi];
+          var bdx = ball.x - bm.x, bdy = ball.y - bm.y;
+          var brr = ball.r + bm.r;
+          var bd2 = bdx*bdx + bdy*bdy;
+          if(bd2 < brr*brr && bd2 > 0.0001){
+            var bd = Math.sqrt(bd2), bnx = bdx/bd, bny = bdy/bd;
+            ball.x = bm.x + bnx*brr; ball.y = bm.y + bny*brr;
+            var bvn = ball.vx*bnx + ball.vy*bny;
+            if(bvn < 0){ ball.vx -= 2.1*bvn*bnx; ball.vy -= 2.1*bvn*bny; }
+            var bk = 2.2 + Math.random()*1.5;
+            ball.vx += bnx * bk; ball.vy += bny * bk * 0.6 - 0.5;
+            bm.hit = 1;
           }
         }
+        /* 회전 프로펠러 날 */
+        for(var sj=0; sj<b.spinners.length; sj++){
+          var s2 = b.spinners[sj];
+          if(ball.y < s2.hy - s2.len - 20 || ball.y > s2.hy + s2.len + 20) continue;
+          for(var ai=0; ai<s2.arms; ai++){
+            var a = s2.ang + ai * Math.PI * 2 / s2.arms;
+            var tx = s2.hx + Math.cos(a) * s2.len, ty = s2.hy + Math.sin(a) * s2.len;
+            var dss = pinDistSeg(ball.x, ball.y, s2.hx, s2.hy, tx, ty);
+            var arr = ball.r + s2.thick;
+            if(dss.d < arr){
+              var snx, sny;
+              if(dss.d < 0.0001){ snx = 0; sny = -1; } else { snx = (ball.x - dss.cx)/dss.d; sny = (ball.y - dss.cy)/dss.d; }
+              ball.x = dss.cx + snx*arr; ball.y = dss.cy + sny*arr;
+              var rx = dss.cx - s2.hx, ry = dss.cy - s2.hy;
+              var svx = -s2.omega * ry, svy = s2.omega * rx;
+              var rvx = ball.vx - svx, rvy = ball.vy - svy;
+              var rvn = rvx*snx + rvy*sny;
+              if(rvn < 0){ rvx -= 1.75 * rvn * snx; rvy -= 1.75 * rvn * sny; }
+              var tang = s2.dir * (0.8 + Math.random()*0.8);
+              ball.vx = rvx + svx + (-sny) * tang * 0.4;
+              ball.vy = rvy + svy + (snx) * tang * 0.4;
+            }
+          }
+        }
+        /* 구슬끼리 충돌 */
         for(var k=0;k<b.balls.length;k++){
-          var o = b.balls[k]; if(o === ball || o.finished) continue;
+          var o = b.balls[k]; if(o === ball || o.finished || o.finale) continue;
           var ddx = ball.x - o.x, ddy = ball.y - o.y, rsum = ball.r + o.r;
           var dd2 = ddx*ddx + ddy*ddy;
           if(dd2 < rsum*rsum && dd2 > 0.0001){
@@ -3024,37 +3544,32 @@ function pinStep(b, f){
         ball.rank = b.order.length + 1;
         b.order.push(ball.idx);
         ball.y = b.finishY - ball.r;
+        if(b.order.length === 1) b.firstAt = b.seconds;
+        if(b.order.length === b.balls.length) b.finishedAt = b.seconds;
       }
     }
     if(!ball.finished){
-      if(Math.abs(ball.vx) + Math.abs(ball.vy) < 0.25) ball.slowT = (ball.slowT || 0) + f; else ball.slowT = 0;
-      if(ball.slowT > 25){ ball.vx += (Math.random()*2 - 1) * 1.6; ball.vy = Math.max(ball.vy, 0.6); ball.slowT = 0; }
+      ball.watch = (ball.watch || 0) + f / 60;
+      ball.maxY = Math.max(ball.maxY === undefined ? ball.y : ball.maxY, ball.y);
+      if(ball.y >= ball.maxY - 1 || ball.y > ball.maxY){ ball.maxY = Math.max(ball.maxY, ball.y); }
+      if(ball.y > (ball.lastBest || 0) + 12){ ball.lastBest = ball.y; ball.watch = 0; }
+      if(ball.watch > 1.1){
+        ball.watch = 0;
+        ball.vx = (Math.random()*2 - 1) * 2.6;
+        ball.vy = Math.max(ball.vy, 2.4 + Math.random()*1.2);
+        ball.x += (Math.random()*2 - 1) * 3;
+        ball.lastBest = ball.y;
+        ball.nudge = (ball.nudge || 0) + 1;
+        if(ball.nudge >= 4 && !ball.finale){ ball.finale = true; ball.vy = Math.max(ball.vy, 4.4); }
+      }
     }
   });
-  if(b.time > 700){
-    b.balls.forEach(function(ball){ if(!ball.finished && Math.random() < 0.06 * f) ball.vx += (Math.random()*2 - 1) * 1.2; });
-  }
-  /* 보드 흔들기: 못·바·벽 사이에 끼어 내려오지 못하는 공을 주기적으로 튕겨 낸다 */
-  b.bumpT = (b.bumpT || 0) + f;
-  if(b.bumpT >= 45 && b.time > 90){
-    b.bumpT = 0;
-    var late = b.time > 450;
-    b.balls.forEach(function(ball){
-      if(ball.finished) return;
-      var prev = (ball.checkY === undefined) ? ball.y : ball.checkY;
-      if(ball.y - prev < (late ? 10 : 16)){
-        var dir = (ball.x < b.w / 2) ? 1 : -1;
-        if(Math.random() < 0.3) dir = -dir;
-        ball.x += dir * 3;
-        ball.vx = dir * (2.2 + Math.random() * 2.4);
-        ball.vy = (late ? 2.8 : 1.6) + Math.random() * 1.4;
-      }
-      ball.checkY = ball.y;
+  /* 절대 안전장치: 17.8초가 넘으면 남은 구슬을 진행순으로 결승 처리 */
+  if(b.seconds > 17.8){
+    b.balls.filter(function(x){ return !x.finished; }).sort(function(x,y){ return y.y - x.y; }).forEach(function(ball){
+      ball.finished = true; ball.rank = b.order.length + 1; b.order.push(ball.idx); ball.y = b.finishY - ball.r;
     });
-  }
-  /* 마지막 단계: 일정 시간이 지나면 남은 공을 결승선까지 내려 순위를 확정한다 */
-  if(b.time > 620){
-    b.balls.forEach(function(ball){ if(!ball.finished){ ball.finale = true; ball.vy = Math.max(ball.vy, 3.4); } });
+    if(b.balls.length && b.balls.every(function(x){ return x.finished; }) && !b.finishedAt) b.finishedAt = b.seconds;
   }
   var allDone = b.balls.length > 0 && b.balls.every(function(x){ return x.finished; });
   if(allDone && PIN.running){ PIN.running = false; pinFinish(b); }
@@ -3064,8 +3579,12 @@ function pinFinish(b){
   var winnerIdx = n ? (PIN.rule === 'first' ? b.order[0] : b.order[n - 1]) : null;
   if(winnerIdx === null || winnerIdx === undefined) return;
   b.winner = winnerIdx;
-  PIN.result = { idx:winnerIdx, name:PIN.names[winnerIdx], rule:PIN.rule, bet:PIN.bet, order:b.order.slice() };
+  var elapsed = Math.round((b.finishedAt || b.seconds) * 10) / 10;
+  PIN.result = { idx:winnerIdx, name:PIN.names[winnerIdx], rule:PIN.rule, bet:PIN.bet, order:b.order.slice(), elapsed:elapsed };
   PIN.running = false;
+  var maxCam = b.worldH - b.viewH;
+  b.camY = maxCam; b.camTarget = maxCam;
+  pinRenderHud(b);
   pinDraw();
   renderPinUI();
   toast('당첨: ' + PIN.result.name);
@@ -3076,33 +3595,42 @@ function pinStart(){
   if(PIN.names.length < 2){ toast('참가자를 2명 이상 넣어 주세요'); return; }
   var wrap = document.getElementById('pinWrap');
   if(!wrap || !wrap.clientWidth) return;
-  var old = pinEnsure();
-  var b = pinBuildBoard(Math.round(wrap.clientWidth), old ? old.h : Math.round(Math.min(540, Math.max(360, wrap.clientWidth * 1.34))));
+  var w = Math.round(wrap.clientWidth);
+  var h = Math.round(Math.min(520, Math.max(480, w * 1.4)));
+  var b = pinBuildBoard(w, h);
   PIN.board = b;
   var canvas = document.getElementById('pinCanvas');
-  if(canvas && !canvas.width){ var dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(b.w*dpr); canvas.height = Math.round(b.h*dpr); canvas.style.height = b.h + 'px'; }
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(canvas){ canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr); canvas.style.height = h + 'px'; }
+  var mc = document.getElementById('pinMinimap');
+  if(mc){ mc.width = Math.round(24*dpr); mc.height = Math.round((h-12)*dpr); }
   var n = PIN.names.length;
-  var r = n <= 5 ? 11 : n <= 8 ? 9.5 : 8.5;
-  var margin = r + 10, span = (b.w - margin*2) / n;
+  var r = n <= 5 ? 10.5 : n <= 8 ? 9.2 : 8.2;
+  var span = (w - (PIN_WALL + r + 12) * 2) / n;
   var lanes = PIN.names.map(function(_, i){ return i; });
-  for(var i=lanes.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t = lanes[i]; lanes[i] = lanes[j]; lanes[j] = t; }
+  for(var i=lanes.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=lanes[i]; lanes[i]=lanes[j]; lanes[j]=t; }
   b.balls = PIN.names.map(function(name, i){
     var lane = lanes.indexOf(i);
-    var x = margin + span*(lane + 0.5) + (Math.random()*8 - 4);
-    return { name:name, color:PIN_COLORS[i % PIN_COLORS.length], idx:i, x:x, y:16 + (i % 2)*4, vx:(Math.random()*1.2 - 0.6), vy:0.4 + Math.random()*0.3, r:r, finished:false, rank:0, slowT:0 };
+    var x = PIN_WALL + r + 12 + span*(lane + 0.5) + (Math.random()*6 - 3);
+    var y = 66 + (i % 2) * 7;
+    return { name:name, color:PIN_COLORS[i % PIN_COLORS.length], idx:i, x:x, y:y, vx:(Math.random()*0.8 - 0.4), vy:0.8 + Math.random()*0.4, r:r, finished:false, rank:0, maxY:y, lastBest:y, watch:0, nudge:0, finale:false };
   });
-  b.order = []; b.time = 0; b.winner = null;
+  b.order = []; b.time = 0; b.seconds = 0; b.winner = null; b.camY = 0; b.camTarget = 0; b.finishedAt = 0; b.firstAt = 0;
   PIN.result = null;
   PIN.running = true;
   var mySeq = ++PIN.seq;
   renderPinUI();
-  var last = 0;
+  pinRenderHud(b);
+  var last = 0, lastHud = 0;
   function frame(ts){
     if(mySeq !== PIN.seq) return;
     if(!last) last = ts;
     var dt = Math.min(32, ts - last); last = ts;
-    pinStep(b, dt / 16.667);
+    var f = dt / 16.667;
+    pinStep(b, f);
+    pinCameraUpdate(b, f);
     pinDraw();
+    if(ts - lastHud > 90){ lastHud = ts; pinRenderHud(b); }
     if(PIN.running) PIN.raf = requestAnimationFrame(frame);
   }
   PIN.raf = requestAnimationFrame(frame);
@@ -3125,6 +3653,235 @@ function pinApplyCustomBet(){
   if(inp) inp.value = '';
   renderPinUI();
   toast('내기: ' + PIN.bet.label);
+}
+
+/* ---------- 🧳 만약 여행이라면? (가격대별 숙소 + 주변 식당) ---------- */
+var STAY_TIERS = [
+  {id:'budget', emoji:'💸', label:'가성비', sub:'게하·모텔·저가'},
+  {id:'mid', emoji:'✨', label:'적당히', sub:'펜션·비즈니스·감성숙소'},
+  {id:'premium', emoji:'💎', label:'프리미엄', sub:'호텔·리조트·풀빌라'}
+];
+var STAY = { tier:'mid', area:null, geoLoading:false, seq:0, state:'', note:'', lodgings:[], foods:[], label:'', center:null };
+function stayTierInfo(){
+  for(var i=0;i<STAY_TIERS.length;i++){ if(STAY_TIERS[i].id === STAY.tier) return STAY_TIERS[i]; }
+  return STAY_TIERS[1];
+}
+function stayAreaInfo(){
+  if(STAY.area) return STAY.area;
+  if(GEO.lat !== null && GEO.lng !== null && !state.custom){
+    return {type:'geo', lat:GEO.lat, lng:GEO.lng, label:'현위치'};
+  }
+  if(state.custom) return {type:'query', q:state.custom, label:state.custom};
+  var a = currentAnchor(), r = regionById(a.region);
+  if(r && r.q) return {type:'query', q:r.q, label:r.name + (a.name && a.name !== r.name ? ' · ' + a.name : '')};
+  return {type:'query', q:a.name, label:a.name};
+}
+function staySearchText(p){
+  var area = String(STAY.label || '').replace(/\s*·\s*/g, ' ').trim();
+  if(!area && p && p.sub) area = String(p.sub).replace(/\s*·\s*/g, ' ').trim();
+  return (p.name + (area ? ' ' + area : '')).trim();
+}
+function agodaURL(p){ return 'https://www.agoda.com/ko-kr/search?textToSearch=' + encodeURIComponent(staySearchText(p)); }
+function tripcomURL(p){ return 'https://kr.trip.com/hotels/list?keyword=' + encodeURIComponent(staySearchText(p)); }
+function stayShellHTML(){
+  var tierChips = STAY_TIERS.map(function(t){
+    return '<button type="button" class="rouchip" data-act="stay-tier" data-v="'+t.id+'" aria-pressed="'+(STAY.tier===t.id)+'">'+t.emoji+' '+t.label+' <span class="stier-sub">('+esc(t.sub)+')</span></button>';
+  }).join('');
+  return '<div class="rouwrap staywrap">'+
+    '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>첫 화면으로</button>'+
+      '<h1 class="rtitle">🧳 만약 여행이라면?</h1><p class="rsub">가격대별 실제 숙소 3곳 + 주변 식당 3곳 추천</p></div>'+
+    '<div class="roupanel">'+
+      '<div class="rouctl">'+
+        '<div class="rourow"><span class="rlbl">가격대</span><div class="rouchips">'+tierChips+'</div></div>'+
+        '<div class="rourow" style="margin-top:9px"><span class="rlbl">지역</span><div class="rouarea">'+
+          '<div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'+
+          '<input id="stayAreaInput" type="search" autocomplete="off" placeholder="동네 바꾸기 (예: 연희동)" aria-label="여행 지역 검색"></div>'+
+          '<button type="button" class="rousml" data-act="stay-area-apply">적용</button>'+
+          '<button type="button" class="rousml" data-act="stay-random-area">🎲 랜덤 동네</button>'+
+          '<button type="button" class="rousml" data-act="stay-geo" id="stayGeoBtn">📍 현위치</button>'+
+        '</div></div>'+
+        '<div id="stayAreaSelectWrap"></div>'+
+        '<div class="rounow" id="stayNow"></div>'+
+      '</div>'+
+      '<div class="staynote">💡 카카오 로컬 실시간 검색 기준 <b>숙소 유형·등급 추천</b>이에요. 실시간 객실 요금은 <b>아고다·트립닷컴·지도</b>에서 확인해 주세요.</div>'+
+      '<div id="stayResults"></div>'+
+    '</div>'+
+  '</div>';
+}
+function renderStay(){
+  var el = document.getElementById('s-stay'); if(!el) return;
+  if(!el.getAttribute('data-built') || !document.getElementById('stayResults')){
+    el.innerHTML = stayShellHTML();
+    el.setAttribute('data-built', '1');
+  }
+  el.querySelectorAll('[data-act="stay-tier"]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === STAY.tier)); });
+  var ai = stayAreaInfo();
+  var selWrap = document.getElementById('stayAreaSelectWrap');
+  if(selWrap && !selWrap.getAttribute('data-built')){
+    selWrap.innerHTML = rouAreaSelectHTML('stayAreaSelect', ai.label);
+    selWrap.setAttribute('data-built', '1');
+  }
+  var sel = document.getElementById('stayAreaSelect');
+  if(sel){
+    sel.value = (STAY.area && STAY.area.regionId) ? STAY.area.regionId : '';
+    var o0 = sel.querySelector('option');
+    if(o0) o0.textContent = '— 시·군 고르기 (현재: ' + ai.label + ') —';
+  }
+  var now = document.getElementById('stayNow');
+  if(now){
+    var t = stayTierInfo();
+    now.innerHTML = '지금 기준 <b>'+esc(ai.label)+'</b> · 가격대 <b>'+t.emoji+' '+t.label+'</b> ('+esc(t.sub)+')';
+  }
+  var gb = document.getElementById('stayGeoBtn');
+  if(gb) gb.textContent = STAY.geoLoading ? '찾는 중…' : '📍 현위치';
+  renderStayResults();
+}
+function stayCardHTML(p, i, isLodging){
+  var pq = photoQueryOf(p);
+  var img = p.img || './assets/see_nature.jpg';
+  var dist = (p.distance !== null && p.distance !== undefined) ? ' · ' + rouDistTxt(+p.distance) : '';
+  var extra = '';
+  if(isLodging){
+    extra = '<div class="staybtns">'+
+      '<a class="extbtn agoda" href="'+esc(agodaURL(p))+'" target="_blank" rel="noopener">🏨 아고다</a>'+
+      '<a class="extbtn trip" href="'+esc(tripcomURL(p))+'" target="_blank" rel="noopener">✈️ 트립닷컴</a>'+
+    '</div>';
+  }
+  return '<div class="spot staycard">'+
+    '<div class="cwrap">'+
+      '<div class="cthumb" data-cat="'+esc(p.cat||'see')+'"><img class="thumbimg" src="'+esc(img)+'" data-fallback="'+esc(img)+'" data-photo-q="'+esc(pq)+'" alt="'+esc(p.name)+' 사진" loading="lazy"></div>'+
+      '<div class="ctext">'+
+        '<div class="kicker"><i style="background:'+catColor(p.cat)+'"></i>'+esc(isLodging ? ('숙소 · '+(i+1)+'번 추천'+(bootyTierLabel())) : (catTabLabel(p.cat)+' · '+(i+1)+'번 추천'))+esc(dist)+'</div>'+
+        '<h3>'+esc(p.name)+'</h3>'+
+        '<div class="sub">'+esc(p.sub || p.addr || '')+'</div>'+
+        '<div class="badges">'+badgesHTML(p)+'</div>'+
+        (p.note ? '<div class="note">'+esc(p.note)+'</div>' : '')+
+        linksHTML(p) + extra +
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+function bootyTierLabel(){ var t = stayTierInfo(); return t ? ' · ' + t.emoji + ' ' + t.label : ''; }
+function stayBadgePlace(p){
+  var b = p.badges || [];
+  for(var i=0;i<b.length;i++){ if(/지자체|모범/.test(b[i])) return true; }
+  return false;
+}
+function pickStayFoods(list, n){
+  if(list.length <= n) return list.slice();
+  var badged = list.filter(stayBadgePlace);
+  var rest = list.filter(function(p){ return badged.indexOf(p) < 0; });
+  var out = badged.slice(0, n);
+  while(out.length < n && rest.length){
+    var idx = Math.floor(Math.random() * Math.min(rest.length, 10));
+    out.push(rest.splice(idx, 1)[0]);
+  }
+  return out;
+}
+function renderStayResults(){
+  var box = document.getElementById('stayResults'); if(!box) return;
+  if(STAY.state === 'loading'){
+    box.innerHTML = '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(STAY.label || stayAreaInfo().label)+' 숙소와 식당을 찾고 있어요</b><span>실시간 카카오 로컬 검색으로 실제 숙소 3곳과 식당 3곳을 불러옵니다</span></div>';
+    return;
+  }
+  if(STAY.state === 'error'){
+    box.innerHTML = '<div class="roumsg"><div><b>추천을 불러오지 못했어요</b>'+esc(STAY.note || '잠시 뒤 다시 시도하거나 다른 동네로 바꿔 보세요.')+'</div></div>';
+    return;
+  }
+  if(STAY.state !== 'ok'){ box.innerHTML = ''; return; }
+  var t = stayTierInfo();
+  var html = '';
+  html += '<div class="rouplaces-h"><b>🏨 숙소 추천 3곳</b><span>'+esc(STAY.label)+' · '+esc(t.emoji+' '+t.label)+'</span></div>';
+  html += STAY.lodgings.length ? STAY.lodgings.map(function(p,i){ return stayCardHTML(p, i, true); }).join('') : '<div class="roumsg"><div><b>이 동네에서 숙소를 찾지 못했어요</b>다른 가격대나 동네로 바꿔 보세요.</div></div>';
+  html += '<div class="rouplaces-h" style="margin-top:14px"><b>🍽️ 주변 식당 추천 3곳</b><span>지자체 회계·모범음식점·리뷰 참고 배지 포함</span></div>';
+  html += STAY.foods.length ? STAY.foods.map(function(p,i){ return stayCardHTML(p, i, false); }).join('') : '<div class="roumsg"><div><b>주변 식당을 찾지 못했어요</b>다른 동네로 바꿔 보세요.</div></div>';
+  html += '<p class="fineprint">숙소는 유형·등급 기준 추천이며 실시간 요금은 예약처에서 확인해 주세요. 식당의 🏛️·🏅 배지는 지자체 공개자료·모범음식점·리뷰 언급이 실제로 확인된 곳에만 붙어요.</p>';
+  box.innerHTML = html;
+  hydrateRealPhotos();
+}
+function stayParams(area, extra){
+  var params = { mode:'now', limit:40 };
+  if(extra) Object.keys(extra).forEach(function(k){ params[k] = extra[k]; });
+  if(area.type === 'geo'){ params.lat = area.lat; params.lng = area.lng; }
+  else params.q = area.q;
+  return params;
+}
+function stayFetch(area, extra, timeoutMs){
+  return rouFetchJSON(rouApiUrl(stayParams(area, extra)), timeoutMs || 9500)
+    .then(function(d){ return d || {ok:false, reason:'network'}; }, function(){ return {ok:false, reason:'network'}; });
+}
+function loadStay(){
+  var seq = ++STAY.seq;
+  var area = stayAreaInfo();
+  var tier = STAY.tier;
+  STAY.state = 'loading'; STAY.note = ''; STAY.label = area.label;
+  renderStay();
+  var pStay = stayFetch(area, { cat:'stay', tier:tier, radius:8000, limit:30 }, 10500);
+  var pFood = stayFetch(area, { cat:'food', radius:4000, limit:50 }, 10500);
+  Promise.all([pStay, pFood]).then(function(res){
+    if(seq !== STAY.seq) return;
+    var ds = res[0], df = res[1];
+    var lodg = (ds && ds.ok && Array.isArray(ds.places)) ? ds.places : [];
+    var food = (df && df.ok && Array.isArray(df.places)) ? df.places : [];
+    if(!lodg.length && !food.length){
+      STAY.state = 'error';
+      STAY.note = rouErrCopy((ds && ds.reason) || (df && df.reason), true);
+      renderStay(); return;
+    }
+    if(ds && ds.center && isFinite(+ds.center.lat)) STAY.center = ds.center;
+    function uniq(list){
+      var out = [], seen = {};
+      list.forEach(function(p){ if(!p || !p.name || !p.cat || seen[p.name]) return; seen[p.name] = 1; out.push(p); });
+      return out;
+    }
+    var uniqL = uniq(lodg), uniqF = uniq(food);
+    STAY.lodgings = uniqL.slice(0, 3);
+    STAY.foods = pickStayFoods(uniqF, 3);
+    STAY.state = 'ok';
+    renderStay();
+  });
+}
+function openStay(){
+  if(state.screen === 'stay') return;
+  state.prev = state.screen;
+  show('stay');
+  loadStay();
+}
+function staySelectArea(rid){
+  var r = regionById(rid); if(!r) return;
+  STAY.area = { type:'query', q:(r.q || r.name), label:r.name, regionId:rid };
+  loadStay();
+  toast('여행지: ' + r.name);
+}
+function stayRandomArea(){
+  var cur = stayAreaInfo();
+  var list = REGIONS.filter(function(r){ return !r.rt && (r.q || r.name) !== cur.q; });
+  if(!list.length) list = REGIONS.filter(function(r){ return !r.rt; });
+  var r = list[Math.floor(Math.random() * list.length)];
+  STAY.area = { type:'query', q:(r.q || r.name), label:r.name, regionId:r.id };
+  loadStay();
+  toast('여행지: ' + r.name);
+}
+function stayApplyArea(){
+  var inp = document.getElementById('stayAreaInput');
+  var v = inp ? inp.value.trim() : '';
+  if(!v){ toast('지역 이름을 입력해 주세요'); return; }
+  STAY.area = { type:'query', q:v, label:v };
+  if(inp) inp.value = '';
+  loadStay();
+  toast('여행지: ' + v);
+}
+function stayGeo(){
+  if(STAY.geoLoading) return;
+  if(!navigator || !navigator.geolocation){ toast('이 브라우저에서는 현위치를 쓸 수 없어요'); return; }
+  STAY.geoLoading = true; renderStay();
+  navigator.geolocation.getCurrentPosition(function(pos){
+    STAY.geoLoading = false;
+    STAY.area = { type:'geo', lat:+pos.coords.latitude.toFixed(6), lng:+pos.coords.longitude.toFixed(6), label:'현위치' };
+    loadStay(); toast('현위치 기준으로 찾았어요');
+  }, function(){
+    STAY.geoLoading = false; renderStay(); toast('위치 권한이 없어 현위치를 못 잡았어요');
+  }, {enableHighAccuracy:false, timeout:8000, maximumAge:120000});
 }
 
 /* ---------- 🗺️ 전국 다트 ---------- */
@@ -3289,12 +4046,13 @@ function dartGo(){
 function show(screen, fromPop){
   var prev = state.screen;
   state.screen = screen;
-  ['setup','roulette','ai','result','saved'].forEach(function(s){
+  ['setup','roulette','ai','result','saved','stay'].forEach(function(s){
     var el = document.getElementById('s-'+s);
     if(el) el.hidden = (s!==screen);
   });
   if(screen === 'roulette') renderRoulette();
   if(screen === 'ai') renderAI();
+  if(screen === 'stay') renderStay();
   renderTabs();
   updateBadge();
   if(screen!=='saved' && screen!=='ai') window.scrollTo(0,0);
@@ -3317,6 +4075,7 @@ function render(){
   if(state.screen==='result'){ renderResult(); }
   else if(state.screen==='saved'){ renderSaved(); }
   else if(state.screen==='roulette'){ renderRoulette(); }
+  else if(state.screen==='stay'){ renderStay(); }
   else { renderSetup(); }
   show(state.screen);
 }
@@ -3385,11 +4144,25 @@ document.addEventListener('click', function(ev){
   var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
   if(!el) return;
   var act = el.getAttribute('data-act');
-  if(act==='group'){ state.group = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
+  if(act==='group'){ state.group = el.getAttribute('data-v'); state.regionOpen = false; renderSetup(); show('setup'); return; }
+  if(act==='region-expand'){ var sy0 = window.pageYOffset || 0; state.regionOpen = !state.regionOpen; renderSetup(); try { window.scrollTo(0, sy0); } catch(e){} return; }
+  if(act==='recent'){
+    var rq = el.getAttribute('data-q'); var rl = el.getAttribute('data-label') || rq;
+    if(rq){ state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = ''; goRealtime(rq, null, rl); }
+    return;
+  }
+  if(act==='recent-rm'){
+    var dy = window.pageYOffset || 0;
+    var rq2 = el.getAttribute('data-q');
+    if(rq2){ recentRemove(rq2); renderSetup(); try { window.scrollTo(0, dy); } catch(e){} toast('최근 지역에서 뺐어요'); }
+    return;
+  }
   if(act==='open-ai'){ openAI(); return; }
+  if(act==='home'){ state.screen='setup'; render(); return; }
   if(act==='open-roulette'){ openRoulette(); return; }
+  if(act==='open-stay'){ openStay(); return; }
   if(act==='rou-mode'){ ROU.mode = el.getAttribute('data-v')==='pin' ? 'pin' : (el.getAttribute('data-v')==='dart' ? 'dart' : 'slot'); renderRoulette(); return; }
-  if(act==='rou-intensity'){ var ri = el.getAttribute('data-v'); if(ROU_MONEY[ri]) ROU.intensity = ri; renderRouControls(); return; }
+  if(act==='rou-intensity'){ var ri = el.getAttribute('data-v'); if(ROU_MISSION[ri]) ROU.intensity = ri; renderRouControls(); return; }
   if(act==='rou-lock'){
     if(ROU.spinning) return;
     var li = +el.getAttribute('data-i');
@@ -3424,7 +4197,11 @@ document.addEventListener('click', function(ev){
     renderPinUI(); return;
   }
   if(act==='pin-start'){ pinStart(); return; }
-  if(act==='pin-copy'){ copyText(pinCopyText(), '핀볼 결과를 복사했어요'); return; }
+  if(act==='pin-copy'){ copyText(pinCopyText(), '마블 룰렛 결과를 복사했어요'); return; }
+  if(act==='stay-tier'){ var stv = el.getAttribute('data-v'); if(stv === 'budget' || stv === 'mid' || stv === 'premium'){ STAY.tier = stv; renderStay(); loadStay(); } return; }
+  if(act==='stay-area-apply'){ stayApplyArea(); return; }
+  if(act==='stay-random-area'){ stayRandomArea(); return; }
+  if(act==='stay-geo'){ stayGeo(); return; }
   if(act==='dart-filter'){ DART.filter = el.getAttribute('data-v') || 'all'; renderDartPanel(); return; }
   if(act==='dart-throw'){ dartThrow(); return; }
   if(act==='dart-copy'){ copyText(dartCopyText(), '다트 결과를 복사했어요'); return; }
@@ -3436,7 +4213,6 @@ document.addEventListener('click', function(ev){
     return;
   }
   if(act==='ai-clear'){ AI.seq++; AI.msgs = []; AI.loading = false; AI.area = null; AI._anchorKey = null; renderAI(); return; }
-  if(act==='when'){ state.when = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='party'){ state.party = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='map'){ setMapPref(el.getAttribute('data-v')); renderSetup(); show('setup'); return; }
   if(act==='go'){ go(); return; }
@@ -3488,27 +4264,20 @@ document.addEventListener('click', function(ev){
     clearSearch(); renderSetup(); show('setup'); return;
   }
   if(act==='region'){
-    var r = el.getAttribute('data-region'), idx;
-    state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = '';
-    if(state.when === 'now'){
-      var al = anchorsOf(r);
+    var rg = regionById(el.getAttribute('data-region'));
+    if(rg){
+      state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = '';
+      var al = anchorsOf(rg.id);
       if(al.length) state.now.anchor = al[0].id;
-      state.trip.regions = [r];
-    } else {
-      idx = state.trip.regions.indexOf(r);
-      if(idx >= 0){ if(state.trip.regions.length>1) state.trip.regions.splice(idx,1); }
-      else { state.trip.regions.push(r); }
+      state.trip.regions = [rg.id];
+      goRealtime(rg.q || rg.name, null, rg.short || rg.name);
     }
-    renderSetup(); show('setup'); return;
+    return;
   }
   if(act==='anchor'){ state.now.anchor = el.getAttribute('data-anchor'); state.custom = null; renderSetup(); show('setup'); return; }
   if(act==='nowtime'){ state.now.time = el.getAttribute('data-v') || ''; renderSetup(); show('setup'); return; }
   if(act==='minutes'){ state.now.minutes = +el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='move'){ state.now.move = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
-  if(act==='nights'){ state.trip.nights = +el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
-  if(act==='nights-dec'){ state.trip.nights = Math.max(0, (state.trip.nights||0) - 1); renderSetup(); show('setup'); return; }
-  if(act==='nights-inc'){ state.trip.nights = Math.min(30, (state.trip.nights||0) + 1); renderSetup(); show('setup'); return; }
-  if(act==='tmode'){ state.trip.move = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='cat'){
     state.cat = el.getAttribute('data-cat');
     if(state.screen==='result'){
@@ -3576,18 +4345,8 @@ document.addEventListener('click', function(ev){
 });
 document.addEventListener('input', function(ev){
   if(ev.target && ev.target.id==='regionSearch'){ renderDrop(ev.target.value); return; }
-  if(ev.target && ev.target.id==='startDate'){ state.trip.start = ev.target.value; return; }
-  if(ev.target && ev.target.id==='nightsInput'){
-    var v = parseInt(ev.target.value, 10);
-    if(!isNaN(v)){
-      state.trip.nights = Math.max(0, Math.min(30, v));
-      var lbl = document.getElementById('nightsLabel');
-      if(lbl) lbl.textContent = state.trip.nights===0 ? '0박 1일(당일)' : (state.trip.nights+'박 '+(state.trip.nights+1)+'일');
-    }
-  }
 });
 document.addEventListener('change', function(ev){
-  if(ev.target && ev.target.id==='startDate'){ state.trip.start = ev.target.value; return; }
   if(ev.target && ev.target.id==='nowTimeInput'){
     state.now.time = ev.target.value || '';
     document.querySelectorAll('[data-act="nowtime"]').forEach(function(b){
@@ -3595,16 +4354,17 @@ document.addEventListener('change', function(ev){
     });
     return;
   }
-  if(ev.target && ev.target.id==='nightsInput'){
-    var v = parseInt(ev.target.value, 10);
-    state.trip.nights = isNaN(v) ? 1 : Math.max(0, Math.min(30, v));
-    renderSetup(); show('setup');
-  }
+  if(ev.target && ev.target.id==='rouAreaSelect'){ rouSelectArea(ev.target.value); return; }
+  if(ev.target && ev.target.id==='stayAreaSelect'){ staySelectArea(ev.target.value); return; }
 });
 document.addEventListener('keydown', function(ev){
   if(ev.target && ev.target.id==='rouAreaInput' && ev.key === 'Enter'){
     if(ev.isComposing || ev.keyCode === 229) return;
     ev.preventDefault(); rouApplyArea(); return;
+  }
+  if(ev.target && ev.target.id==='stayAreaInput' && ev.key === 'Enter'){
+    if(ev.isComposing || ev.keyCode === 229) return;
+    ev.preventDefault(); stayApplyArea(); return;
   }
   if(ev.target && ev.target.id==='pinNameInput' && ev.key === 'Enter'){
     if(ev.isComposing || ev.keyCode === 229) return;
@@ -3661,8 +4421,7 @@ window.addEventListener('resize', function(){
 
 /* ---------- 시작 ---------- */
 (function init(){
-  var now = new Date();
-  state.trip.start = isoOf(now);
+  state.when = 'now';
   _mapPref = lsGet('akg.map') || 'naver';
   if(_mapPref!=='naver' && _mapPref!=='google' && _mapPref!=='both') _mapPref = 'naver';
   render();
