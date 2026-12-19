@@ -647,9 +647,10 @@ function flattenDoc(d) {
 /* ---------- 3) 검색 작업 목록 ---------- */
 function buildKwJobs(kw, center, radius) {
   return [
-    { endpoint: 'keyword', hint: 'kw', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 45, page: 1, sort: 'distance' } },
-    { endpoint: 'keyword', hint: 'kw', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 45, page: 2, sort: 'distance' } },
-    { endpoint: 'keyword', hint: 'kw', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 30, page: 1, sort: 'accuracy' } }
+    { endpoint: 'keyword', hint: 'kw', timeout: 6000, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } },
+    { endpoint: 'keyword', hint: 'kw', timeout: 6000, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 2, sort: 'distance' } },
+    { endpoint: 'keyword', hint: 'kw', timeout: 6000, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 3, sort: 'distance' } },
+    { endpoint: 'keyword', hint: 'kw', timeout: 6000, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'accuracy' } }
   ];
 }
 function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
@@ -1918,7 +1919,8 @@ module.exports = async function handler(req, res) {
       return;
     }
     if (!anyOk) {
-      send(res, 502, { ok: false, reason: 'upstream_error', message: '카카오 로컬 API 호출에 실패했어요.' });
+      var dbgMsg = String(qp.dbg || '') === '1' ? (' ' + settled.map(function(x) { return (x.r ? x.r.status : 'err'); }).join(',')) : '';
+      send(res, 502, { ok: false, reason: 'upstream_error', message: '카카오 로컬 API 호출에 실패했어요.' + dbgMsg });
       return;
     }
 
