@@ -3291,6 +3291,7 @@ window.addEventListener('popstate', function(){
   if(state.screen !== 'setup'){
     renderSetup();
     show('setup', true);
+    try { if(location.hash && location.hash !== '#setup') history.replaceState({screen:'setup'}, '', '#setup'); } catch(e){}
   }
 });
 function render(){
@@ -3385,7 +3386,8 @@ document.addEventListener('click', function(ev){
   if(act==='pin-bet'){
     var bv = el.getAttribute('data-v');
     for(var bi=0;bi<PIN_BETS.length;bi++){ if(PIN_BETS[bi].id===bv){ PIN.bet = {id:PIN_BETS[bi].id, emoji:PIN_BETS[bi].emoji, label:PIN_BETS[bi].label}; break; } }
-    renderPinUI(); return;
+    if(!PIN.running){ PIN.result = null; renderPinUI(); }
+    return;
   }
   if(act==='pin-bet-custom'){ pinApplyCustomBet(); return; }
   if(act==='pin-add'){ pinAddName(); return; }
@@ -3397,7 +3399,11 @@ document.addEventListener('click', function(ev){
     return;
   }
   if(act==='pin-reset'){ PIN.names = PIN_DEFAULT.slice(); PIN.result = null; renderPinUI(); return; }
-  if(act==='pin-rule'){ PIN.rule = el.getAttribute('data-v')==='first' ? 'first' : 'last'; renderPinUI(); return; }
+  if(act==='pin-rule'){
+    PIN.rule = el.getAttribute('data-v')==='first' ? 'first' : 'last';
+    if(!PIN.running){ PIN.result = null; if(PIN.board) PIN.board.winner = null; pinDraw(); }
+    renderPinUI(); return;
+  }
   if(act==='pin-start'){ pinStart(); return; }
   if(act==='pin-copy'){ copyText(pinCopyText(), '핀볼 결과를 복사했어요'); return; }
   if(act==='dart-filter'){ DART.filter = el.getAttribute('data-v') || 'all'; renderDartPanel(); return; }
