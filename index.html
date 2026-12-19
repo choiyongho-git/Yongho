@@ -2387,13 +2387,18 @@ var SEM_TAGS = [
 ];
 
 function normQuery(s){ return String(s||'').toLowerCase().replace(/[\s·.,\-_/]+/g,''); }
-var CHO_LIST = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
+/* 한글 초성 19개(쌍자음 포함) → 호환 자모 매핑: '남'의 초성은 ㄴ */
+var CHO19 = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+var JAMO_PLAIN = { 'ㄲ':'ㄱ', 'ㄸ':'ㄷ', 'ㅃ':'ㅂ', 'ㅆ':'ㅅ', 'ㅉ':'ㅈ' };
 function choOfChar(ch){
   var c = ch.charCodeAt(0);
-  if(c >= 0xAC00 && c <= 0xD7A3) return CHO_LIST.charAt(Math.floor((c - 0xAC00) / 588));
+  if(c >= 0xAC00 && c <= 0xD7A3){
+    var j = CHO19.charAt(Math.floor((c - 0xAC00) / 588));
+    return JAMO_PLAIN[j] || j;
+  }
   return ch;
 }
-function isChoseongChar(ch){ return CHO_LIST.indexOf(ch) >= 0; }
+function isChoseongChar(ch){ return /[ㄱ-ㅎ]/.test(ch); }
 function looseMatch(q, target){
   /* q의 자모(ㄱ~ㅎ)는 target 음절의 초성과, 일반 글자는 그대로 매칭 (예: ㄱㄴ역 → 강남역) */
   if(!q || !target) return false;
@@ -2403,7 +2408,7 @@ function looseMatch(q, target){
     var ok = true;
     for(var i=0;i<q.length;i++){
       var qc = q.charAt(i), tc = tn.charAt(start + i);
-      if(isChoseongChar(qc)){ if(choOfChar(tc) !== qc){ ok = false; break; } }
+      if(isChoseongChar(qc)){ var want = JAMO_PLAIN[qc] || qc; if(choOfChar(tc) !== want){ ok = false; break; } }
       else if(qc.toLowerCase() !== tc.toLowerCase()){ ok = false; break; }
     }
     if(ok) return true;
@@ -2521,12 +2526,15 @@ function searchItems(q){
     out.push(x.it);
   });
   var items = out.slice(0, 5).map(function(it){
-    if(it.type === 'hot') return {type:'hot', q:it.q, label:it.label, sub:it.sub};
+    if(it.type === 'hot') return {type:'hot', q:it.q, label:it.label, sub:it.sub, curated:!!it.hot};
     return {type:it.type, id:it.id, label:it.label, sub:it.sub};
   });
   var sem = semanticOf(q);
   if(sem.tags.length){
-    items.unshift({type:'semantic', q:q, label:'✨ “' + q + '”로 찾기',
+    var condLabel = sem.tags.length > 1
+      ? '“' + sem.tags.slice(0, 2).map(function(t){ return t.label; }).join('+') + '” 조건으로 찾기'
+      : '“' + q + '”로 찾기';
+    items.unshift({type:'semantic', q:q, label:'✨ ' + condLabel,
       sub:sem.catLabel + ' · ' + sem.tags.map(function(t){ return t.label; }).join(' · ') + ' · 실제 장소를 AI가 골라 드려요'});
   }
   return items;
@@ -2545,7 +2553,7 @@ function renderDrop(q){
       return;
     }
     if(it.type === 'hot'){
-      html += '<button type="button" class="ditem" data-act="pick-hot" data-q="'+esc(it.q)+'" data-label="'+esc(it.label)+'"><b>📍 '+esc(it.label)+'</b><span>'+esc(it.sub)+'</span></button>';
+      html += '<button type="button" class="ditem" data-act="pick-hot" data-q="'+esc(it.q)+'" data-label="'+esc(it.label)+'"><b>'+(it.curated ? '🔥 ' : '📍 ') + esc(it.label)+'</b><span>'+esc(it.sub)+'</span></button>';
       return;
     }
     html += '<button type="button" class="ditem" data-act="pick-'+it.type+'" data-id="'+it.id+'">'+

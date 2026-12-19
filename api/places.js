@@ -418,10 +418,10 @@ function normalize(doc, cat, dist) {
   var leaf = leafOf(cn);
   var img = pickImg(cat, cn + ' ' + name);
 
+  /* 카드 태그 다이어트: 일반 업종명(leaf)·거리 숫자는 배지로 넣지 않는다 (업종은 note에, 거리는 화면 kicker에 표시) */
   var badges = ['실시간'];
   if (isStay) badges.push('숙소');
   if (cat === 'cafe' && (BAR_RE.test(cn) || /와인|칵테일/.test(cn))) badges.push('한잔');
-  if (leaf && leaf !== '음식점' && leaf !== '카페' && leaf !== '숙박' && badges.indexOf(leaf) < 0) badges.push(leaf);
   var dTxt = fmtDist(dist);
   if (dTxt) badges.push(dTxt);
 
