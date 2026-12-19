@@ -417,12 +417,24 @@ var SEE_RE = /문화시설|박물관|미술관|전시|갤러리|도서관|공연
 var PLAY_RE = /테마파크|유원지|놀이공원|이색|체험|공방|원데이|클래스|향수|도자기|터프팅|베이킹|레저|스포츠|캠핑|수상|스키|골프|랜드|방탈출|보드게임|클라이밍|볼링|당구|포켓볼|사격|양궁|스크린야구|스크린골프|오락실|아케이드|PC방|피씨방|피시방|VR|브이알|만화카페|만화방|동물카페|고양이카페|강아지카페|노래방|코인노래방|스케이트|카트|탁구|낚시|스파|찜질|LP바|재즈바|시장|마켓|다트|룸카페|키즈카페|눈썰매|썰매장|짚라인/;
 var SKIP_RE = /부동산|중개|병원|의원|약국|주차|주유|충전소|은행|ATM|학교|대학교|학원|어린이집|유치원|편의점|마트|백화점|숙박|호텔|모텔|펜션|리조트|공공기관|주민센터|우체국|경찰|소방|세탁|미용|이발|네일|사진관|통신|휴대폰|보험|증권|정비|카센터|세차|택배|우편/;
 
+/* 20~30대 타겟: 관공서·복지·문화원·종교·유적·주거·주차·홍보관 같은 공공시설은 AI 추천에서도 제외 */
+var YOUTH_DROP_RE = /문화원|소통관|홍보관|지원센터|주민센터|행정복지센터|자치센터|커뮤니티센터|복지관|복지센터|노인|경로당|경로식당|어린이집|유아|키즈|유치원|초등|중학교|고등학교|교육원|연수원|기념관|사적|유적|비석|전적비|동상|향교|서원|종교|교회|성당|사찰|주차장|아파트|오피스텔|부동산|정책관|안보관|교육관|문화관|체험관|역사관|관광안내소|안내소|약수터|구내식당|민원|세무서|보건소|소방서|경찰서|법원|검찰|우체국/;
+function isYouthDrop(cn, pn) {
+  var name = String(pn || '');
+  var cat = String(cn || '');
+  if (YOUTH_DROP_RE.test(name + ' ' + cat)) return true;
+  if (/회관/.test(name) && !/^음식점/.test(cat)) return true;
+  if (/(시청|구청|군청|도청)/.test(name) && !/(시청|구청|군청|도청)(역점|후문점|정문점|앞점|옆점|점|역|앞|인근|근처|옆)/.test(name)) return true;
+  return false;
+}
+
 function catOf(doc, hint) {
   var code = String(doc.category_group_code || '');
   var cn = String(doc.category_name || '');
   var pn = String(doc.place_name || '');
   var hay = cn + ' ' + pn;
   if (SKIP_RE.test(hay)) return null;
+  if (isYouthDrop(cn, pn)) return null;
   if (hint) return hint; /* 키워드 검색은 작업이 노린 업종으로 분류 */
   if (code === 'CE7') return 'cafe';
   if (code === 'FD6') return BAR_RE.test(cn) ? 'cafe' : 'food';

@@ -304,6 +304,18 @@
   .badge.free{border-color:rgba(31,96,121,.35); color:var(--see); background:rgba(31,96,121,.07)}
   .badge.closed{border-color:rgba(172,53,39,.35); color:var(--food); background:rgba(172,53,39,.06)}
   .badge.event{border-color:rgba(15,107,69,.35); color:var(--event); background:rgba(15,107,69,.07)}
+  /* 카카오맵 실제 평점 배지 (실제 조회된 곳에만 표시) */
+  .ratepill{position:absolute; left:8px; top:8px; z-index:2; display:inline-flex; align-items:center; gap:3px;
+    padding:3px 8px 3px 7px; border-radius:999px; background:rgba(9,11,18,.84); color:#FFD166;
+    font-family:var(--display); font-size:13px; font-weight:400; letter-spacing:.01em; line-height:1.15; text-transform:none;
+    box-shadow:0 2px 10px rgba(0,0,0,.4); white-space:nowrap}
+  .ratepill .rt-star{color:#FFC53D; font-size:11.5px}
+  .ratepill .rt-cnt{font-family:var(--mono); font-size:10px; font-weight:400; letter-spacing:0; color:#CBD5E1; opacity:.92}
+  .ratepill.sm{position:static; padding:1px 6px; gap:2px; font-size:10.5px; color:#FFD166;
+    background:rgba(255,209,102,.14); border:1px solid rgba(255,209,102,.42); box-shadow:none; vertical-align:1px}
+  .ratepill.sm .rt-star{font-size:9.5px}
+  .ratepill.sm .rt-cnt{font-size:9px; color:var(--muted)}
+  .roupl-rate{margin:2px 0 0}
   .hours{display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:6px; font-family:var(--mono); font-size:11px; color:var(--muted)}
   .hours b{color:var(--ink); font-weight:400}
   .links{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px}
@@ -1196,6 +1208,14 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       if(variant > 0 && REROLL_SEEN[s.id]) score += 40;
       /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 */
       if(isChainSpot(s)) score += 12;
+      /* 실제 평점이 높고 리뷰가 많은 식당·카페를 우선 추천 */
+      if(s.cat === 'food' || s.cat === 'cafe'){
+        var rv = ratingValue(s);
+        if(rv !== null && rv >= 3.8){
+          var rc = reviewCountOf(s) || 0;
+          score -= Math.min(2.2, (rv - 3.5) * 1.6) + Math.min(0.8, Math.log(rc + 1) / Math.LN10 * 0.4);
+        }
+      }
       /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
       if(dayTime && isNightOnly(s)) score += 30;
       /* 한 코스 안에서 카테고리가 다양하게 나오도록 가중치 */
@@ -1460,6 +1480,34 @@ function catTabLabel(cat){
 }
 
 /* ---------- 카드 ---------- */
+/* 실제 평점 표기: rating 이 실제 숫자로 있을 때만 표시한다(없으면 아무것도 그리지 않음) */
+function ratingValue(s){
+  if(!s) return null;
+  var r = s.rating;
+  if(r === null || r === undefined || r === '') return null;
+  r = Number(r);
+  return (isFinite(r) && r > 0) ? Math.round(r * 10) / 10 : null;
+}
+function reviewCountOf(s){
+  if(!s) return null;
+  var n = (s.reviewCount !== null && s.reviewCount !== undefined) ? s.reviewCount : s.reviews;
+  if(n === null || n === undefined || n === '') return null;
+  n = Number(n);
+  return (isFinite(n) && n >= 0) ? Math.round(n) : null;
+}
+function fmtCount(n){
+  if(n >= 10000) return (Math.round(n / 1000) / 10) + '만';
+  if(n >= 1000) return (Math.round(n / 100) / 10) + '천';
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function ratingHTML(s, small){
+  var r = ratingValue(s);
+  if(r === null) return '';
+  var n = reviewCountOf(s);
+  var cnt = (n !== null && n > 0) ? '<span class="rt-cnt">(' + fmtCount(n) + ')</span>' : '';
+  var label = '카카오맵 실제 별점 ' + r.toFixed(1) + (n ? ', 리뷰 ' + n + '개' : '');
+  return '<span class="ratepill' + (small ? ' sm' : '') + '" title="' + esc(label) + '" aria-label="' + esc(label) + '"><span class="rt-star">★</span>' + r.toFixed(1) + cnt + '</span>';
+}
 function badgeClass(t){
   if(/블루리본/.test(t)) return 'br';
   if(/무료|1,000원/.test(t)) return 'free';
@@ -1468,7 +1516,8 @@ function badgeClass(t){
   return '';
 }
 function badgesHTML(s){
-  return (s.badges||[]).slice(0,5).map(function(b){
+  /* 평점 문자열 배지는 상단 별점 배지(★ 4.4 (128))로 대신 표시하므로 중복 제거 */
+  return (s.badges||[]).filter(function(b){ return !/^평점\s/.test(b) && !/^★/.test(b); }).slice(0,5).map(function(b){
     return '<span class="badge '+badgeClass(b)+'">'+esc(b)+'</span>';
   }).join('');
 }
@@ -1574,7 +1623,7 @@ function cardHTML(step, idx, compact){
     return legHTML + '<div class="spot compact"><div class="tcol"><b>'+fmtClock(step.arrive)+'</b></div><div class="body">'+
       '<div class="cwrap"><div class="cthumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" data-fallback="'+esc(s.img||'')+'" data-photo-q="'+esc(pq)+'" alt="'+esc(s.name)+'" loading="lazy"></div>'+
       '<div class="ctext">'+
-        '<div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+'</div>'+
+        '<div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+ratingHTML(s,true)+'</div>'+
         '<h3>'+esc(s.name)+'</h3>'+
         '<div class="sub">'+esc(s.sub||'')+'</div>'+
         menuHTML(s)+
@@ -1587,7 +1636,7 @@ function cardHTML(step, idx, compact){
       linksHTML(s)+'</div></div>';
   }
   return legHTML + '<div class="spot">'+
-    '<div class="thumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" data-fallback="'+esc(s.img||'')+'" data-photo-q="'+esc(pq)+'" alt="'+esc(s.name)+' 사진" loading="lazy"><span class="phototag">대표 이미지</span></div>'+
+    '<div class="thumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" data-fallback="'+esc(s.img||'')+'" data-photo-q="'+esc(pq)+'" alt="'+esc(s.name)+' 사진" loading="lazy">'+ratingHTML(s,false)+'<span class="phototag">대표 이미지</span></div>'+
     '<div class="spotrow"><div class="tcol"><span class="pin">'+(idx+1)+'</span><b>'+fmtClock(step.arrive)+'</b><span>'+fmtStay(step.stay)+'</span></div>'+
     '<div class="body"><div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+' · '+esc(s.sub||'')+'</div>'+
     '<h3>'+esc(s.name)+'</h3>'+
@@ -2099,7 +2148,7 @@ function nowResultHTML(c){
         '<button type="button" class="ab-ghost" data-act="reroll">다른 조합</button></div>'
       : '<div class="actionbar"><button type="button" class="ab-primary" data-act="back">지역 바꾸기</button></div>')+
     (isRt
-      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>에서 시간 제한 없이 추천 장소를 뽑았어요. 방문 전에 영업시간만 확인해 주세요.</p>'
+      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>에서 시간 제한 없이 추천 장소를 뽑았어요. <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시해요. 방문 전에 영업시간만 확인해 주세요.</p>'
       : '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 시간 제한 없이 보여 드리며, 영업시간은 방문 전에 확인해 주세요.</p>');
 }
 
@@ -2198,7 +2247,7 @@ function tripResultHTML(p){
     '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-trip">이 일정 담기</button>'+
     '<button type="button" class="ab-ghost" data-act="reroll">다시 짜기</button></div>'+
     (isRt
-      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과로 짠 일정이에요. 검색 결과에 영업시간이 없어 <b>09:00~23:00</b> 영업으로 배치했으니 방문 전에 확인해 주세요.</p>'
+      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과로 짠 일정이에요. <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시돼요. 검색 결과에 영업시간이 없어 <b>09:00~23:00</b> 영업으로 배치했으니 방문 전에 확인해 주세요.</p>'
       : '<p class="fineprint">하루 3~5곳을 골라 카테고리를 섞어 배치했어요. 그날의 <b>요일 휴무</b>는 미리 빼고, 닫는 시간에 맞춰 마지막 코스를 줄입니다.</p>');
 }
 
@@ -2739,6 +2788,7 @@ function rouPlaceExtraHTML(p){
   return '<div class="roupl">'+
     '<div class="roupl-ph" data-cat="'+esc(p.cat||'see')+'"><img class="thumbimg" src="'+esc(img)+'" data-fallback="'+esc(img)+'" data-photo-q="'+esc(pq)+'" alt="'+esc(p.name)+' 사진" loading="lazy"></div>'+
     '<div class="roupl-main">'+
+      (ratingHTML(p,true) ? '<div class="roupl-rate">'+ratingHTML(p,true)+'</div>' : '')+
       '<div class="roupl-links">'+
         '<a class="naver" href="'+esc(naverPlaceURL(p))+'" target="_blank" rel="noopener">네이버지도</a>'+
         '<a class="google" href="'+esc(googlePlaceURL(p))+'" target="_blank" rel="noopener">구글지도</a>'+
@@ -2842,7 +2892,17 @@ function rouStartRoll(entries, seq){
     if(!pool.length){ ROU.spinning = false; ROU.phase=''; ROU.placesState='error'; ROU.placesNote='주변 장소가 없어요. 다른 동네로 바꿔 보세요.'; renderRouSlots(); return; }
     var cands = pool.filter(function(x){ return x.t !== ROU.lastPicks[0]; });
     if(!cands.length) cands = pool;
-    pickPlaceEntry = cands[Math.floor(Math.random() * cands.length)];
+    /* 실제 평점이 있는 곳에 가중치를 둬서 핫플·맛집이 먼저 걸리게 한다 */
+    var weights = cands.map(function(x){
+      var p = x && x.place; var w = 1;
+      if(p){ var r = ratingValue(p); if(r !== null) w += 3 + Math.max(0, r - 3.5) * 2; var n = reviewCountOf(p); if(n !== null && n >= 20) w += 0.5; }
+      return w;
+    });
+    var wsum = 0, wi;
+    for(wi = 0; wi < weights.length; wi++) wsum += weights[wi];
+    var wpick = Math.random() * wsum;
+    pickPlaceEntry = cands[cands.length - 1];
+    for(wi = 0; wi < cands.length; wi++){ wpick -= weights[wi]; if(wpick <= 0){ pickPlaceEntry = cands[wi]; break; } }
   }
   var missionPick = locks[1] ? null : rouPickMission();
   var nOpen = (locks[0] ? 0 : 1) + (locks[1] ? 0 : 1);
@@ -2936,7 +2996,7 @@ function renderRouResult(){
   el.innerHTML = '<div class="rousum">'+
     '<div class="rousum-t">🎰 오늘의 미션 · ' + esc(ROU_INT[ROU.intensity]) + ' · ' + esc(s.area.label) + '</div>'+
     '<div class="rousum-big">오늘 <b>' + esc(p.name) + '</b> 가서<br><b>' + esc(s.mission.t) + '</b> 하기!</div>'+
-    '<div class="rousum-place"><span style="color:'+catColor(p.cat)+'">●</span> ' + esc(sub || catTabLabel(p.cat)) + '</div>'+
+    '<div class="rousum-place"><span style="color:'+catColor(p.cat)+'">●</span> ' + esc(sub || catTabLabel(p.cat)) + (ratingHTML(p,true) ? ' ' + ratingHTML(p,true) : '') + '</div>'+
     '<div class="rousum-links">'+
       '<a class="mapbtn naver" href="'+esc(naverPlaceURL(p))+'" target="_blank" rel="noopener">네이버지도</a>'+
       '<a class="mapbtn google" href="'+esc(googlePlaceURL(p))+'" target="_blank" rel="noopener">구글지도</a>'+
@@ -3111,7 +3171,7 @@ function stayCardHTML(p, i, isLodging){
     '<div class="cwrap">'+
       '<div class="cthumb" data-cat="'+esc(p.cat||'see')+'"><img class="thumbimg" src="'+esc(img)+'" data-fallback="'+esc(img)+'" data-photo-q="'+esc(pq)+'" alt="'+esc(p.name)+' 사진" loading="lazy"></div>'+
       '<div class="ctext">'+
-        '<div class="kicker"><i style="background:'+catColor(p.cat)+'"></i>'+esc(isLodging ? ('숙소 · '+(i+1)+'번 추천'+(bootyTierLabel())) : (catTabLabel(p.cat)+' · '+(i+1)+'번 추천'))+esc(dist)+'</div>'+
+        '<div class="kicker"><i style="background:'+catColor(p.cat)+'"></i>'+esc(isLodging ? ('숙소 · '+(i+1)+'번 추천'+(bootyTierLabel())) : (catTabLabel(p.cat)+' · '+(i+1)+'번 추천'))+esc(dist)+ratingHTML(p,true)+'</div>'+
         '<h3>'+esc(p.name)+'</h3>'+
         '<div class="sub">'+esc(p.sub || p.addr || '')+'</div>'+
         '<div class="badges">'+badgesHTML(p)+'</div>'+
@@ -3125,6 +3185,9 @@ function bootyTierLabel(){ var t = stayTierInfo(); return t ? ' · ' + t.emoji +
 function stayBadgePlace(p){
   var b = p.badges || [];
   for(var i=0;i<b.length;i++){ if(/지자체|모범/.test(b[i])) return true; }
+  /* 카카오맵 실제 평점이 높고 리뷰가 있는 식당도 우선 추천 */
+  var r = ratingValue(p), n = reviewCountOf(p);
+  if(r !== null && r >= 4.0 && (n || 0) >= 5) return true;
   return false;
 }
 function pickStayFoods(list, n){
@@ -3153,9 +3216,9 @@ function renderStayResults(){
   var html = '';
   html += '<div class="rouplaces-h"><b>🏨 숙소 추천 3곳</b><span>'+esc(STAY.label)+' · '+esc(t.emoji+' '+t.label)+'</span></div>';
   html += STAY.lodgings.length ? STAY.lodgings.map(function(p,i){ return stayCardHTML(p, i, true); }).join('') : '<div class="roumsg"><div><b>이 동네에서 숙소를 찾지 못했어요</b>다른 가격대나 동네로 바꿔 보세요.</div></div>';
-  html += '<div class="rouplaces-h" style="margin-top:14px"><b>🍽️ 주변 식당 추천 3곳</b><span>지자체 회계·모범음식점·리뷰 참고 배지 포함</span></div>';
+  html += '<div class="rouplaces-h" style="margin-top:14px"><b>🍽️ 주변 식당 추천 3곳</b><span>카카오맵 실제 평점·리뷰 순 · 모범음식점 배지 포함</span></div>';
   html += STAY.foods.length ? STAY.foods.map(function(p,i){ return stayCardHTML(p, i, false); }).join('') : '<div class="roumsg"><div><b>주변 식당을 찾지 못했어요</b>다른 동네로 바꿔 보세요.</div></div>';
-  html += '<p class="fineprint">숙소는 유형·등급 기준 추천이며 실시간 요금은 예약처에서 확인해 주세요. 식당의 🏛️·🏅 배지는 지자체 공개자료·모범음식점·리뷰 언급이 실제로 확인된 곳에만 붙어요.</p>';
+  html += '<p class="fineprint">숙소는 유형·등급 기준 추천이며 실시간 요금은 예약처에서 확인해 주세요. 식당의 <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시되고, 🏛️·🏅 배지는 지자체 공개자료·모범음식점·리뷰 언급이 실제로 확인된 곳에만 붙어요.</p>';
   box.innerHTML = html;
   hydrateRealPhotos();
 }
