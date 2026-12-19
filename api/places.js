@@ -556,11 +556,9 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
      · 반경이 겹쳐도 다른 시·구·군 행사가 끼지 않도록 수집 후 주소 지역 일치 필터를 건다 */
   if (wantEvent) {
     var evPrefix = (regionCtx && regionCtx.queryRegion) ? (regionCtx.queryRegion + ' ') : (q ? (q + ' ') : (admin ? (admin + ' ') : ''));
-    var evKw = (cat === 'event')
-      ? ['팝업스토어', '축제 행사', '전시회', '축제', '행사']
-      : ['팝업스토어', '축제 행사', '전시회'];
+    var evKw = ['팝업스토어', '축제 행사', '전시회', '축제', '행사'];
     evKw.forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: evPrefix + kw, x: center.lng, y: center.lat, radius: Math.max(radius, 8000), size: (cat === 'event' ? 15 : 6), page: 1, sort: 'distance' } });
+      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: evPrefix + kw, x: center.lng, y: center.lat, radius: Math.max(radius, 8000), size: (cat === 'event' ? 15 : 12), page: 1, sort: 'distance' } });
     });
   }
   /* 맛집 조회에는 해당 구·군의 모범음식점·현지인/공무원 언급 식당을 보조 풀로 병렬 조회한다 */
@@ -1033,11 +1031,42 @@ var KR_HOT_DONGS = ['성수동', '연남동', '연희동', '망원동', '합정�
 var KR_SAFE_BASES = ['서울', '부산', '대구', '인천', '대전', '울산', '광주', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주',
   '춘천', '원주', '강릉', '삼척', '속초', '태백', '철원', '화천', '양구', '홍천', '횡성', '영월', '평창', '양양',
   '시흥', '하남', '과천', '광명', '군포', '의정부', '남양주', '부천', '안산', '안양', '파주', '김포', '평택', '용인', '성남', '동두천', '포천', '가평', '양평', '연천',
-  '충주', '제천', '옥천', '영동', '증평', '진천', '괴산', '단양', '천안', '보령', '아산', '서산', '당진', '홍성', '태안', '논산', '계룡', '금산', '서천',
-  '군산', '익산', '정읍', '남원', '김제', '진안', '무주', '임실', '순창', '고창', '부안', '목포', '순천', '나주', '광양', '담양', '곡성', '구례', '고흥', '보성', '화순', '장흥', '강진', '해남', '영암', '함평', '완도', '신안', '여수',
-  '포항', '김천', '안동', '영주', '영천', '문경', '경산', '청송', '영덕', '청도', '성주', '칠곡', '예천', '봉화', '울진', '울릉',
+  '충주', '제천', '옥천', '증평', '진천', '괴산', '단양', '천안', '보령', '아산', '서산', '당진', '홍성', '태안', '계룡', '금산', '서천',
+  '군산', '익산', '정읍', '남원', '김제', '진안', '무주', '임실', '순창', '고창', '부안', '목포', '나주', '담양', '곡성', '구례', '고흥', '보성', '화순', '장흥', '해남', '영암', '함평', '완도', '신안',
+  '포항', '김천', '안동', '영주', '영천', '문경', '경산', '청송', '영덕', '청도', '칠곡', '예천', '울진', '울릉',
   '창원', '통영', '사천', '김해', '밀양', '거제', '의령', '함안', '창녕', '하동', '산청', '합천', '서귀포',
   '종로', '용산', '성동', '광진', '동대문', '중랑', '성북', '강북', '도봉', '노원', '은평', '서대문', '마포', '양천', '강서', '구로', '금천', '영등포', '관악', '서초', '강남', '송파', '강동'];
+/* 일반 단어와 겹치는 지명 축약형: '사상 처음으로', '예산 편성' 같은 오탐을 막기 위해 지역명 매칭 토큰에서 제외 */
+var KR_WEAK_BASES = ['사상', '예산', '부여', '영광', '진도', '경주', '구미', '상주', '영양', '고령', '양산', '함양', '거창', '음성', '청주', '동해', '정선', '전주', '완주', '장수', '인제', '논산', '화성', '고양', '양주', '구리', '수원', '오산', '여주', '안성', '이천', '성주', '봉화', '광양', '순천', '여수', '무안', '장성', '남해', '보은', '영동', '횡성', '강진', '진주', '중', '서', '남', '북', '동'];
+var KR_HOT_DONG_DISTRICT = {
+  '성수동': '성동구', '연남동': '마포구', '연희동': '서대문구', '망원동': '마포구', '합정동': '마포구', '상수동': '마포구',
+  '서교동': '마포구', '동교동': '마포구', '익선동': '종로구', '삼청동': '종로구', '창천동': '서대문구', '신촌동': '서대문구',
+  '혜화동': '종로구', '동숭동': '종로구', '이화동': '종로구', '한남동': '용산구', '이태원동': '용산구', '압구정동': '강남구',
+  '청담동': '강남구', '신사동': '강남구', '논현동': '강남구', '역삼동': '강남구', '삼성동': '강남구', '대치동': '강남구',
+  '잠실동': '송파구', '문정동': '송파구', '가산동': '금천구', '영등포동': '영등포구', '여의도동': '영등포구', '화양동': '광진구',
+  '전포동': '부산진구', '광안동': '수영구', '부전동': '부산진구', '정자동': '분당구', '행신동': '덕양구', '화정동': '덕양구'
+};
+/* 동 접미사 없이 쓰는 핫플 이름: 앞뒤가 한글·영숫자가 아닐 때(공백·구두점·문자열 끝)만 지명으로 본다(성수기·홍대입구 오탐 방지) */
+var KR_BOUNDARY_AREAS = {
+  '성수': '성동구', '홍대': '마포구', '연남': '마포구', '익선': '종로구', '삼청': '종로구', '한남': '용산구', '이태원': '용산구',
+  '압구정': '강남구', '청담': '강남구', '논현': '강남구', '역삼': '강남구', '잠실': '송파구', '여의도': '영등포구',
+  '혜화': '종로구', '창천': '서대문구', '신촌': '서대문구', '전포': '부산진구', '광안': '수영구'
+};
+var KR_BOUNDARY_TERMS = Object.keys(KR_BOUNDARY_AREAS);
+function containsBoundaryTerm(text, term) {
+  var t = String(text || '');
+  if (!term || term.length < 2) return false;
+  var i = t.indexOf(term);
+  while (i >= 0) {
+    var before = i > 0 ? t.charAt(i - 1) : '';
+    var after = (i + term.length) < t.length ? t.charAt(i + term.length) : '';
+    var okB = !before || !/[가-힣A-Za-z0-9]/.test(before);
+    var okA = !after || !/[가-힣A-Za-z0-9]/.test(after);
+    if (okB && okA) return true;
+    i = t.indexOf(term, i + 1);
+  }
+  return false;
+}
 var KR_SCAN_NAMES = (function() {
   var out = [], seen = {};
   Object.keys(KR_REGION_GROUPS).forEach(function(p) {
@@ -1107,13 +1136,15 @@ function buildRegionCtx(center, q, admin) {
     addTok(tokens, cityTok);
   } else {
     admins.forEach(function(a) { addTok(tokens, a); });
-    adminBases.forEach(function(b) { addTok(tokens, b); });
+    adminBases.forEach(function(b) { if (KR_WEAK_BASES.indexOf(b) < 0) addTok(tokens, b); });
     dongs.forEach(function(d) { addTok(tokens, d); });
   }
   /* 다른 지역 이름 판별: 기준 지역으로 허용되는 지명 집합 */
   var compat = {};
   function mark(n) { n = String(n || '').trim(); if (n.length >= 2) compat[n] = 1; }
   tokens.forEach(mark);
+  admins.forEach(mark);
+  adminBases.forEach(mark);
   if (cityBaseName) {
     mark(cityBaseName);
     mark(cityBaseName + '특별시'); mark(cityBaseName + '광역시'); mark(cityBaseName + '특별자치시');
@@ -1157,8 +1188,18 @@ function otherRegionIn(text, ctx) {
   if (!ctx.cityLevel) {
     for (var j = 0; j < KR_HOT_DONGS.length; j++) {
       var dn = KR_HOT_DONGS[j];
-      if (t.indexOf(dn) >= 0 && !ctx.compat[dn]) return dn;
+      if (t.indexOf(dn) < 0 || ctx.compat[dn]) continue;
+      var dd = KR_HOT_DONG_DISTRICT[dn];
+      if (dd && ctx.compat[dd]) continue; /* 같은 구·군 안의 동네는 허용 */
+      return dn;
     }
+  }
+  for (var k = 0; k < KR_BOUNDARY_TERMS.length; k++) {
+    var bt = KR_BOUNDARY_TERMS[k];
+    if (!containsBoundaryTerm(t, bt) || ctx.compat[bt]) continue;
+    var bd = KR_BOUNDARY_AREAS[bt];
+    if (bd && ctx.compat[bd]) continue; /* 같은 구·군 안의 동네는 허용 */
+    return bt;
   }
   return '';
 }
