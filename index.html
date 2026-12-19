@@ -2423,8 +2423,8 @@ function setupHTML(){
 }
 function stayEntryHTML(){
   return '<button type="button" class="staybanner" data-act="open-stay">'+
-    '<span class="abi" aria-hidden="true">🧳</span>'+
-    '<span class="abitxt"><b>🧳 만약 여행이라면? · 숙소 &amp; 식당 추천</b><span>가격대별 실제 숙소 3곳 + 주변 식당 3곳</span></span>'+
+    '<span class="abi" aria-hidden="true">🏨</span>'+
+    '<span class="abitxt"><b>🏨 숙소</b><span>가격대별 실제 숙소 추천</span></span>'+
     '<span class="abgo" aria-hidden="true">→</span></button>';
 }
 
@@ -3472,13 +3472,13 @@ function openRoulette(mode){
   show('roulette');
 }
 
-/* ---------- 🧳 만약 여행이라면? (가격대별 숙소 + 주변 식당) ---------- */
+/* ---------- 🏨 숙소 (가격대별 실제 숙소 추천) ---------- */
 var STAY_TIERS = [
   {id:'budget', emoji:'💸', label:'가성비', sub:'게하·모텔·저가'},
   {id:'mid', emoji:'✨', label:'적당히', sub:'펜션·비즈니스·감성숙소'},
   {id:'premium', emoji:'💎', label:'프리미엄', sub:'3성급 이상·리조트·풀빌라'}
 ];
-var STAY = { tier:'mid', area:null, geoLoading:false, seq:0, state:'', note:'', lodgings:[], foods:[], label:'', center:null, move:null, premiumEmpty:false };
+var STAY = { tier:'mid', area:null, geoLoading:false, seq:0, state:'', note:'', lodgings:[], label:'', center:null, move:null, premiumEmpty:false };
 function stayTierInfo(){
   for(var i=0;i<STAY_TIERS.length;i++){ if(STAY_TIERS[i].id === STAY.tier) return STAY_TIERS[i]; }
   return STAY_TIERS[1];
@@ -3511,7 +3511,7 @@ function stayShellHTML(){
   }).join('');
   return '<div class="rouwrap staywrap">'+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>첫 화면으로</button>'+
-      '<h1 class="rtitle">🧳 만약 여행이라면?</h1><p class="rsub">가격대별 실제 숙소 3곳 + 주변 식당 3곳</p></div>'+
+      '<h1 class="rtitle">🏨 숙소</h1><p class="rsub">가격대별 실제 숙소 추천</p></div>'+
     '<div class="roupanel">'+
       '<div class="rouctl">'+
         '<div class="rourow"><span class="rlbl">가격대</span><div class="rouchips">'+tierChips+'</div></div>'+
@@ -3587,29 +3587,10 @@ function stayCardHTML(p, i, isLodging){
   '</div>';
 }
 function bootyTierLabel(){ var t = stayTierInfo(); return t ? ' · ' + t.emoji + ' ' + t.label : ''; }
-function stayBadgePlace(p){
-  var b = p.badges || [];
-  for(var i=0;i<b.length;i++){ if(/지자체|모범/.test(b[i])) return true; }
-  /* 카카오맵 실제 평점이 높고 리뷰가 있는 식당도 우선 추천 */
-  var r = ratingValue(p), n = reviewCountOf(p);
-  if(r !== null && r >= 4.0 && (n || 0) >= 5) return true;
-  return false;
-}
-function pickStayFoods(list, n){
-  if(list.length <= n) return list.slice();
-  var badged = list.filter(stayBadgePlace);
-  var rest = list.filter(function(p){ return badged.indexOf(p) < 0; });
-  var out = badged.slice(0, n);
-  while(out.length < n && rest.length){
-    var idx = Math.floor(Math.random() * Math.min(rest.length, 10));
-    out.push(rest.splice(idx, 1)[0]);
-  }
-  return out;
-}
 function renderStayResults(){
   var box = document.getElementById('stayResults'); if(!box) return;
   if(STAY.state === 'loading'){
-    box.innerHTML = '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(STAY.label || stayAreaInfo().label)+' 숙소와 식당을 찾고 있어요</b><span>실시간 카카오 로컬 검색으로 실제 숙소 3곳과 식당 3곳을 불러옵니다</span></div>';
+    box.innerHTML = '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(STAY.label || stayAreaInfo().label)+' 숙소를 찾고 있어요</b><span>실시간 카카오 로컬 검색으로 가격대에 맞는 실제 숙소를 불러옵니다</span></div>';
     return;
   }
   if(STAY.state === 'error'){
@@ -3619,14 +3600,12 @@ function renderStayResults(){
   if(STAY.state !== 'ok'){ box.innerHTML = ''; return; }
   var t = stayTierInfo();
   var html = '';
-  html += '<div class="rouplaces-h"><b>🏨 숙소 추천 3곳</b><span>'+esc(STAY.label)+' · '+esc(t.emoji+' '+t.label)+'</span></div>';
+  html += '<div class="rouplaces-h"><b>🏨 숙소 추천</b><span>'+esc(STAY.label)+' · '+esc(t.emoji+' '+t.label)+'</span></div>';
   var lodgingEmptyHTML = STAY.premiumEmpty
-    ? '<div class="roumsg"><div><b>이 지역에는 3성급 이상 프리미엄 숙소가 없어요</b>억지로 다른 숙소를 채우지 않았어요. 다른 등급을 보거나, 주변 식당 추천은 아래에 그대로 보여 드려요.<div style="margin-top:8px"><button type="button" class="mapbtn naver primary" data-act="stay-tier" data-v="mid">✨ 적당히 등급 보기</button></div></div></div>'
+    ? '<div class="roumsg"><div><b>이 지역에는 3성급 이상 프리미엄 숙소가 없어요</b>억지로 다른 숙소를 채우지 않았어요. 다른 등급을 눌러 보세요.<div style="margin-top:8px"><button type="button" class="mapbtn naver primary" data-act="stay-tier" data-v="mid">✨ 적당히 등급 보기</button></div></div></div>'
     : '<div class="roumsg"><div><b>이 동네에서 숙소를 찾지 못했어요</b>다른 가격대나 동네로 바꿔 보세요.</div></div>';
   html += STAY.lodgings.length ? STAY.lodgings.map(function(p,i){ return stayCardHTML(p, i, true); }).join('') : lodgingEmptyHTML;
-  html += '<div class="rouplaces-h" style="margin-top:14px"><b>🍽️ 주변 식당 추천 3곳</b><span>카카오맵 실제 평점·리뷰·오늘 영업시간 순 · 모범음식점 배지 포함</span></div>';
-  html += STAY.foods.length ? STAY.foods.map(function(p,i){ return stayCardHTML(p, i, false); }).join('') : '<div class="roumsg"><div><b>주변 식당을 찾지 못했어요</b>다른 동네로 바꿔 보세요.</div></div>';
-  html += '<p class="fineprint">숙소는 유형·등급 기준 추천이며 실시간 요금은 예약처에서 확인해 주세요. 식당의 <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시되고, 🏛️·🏅 배지는 지자체 공개자료·모범음식점·리뷰 언급이 실제로 확인된 곳에만 붙어요.</p>';
+  html += '<p class="fineprint">숙소는 유형·등급 기준 추천이며 실시간 요금은 예약처에서 확인해 주세요. 실제 객실 요금과 등급은 네이버 호텔·아고다·트립닷컴에서 한 번 더 확인해 주세요.</p>';
   box.innerHTML = html;
   hydrateRealPhotos();
 }
@@ -3648,27 +3627,23 @@ function loadStay(){
   STAY.state = 'loading'; STAY.note = ''; STAY.label = area.label; STAY.center = null; STAY.premiumEmpty = false;
   renderStay();
   var pStay = stayFetch(area, { cat:'stay', tier:tier, radius:8000, limit:30 }, 10500);
-  var pFood = stayFetch(area, { cat:'food', radius:4000, limit:50 }, 10500);
-  Promise.all([pStay, pFood]).then(function(res){
+  pStay.then(function(ds){
     if(seq !== STAY.seq) return;
-    var ds = res[0], df = res[1];
     var lodg = (ds && ds.ok && Array.isArray(ds.places)) ? ds.places : [];
-    var food = (df && df.ok && Array.isArray(df.places)) ? df.places : [];
-    if(!lodg.length && !food.length){
+    if(!ds || !ds.ok){
       STAY.state = 'error';
-      STAY.note = rouErrCopy((ds && ds.reason) || (df && df.reason), true);
+      STAY.note = rouErrCopy(ds && ds.reason, false);
       renderStay(); return;
     }
-    if(ds && ds.center && isFinite(+ds.center.lat)) STAY.center = ds.center;
+    if(ds.center && isFinite(+ds.center.lat)) STAY.center = ds.center;
     function uniq(list){
       var out = [], seen = {};
       list.forEach(function(p){ if(!p || !p.name || !p.cat || seen[p.name]) return; seen[p.name] = 1; out.push(p); });
       return out;
     }
-    var uniqL = uniq(lodg), uniqF = uniq(food);
-    STAY.lodgings = uniqL.slice(0, 3);
-    STAY.foods = pickStayFoods(uniqF, 3);
-    STAY.premiumEmpty = !!(tier === 'premium' && ds && ds.premiumEmpty);
+    var uniqL = uniq(lodg);
+    STAY.lodgings = uniqL.slice(0, 5);
+    STAY.premiumEmpty = !!(tier === 'premium' && ds.premiumEmpty);
     STAY.state = 'ok';
     renderStay();
   });
