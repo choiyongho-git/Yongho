@@ -2437,7 +2437,8 @@ function keyScore(qn, key){
   if(qn.length >= 2){
     if(looseMatch(qn, kn)) return 64;
     var d = levDist(qn, kn);
-    if((qn.length >= 4 && d <= 2) || (qn.length === 3 && d <= 1)) return 56;
+    if(qn.length >= 6 && d <= 2) return 46;
+    if(qn.length >= 4 && d <= 1) return 52;
   }
   return 0;
 }
@@ -2445,16 +2446,17 @@ var _SEARCH_IDX = null;
 function buildSearchIndex(){
   if(_SEARCH_IDX) return _SEARCH_IDX;
   var idx = [];
+  /* 앵커·지역에는 그 지역 공통 키워드(REGION_KEYS)를 붙이지 않는다 — 서울 앵커 전체가 '성수' 같은 동네 별칭에 동시에 걸리는 잡음을 막는다 */
   ANCHORS.forEach(function(a){
     if(a.rt) return;
     var r = regionById(a.region);
     if(!r) return;
-    var keys = [a.name, a.sub, r.name, r.short, r.county].concat(REGION_KEYS[a.region] || []);
+    var keys = [a.name, a.sub, r.name, r.short, r.county];
     idx.push({type:'anchor', id:a.id, label:a.name, sub:r.name + ' · ' + a.sub, keys:keys.filter(Boolean)});
   });
   REGIONS.forEach(function(r){
     if(r.rt) return;
-    var keys = [r.name, r.short, r.county].concat(REGION_KEYS[r.id] || []);
+    var keys = [r.name, r.short, r.county];
     idx.push({type:'region', id:r.id, label:r.name, sub:r.county + ' · 지역 전체', keys:keys.filter(Boolean)});
   });
   HOTPLACES.forEach(function(h){
