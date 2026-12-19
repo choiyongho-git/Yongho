@@ -343,7 +343,7 @@ function walkRankScore(p) {
    독립서점·북카페·교보문고·영풍문고·알라딘 중고서점 같은 실제 서점만 남기고
    문구점·참고서/학원교재 판매점·복사집은 제외한다. */
 var BOOK_RE = /서점|책방|북카페|북 ?스토어|중고서적|고서점|독립서점|교보문고|영풍문고|알라딘|반디앤루니스|예스24|북스토어|책 ?가게/;
-var BOOK_DROP_RE = /문구|문방구|참고서|교재|학원|교습|방문판매|복사|인쇄|프린트|학용품|완구|잡화|편의점|전산|OA|사무용품/;
+var BOOK_DROP_RE = /문구|문방구|참고서|교재|학원|교습|방문판매|복사|인쇄|프린트|학용품|완구|잡화|편의점|전산|OA|사무용품|물류|인수처|배송|창고|공연장|연극|극장|은행|ATM/;
 function bookKindOf(doc) {
   var cn = String(doc.category_name || '');
   var pn = String(doc.place_name || '');
@@ -1340,7 +1340,7 @@ function parseEventPeriod(text) {
     var froms = ivs.map(function(x) { return x.from; }).filter(Boolean).sort();
     out.from = froms.length ? froms[0] : null;
   }
-  var endedKw = /(성황리(?:에)?\s*종료|성황리에?\s*마무리|종료\s*됐|종료됨|종료\s*되었|종료되었|이미\s*종료|운영\s*종료|막을\s*내렸|폐막했|폐막\s*됨|끝났|마감\s*됐|마감되었|지난\s*(?:달|주|해|해의|가을|겨울|여름|봄)\s*(?:열린|열렸|개최|진행|축제|행사))/;
+  var endedKw = /(성황리(?:에)?\s*종료|성황리에?\s*마무리|종료\s*됐|종료됨|종료\s*되었|종료되었|이미\s*종료|운영\s*종료|막을\s*내렸|폐막했|폐막\s*됨|끝났|마감\s*됐|마감되었|지난\s*(?:\d{1,2}\s*월|달|주|해|해의|가을|겨울|여름|봄)\s*(?:열린|열렸|개최|진행|축제|행사)?|지난\s*(?:달|주|해|가을|겨울|여름|봄)\s*(?:열린|열렸|개최|진행|축제|행사))/;
   if (endedKw.test(t)) out.expired = true;
   if (out.to && out.to < today) out.expired = true;
   if (out.from && out.from < today && out.to && out.to < today) out.expired = true;
