@@ -752,7 +752,7 @@ function pickRatingTargets(out, cat, cap) {
   }
   var quotas;
   if (cat === 'stay') quotas = { stay: 6, food: 18 };
-  else if (cat === 'all') quotas = { food: 11, cafe: 7, play: 4, see: 2 };
+  else if (cat === 'all') quotas = { food: 10, cafe: 6, play: 5, see: 2 };
   else if (cat === 'food') quotas = { food: 24 };
   else if (cat === 'cafe') quotas = { cafe: 20 };
   else if (cat === 'play') quotas = { play: 14 };
@@ -1050,8 +1050,12 @@ module.exports = async function handler(req, res) {
     }
 
     out.sort(function(a, b) {
-      var ca = CAT_ORDER[a.cat] === undefined ? 9 : CAT_ORDER[a.cat];
-      var cb = CAT_ORDER[b.cat] === undefined ? 9 : CAT_ORDER[b.cat];
+      /* cat=all: 방탈출·보드게임·사격·VR·클라이밍·공방 같은 찐 놀거리(play)를 최상단으로 */
+      function catRank(p) {
+        if (cat === 'all' && p.cat === 'play' && funScoreOf(p) > 0) return 0.5;
+        return CAT_ORDER[p.cat] === undefined ? 9 : CAT_ORDER[p.cat];
+      }
+      var ca = catRank(a), cb = catRank(b);
       if (ca !== cb) return ca - cb;
       var isEat = (a.cat === 'food' || a.cat === 'cafe');
       /* 식당·카페는 실제 평점이 높고 리뷰가 많은 곳을 먼저 추천 */
