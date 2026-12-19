@@ -218,6 +218,13 @@
   .customcard{margin-top:11px; padding:11px 12px; border-radius:12px; background:var(--paper2); border:1px solid var(--line)}
   .customcard b{display:block; font-size:14px}
   .customcard span{display:block; margin-top:3px; font-size:11.5px; color:var(--muted); line-height:1.55}
+  .pickcard{margin-top:11px; padding:11px 13px; border-radius:13px; background:var(--paper2);
+    border:1.5px solid rgba(0,245,160,.55); box-shadow:0 0 16px -8px rgba(0,245,160,.45)}
+  .pickcard .pk-line{font-size:12px; font-weight:700; color:var(--sign); letter-spacing:.01em;
+    display:flex; flex-wrap:wrap; gap:2px 6px; align-items:baseline}
+  .pickcard .pk-line b{font-family:var(--display); font-size:19px; font-weight:400; color:var(--ink); letter-spacing:-.01em; line-height:1.2}
+  .pickcard .pk-sub{margin-top:2px; font-size:11px; color:var(--muted); font-family:var(--mono); letter-spacing:.02em}
+  .pickcard .pk-note{margin-top:6px; font-size:11.5px; color:var(--muted); line-height:1.55}
 
   .whenrow{display:grid; grid-template-columns:1fr 1fr; gap:7px}
   .bigopt{display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:11px 12px; border-radius:13px;
@@ -243,6 +250,10 @@
     font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;
     box-shadow:0 12px 22px -14px rgba(201,79,40,.75)}
   .cta:active{transform:translateY(1px)}
+  .cta.cta-go{position:sticky; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:24; padding:0 14px; margin-top:14px}
+  .cta .cta-t{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cta.cta-go svg{flex:none}
+  @media (min-width:820px){ .cta.cta-go{position:static} }
   .fineprint{margin:12px 0 0; font-size:10.5px; line-height:1.65; color:var(--muted)}
   .fineprint b{color:var(--ink); font-weight:600}
 
@@ -988,6 +999,7 @@ var state = {
   now:{ anchor:'a_seoul', minutes:120, time:'', move:'transit' },
   trip:{ regions:['cheorwon'], nights:1, start:'', move:'car' },
   custom:null,
+  pick:{type:'anchor', id:'a_seoul'},
   group:'seoul', cat:'all', subProv:null,
   course:null, plan:null, customPlan:null, variant:0,
   userLoc:null, chal:null, chalNote:''
@@ -2049,24 +2061,26 @@ function requestGeo(){
   if(GEO.loading) return;
   if(!navigator || !navigator.geolocation){
     GEO.err = '이 브라우저에서는 현위치 기능을 지원하지 않아요. 위 검색창에 동네 이름을 입력해 주세요.';
-    renderSetup(); show('setup');
+    renderSetupKeepScroll();
     return;
   }
   GEO.loading = true; GEO.err = '';
-  renderSetup(); show('setup');
+  renderSetupKeepScroll();
   navigator.geolocation.getCurrentPosition(function(pos){
     GEO.loading = false;
     GEO.lat = +(pos.coords.latitude.toFixed(6));
     GEO.lng = +(pos.coords.longitude.toFixed(6));
     GEO.label = '현위치';
     GEO.err = '';
-    state.custom = null;
-    goRealtimeCoords(GEO.lat, GEO.lng, '현위치');
+    state.custom = null; state.customPlan = null;
+    state.pick = {type:'geo'};
+    renderSetupKeepScroll();
+    toast('현위치를 선택했어요. 아래 ‘현위치 추천 보기’ 버튼을 눌러 주세요');
   }, function(err){
     GEO.loading = false;
     if(err && err.code === 1) GEO.err = '위치 권한이 거부됐어요. 브라우저 설정에서 위치를 허용하거나 위 검색창에 동네를 입력해 주세요.';
     else GEO.err = '현재 위치를 가져오지 못했어요. 위 검색창에 동네 이름을 입력해 주세요.';
-    renderSetup(); show('setup');
+    renderSetupKeepScroll();
   }, { enableHighAccuracy:false, timeout:8000, maximumAge:120000 });
 }
 
@@ -2164,8 +2178,104 @@ function renderSetup(){
   if(el) el.innerHTML = setupHTML();
 }
 function isRegionSelected(r){
-  if(state.custom) return false;
-  return currentRegion().id === r.id;
+  var p = state.pick;
+  if(!p) return false;
+  if(p.type === 'region') return p.id === r.id;
+  if(p.type === 'anchor'){ var a = anchorById(p.id); return !!(a && a.region === r.id); }
+  return false;
+}
+function selectedPick(){
+  var p = state.pick;
+  if(p && p.type === 'region' && regionById(p.id)) return p;
+  if(p && p.type === 'anchor' && anchorById(p.id)) return p;
+  if(p && p.type === 'custom' && p.name) return p;
+  if(p && p.type === 'geo' && GEO.lat !== null && GEO.lng !== null) return p;
+  return {type:'anchor', id:currentAnchor().id};
+}
+function pickLabel(p){
+  p = p || selectedPick();
+  if(p.type === 'region'){ var r = regionById(p.id); return r ? r.name : ''; }
+  if(p.type === 'anchor'){ var a = anchorById(p.id); return a ? a.name : ''; }
+  if(p.type === 'custom') return p.name || '';
+  if(p.type === 'geo') return '현위치';
+  return '';
+}
+function pickSubLabel(p){
+  p = p || selectedPick();
+  if(p.type === 'region'){ var r = regionById(p.id); return r ? (r.county || '') : ''; }
+  if(p.type === 'anchor'){ var a = anchorById(p.id); return a ? (a.sub || '') : ''; }
+  if(p.type === 'custom') return '실시간 카카오 로컬 검색으로 찾아요';
+  if(p.type === 'geo') return (GEO.label && GEO.label.indexOf('현위치 · ') === 0) ? GEO.label.replace('현위치 · ', '') : '내 현재 위치 주변';
+  return '';
+}
+function selectedProv(){
+  var p = state.pick;
+  var r = null;
+  if(p && p.type === 'region') r = regionById(p.id);
+  else if(p && p.type === 'anchor'){ var a = anchorById(p.id); if(a) r = regionById(a.region); }
+  return (r && r.prov) || '';
+}
+function focusGroupForRegion(r){
+  if(!r) return;
+  var grp = GROUPS.filter(function(g){ return g.provs.indexOf(r.prov) >= 0; })[0];
+  if(!grp) return;
+  state.group = grp.id;
+  var subs = subGroupList(grp.id);
+  state.subProv = (subs && subs.some(function(sg){ return sg.id === r.prov; })) ? r.prov : null;
+  state.regionOpen = false;
+}
+function renderSetupKeepScroll(){
+  var sy = window.pageYOffset || 0;
+  renderSetup();
+  if(state.screen !== 'setup'){ show('setup'); }
+  try { window.scrollTo(0, sy); } catch(e){}
+}
+function selectRegionPick(r){
+  if(!r) return;
+  state.pick = {type:'region', id:r.id};
+  state.custom = null; state.customPlan = null;
+  GEO.lat = null; GEO.lng = null; GEO.err = '';
+  focusGroupForRegion(r);
+  var al = anchorsOf(r.id);
+  if(al.length) state.now.anchor = al[0].id;
+  if(state.when === 'trip'){
+    if(state.trip.regions.indexOf(r.id) < 0) state.trip.regions.push(r.id);
+  } else {
+    state.trip.regions = [r.id];
+  }
+  clearSearch();
+  renderSetupKeepScroll();
+}
+function selectAnchorPick(a){
+  if(!a) return;
+  state.pick = {type:'anchor', id:a.id};
+  state.now.anchor = a.id;
+  state.trip.regions = [a.region];
+  focusGroupForRegion(regionById(a.region));
+  state.custom = null; state.customPlan = null;
+  GEO.lat = null; GEO.lng = null; GEO.err = '';
+  clearSearch();
+  renderSetupKeepScroll();
+}
+function selectCustomPick(name){
+  name = String(name || '').trim();
+  if(!name) return;
+  state.pick = {type:'custom', name:name};
+  state.custom = name; state.customPlan = null;
+  GEO.lat = null; GEO.lng = null; GEO.err = '';
+  clearSearch();
+  renderSetupKeepScroll();
+}
+function selectRecentPick(q, label){
+  q = String(q || '').trim(); if(!q) return;
+  var match = null;
+  for(var i=0;i<REGIONS.length;i++){
+    var r = REGIONS[i];
+    if(r.rt) continue;
+    if((r.q && r.q === q) || r.name === q || (label && r.name === label)){ match = r; break; }
+  }
+  if(match) selectRegionPick(match);
+  else selectCustomPick(q);
 }
 function subGroupList(gid){ return SUB_GROUPS[gid] || null; }
 function subGroupById(gid, sid){
@@ -2181,10 +2291,11 @@ function regionsHTML(){
   var html = '';
   /* 1단계: 도/권역을 먼저 묶어 보여 준다 (경상 → 부산·대구·울산·경북·경남) */
   if(subs && !state.subProv){
+    var selProv = selectedProv();
     return subs.map(function(sg){
       var n = allGroup.filter(function(r){ return r.prov === sg.id; }).length;
       var desc = sg.id === 'sj' ? sg.desc : (sg.desc || (n + '곳'));
-      return '<button type="button" class="rchip subchip" data-act="subgroup" data-sub="'+sg.id+'" aria-pressed="false">'+
+      return '<button type="button" class="rchip subchip" data-act="subgroup" data-sub="'+sg.id+'" aria-pressed="'+(selProv===sg.id)+'">'+
         '<b>'+esc(sg.label)+'</b><span>'+esc(desc)+'</span></button>';
     }).join('');
   }
@@ -2208,12 +2319,7 @@ function regionsHTML(){
   return html;
 }
 function pickRegionNow(r){
-  if(!r) return;
-  state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = '';
-  var al = anchorsOf(r.id);
-  if(al.length) state.now.anchor = al[0].id;
-  state.trip.regions = [r.id];
-  goRealtime(r.q || r.name, null, r.short || r.name);
+  selectRegionPick(r);
 }
 function anchorChipsHTML(){
   var r = currentRegion();
@@ -2240,6 +2346,11 @@ function nowOptionsHTML(){
 }
 function setupHTML(){
   var pref = getMapPref();
+  var pick = selectedPick();
+  var pickName = pickLabel(pick);
+  var pickSub = pickSubLabel(pick);
+  var geoOn = (pick.type === 'geo');
+  var ctaLabel = '🚀 ' + (pickName || '지역') + ' 추천 보기';
   var groupsHTML = GROUPS.map(function(g){
     return '<button type="button" class="pill" data-act="group" data-v="'+g.id+'" aria-pressed="'+(state.group===g.id)+'">'+g.label+'</button>';
   }).join('');
@@ -2247,18 +2358,19 @@ function setupHTML(){
   if(GEO.err){
     picked += '<div class="customcard"><b>위치 확인 실패</b><span>'+esc(GEO.err)+'</span></div>';
   }
-  if(GEO.lat !== null && GEO.lng !== null && !state.custom){
-    picked += '<div class="customcard"><b>📍 '+esc(GEO.label || '현위치')+' 선택됨</b><span>‘바로 추천 보기’를 누르면 현재 위치 반경 '+Math.round((RT_RADIUS||2000)/1000)+'km 안의 실제 맛집·카페·놀거리를 불러와요.</span>'+radiusChipsHTML('반경')+'</div>';
-  } else if(state.custom){
-    picked += '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>‘바로 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</span>'+radiusChipsHTML('반경')+'</div>';
-  } else {
-    var a = currentAnchor(), r = regionById(a.region);
-    var subTxt = '';
-    if(r && r.name && r.name !== a.name) subTxt = r.name;
-    else if(r && r.county && r.county !== a.name) subTxt = r.county;
-    picked += '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b>'+(subTxt ? '<span>'+esc(subTxt)+'</span>' : '')+'</div>';
+  var pickExtra = '';
+  if(pick.type === 'geo'){
+    pickExtra = '<div class="pk-note">아래 ‘현위치 추천 보기’를 누르면 현재 위치 반경 '+Math.round((RT_RADIUS||2000)/1000)+'km 안의 실제 맛집·카페·놀거리를 불러와요.</div>'+radiusChipsHTML('반경');
+  } else if(pick.type === 'custom'){
+    pickExtra = '<div class="pk-note">아래 ‘'+esc(pickName)+' 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</div>'+radiusChipsHTML('반경');
+  } else if(pick.type === 'region'){
+    pickExtra = '<div class="pk-note">아래 ‘'+esc(pickName)+' 추천 보기’ 버튼을 누르면 이 지역의 실제 가게를 실시간으로 불러와요.</div>';
   }
-  var geoOn = (GEO.lat !== null && GEO.lng !== null && !state.custom);
+  picked += '<div class="pickcard">'+
+    '<div class="pk-line"><span>📍 선택한 곳:</span><b>'+esc(pickName)+'</b></div>'+
+    (pickSub ? '<div class="pk-sub">'+esc(pickSub)+'</div>' : '')+
+    pickExtra+
+  '</div>';
   var curGroup = GROUPS.filter(function(g){ return g.id === state.group; })[0];
   if(!curGroup){ curGroup = GROUPS[0]; state.group = curGroup.id; }
   var groupList = groupRegions(state.group);
@@ -2268,11 +2380,11 @@ function setupHTML(){
   var subCount = subNowInfo ? groupList.filter(function(r){ return r.prov === subNowInfo.id; }).length : groupCount;
   var subHeadTxt = (subsCfg && !state.subProv)
     ? esc(curGroup.label) + ' · <b>도/광역시</b>를 먼저 골라 주세요'
-    : (esc(curGroup.label) + (subNowInfo ? ' · ' + esc(subNowInfo.label) : '') + ' <b>' + subCount + '곳</b> · 누르면 바로 실시간 코스를 뽑아요');
+    : (esc(curGroup.label) + (subNowInfo ? ' · ' + esc(subNowInfo.label) : '') + ' <b>' + subCount + '곳</b> · 지역을 고른 뒤 아래 추천 보기를 눌러 주세요');
   return ''+
     '<p class="eyebrow">전국 놀거리 가이드</p>'+
     '<h1 class="hero">어디로 <em>갈까요?</em></h1>'+
-    '<p class="lede">지역만 고르면 갈 곳을 바로 골라 드려요.</p>'+
+    '<p class="lede">지역을 고른 뒤 아래 <b>🚀 추천 보기</b>를 누르면 갈 곳을 골라 드려요.</p>'+
 
     '<button type="button" class="aibanner" data-act="open-ai">'+
       '<span class="abi" aria-hidden="true">✨</span>'+
@@ -2303,10 +2415,10 @@ function setupHTML(){
       '<div class="region-grid'+(state.regionOpen?' open':'')+'">'+regionsHTML()+'</div>'+
       picked+
       '<div class="timeone">'+nowOptionsHTML()+'</div>'+
+      '<button type="button" class="cta cta-go" data-act="go"><span class="cta-t">'+esc(ctaLabel)+'</span>'+
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg></button>'+
     '</section>'+
 
-    '<button type="button" class="cta" data-act="go">바로 추천 보기'+
-      '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg></button>'+
     '<p class="fineprint">장소 정보는 실시간 카카오 로컬 검색 기준이며, 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>';
 }
 function stayEntryHTML(){
@@ -2588,6 +2700,8 @@ function aiAreaLabel(){
   if(GEO.lat !== null && GEO.lng !== null && !state.custom) return '📍 현위치' + (GEO.label && GEO.label !== '현위치' ? ' · ' + GEO.label : '');
   if(RT && RT.center) return '📍 ' + (RT.query || '현재 지역') + (RT.center.addr ? ' · ' + RT.center.addr : '');
   if(state.custom) return '📍 ' + state.custom;
+  var pk0 = selectedPick();
+  if(pk0.type === 'region'){ var pkr0 = regionById(pk0.id); if(pkr0) return '📍 ' + pkr0.name; }
   var a = currentAnchor(), r = regionById(a.region);
   return '📍 ' + a.name + (r ? ' · ' + r.name : '');
 }
@@ -2611,6 +2725,8 @@ function aiContext(){
     return ctx;
   }
   if(state.custom){ ctx.regionName = state.custom; return ctx; }
+  var pk1 = selectedPick();
+  if(pk1.type === 'region'){ var pkr1 = regionById(pk1.id); if(pkr1){ ctx.regionName = pkr1.q || pkr1.name; return ctx; } }
   var a = currentAnchor();
   ctx.lat = a.lat; ctx.lng = a.lng; ctx.regionName = a.name;
   return ctx;
@@ -2890,6 +3006,8 @@ function rouAreaInfo(){
     return {type:'geo', lat:GEO.lat, lng:GEO.lng, label:'현위치' + gl};
   }
   if(state.custom) return {type:'query', q: state.custom, label: state.custom};
+  var pk2 = selectedPick();
+  if(pk2.type === 'region'){ var pkr2 = regionById(pk2.id); if(pkr2) return {type:'query', q:(pkr2.q || pkr2.name), label:pkr2.name}; }
   var a = currentAnchor(), r = regionById(a.region);
   var rl = (r && r.name && r.name !== a.name) ? ' · ' + r.name : '';
   if(r && r.q && r.q !== a.name) return {type:'query', q:r.q, label:r.name + (a.name && a.name !== r.name ? ' · ' + a.name : '')};
@@ -3371,6 +3489,8 @@ function stayAreaInfo(){
     return {type:'geo', lat:GEO.lat, lng:GEO.lng, label:'현위치'};
   }
   if(state.custom) return {type:'query', q:state.custom, label:state.custom};
+  var pk3 = selectedPick();
+  if(pk3.type === 'region'){ var pkr3 = regionById(pk3.id); if(pkr3) return {type:'query', q:(pkr3.q || pkr3.name), label:pkr3.name}; }
   var a = currentAnchor(), r = regionById(a.region);
   if(r && r.q) return {type:'query', q:r.q, label:r.name + (a.name && a.name !== r.name ? ' · ' + a.name : '')};
   return {type:'query', q:a.name, label:a.name};
@@ -3824,9 +3944,20 @@ function nextSeoulHub(){
   return SEOUL_HUBS[SEOUL_HUB_IDX];
 }
 function go(){
+  var p = selectedPick();
   state.variant = 0; state.cat = 'all'; state.seoulMode = false;
-  if(GEO.lat !== null && GEO.lng !== null && !state.custom){ goRealtimeCoords(GEO.lat, GEO.lng, GEO.label || '현위치'); return; }
-  if(state.custom){ goRealtime(state.custom); return; }
+  if(p.type === 'geo' && GEO.lat !== null && GEO.lng !== null){
+    goRealtimeCoords(GEO.lat, GEO.lng, GEO.label || '현위치');
+    return;
+  }
+  if(p.type === 'custom'){ goRealtime(p.name); return; }
+  if(p.type === 'region'){
+    var r = regionById(p.id);
+    if(r){ goRealtime(r.q || r.name, null, r.short || r.name); return; }
+  }
+  var a = (p.type === 'anchor') ? anchorById(p.id) : null;
+  if(a){ state.now.anchor = a.id; state.trip.regions = [a.region]; }
+  state.custom = null; state.customPlan = null;
   if(state.when === 'now' && state.now.anchor === 'a_seoul'){
     state.seoulMode = true;
     goRealtime(nextSeoulHub());
@@ -3857,22 +3988,22 @@ document.addEventListener('click', function(ev){
   var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
   if(!el) return;
   var act = el.getAttribute('data-act');
-  if(act==='group'){ state.group = el.getAttribute('data-v'); state.regionOpen = false; state.subProv = null; renderSetup(); show('setup'); return; }
+  if(act==='group'){ state.group = el.getAttribute('data-v'); state.regionOpen = false; state.subProv = null; renderSetupKeepScroll(); return; }
   if(act==='region-expand'){ var sy0 = window.pageYOffset || 0; state.regionOpen = !state.regionOpen; renderSetup(); try { window.scrollTo(0, sy0); } catch(e){} return; }
   if(act==='subgroup'){
     var sgv = el.getAttribute('data-sub');
     if(sgv === 'sj'){
       var sjList = groupRegions(state.group).filter(function(r){ return r.prov === 'sj'; });
-      if(sjList.length){ state.subProv = null; pickRegionNow(sjList[0]); return; }
+      if(sjList.length){ state.subProv = null; selectRegionPick(sjList[0]); return; }
     }
     state.subProv = sgv; state.regionOpen = false;
-    var syS = window.pageYOffset || 0; renderSetup(); try { window.scrollTo(0, syS); } catch(e){}
+    renderSetupKeepScroll();
     return;
   }
-  if(act==='subgroup-back'){ state.subProv = null; state.regionOpen = false; var syB = window.pageYOffset || 0; renderSetup(); try { window.scrollTo(0, syB); } catch(e){} return; }
+  if(act==='subgroup-back'){ state.subProv = null; state.regionOpen = false; renderSetupKeepScroll(); return; }
   if(act==='recent'){
     var rq = el.getAttribute('data-q'); var rl = el.getAttribute('data-label') || rq;
-    if(rq){ state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = ''; goRealtime(rq, null, rl); }
+    if(rq) selectRecentPick(rq, rl);
     return;
   }
   if(act==='recent-rm'){
@@ -3937,45 +4068,29 @@ document.addEventListener('click', function(ev){
         goRealtime(state.custom, rv);
       }
     } else {
-      renderSetup(); show('setup');
+      renderSetupKeepScroll();
     }
     return;
   }
   if(act==='pick-anchor'){
-    var pa = anchorById(el.getAttribute('data-id'));
-    if(pa){ state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = ''; state.now.anchor = pa.id; state.trip.regions = [pa.region]; }
-    clearSearch(); renderSetup(); show('setup'); return;
-  }
-  if(act==='pick-region'){
-    var pr = regionById(el.getAttribute('data-id'));
-    if(pr){
-      state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = '';
-      var als = anchorsOf(pr.id);
-      if(als.length) state.now.anchor = als[0].id;
-      if(state.when === 'trip'){ if(state.trip.regions.indexOf(pr.id) < 0) state.trip.regions.push(pr.id); }
-      else state.trip.regions = [pr.id];
-    }
-    clearSearch(); renderSetup(); show('setup'); return;
-  }
-  if(act==='pick-custom'){
-    var nm = (el.getAttribute('data-name') || '').trim();
-    if(nm){ state.custom = nm; GEO.lat = null; GEO.lng = null; GEO.err = ''; }
-    clearSearch(); renderSetup(); show('setup'); return;
-  }
-  if(act==='region'){
-    var rg = regionById(el.getAttribute('data-region'));
-    if(rg){
-      state.custom = null; GEO.lat = null; GEO.lng = null; GEO.err = '';
-      var al = anchorsOf(rg.id);
-      if(al.length) state.now.anchor = al[0].id;
-      state.trip.regions = [rg.id];
-      goRealtime(rg.q || rg.name, null, rg.short || rg.name);
-    }
+    selectAnchorPick(anchorById(el.getAttribute('data-id')));
     return;
   }
-  if(act==='anchor'){ state.now.anchor = el.getAttribute('data-anchor'); state.custom = null; renderSetup(); show('setup'); return; }
-  if(act==='nowtime'){ state.now.time = el.getAttribute('data-v') || ''; renderSetup(); show('setup'); return; }
-  if(act==='minutes'){ state.now.minutes = +el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
+  if(act==='pick-region'){
+    selectRegionPick(regionById(el.getAttribute('data-id')));
+    return;
+  }
+  if(act==='pick-custom'){
+    selectCustomPick(el.getAttribute('data-name') || '');
+    return;
+  }
+  if(act==='region'){
+    selectRegionPick(regionById(el.getAttribute('data-region')));
+    return;
+  }
+  if(act==='anchor'){ selectAnchorPick(anchorById(el.getAttribute('data-anchor'))); return; }
+  if(act==='nowtime'){ state.now.time = el.getAttribute('data-v') || ''; renderSetupKeepScroll(); return; }
+  if(act==='minutes'){ state.now.minutes = +el.getAttribute('data-v'); renderSetupKeepScroll(); return; }
   if(act==='userloc'){ requestUserLoc(false); return; }
   if(act==='challenge'){ chalReroll(); return; }
   if(act==='cat'){
@@ -4026,7 +4141,7 @@ document.addEventListener('click', function(ev){
         state.custom=null; state.customPlan=null; state.when='now';
         state.now.minutes=o.minutes||120; state.now.move=o.move||'walk'; state.cat=o.cat||'all';
         var a = ANCHORS.filter(function(x){ return x.name===o.anchorName; })[0];
-        if(a){ state.now.anchor = a.id; runNow(); toast('코스를 열었어요'); }
+        if(a){ state.pick = {type:'anchor', id:a.id}; state.now.anchor = a.id; runNow(); toast('코스를 열었어요'); }
         else if(o.anchorName){ goRealtime(o.anchorName); toast('실시간으로 다시 불러오는 중이에요'); }
       } else {
         state.custom=null; state.customPlan=null; state.when='trip';
@@ -4077,19 +4192,12 @@ document.addEventListener('keydown', function(ev){
     ev.preventDefault();
     var q = ev.target.value.trim(); if(!q) return;
     var sugg = state._sugg || [];
-    if(sugg.length){
-      var it = sugg[0];
-      if(it.type==='anchor'){
-        var pa = anchorById(it.id);
-        if(pa){ state.custom=null; state.now.anchor=pa.id; state.trip.regions=[pa.region]; }
-      } else if(it.type==='region'){
-        var pr = regionById(it.id);
-        if(pr){ state.custom=null; var als=anchorsOf(pr.id); if(als.length) state.now.anchor=als[0].id; state.trip.regions=[pr.id]; }
-      }
-    } else {
-      state.custom = q;
-    }
-    clearSearch(); renderSetup(); show('setup');
+    var s0 = sugg.length ? sugg[0] : null;
+    var sa = (s0 && s0.type === 'anchor') ? anchorById(s0.id) : null;
+    var sr = (s0 && s0.type === 'region') ? regionById(s0.id) : null;
+    if(sa) selectAnchorPick(sa);
+    else if(sr) selectRegionPick(sr);
+    else selectCustomPick(q);
   }
 });
 document.addEventListener('error', function(ev){
