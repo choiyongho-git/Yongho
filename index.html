@@ -3044,6 +3044,14 @@ function pinDistSeg(px, py, x1, y1, x2, y2){
 function pinAddBar(b, x1, y1, x2, y2, r, kind){
   b.bars.push({ x1:x1, y1:y1, x2:x2, y2:y2, r:r, kind:kind || 'ramp' });
 }
+/* 경사로: 화면 폭과 상관없이 약 28도 각도로 떨어지게 만든다 */
+function pinSlope(b, side, yTop, drop, kind){
+  var W = PIN_WALL, w = b.w;
+  var run = Math.min(w * 0.64, drop * 1.9);
+  var yBot = yTop + drop;
+  if(side === 'L') pinAddBar(b, W, yTop, W + run, yBot, 4, kind || 'ramp');
+  else pinAddBar(b, w - W, yTop, w - W - run, yBot, 4, kind || 'ramp');
+}
 function pinBuildBoard(w, h){
   var WH = PIN_WORLD_H, W = PIN_WALL;
   var b = { w:w, viewH:h, worldH:WH, finishY: WH - 74,
@@ -3059,10 +3067,10 @@ function pinBuildBoard(w, h){
   /* 구간 1: 출발 게이트 & 핀 숲 */
   pinAddBar(b, w*0.18, 22, w*0.18, 56, 4, 'gate');
   pinAddBar(b, w*0.82, 22, w*0.82, 56, 4, 'gate');
-  pinAddBar(b, W, 168, w*0.46, 262, 4, 'ramp');
-  pinAddBar(b, w-W, 318, w*0.54, 412, 4, 'ramp');
-  pinAddBar(b, W, 468, w*0.46, 562, 4, 'ramp');
-  pinAddBar(b, w-W, 596, w*0.56, 684, 4, 'ramp');
+  pinSlope(b, 'L', 168, 96, 'ramp');
+  pinSlope(b, 'R', 320, 96, 'ramp');
+  pinSlope(b, 'L', 472, 96, 'ramp');
+  pinSlope(b, 'R', 600, 90, 'ramp');
   var row = 0;
   for(var y = 96; y < 696; y += 38, row++){
     var off = (row % 2) ? 18 : 0;
@@ -3076,10 +3084,10 @@ function pinBuildBoard(w, h){
     }
   }
   /* 구간 2: 회전 프로펠러 3개 */
-  pinAddBar(b, w-W, 748, w*0.58, 826, 4, 'ramp');
-  pinAddBar(b, W, 1000, w*0.42, 1078, 4, 'ramp');
-  pinAddBar(b, W, 1200, w*0.34, 1268, 4, 'ramp');
-  pinAddBar(b, w-W, 1200, w*0.66, 1268, 4, 'ramp');
+  pinSlope(b, 'R', 748, 78, 'ramp');
+  pinSlope(b, 'L', 1000, 78, 'ramp');
+  pinSlope(b, 'L', 1200, 68, 'ramp');
+  pinSlope(b, 'R', 1200, 68, 'ramp');
   b.spinners = [
     { hx:w*0.36, hy:858,  len:Math.min(78, w*0.23), arms:3, thick:5.5, ang:0.35, omega: 0.038, dir: 1, color:'#FF4D6D' },
     { hx:w*0.64, hy:1090, len:Math.min(82, w*0.24), arms:3, thick:5.5, ang:1.10, omega:-0.042, dir:-1, color:'#FF6B35' },
@@ -3107,9 +3115,9 @@ function pinBuildBoard(w, h){
     }
   }
   /* 구간 4: 최종 슬라이드 & 결승선 */
-  pinAddBar(b, W, 2096, w*0.62, 2206, 4, 'slide');
-  pinAddBar(b, w-W, 2238, w*0.38, 2348, 4, 'slide');
-  pinAddBar(b, W, 2378, w*0.56, 2468, 4, 'slide');
+  pinSlope(b, 'L', 2096, 100, 'slide');
+  pinSlope(b, 'R', 2240, 100, 'slide');
+  pinSlope(b, 'L', 2380, 92, 'slide');
   return b;
 }
 function pinEnsure(){
