@@ -3489,8 +3489,11 @@ function pinStep(b, f){
             var pnx = dx/pd, pny = dy/pd;
             ball.x = p.x + pnx*prr; ball.y = p.y + pny*prr;
             var pvn = ball.vx*pnx + ball.vy*pny;
-            if(pvn < 0){ ball.vx -= 1.32*pvn*pnx; ball.vy -= 1.32*pvn*pny; }
-            ball.vx += -pny * ((Math.random()*2 - 1) * 0.42);
+            if(pvn < 0){ ball.vx -= 1.45*pvn*pnx; ball.vy -= 1.45*pvn*pny; }
+            /* 못 위에 얹히지 않도록 접선 방향으로 확실히 밀어낸다 */
+            var pk = (Math.random()*2 - 1) * 1.15;
+            ball.vx += -pny * pk;
+            ball.vy += pnx * pk * 0.25;
             if(p.hue){ ball.vx *= 1.05; ball.vy *= 1.04; }
           }
         }
@@ -3567,14 +3570,14 @@ function pinStep(b, f){
       ball.maxY = Math.max(ball.maxY === undefined ? ball.y : ball.maxY, ball.y);
       if(ball.y >= ball.maxY - 1 || ball.y > ball.maxY){ ball.maxY = Math.max(ball.maxY, ball.y); }
       if(ball.y > (ball.lastBest || 0) + 12){ ball.lastBest = ball.y; ball.watch = 0; }
-      if(ball.watch > 0.75){
+      if(ball.watch > 0.95){
         ball.watch = 0;
-        ball.vx = (Math.random()*2 - 1) * 2.8;
-        ball.vy = Math.max(ball.vy, 2.8 + Math.random()*1.2);
-        ball.x += (Math.random()*2 - 1) * 3;
+        ball.vx = (Math.random()*2 - 1) * 3.2;
+        ball.vy = Math.max(ball.vy, 3.4 + Math.random()*1.2);
+        ball.x += (Math.random()*2 - 1) * 4;
         ball.lastBest = ball.y;
         ball.nudge = (ball.nudge || 0) + 1;
-        if(ball.nudge >= 4 && !ball.finale){ ball.finale = true; ball.vy = Math.max(ball.vy, 4.4); }
+        if(ball.nudge >= 6 && !ball.finale){ ball.finale = true; ball.vy = Math.max(ball.vy, 5.0); }
       }
     }
   });
