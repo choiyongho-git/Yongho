@@ -746,6 +746,19 @@
   .recentchip .recentx{display:inline-flex; align-items:center; justify-content:center; width:28px; min-height:30px; font-size:14px; line-height:1; color:var(--muted); border-left:1px solid rgba(34,211,238,.28)}
   .recentchip .recentx:active{background:rgba(255,77,109,.25); color:#fff}
   .recentchip .recentgo:active{color:var(--cyan)}
+  /* 절제된 다크 카드형 진입 배너 */
+  .aibanner,.roubanner,.staybanner{background:var(--card); color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow)}
+  .aibanner:active,.roubanner:active,.staybanner:active{transform:translateY(1px)}
+  .aibanner .abi{background:rgba(0,245,160,.14); color:#00F5A0}
+  .roubanner .abi{background:rgba(255,77,109,.16); color:#FF8FA3}
+  .staybanner .abi{background:rgba(34,211,238,.14); color:#22D3EE}
+  .aibanner b,.roubanner b,.staybanner b{font-size:15.5px; color:var(--ink)}
+  .aibanner .abitxt span,.roubanner .abitxt span,.staybanner .abitxt span{color:var(--muted); opacity:1}
+  .aibanner .abgo{color:var(--sign)}
+  .roubanner .abgo{color:#FF8FA3}
+  .staybanner .abgo{color:var(--cyan)}
+  .step{padding:13px 13px 14px}
+  .rouctl,.pinbox{padding:12px 12px}
   @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
 </style>
 </head>
@@ -860,15 +873,16 @@ var ALL_AREA_ROWS = [
       if (have[id]) return;
       /* 기존 대표 지역(철원·강릉·경주·전주·제주·서귀포)은 중복 생성하지 않는다 */
       var dupCurated = REGIONS.some(function(r){
-        if(!r.county || r.county !== county) return false;
-        return r.name === nm || r.name.indexOf(nm) >= 0 || r.short === nm || (r.q && (r.q === q || r.q === nm));
+        if(!r.county) return false;
+        var sameCounty = (r.county === county) || (r.county.indexOf(nm) >= 0) || (r.county.indexOf(county) >= 0);
+        if(!sameCounty) return false;
+        return r.name === nm || r.name.indexOf(nm) >= 0 || r.short === nm || r.short === nm.replace(/[시군구]$/, '') || (r.q && (r.q === q || r.q === nm));
       });
       if (dupCurated) return;
       have[id] = 1;
       REGIONS.push({ id:id, name:disp, short:nm, county:county, group:group, q:q });
     });
   });
-  REGIONS.push({ id:'jeju_서귀포시', name:'서귀포시', short:'서귀포시', county:'제주특별자치도', group:'jeju', q:'서귀포시' });
 })();
 
 var ANCHORS = [
@@ -2728,7 +2742,6 @@ function rouPlaceExtraHTML(p){
   return '<div class="roupl">'+
     '<div class="roupl-ph" data-cat="'+esc(p.cat||'see')+'"><img class="thumbimg" src="'+esc(img)+'" data-fallback="'+esc(img)+'" data-photo-q="'+esc(pq)+'" alt="'+esc(p.name)+' 사진" loading="lazy"></div>'+
     '<div class="roupl-main">'+
-      '<div class="roupl-k"><i style="background:'+catColor(p.cat)+'"></i>'+esc(rouPlaceSub(p))+'</div>'+
       '<div class="roupl-links">'+
         '<a class="naver" href="'+esc(naverPlaceURL(p))+'" target="_blank" rel="noopener">네이버지도</a>'+
         '<a class="google" href="'+esc(googlePlaceURL(p))+'" target="_blank" rel="noopener">구글지도</a>'+
@@ -3046,47 +3059,44 @@ function pinBuildBoard(w, h){
   /* 구간 1: 출발 게이트 & 핀 숲 */
   pinAddBar(b, w*0.18, 22, w*0.18, 56, 4, 'gate');
   pinAddBar(b, w*0.82, 22, w*0.82, 56, 4, 'gate');
-  pinAddBar(b, W, 196, w*0.42, 238, 4, 'ramp');
-  pinAddBar(b, w-W, 300, w*0.58, 342, 4, 'ramp');
-  pinAddBar(b, W, 404, w*0.42, 446, 4, 'ramp');
-  pinAddBar(b, w-W, 508, w*0.58, 550, 4, 'ramp');
-  pinAddBar(b, W, 612, w*0.36, 652, 4, 'ramp');
-  pinAddBar(b, w-W, 662, w*0.64, 702, 4, 'ramp');
+  pinAddBar(b, W, 168, w*0.46, 262, 4, 'ramp');
+  pinAddBar(b, w-W, 318, w*0.54, 412, 4, 'ramp');
+  pinAddBar(b, W, 468, w*0.46, 562, 4, 'ramp');
+  pinAddBar(b, w-W, 596, w*0.56, 684, 4, 'ramp');
   var row = 0;
-  for(var y = 88; y < 706; y += 32, row++){
-    var off = (row % 2) ? 15 : 0;
-    for(var x = W + 12 + off; x <= w - W - 10; x += 30){
+  for(var y = 96; y < 696; y += 38, row++){
+    var off = (row % 2) ? 18 : 0;
+    for(var x = W + 14 + off; x <= w - W - 12; x += 36){
       var near = false;
       for(var j=0;j<b.bars.length;j++){
-        if(pinDistSeg(x, y, b.bars[j].x1, b.bars[j].y1, b.bars[j].x2, b.bars[j].y2).d < 13){ near = true; break; }
+        if(pinDistSeg(x, y, b.bars[j].x1, b.bars[j].y1, b.bars[j].x2, b.bars[j].y2).d < 15){ near = true; break; }
       }
       if(near) continue;
-      b.pegs.push({ x:x, y:y, r:3.1, hue:(row % 4 === 1 && (b.pegs.length % 3 === 0)) ? 1 : 0 });
+      b.pegs.push({ x:x, y:y, r:2.6, hue:(row % 4 === 1 && (b.pegs.length % 3 === 0)) ? 1 : 0 });
     }
   }
   /* 구간 2: 회전 프로펠러 3개 */
-  pinAddBar(b, w-W, 760, w*0.56, 806, 4, 'ramp');
-  pinAddBar(b, W, 990, w*0.44, 1036, 4, 'ramp');
-  pinAddBar(b, W, 1190, w*0.30, 1232, 4, 'ramp');
-  pinAddBar(b, w-W, 1190, w*0.70, 1232, 4, 'ramp');
+  pinAddBar(b, w-W, 748, w*0.58, 826, 4, 'ramp');
+  pinAddBar(b, W, 1000, w*0.42, 1078, 4, 'ramp');
+  pinAddBar(b, W, 1200, w*0.34, 1268, 4, 'ramp');
+  pinAddBar(b, w-W, 1200, w*0.66, 1268, 4, 'ramp');
   b.spinners = [
     { hx:w*0.36, hy:858,  len:Math.min(78, w*0.23), arms:3, thick:5.5, ang:0.35, omega: 0.038, dir: 1, color:'#FF4D6D' },
     { hx:w*0.64, hy:1090, len:Math.min(82, w*0.24), arms:3, thick:5.5, ang:1.10, omega:-0.042, dir:-1, color:'#FF6B35' },
     { hx:w*0.50, hy:1310, len:Math.min(88, w*0.26), arms:3, thick:6.0, ang:2.05, omega: 0.046, dir: 1, color:'#FF4D6D' }
   ];
-  for(var y2 = 748; y2 < 1400; y2 += 72){
-    b.pegs.push({ x: W + 14, y:y2, r:3.0, hue:1 });
-    b.pegs.push({ x: w - W - 14, y:y2, r:3.0, hue:1 });
-    b.pegs.push({ x: w*0.5 + ((y2/72|0) % 2 ? -1 : 1) * w*0.36, y:y2 + 30, r:2.8, hue:0 });
+  for(var y2 = 745; y2 < 1400; y2 += 80){
+    b.pegs.push({ x: W + 15, y:y2, r:2.6, hue:1 });
+    b.pegs.push({ x: w - W - 15, y:y2, r:2.6, hue:1 });
   }
   /* 구간 3: 깔때기 병목 & 탄성 범퍼 */
   var neckL = cx - w*0.115, neckR = cx + w*0.115;
-  pinAddBar(b, W, 1452, neckL, 1690, 4, 'funnel');
-  pinAddBar(b, w-W, 1452, neckR, 1690, 4, 'funnel');
-  pinAddBar(b, neckL, 1690, neckL, 1732, 4, 'funnel');
-  pinAddBar(b, neckR, 1690, neckR, 1732, 4, 'funnel');
-  pinAddBar(b, neckL, 1732, W, 1916, 4, 'funnel');
-  pinAddBar(b, neckR, 1732, w-W, 1916, 4, 'funnel');
+  pinAddBar(b, W, 1446, neckL, 1680, 4, 'funnel');
+  pinAddBar(b, w-W, 1446, neckR, 1680, 4, 'funnel');
+  pinAddBar(b, neckL, 1680, neckL, 1724, 4, 'funnel');
+  pinAddBar(b, neckR, 1680, neckR, 1724, 4, 'funnel');
+  pinAddBar(b, neckL, 1724, W, 1910, 4, 'funnel');
+  pinAddBar(b, neckR, 1724, w-W, 1910, 4, 'funnel');
   b.bumpers = [
     { x:w*0.27, y:1540, r:19, color:'#00F5A0', hit:0 },
     { x:w*0.73, y:1540, r:19, color:'#22D3EE', hit:0 },
@@ -3095,18 +3105,15 @@ function pinBuildBoard(w, h){
     { x:w*0.72, y:1832, r:20, color:'#00F5A0', hit:0 },
     { x:cx,     y:1892, r:18, color:'#22D3EE', hit:0 }
   ];
-  for(var y3 = 1950; y3 < 2070; y3 += 40){
-    var r3 = 0;
-    for(var x3 = W + 22; x3 <= w - W - 16; x3 += 38){
-      b.pegs.push({ x:x3 + ((r3 % 2) ? 19 : 0), y:y3, r:2.8, hue:0 });
+  for(var y3 = 1955; y3 < 2065; y3 += 44){
+    for(var x3 = W + 24; x3 <= w - W - 18; x3 += 42){
+      b.pegs.push({ x:x3, y:y3, r:2.5, hue:0 });
     }
-    r3++;
   }
   /* 구간 4: 최종 슬라이드 & 결승선 */
-  pinAddBar(b, W, 2110, w*0.70, 2158, 4, 'slide');
-  pinAddBar(b, w-W, 2222, w*0.30, 2270, 4, 'slide');
-  pinAddBar(b, W, 2334, w*0.64, 2380, 4, 'slide');
-  pinAddBar(b, w-W, 2442, w*0.40, 2482, 4, 'slide');
+  pinAddBar(b, W, 2096, w*0.62, 2206, 4, 'slide');
+  pinAddBar(b, w-W, 2238, w*0.38, 2348, 4, 'slide');
+  pinAddBar(b, W, 2378, w*0.56, 2468, 4, 'slide');
   return b;
 }
 function pinEnsure(){
@@ -3425,7 +3432,7 @@ function pinCameraUpdate(b, f){
 function pinStep(b, f){
   if(f > 2.5) f = 2.5;
   b.time += f; b.seconds = (b.seconds || 0) + f / 60;
-  var G = 0.19, maxV = 9.5;
+  var G = (b.seconds < 10 ? 0.24 : 0.27), maxV = 9.5;
   for(var si=0; si<b.spinners.length; si++) b.spinners[si].ang += b.spinners[si].omega * f;
   var late = b.seconds > 15.0;
   if(late){
@@ -3553,10 +3560,10 @@ function pinStep(b, f){
       ball.maxY = Math.max(ball.maxY === undefined ? ball.y : ball.maxY, ball.y);
       if(ball.y >= ball.maxY - 1 || ball.y > ball.maxY){ ball.maxY = Math.max(ball.maxY, ball.y); }
       if(ball.y > (ball.lastBest || 0) + 12){ ball.lastBest = ball.y; ball.watch = 0; }
-      if(ball.watch > 1.1){
+      if(ball.watch > 0.75){
         ball.watch = 0;
-        ball.vx = (Math.random()*2 - 1) * 2.6;
-        ball.vy = Math.max(ball.vy, 2.4 + Math.random()*1.2);
+        ball.vx = (Math.random()*2 - 1) * 2.8;
+        ball.vy = Math.max(ball.vy, 2.8 + Math.random()*1.2);
         ball.x += (Math.random()*2 - 1) * 3;
         ball.lastBest = ball.y;
         ball.nudge = (ball.nudge || 0) + 1;
