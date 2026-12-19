@@ -666,7 +666,81 @@ function scoreCands(cands) {
     var fun = 0;
     if (c.group === 'play') fun = FUN_PLAY_RE.test(txt) ? 26 : (BORING_RE.test(txt) ? -18 : 0);
     else if (c.group === 'see') fun = BORING_RE.test(txt) ? -10 : 2;
-    c._score = blog + near + (c.kwHit ? 15 : 0) + fun;
+    c._score = blog + near + (c.kwHit ? 15 : 0) + fun + (c._verifyScore || 0);
+  });
+}
+
+/* ---------- 5-b) 교차 검증: 블루리본·지자체·지도·인스타·빠방·느좋 카페 (웹/블로그 병렬) ---------- */
+function normalizeNameKey(s) {
+  return String(s || '').replace(/\s+/g, '').replace(/[^\w가-힣]/g, '').toLowerCase();
+}
+function flattenDocAsk(d) {
+  return [d.title, d.contents, d.url].join(' ').replace(/<[^>]+>/g, ' ');
+}
+async function kakaoSearchDocs(kind, query, key, ms) {
+  try {
+    var ep = kind === 'blog' ? 'blog' : 'web';
+    var url = 'https://dapi.kakao.com/v2/search/' + ep + '.json?' + buildQuery({ query: query, size: 20, sort: 'accuracy' });
+    var r = await withTimeout(fetch(url, {
+      method: 'GET',
+      headers: { Authorization: 'KakaoAK ' + key, Accept: 'application/json' }
+    }), ms || 2200);
+    if (!r.ok) return [];
+    var b = await r.json().catch(function() { return null; });
+    return (b && Array.isArray(b.documents)) ? b.documents : [];
+  } catch (e) { return []; }
+}
+var ESCAPE_BRAND_RE = /키이스케이프|제로월드|지구별방탈출|지구별|단편선|포인트나인|넥스트에디션|비트포비아|플레이더월드|상상락원|미스테리뮤지엄|셜록홈즈|이스케이프시티/;
+async function enrichVerification(cands, area, key) {
+  area = String(area || '').trim();
+  if (!area || !cands.length) return;
+  var queries = [
+    { kind: 'blue', text: area + ' 블루리본', src: 'both' },
+    { kind: 'gov', text: area + ' 구청 시청 업무추진비 맛집', src: 'both' },
+    { kind: 'map', text: area + ' 네이버지도 구글맵 평점 맛집', src: 'web' },
+    { kind: 'insta', text: area + ' 인스타그램 핫플', src: 'both' },
+    { kind: 'insta', text: area + ' 인스타 핫플 카페 맛집 놀거리', src: 'blog' },
+    { kind: 'bbabang', text: area + ' 빠방 방탈출 추천 인기', src: 'both' },
+    { kind: 'nicafe', text: area + ' 느좋 카페', src: 'both' },
+    { kind: 'nicafe', text: area + ' 감성 분위기 좋은 카페 추천', src: 'both' }
+  ];
+  var tasks = [];
+  queries.forEach(function(qq) {
+    if (qq.src === 'both' || qq.src === 'blog') tasks.push(kakaoSearchDocs('blog', qq.text, key, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+    if (qq.src === 'both' || qq.src === 'web') tasks.push(kakaoSearchDocs('web', qq.text, key, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+  });
+  var res = [];
+  try { res = await Promise.all(tasks); } catch (e) { res = []; }
+  var hay = { blue: [], gov: [], map: [], insta: [], bbabang: [], nicafe: [] };
+  res.forEach(function(g) {
+    if (!g || !hay[g.kind]) return;
+    (g.docs || []).forEach(function(d) { hay[g.kind].push(normalizeNameKey(flattenDocAsk(d))); });
+  });
+  Object.keys(hay).forEach(function(k) { hay[k] = hay[k].join('|'); });
+  cands.forEach(function(c) {
+    if (!c || !c.name || c.name.length < 2) return;
+    if (c.cat === 'event' || c.cat === 'stay') return;
+    var nk = normalizeNameKey(c.name);
+    if (nk.length < 2) return;
+    var badges = [];
+    if (hay.blue.indexOf(nk) >= 0) badges.push('📘 블루리본');
+    if (hay.gov.indexOf(nk) >= 0) badges.push('🏛️ 지자체·업무추진비');
+    if (hay.insta.indexOf(nk) >= 0) badges.push('📸 인스타 핫플');
+    if (hay.map.indexOf(nk) >= 0) badges.push('🗺️ 네이버·구글 언급');
+    if (c.cat === 'play' && hay.bbabang.indexOf(nk) >= 0) badges.push('🔐 빠방 인기');
+    if (c.cat === 'cafe' && hay.nicafe.indexOf(nk) >= 0 && !CHAIN_RE.test(c.name || '')) badges.push('☕ 느좋 카페');
+    if (c.cat === 'play' && /방탈출|이스케이프|미스테리|탈출게임/.test((c.name || '') + ' ' + (c.category_name || '')) && ESCAPE_BRAND_RE.test(c.name || '')) {
+      if (badges.indexOf('🔐 방탈출 추천') < 0) badges.push('🔐 방탈출 추천');
+    }
+    var score = 0;
+    if (badges.indexOf('📘 블루리본') >= 0) score += 3.5;
+    if (badges.indexOf('🏛️ 지자체·업무추진비') >= 0) score += 3;
+    if (badges.indexOf('📸 인스타 핫플') >= 0) score += 2.5;
+    if (badges.indexOf('🗺️ 네이버·구글 언급') >= 0) score += 1.2;
+    if (badges.indexOf('🔐 빠방 인기') >= 0) score += 4;
+    if (badges.indexOf('🔐 방탈출 추천') >= 0) score += 3.5;
+    if (badges.indexOf('☕ 느좋 카페') >= 0) score += 3;
+    if (badges.length) { c.verifyBadges = badges; c._verifyScore = score; }
   });
 }
 
@@ -850,7 +924,7 @@ function buildSmartAnswer(o) {
     });
     lines.push('');
     if (o.widened) lines.push('가까운 곳에서 못 찾아 반경 ' + Math.round(o.radius / 1000) + 'km까지 넓혀서 찾았어요.');
-    lines.push('카카오 지도 실시간 검색 기준이에요. 별점·영업시간은 카카오맵 기준이며 변동될 수 있으니 방문 전에 한 번 더 확인해 주세요.');
+    lines.push('블루리본·지자체·지도·인스타 교차 검증 기준이에요. 별점·영업시간은 카카오맵 기준이며 변동될 수 있으니 방문 전에 한 번 더 확인해 주세요.');
     lines.push('마음에 드는 곳은 카드의 ♡를 눌러 보관함에 담아 둘 수 있어요.');
   } else {
     lines.push(area + ' 주변 ' + Math.max(1, Math.round(o.radius / 1000)) + 'km 안에서는 "' + what + '"에 맞는 곳을 찾지 못했어요.');
@@ -1045,11 +1119,13 @@ async function kakaoMapRating(placeId, ms) {
         var blog = body.blog_review ? (parseInt(body.blog_review.review_count, 10) || 0) : 0;
         var oh = body.open_hours ? parseOpenHours(body.open_hours) : null;
         var photoUrl = pickPanelPhoto(body);
+        var gcAsk = parseGovCertsAsk(body);
         v = {
           rating: (cnt > 0 && isFinite(avg) && avg > 0) ? Math.round(avg * 10) / 10 : null,
           reviewCount: cnt,
           blogReviewCount: blog,
           photoUrl: photoUrl || null,
+          govCerts: gcAsk,
           hoursText: oh ? oh.hoursText : null,
           breakText: oh ? oh.breakText : null,
           openInfo: oh ? oh.openInfo : null,
@@ -1069,6 +1145,23 @@ async function kakaoMapRating(placeId, ms) {
   }
   return { v: withCurrentStatus(v), diag: diag };
 }
+/* 지자체 공공 인증(gov_certifications) 파싱 */
+function parseGovCertsAsk(body) {
+  var list = (body && (body.gov_certifications || body.certification_infos)) || [];
+  var out = [], seen = {};
+  if (Array.isArray(list)) {
+    list.forEach(function(g) {
+      if (!g) return;
+      var t = String((typeof g === 'string') ? g : (g.title || g.name || g.text || '')).trim();
+      if (!t) return;
+      var key = t.replace(/\s+/g, '');
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push({ title: t, source: String((g && g.source_name) || ''), text: String((g && g.text) || '').slice(0, 120) });
+    });
+  }
+  return out;
+}
 function applyRatingToCand(c, v) {
   if (!c || !v) return;
   c.reviewCount = (v.reviewCount !== null && v.reviewCount !== undefined) ? v.reviewCount : null;
@@ -1076,6 +1169,7 @@ function applyRatingToCand(c, v) {
   c.blogReviewCount = (v.blogReviewCount !== null && v.blogReviewCount !== undefined) ? v.blogReviewCount : null;
   if (v.rating !== null && v.rating !== undefined) c.rating = v.rating;
   if (v.photoUrl) c.photoUrl = v.photoUrl;
+  if (Array.isArray(v.govCerts) && v.govCerts.length) c.govCerts = v.govCerts;
   if (v.hoursText || v.openStatusText) {
     c.hoursText = v.hoursText || null;
     c.breakText = v.breakText || null;
@@ -1339,14 +1433,17 @@ module.exports = async function handler(req, res) {
       ? Object.keys(result.want).filter(function(g) { return result.want[g]; })
       : GROUP_ORDER;
 
-    /* 4) 인기 신호(블로그 후기 수) 보강 → 순위 → 3~5곳 선택 */
+    /* 4) 인기 신호(블로그 후기 수) + 블루리본·지자체·지도·인스타·빠방·느좋 카페 교차 검증 → 순위 → 3~5곳 선택 */
+    var verifyArea = String(areaName || areaAddr || '').replace(/\s+/g, ' ').trim();
     var blogTop = preselectForBlog(cands);
+    var preTasks = [];
+    if (cands.length && verifyArea) preTasks.push(enrichVerification(cands, verifyArea, key));
     if (blogTop.length && hasBlogBudget) {
-      var blogArea = areaName.replace(/\s+/g, ' ').trim();
-      await Promise.all(blogTop.map(function(c) {
-        return kakaoBlogCount(c.name, blogArea, key).then(function(n) { c.blogCount = n; });
-      }));
+      preTasks.push(Promise.all(blogTop.map(function(c) {
+        return kakaoBlogCount(c.name, verifyArea, key).then(function(n) { c.blogCount = n; });
+      })));
     }
+    if (preTasks.length) { try { await Promise.all(preTasks); } catch (e) {} }
     scoreCands(cands);
 
     var picked = choosePlaces(cands, wantGroups, intent);
@@ -1378,6 +1475,21 @@ module.exports = async function handler(req, res) {
     var situation = buildSituation(intent);
     var requestLabel = buildRequestLabel(intent, kws);
 
+    /* 교차 검증·지자체 공공 인증 배지 정리 */
+    picked.forEach(function(c) {
+      var badges = (c.verifyBadges || []).slice();
+      if (Array.isArray(c.govCerts)) {
+        c.govCerts.forEach(function(g) {
+          var t = String((g && g.title) || '');
+          if (t && !/호텔등급/.test(t)) {
+            var b = '🏛️ ' + t;
+            if (badges.indexOf(b) < 0) badges.push(b);
+          }
+        });
+      }
+      c.badges = badges;
+    });
+
     var placesOut = picked.map(function(c) {
       return {
         id: c.id,
@@ -1404,6 +1516,9 @@ module.exports = async function handler(req, res) {
         openStatusText: (c.openStatusText !== undefined ? c.openStatusText : null),
         openInfo: (c.openInfo !== undefined ? c.openInfo : null),
         reason: buildReason(c, situation),
+        badges: (c.badges || []),
+        verifyBadges: (c.verifyBadges || []),
+        govCerts: (c.govCerts || []),
         category_name: c.category_name,
         leaf: c.leaf,
         phone: c.phone

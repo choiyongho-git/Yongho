@@ -209,6 +209,9 @@ function isYouthDrop(cn, pn) {
   return false;
 }
 
+/* 행사 분류: 팝업스토어·축제·전시·플리마켓·공연 등 실제 행사성 키워드 */
+var EVENT_RE = /팝업|페스티벌|페스타|축제|행사|전시|전시회|플리마켓|플리 ?마켓|박람회|야시장|빛초롱|초롱|불꽃|공연|콘서트|아트페어|페어|쇼케이스|무대|팝업스토어|체험전|미디어아트|카운트다운|해맞이|크리스마스 ?마켓|마켓/;
+
 function catOf(doc, hint) {
   var code = String(doc.category_group_code || '');
   var cn = String(doc.category_name || '');
@@ -226,7 +229,7 @@ function catOf(doc, hint) {
   if (SKIP_RE.test(cn + ' ' + pn)) return null;
   if (isYouthDrop(cn, pn)) return null;
   if (hint === 'event') {
-    return /축제|행사|공연|전시|페스티벌/.test(cn + ' ' + pn) ? 'event' : null;
+    return EVENT_RE.test(cn + ' ' + pn) ? 'event' : null;
   }
   if (SHOP_RE.test(cn + ' ' + pn)) return 'play';
   if (PLAY_RE.test(cn + ' ' + pn)) return 'play';
@@ -437,7 +440,7 @@ function buildJobs(cat, q, center, radius, tier, admin) {
   var wantCafe = (cat === 'all' || cat === 'cafe');
   var wantSee = (cat === 'all' || cat === 'see' || cat === 'play');
   var wantPlay = (cat === 'all' || cat === 'play' || cat === 'see');
-  var wantEvent = (cat === 'event');
+  var wantEvent = (cat === 'event' || cat === 'all');
 
   var hotPrefix = q ? (q + ' ') : '';
   if (wantFood) {
@@ -474,10 +477,16 @@ function buildJobs(cat, q, center, radius, tier, admin) {
     if (cat === 'all' || cat === 'see') {
       jobs.push({ endpoint: 'keyword', hint: null, params: { query: q + ' 가볼만한곳', x: center.lng, y: center.lat, radius: radius, size: 10, page: 1, sort: 'accuracy' } });
     }
-    if (wantEvent) {
-      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: q + ' 축제', x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'accuracy' } });
-      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: q + ' 행사', x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'accuracy' } });
-    }
+  }
+  /* 지금 행사: 팝업스토어·축제·전시회를 지역명 키워드로 실시간 조회 (cat=event, all 공통) */
+  if (wantEvent) {
+    var evPrefix = q ? (q + ' ') : (admin ? (admin + ' ') : '');
+    var evKw = (cat === 'event')
+      ? ['팝업스토어', '축제 행사', '전시회', '축제', '행사']
+      : ['팝업스토어', '축제 행사', '전시회'];
+    evKw.forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: evPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: (cat === 'event' ? 12 : 6), page: 1, sort: 'accuracy' } });
+    });
   }
   /* 맛집 조회에는 해당 구·군의 모범음식점·현지인/공무원 언급 식당을 보조 풀로 병렬 조회한다 */
   if ((cat === 'food' || cat === 'all') && admin) {
@@ -702,6 +711,7 @@ async function kakaoMapRating(placeId, ms) {
         var oh = body.open_hours ? parseOpenHours(body.open_hours) : null;
         var photoUrl = pickPanelPhoto(body);
         var hg = parseHotelGrade(body);
+        var gc = parseGovCerts(body);
         diag.hours = !!oh;
         v = {
           rating: (cnt > 0 && isFinite(avg) && avg > 0) ? Math.round(avg * 10) / 10 : null,
@@ -711,6 +721,7 @@ async function kakaoMapRating(placeId, ms) {
           hotelGrade: hg.hotelGrade,
           hotelGradeText: hg.hotelGradeText,
           stayTags: hg.stayTags,
+          govCerts: gc,
           hoursText: oh ? oh.hoursText : null,
           breakText: oh ? oh.breakText : null,
           openInfo: oh ? oh.openInfo : null,
@@ -790,6 +801,242 @@ function ratingScoreOf(p) {
   if (r < 3.5) s -= 1.2;   /* 저평점은 미조회(0)보다 뒤로 */
   if (CHAIN_RE.test((p.name || '') + ' ' + (p.category_name || ''))) s -= 1.0;
   return s;
+}
+
+/* ---------- 3-c) 지자체 공공 인증(gov_certifications) · 교차 검증(웹/블로그) · 실시간 행사 보강 ---------- */
+function parseGovCerts(body) {
+  var list = (body && (body.gov_certifications || body.certification_infos)) || [];
+  var out = [], seen = {};
+  if (Array.isArray(list)) {
+    list.forEach(function(g) {
+      if (!g) return;
+      var t = String((typeof g === 'string') ? g : (g.title || g.name || g.text || '')).trim();
+      if (!t) return;
+      var key = t.replace(/\s+/g, '');
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push({ title: t, source: String((g && g.source_name) || ''), text: String((g && g.text) || '').slice(0, 120) });
+    });
+  }
+  return out;
+}
+function kstNowDate() {
+  var now = new Date();
+  return new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+}
+function kstYearMonth() {
+  var k = kstNowDate();
+  return k.getFullYear() + '년 ' + (k.getMonth() + 1) + '월';
+}
+function stripHtmlText(s) {
+  return String(s || '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+}
+var EVENT_SPAM_RE = /(광고|제휴|쿠폰|대출|카지노|바카라|토토|먹튀|성인|도박|비아그라|유흥|룸싸롱|대리운전|보험료|렌탈|수익|부업|재테크|주식리딩|코인|비트코인|무료상담|출장|안마|휴대폰|요금제|인터넷가입|다이어트보조|한의원|치과|임플란트)/;
+function hashKey(s) {
+  var h = 2166136261;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function normalizeEventKey(s) {
+  return stripHtmlText(s).replace(/\[[^\]]*\]|\([^)]*\)|【[^】]*】/g, '').replace(/\s+/g, '').replace(/[^\w가-힣]/g, '').toLowerCase().slice(0, 40);
+}
+function normalizeNameKey(s) {
+  return String(s || '').replace(/\s+/g, '').replace(/[^\w가-힣]/g, '').toLowerCase();
+}
+function extractEventDates(text) {
+  var t = String(text || '');
+  var out = {};
+  function pad(x) { x = String(x); return x.length < 2 ? ('0' + x) : x; }
+  var m = /(20\d{2})[.\-\/]\s*(\d{1,2})[.\-\/]\s*(\d{1,2})\s*(?:~|-|–|—|부터|까지|to)\s*(?:(20\d{2})[.\-\/]\s*)?(\d{1,2})[.\-\/]\s*(\d{1,2})/.exec(t);
+  if (m) {
+    out.from = m[1] + '-' + pad(m[2]) + '-' + pad(m[3]);
+    out.to = (m[4] || m[1]) + '-' + pad(m[5]) + '-' + pad(m[6]);
+    return out;
+  }
+  var m2 = /(\d{1,2})월\s*(\d{1,2})일\s*(?:~|-|–|부터)\s*(\d{1,2})월\s*(\d{1,2})일/.exec(t);
+  if (m2) {
+    var y = kstNowDate().getFullYear();
+    out.from = y + '-' + pad(m2[1]) + '-' + pad(m2[2]);
+    out.to = y + '-' + pad(m2[3]) + '-' + pad(m2[4]);
+  }
+  return out;
+}
+function buildWebEvents(docs, center, regionLabel, query) {
+  var out = [], seen = {};
+  (docs || []).forEach(function(d, i) {
+    if (!d) return;
+    var title = stripHtmlText(d.title || '');
+    var desc = stripHtmlText(d.contents || d.description || d.snippet || '');
+    var url = String(d.url || d.link || '').trim();
+    if (!title || title.length < 6) return;
+    if (EVENT_SPAM_RE.test(title + ' ' + desc)) return;
+    if (!EVENT_RE.test(title + ' ' + desc)) return;
+    var key = normalizeEventKey(title);
+    if (!key || seen[key]) return;
+    seen[key] = 1;
+    var dates = extractEventDates(title + ' ' + desc);
+    var host = '';
+    try { host = (new URL(url)).hostname.replace(/^www\./, ''); } catch (e) { host = ''; }
+    var name = title.replace(/\s*[-–:|]\s*(네이버\s*블로그|네이버\s*포스트|티스토리|다음\s*블로그|카카오\s*맵|인스타그램).*$/i, '').trim().slice(0, 70);
+    if (!name) return;
+    out.push({
+      id: 'web_ev_' + hashKey(key),
+      zone: 'rt', cat: 'event',
+      name: name,
+      sub: (regionLabel ? regionLabel + ' · ' : '') + '웹 행사 정보' + (host ? ' · ' + host : ''),
+      addr: (center && center.addr) || regionLabel || '',
+      lat: center ? +center.lat : 0,
+      lng: center ? +center.lng : 0,
+      rating: null, reviews: null, reviewCount: null, blogReviewCount: null, photoUrl: null,
+      hotelGrade: null, hotelGradeText: null, stayTags: null,
+      hoursText: null, breakText: null, isOpenNow: null, openStatusText: null, openInfo: null,
+      open: null, close: null, closed: [], hoursNote: desc ? desc.slice(0, 80) : null,
+      price: null, stay: 60,
+      badges: ['실시간', '행사', '🌐 웹 실시간'],
+      note: desc ? desc.slice(0, 120) : '실시간 웹·블로그 검색으로 찾은 행사 정보예요. 일정·장소는 출처에서 확인해 주세요.',
+      menu: '', img: './assets/event_festival.jpg',
+      place_url: url, phone: '', category_name: '행사',
+      distance: 0, from: dates.from || null, to: dates.to || null,
+      _refScore: 5 + Math.max(0, 12 - i),
+      _sourceUrl: url, _sourceHost: host, _query: query
+    });
+  });
+  return out;
+}
+/* 네이버 검색 API 훅: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 이 Vercel에 있으면 자동으로 함께 검증한다 */
+async function naverSearch(kind, query, ms) {
+  var id = (process.env.NAVER_CLIENT_ID || '').trim();
+  var sec = (process.env.NAVER_CLIENT_SECRET || '').trim();
+  if (!id || !sec) return [];
+  try {
+    var ep = kind === 'local' ? 'local' : (kind === 'blog' ? 'blog' : (kind === 'cafe' ? 'cafe' : 'webkr'));
+    var url = 'https://openapi.naver.com/v1/search/' + ep + '.json?' + buildQuery({ query: query, display: 20, sort: 'sim' });
+    var r = await withTimeout(fetch(url, {
+      method: 'GET',
+      headers: { 'X-Naver-Client-Id': id, 'X-Naver-Client-Secret': sec, Accept: 'application/json' }
+    }), ms || 2000);
+    if (!r.ok) return [];
+    var b = await r.json().catch(function() { return null; });
+    var items = (b && Array.isArray(b.items)) ? b.items : [];
+    return items.map(function(it) {
+      return { title: it.title || '', contents: (it.description || it.content || ''), url: it.link || it.url || '' };
+    });
+  } catch (e) { return []; }
+}
+/* 구글 Places API 훅: GOOGLE_PLACES_API_KEY 가 Vercel에 있으면 자동으로 함께 검증한다 */
+async function googlePlacesSearch(query, ms) {
+  var key = (process.env.GOOGLE_PLACES_API_KEY || '').trim();
+  if (!key) return [];
+  try {
+    var r = await withTimeout(fetch('https://places.googleapis.com/v1/places:searchText', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Goog-Api-Key': key,
+        'X-Goog-FieldMask': 'places.displayName,places.formattedAddress,places.rating,places.userRatingCount,places.googleMapsUri'
+      },
+      body: JSON.stringify({ textQuery: query, languageCode: 'ko', maxResultCount: 10 })
+    }), ms || 2000);
+    if (!r.ok) return [];
+    var b = await r.json().catch(function() { return null; });
+    return (b && Array.isArray(b.places)) ? b.places.map(function(p) {
+      return {
+        title: (p.displayName && p.displayName.text) || '',
+        contents: (p.formattedAddress || '') + ' ★' + (p.rating || '') + ' (' + (p.userRatingCount || 0) + ')',
+        url: p.googleMapsUri || ''
+      };
+    }) : [];
+  } catch (e) { return []; }
+}
+async function collectVerifyDocs(admin, q, key) {
+  var area = String(admin || q || '').trim();
+  if (!area) return [];
+  var queries = [
+    { kind: 'blue', text: area + ' 블루리본', src: 'both' },
+    { kind: 'gov', text: area + ' 구청 시청 업무추진비 맛집', src: 'both' },
+    { kind: 'map', text: area + ' 네이버지도 구글맵 평점 맛집', src: 'web' },
+    { kind: 'insta', text: area + ' 인스타그램 핫플', src: 'both' },
+    { kind: 'insta', text: area + ' 인스타 핫플 카페 맛집 놀거리', src: 'blog' },
+    { kind: 'insta', text: 'site:instagram.com ' + area, src: 'web' },
+    /* 방탈출: 빠방(web.bbabang.net) 직검색 + 빠방 인기·추천 블로그 */
+    { kind: 'bbabang', text: 'site:web.bbabang.net ' + area, src: 'web' },
+    { kind: 'bbabang', text: area + ' 빠방 방탈출 추천 인기', src: 'both' },
+    { kind: 'bbabang', text: area + ' 방탈출 추천', src: 'blog' },
+    /* 느좋 카페: 블로그 후기 기반 감성 카페 */
+    { kind: 'nicafe', text: area + ' 느좋 카페', src: 'both' },
+    { kind: 'nicafe', text: area + ' 감성 분위기 좋은 카페 추천', src: 'both' }
+  ];
+  var tasks = [];
+  queries.forEach(function(qq) {
+    if (qq.src === 'both' || qq.src === 'blog') {
+      tasks.push(kakaoWebSearch('blog', { query: qq.text, size: 20, sort: 'accuracy' }, key, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+    }
+    if (qq.src === 'both' || qq.src === 'web') {
+      tasks.push(kakaoWebSearch('web', { query: qq.text, size: 20, sort: 'accuracy' }, key, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+    }
+  });
+  if ((process.env.NAVER_CLIENT_ID || '').trim() && (process.env.NAVER_CLIENT_SECRET || '').trim()) {
+    queries.forEach(function(qq) {
+      tasks.push(naverSearch('blog', qq.text, 2000).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+    });
+  }
+  if ((process.env.GOOGLE_PLACES_API_KEY || '').trim()) {
+    tasks.push(googlePlacesSearch(area + ' 핫플 맛집 카페', 2000).then(function(docs) { return { kind: 'map', docs: docs || [] }; }, function() { return { kind: 'map', docs: [] }; }));
+  }
+  try { return await Promise.all(tasks); } catch (e) { return []; }
+}
+function applyVerifyToPlaces(out, docGroups) {
+  if (!docGroups || !docGroups.length) return;
+  var hayByKind = { blue: [], gov: [], map: [], insta: [], bbabang: [], nicafe: [] };
+  docGroups.forEach(function(g) {
+    if (!g || !hayByKind[g.kind]) return;
+    (g.docs || []).forEach(function(d) { hayByKind[g.kind].push(normalizeNameKey(flattenDoc(d))); });
+  });
+  Object.keys(hayByKind).forEach(function(k) { hayByKind[k] = hayByKind[k].join('|'); });
+  out.forEach(function(p) {
+    if (!p || !p.name || p.name.length < 2) return;
+    if (p.cat === 'event' || p.cat === 'stay') return;
+    var nk = normalizeNameKey(p.name);
+    if (nk.length < 2) return;
+    var badges = [];
+    if (hayByKind.blue.indexOf(nk) >= 0) badges.push('📘 블루리본');
+    if (hayByKind.gov.indexOf(nk) >= 0) badges.push('🏛️ 지자체·업무추진비');
+    if (hayByKind.insta.indexOf(nk) >= 0) badges.push('📸 인스타 핫플');
+    if (hayByKind.map.indexOf(nk) >= 0) badges.push('🗺️ 네이버·구글 언급');
+    if (p.cat === 'play' && hayByKind.bbabang.indexOf(nk) >= 0) badges.push('🔐 빠방 인기');
+    if (p.cat === 'cafe' && hayByKind.nicafe.indexOf(nk) >= 0 && !CHAIN_RE.test(p.name || '')) badges.push('☕ 느좋 카페');
+    if (!badges.length) return;
+    p.verifyBadges = badges;
+    var clean = (p.badges || []).filter(function(b) { return !/^실시간$/.test(b) && badges.indexOf(b) < 0; });
+    p.badges = badges.concat(clean);
+    p._verifyScore = (badges.indexOf('📘 블루리본') >= 0 ? 3.5 : 0) +
+      (badges.indexOf('🏛️ 지자체·업무추진비') >= 0 ? 3 : 0) +
+      (badges.indexOf('📸 인스타 핫플') >= 0 ? 2.5 : 0) +
+      (badges.indexOf('🗺️ 네이버·구글 언급') >= 0 ? 1.2 : 0) +
+      (badges.indexOf('🔐 빠방 인기') >= 0 ? 4 : 0) +
+      (badges.indexOf('☕ 느좋 카페') >= 0 ? 3 : 0);
+  });
+}
+/* 방탈출 추천: 빠방 매칭이 아니어도 빠방·코방에서 자주 언급되는 대표 브랜드 + 높은 평점이면 추천 상위로 */
+var ESCAPE_BRAND_RE = /키이스케이프|제로월드|지구별방탈출|지구별|단편선|포인트나인|넥스트에디션|비트포비아|플레이더월드|상상락원|미스테리뮤지엄|셜록홈즈|이스케이프시티/;
+function applyPlayRecommend(out) {
+  out.forEach(function(p) {
+    if (!p || p.cat !== 'play') return;
+    var txt = (p.name || '') + ' ' + (p.category_name || '') + ' ' + (p.note || '');
+    if (!/방탈출|이스케이프|미스테리|탈출게임/.test(txt)) return;
+    var hasBbabang = (p.badges || []).indexOf('🔐 빠방 인기') >= 0;
+    var brand = ESCAPE_BRAND_RE.test(p.name || '');
+    var rv = (p.rating !== null && p.rating !== undefined) ? Number(p.rating) : NaN;
+    var high = isFinite(rv) && rv >= 4.0;
+    if (!hasBbabang && !(brand && (high || !isFinite(rv)))) return;
+    var rest = (p.badges || []).filter(function(b) { return b !== '🔐 방탈출 추천' && b !== '🔐 빠방 인기'; });
+    var head = ['🔐 빠방 인기'];
+    if (hasBbabang || brand) head.push('🔐 방탈출 추천');
+    p.badges = head.concat(rest);
+    if (brand) p._verifyScore = (p._verifyScore || 0) + 3.5;
+    if (high) p._verifyScore = (p._verifyScore || 0) + 1.5;
+    if (!hasBbabang) p._verifyScore = (p._verifyScore || 0) + 1.0;
+  });
 }
 
 /* ---------- 4) 핸들러 ---------- */
@@ -886,6 +1133,39 @@ module.exports = async function handler(req, res) {
     }
 
     var admin = adminOf(center.addr, q);
+
+    /* 지오코딩 전용: 우리집 등록 등에 쓸 좌표만 바로 돌려준다 */
+    if (String(qp.geocode || '') === '1') {
+      send(res, 200, {
+        ok: true, geocode: true, query: q || null,
+        center: { lat: center.lat, lng: center.lng, addr: center.addr || '', name: center.matched || q || '' }
+      });
+      return;
+    }
+
+    /* 실시간 행사 보강: 현재 연·월(KST) + 지역 웹·블로그 검색 (로컬 검색과 병렬 실행) */
+    var eventRegion = String(q || center.matched || center.addr || admin || '').trim();
+    var eventWebPromise = null;
+    if (cat === 'event' || cat === 'all') {
+      var evQuery = kstYearMonth() + ' ' + eventRegion + ' 팝업스토어 축제 전시 행사';
+      var evTasks = [
+        kakaoWebSearch('web', { query: evQuery, size: 20, sort: 'accuracy' }, key, 2500),
+        kakaoWebSearch('blog', { query: evQuery, size: 20, sort: 'accuracy' }, key, 2500)
+      ];
+      if ((process.env.NAVER_CLIENT_ID || '').trim() && (process.env.NAVER_CLIENT_SECRET || '').trim()) {
+        evTasks.push(naverSearch('blog', evQuery, 2500));
+        evTasks.push(naverSearch('webkr', evQuery, 2500));
+      }
+      eventWebPromise = Promise.all(evTasks).then(function(arr) {
+        var all = [];
+        arr.forEach(function(a) { if (Array.isArray(a)) all = all.concat(a); });
+        return all;
+      }, function() { return []; });
+    }
+
+    /* 교차 검증: 블루리본·지자체 업무추진비·네이버/구글·인스타 핫플 (로컬 검색과 병렬 실행) */
+    var verifyPromise = (cat !== 'stay' && cat !== 'event') ? collectVerifyDocs(admin, q, key) : Promise.resolve([]);
+
     var jobs = buildJobs(cat, q, center, radius, tier, admin);
     var settled = await Promise.all(jobs.map(function(job) {
       return kakao(job.endpoint, job.params, key, job.timeout || 4000).then(function(r) {
@@ -946,6 +1226,27 @@ module.exports = async function handler(req, res) {
       });
     });
 
+    /* 실시간 웹·블로그에서 찾은 행사 보강 (중복 제거) */
+    if (eventWebPromise) {
+      try {
+        var evDocs = await eventWebPromise;
+        if (evDocs && evDocs.length) {
+          var webEvs = buildWebEvents(evDocs, center, eventRegion, evQuery);
+          var evKeys = {};
+          out.forEach(function(p) { if (p.cat === 'event') evKeys[normalizeEventKey(p.name)] = 1; });
+          webEvs.forEach(function(ev) {
+            var k = normalizeEventKey(ev.name);
+            if (!k || evKeys[k]) return;
+            evKeys[k] = 1;
+            out.push(ev);
+          });
+        }
+      } catch (e) { /* 행사 보강 실패해도 기본 결과 유지 */ }
+    }
+
+    /* 교차 검증 배지·가산점 반영 */
+    try { applyVerifyToPlaces(out, await verifyPromise); } catch (e) { /* 검증 실패해도 기본 결과 유지 */ }
+
     /* 지자체 회계·모범음식점·리뷰 언급을 짧은 타임아웃으로 병렬 확인 (실패해도 기본 결과 유지) */
     var foodRecs = out.filter(function(p) { return p.cat === 'food'; });
     if (foodRecs.length && admin) {
@@ -999,7 +1300,7 @@ module.exports = async function handler(req, res) {
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
     var ratingCap = (cat === 'stay' && tier === 'premium') ? 34 : 24;
-    var ratingTargets = pickRatingTargets(out, cat, ratingCap);
+    var ratingTargets = pickRatingTargets(out, cat, ratingCap).filter(function(p) { return String(p.id).indexOf('web_ev_') !== 0; });
     var ratedCount = 0;
     var hoursCount = 0;
     function applyRatingValue(p, outv) {
@@ -1013,6 +1314,7 @@ module.exports = async function handler(req, res) {
       if (v.photoUrl) p.photoUrl = v.photoUrl;
       if (v.hotelGrade !== null && v.hotelGrade !== undefined) { p.hotelGrade = v.hotelGrade; p.hotelGradeText = v.hotelGradeText || null; }
       if (Array.isArray(v.stayTags) && v.stayTags.length) p.stayTags = v.stayTags;
+      if (Array.isArray(v.govCerts) && v.govCerts.length) p.govCerts = v.govCerts;
       if (v.hoursText || v.openStatusText) {
         p.hoursText = v.hoursText || null;
         p.breakText = v.breakText || null;
@@ -1042,6 +1344,27 @@ module.exports = async function handler(req, res) {
       }
     }
 
+    /* 방탈출(빠방 인기·대표 브랜드) 추천 가산점 */
+    applyPlayRecommend(out);
+
+    /* 지자체 공공 인증(gov_certifications) 배지·가산점: 모범음식점·안심식당·백년가게·착한가격업소·위생등급 등 */
+    out.forEach(function(p) {
+      if (!Array.isArray(p.govCerts) || !p.govCerts.length) return;
+      var certTitles = p.govCerts.map(function(c) { return String((c && c.title) || ''); }).filter(function(t) { return t && !/호텔등급/.test(t); });
+      if (certTitles.length) {
+        var certBadges = certTitles.map(function(t) { return '🏛️ ' + t; });
+        p.badges = certBadges.concat((p.badges || []).filter(function(b) { return certBadges.indexOf(b) < 0; }));
+      }
+      var cscore = 0;
+      p.govCerts.forEach(function(c) {
+        var t = String((c && c.title) || '');
+        if (/모범음식점|안심식당|백년가게|착한가격|위생등급|우수관광|관광식당|명인|명장|우수|인증/.test(t)) cscore += 3;
+        else if (/호텔등급/.test(t)) cscore += 0.5;
+        else cscore += 1.5;
+      });
+      p._certScore = cscore;
+    });
+
     /* 프리미엄 숙소: panel3 호텔등급(3성급 이상)·리조트·풀빌라만 남긴다. 없으면 억지로 채우지 않고 빈 배열로 안내 */
     var premiumEmpty = false;
     if (cat === 'stay' && tier === 'premium') {
@@ -1058,9 +1381,10 @@ module.exports = async function handler(req, res) {
       var ca = catRank(a), cb = catRank(b);
       if (ca !== cb) return ca - cb;
       var isEat = (a.cat === 'food' || a.cat === 'cafe');
-      /* 식당·카페는 실제 평점이 높고 리뷰가 많은 곳을 먼저 추천 */
+      /* 식당·카페: 카카오맵 평점 + 블루리본/지자체 인증/교차 검증/인스타 핫플 가산점으로 정렬 */
       if (isEat) {
-        var qa = ratingScoreOf(a), qb = ratingScoreOf(b);
+        var qa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + (a._refScore || 0);
+        var qb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) + (b._refScore || 0);
         if (qa !== qb) return qb - qa;
       }
       /* 놀거리(play)는 방탈출·보드게임·사격·양궁·VR·클라이밍·공방을 최상단으로, 지루한 곳은 뒤로 */
@@ -1068,7 +1392,7 @@ module.exports = async function handler(req, res) {
         var fa = funScoreOf(a), fb = funScoreOf(b);
         if (fa !== fb) return fb - fa;
       }
-      var ra = a._refScore || 0, rb = b._refScore || 0;
+      var ra = (a._refScore || 0) + (a._verifyScore || 0) + (a._certScore || 0), rb = (b._refScore || 0) + (b._verifyScore || 0) + (b._certScore || 0);
       if (ra !== rb) return rb - ra;
       if (!isEat) {
         var qa2 = ratingScoreOf(a), qb2 = ratingScoreOf(b);
@@ -1079,8 +1403,20 @@ module.exports = async function handler(req, res) {
       if (da !== db) return da - db;
       return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
     });
-    if (out.length > limit) out = out.slice(0, limit);
-    out.forEach(function(s, i) { delete s._refScore; s.rank = i + 1; });
+    if (out.length > limit) {
+      if (cat === 'all') {
+        /* 전체 보기에서도 실시간 행사가 잘리지 않게 최대 8개까지 자리를 남겨 둔다 */
+        var evKeep = out.filter(function(p) { return p.cat === 'event'; }).slice(0, 8);
+        var nonEv = out.filter(function(p) { return p.cat !== 'event'; });
+        var keepIds = {};
+        nonEv.slice(0, Math.max(0, limit - evKeep.length)).forEach(function(p) { keepIds[p.id] = 1; });
+        evKeep.forEach(function(p) { keepIds[p.id] = 1; });
+        out = out.filter(function(p) { return keepIds[p.id]; }).slice(0, limit);
+      } else {
+        out = out.slice(0, limit);
+      }
+    }
+    out.forEach(function(s, i) { delete s._refScore; delete s._verifyScore; delete s._certScore; delete s._sourceUrl; delete s._sourceHost; delete s._query; s.rank = i + 1; });
 
     send(res, 200, {
       ok: true,

@@ -299,6 +299,8 @@
   .badge.free{border-color:rgba(31,96,121,.35); color:var(--see); background:rgba(31,96,121,.07)}
   .badge.closed{border-color:rgba(172,53,39,.35); color:var(--food); background:rgba(172,53,39,.06)}
   .badge.event{border-color:rgba(15,107,69,.35); color:var(--event); background:rgba(15,107,69,.07)}
+  .badge.cert{border-color:rgba(180,83,9,.4); color:#b45309; background:rgba(180,83,9,.08)}
+  .badge.mapv{border-color:rgba(2,132,199,.38); color:#0284c7; background:rgba(2,132,199,.08)}
   /* 카카오맵 실제 평점 배지 (실제 조회된 곳에만 표시) — 골드/옐로우 톤으로 눈에 띄게 */
   .ratepill{display:inline-flex; align-items:center; gap:3px; padding:2px 8px 2px 7px; border-radius:999px;
     background:linear-gradient(135deg,#FFE066 0%,#FFC53D 55%,#FFB300 100%); color:#1E1403;
@@ -666,6 +668,8 @@
   .badge.free{border-color:rgba(34,211,238,.45); color:#22D3EE; background:rgba(34,211,238,.10)}
   .badge.closed{border-color:rgba(255,107,107,.45); color:#FF6B6B; background:rgba(255,107,107,.10)}
   .badge.event{border-color:rgba(0,245,160,.45); color:#00F5A0; background:rgba(0,245,160,.10)}
+  .badge.cert{border-color:rgba(251,191,36,.45); color:#FBBF24; background:rgba(251,191,36,.10)}
+  .badge.mapv{border-color:rgba(34,211,238,.45); color:#22D3EE; background:rgba(34,211,238,.10)}
   .altcard .altnum{background:linear-gradient(135deg,#FF4D6D,#FF6B35); color:#16050A}
   .links a{border-color:var(--line); background:var(--card2)}
   .links a.primary{background:linear-gradient(135deg,#00F5A0,#22D3EE); color:#03130C}
@@ -809,6 +813,31 @@
     .rouval{font-size:20px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+  /* ---------- 🏠 우리집 ---------- */
+  .homebtn{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:0 11px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap}
+  .homebtn:hover{border-color:var(--sign)}
+  .homebtn[aria-pressed="true"]{border-color:var(--sign); background:var(--accent-soft); color:var(--accent)}
+  @media (max-width:560px){
+    .searchrow{flex-wrap:wrap}
+    .searchrow .searchbox{flex:1 1 100%}
+    .searchrow .locbtn,.searchrow .homebtn{flex:1 1 auto; padding:10px 9px; font-size:12px}
+  }
+  .homemodal{position:fixed; inset:0; z-index:120; display:flex; align-items:flex-end; justify-content:center; padding:0 12px 16px; background:rgba(3,6,12,.64); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+  .homemodal[hidden]{display:none}
+  .homecard{width:100%; max-width:440px; padding:16px 15px 15px; border-radius:18px; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow)}
+  .homecard h3{font-family:var(--display); font-size:18px; font-weight:400; margin:0; color:var(--ink)}
+  .homecard p{margin:6px 0 0; font-size:11.5px; line-height:1.55; color:var(--muted); word-break:keep-all}
+  .homecard .homeinput{display:flex; align-items:center; gap:8px; margin-top:11px; padding:10px 12px; border:1.5px solid var(--line); border-radius:12px; background:var(--paper2)}
+  .homecard .homeinput:focus-within{border-color:var(--sign)}
+  .homecard .homeinput input{flex:1; min-width:0; border:0; outline:0; background:none; font:inherit; font-size:15px; color:var(--ink)}
+  .homecard .homeerr{margin-top:8px; font-size:11px; color:#FF6B6B}
+  .homecard .homeacts{display:flex; gap:8px; margin-top:13px}
+  .homecard .homeacts button{flex:1; height:44px; border-radius:12px; font-size:13.5px; font-weight:700}
+  .homecard .homecancel{border:1px solid var(--line); background:var(--paper2); color:var(--ink)}
+  .homecard .homesave{border:0; background:var(--mark); color:#fff8f2}
+  .homecard .homesave:disabled{opacity:.6}
+  .homecard .homedel{margin-top:10px; width:100%; border:0; background:none; color:var(--muted); font-size:11.5px; text-decoration:underline}
+  .links a.bbabanglink{display:inline-flex; align-items:center; gap:4px; width:100%; justify-content:center; margin-top:2px; padding:8px 11px; border-radius:10px; border:1px solid rgba(0,245,160,.55); background:rgba(0,245,160,.12); color:var(--sign); font-size:12px; font-weight:800; text-decoration:none}
 </style>
 </head>
 <body>
@@ -847,6 +876,19 @@
   </main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="homeModal" class="homemodal" hidden role="dialog" aria-modal="true" aria-labelledby="homeModalTitle">
+  <div class="homecard">
+    <h3 id="homeModalTitle">🏠 우리집 등록</h3>
+    <p>동네·주소·역 이름을 입력해 두면 어디서든 <b>🏠 우리집 근처</b>로 바로 추천해 드려요.</p>
+    <div class="homeinput"><span aria-hidden="true">🏠</span><input id="homeInput" type="text" autocomplete="off" placeholder="예: 연희동, 신촌역, 서울 마포구 연남동" aria-label="우리집 동네·주소 입력"></div>
+    <div class="homeerr" id="homeErr"></div>
+    <div class="homeacts">
+      <button type="button" class="homecancel" data-act="home-cancel">취소</button>
+      <button type="button" class="homesave" data-act="home-save" id="homeSaveBtn">저장</button>
+    </div>
+    <button type="button" class="homedel" data-act="home-clear" id="homeDelBtn" hidden>등록된 우리집 지우기</button>
+  </div>
+</div>
 
 <script>
 /* ============================================================
@@ -1066,13 +1108,18 @@ function userLocReady(){ return !!(state.userLoc && isFinite(+state.userLoc.lat)
 function userLocLine(spot){
   if(!spot || spot.lat === null || spot.lat === undefined || spot.lng === null || spot.lng === undefined) return '';
   if(!isFinite(+spot.lat) || !isFinite(+spot.lng)) return '';
+  var fromHome = false;
   if(!userLocReady()){
-    return '<button type="button" class="locmini" data-act="userloc">📍 내 위치 거리 확인</button>';
+    if(homeHasCoords()) fromHome = true;
+    else return '<button type="button" class="locmini" data-act="userloc">📍 내 위치 거리 확인</button>';
   }
-  var d = distM({lat:+state.userLoc.lat, lng:+state.userLoc.lng}, {lat:+spot.lat, lng:+spot.lng});
+  var oLat = fromHome ? HOME.lat : +state.userLoc.lat, oLng = fromHome ? HOME.lng : +state.userLoc.lng;
+  var d = distM({lat:oLat, lng:oLng}, {lat:+spot.lat, lng:+spot.lng});
   if(!isFinite(d)) return '';
   var dtxt = d >= 1000 ? (Math.round(d/100)/10).toFixed(1) + 'km' : Math.round(d) + 'm';
-  return '<a class="loctag" href="'+esc(naverDirFromMeURL(spot))+'" target="_blank" rel="noopener">📍 내 위치에서 ' + esc(dtxt) + '<span> · 길찾기</span></a>';
+  var href = fromHome ? naverDirFromOriginURL(oLat, oLng, '우리집', spot) : naverDirFromMeURL(spot);
+  var prefix = fromHome ? '🏠 우리집에서 ' : '📍 내 위치에서 ';
+  return '<a class="loctag" href="'+esc(href)+'" target="_blank" rel="noopener">' + prefix + esc(dtxt) + '<span> · 길찾기</span></a>';
 }
 function refreshUserLocCards(){
   if(state.screen === 'result'){ renderResult(); return; }
@@ -1113,6 +1160,13 @@ function travelLeg(from, to, mode){
   if(min > 55) min = 55;
   return {min:min, m:Math.round(d/10)*10, walk:(mode==='walk' || d < 700), d:Math.round(d), mode:mode || 'walk'};
 }
+function naverDirFromOriginURL(olat, olng, oname, spot){
+  var hasPlace = spot && spot.lat !== null && spot.lat !== undefined && spot.lng !== null && spot.lng !== undefined && isFinite(+spot.lat) && isFinite(+spot.lng);
+  if(!hasPlace) return naverPlaceURL(spot || {name:''});
+  var pt = (+spot.lng).toFixed(6) + ',' + (+spot.lat).toFixed(6) + ',' + encodeURIComponent(spot.name || '도착지');
+  var me = (+olng).toFixed(6) + ',' + (+olat).toFixed(6) + ',' + encodeURIComponent(oname || '출발지');
+  return 'https://map.naver.com/p/directions/' + me + '/' + pt + '/-/' + 'transit';
+}
 function naverDirFromMeURL(spot){
   var hasPlace = spot && spot.lat !== null && spot.lat !== undefined && spot.lng !== null && spot.lng !== undefined && isFinite(+spot.lat) && isFinite(+spot.lng);
   if(!hasPlace) return naverPlaceURL(spot || {name:''});
@@ -1121,6 +1175,7 @@ function naverDirFromMeURL(spot){
     var me = (+state.userLoc.lng).toFixed(6) + ',' + (+state.userLoc.lat).toFixed(6) + ',' + encodeURIComponent('내위치');
     return 'https://map.naver.com/p/directions/' + me + '/' + pt + '/-/' + 'transit';
   }
+  if(homeHasCoords()) return naverDirFromOriginURL(HOME.lat, HOME.lng, '우리집', spot);
   return naverPlaceURL(spot);
 }
 function pinBannerHTML(){
@@ -1128,48 +1183,6 @@ function pinBannerHTML(){
     '<span class="abi" aria-hidden="true">🎱</span>'+
     '<span class="abitxt"><b>🎱 밥 계산은 핀볼(구슬 룰렛)으로</b><span>오늘 밥값·커피 쏘기 내기, 구슬 핀볼 한 번으로 정해요 · 누르면 바로 열려요</span></span>'+
     '<span class="abgo" aria-hidden="true">→</span></button>';
-}
-/* ---------- 🎯 오늘의 랜덤 챌린지 ---------- */
-var CHALLENGE_POOL = [
-  {t:'오늘 코스에서 제일 늦은 사람이 아이스크림 쏘기', n:'지각 1등에게 달콤한 처벌'},
-  {t:'카페 가면 사장님 추천 메뉴 무조건 시키기', n:'“뭐가 제일 맛있어요?” 묻고 그대로 주문'},
-  {t:'각 장소마다 10초 안에 단체샷 찍고 다음으로 이동하기', n:'10초 타이머 켜고 단체샷'},
-  {t:'오늘 밥값은 아래 구슬 룰렛으로 한 명 몰빵하기', n:'🎱 핀볼 한 번으로 오늘의 주인공 결정'},
-  {t:'각자 1명을 지목해서 다음 장소 미션 하나씩 정해 주기', n:'지목당한 사람은 무조건 수행'},
-  {t:'0.5배속 광각샷으로 웃긴 단체 영상 남기기', n:'인스타 스토리 감성 그대로'},
-  {t:'오늘 코스에서 제일 비싼 메뉴는 막내(또는 최고령)가 결정하기', n:'메뉴 고민은 한 사람 몫'},
-  {t:'다음 장소는 눈 감고 메뉴판 손가락으로 찍은 메뉴로 가기', n:'복불복 메뉴 룰렛'},
-  {t:'오늘 지출 1위 아이템 맞히기 — 틀린 사람이 커피 사기', n:'영수증 보고 단체 베팅'},
-  {t:'가게 간판에 내 이름 첫 글자가 들어간 곳 찾아 인증샷 남기기', n:'못 찾으면 아무 간판 앞에서 찍기'},
-  {t:'사진 3장 찍고 제일 웃긴 1장만 남기기', n:'나머지 2장은 즉시 삭제'},
-  {t:'오늘 하루 사진 필터 하나로 통일하기', n:'필름 카메라 감성 맞추기'},
-  {t:'다음 장소에서 각자 10초 광고 찍기 (제품은 아무거나)', n:'광고 대본은 즉석에서'},
-  {t:'오늘 제일 마음에 든 장소에서 한 명이 5초 릴스 찍기', n:'제목까지 붙여서 단톡에 공유'},
-  {t:'가게에서 제일 안쪽 자리부터 앉기', n:'창가 자리 다음 순서'},
-  {t:'오늘 미션 하나 실패하면 벌칙: 다음 카페에서 생일 축하 노래 부르기', n:'실패해도 웃기면 성공'}
-];
-function chalPick(){
-  var cands = CHALLENGE_POOL.filter(function(x){ return x.t !== state.chal; });
-  if(!cands.length) cands = CHALLENGE_POOL;
-  var pick = cands[Math.floor(Math.random() * cands.length)];
-  state.chal = pick.t; state.chalNote = pick.n || '';
-  return pick;
-}
-function challengeBannerHTML(){
-  if(!state.chal) chalPick();
-  return '<div class="chalcard" id="dailyChallenge">'+
-    '<div class="chalhead"><b>🎯 오늘의 랜덤 챌린지</b></div>'+
-    '<p id="chalText">'+esc(state.chal)+'</p>'+
-    '<div class="chalnote" id="chalNote">'+esc(state.chalNote || '')+'</div>'+
-    '<div class="chalrow"><button type="button" class="chalbtn" data-act="challenge">🎲 다른 챌린지 뽑기</button>'+
-    '<span class="chalhint">친구·연인과 한 번씩 돌려 보세요</span></div></div>';
-}
-function chalReroll(){
-  chalPick();
-  var box = document.getElementById('dailyChallenge');
-  var t = document.getElementById('chalText'), n = document.getElementById('chalNote');
-  if(box && t){ t.textContent = state.chal; if(n) n.textContent = state.chalNote || ''; toast('🎲 새 챌린지 뽑았어요'); }
-  else { renderResult(); }
 }
 function closedOn(spot, wd){ return (spot.closed||[]).indexOf(wd) >= 0; }
 function openAt(spot, t, wd){
@@ -1244,6 +1257,110 @@ function recentHTML(){
 }
 function lsDel(k){ if(!LS) return; try{ localStorage.removeItem(k); }catch(e){} }
 function lsKeys(){ if(!LS) return []; var o=[]; try{ for(var i=0;i<localStorage.length;i++){ o.push(localStorage.key(i)); } }catch(e){} return o; }
+/* ---------- 🏠 우리집 (localStorage · /api/places?geocode=1 로 좌표 저장) ---------- */
+var HOME_KEY = 'akg.home';
+function loadHome(){
+  try{
+    var raw = lsGet(HOME_KEY);
+    if(!raw) return null;
+    var o = JSON.parse(raw);
+    if(!o || !o.q || !o.label) return null;
+    return { q:String(o.q), label:String(o.label), addr:String(o.addr||''),
+             lat:(o.lat!==null && o.lat!==undefined && isFinite(+o.lat)) ? +o.lat : null,
+             lng:(o.lng!==null && o.lng!==undefined && isFinite(+o.lng)) ? +o.lng : null };
+  }catch(e){ return null; }
+}
+var HOME = loadHome();
+var HOME_BUSY = false;
+var HOME_RETURN = null;
+function homeHasCoords(){ return !!(HOME && HOME.lat !== null && HOME.lng !== null && isFinite(HOME.lat) && isFinite(HOME.lng)); }
+function homeBtnLabel(){ return HOME ? ('🏠 우리집 근처 (' + HOME.label + ')') : '🏠 우리집 등록'; }
+function homeLabelShort(){ return HOME ? ('우리집 근처 (' + HOME.label + ')') : ''; }
+function homeAreaObj(){
+  if(!HOME) return null;
+  var label = '우리집 근처 (' + HOME.label + ')';
+  if(homeHasCoords()) return {type:'geo', lat:HOME.lat, lng:HOME.lng, label:label, home:true};
+  return {type:'query', q:HOME.q, label:label, home:true};
+}
+function homeShortLabel(input, center){
+  var addr = String((center && center.addr) || '');
+  var toks = addr.split(/\s+/).filter(Boolean);
+  for(var i=toks.length-1;i>=0;i--){
+    var tk = toks[i].replace(/[,.].*$/, '');
+    if(/(동|읍|면|가)$/.test(tk) && tk.length >= 2 && tk.length <= 8) return tk;
+  }
+  var nm = String((center && center.name) || '').trim();
+  if(nm && nm.length <= 12) return nm;
+  var v = String(input || '').trim();
+  return v.length <= 12 ? v : v.slice(0, 12);
+}
+function homeApplyToScreen(){
+  var scr = HOME_RETURN || state.screen; HOME_RETURN = null;
+  if(scr === 'roulette'){
+    ROU.area = homeAreaObj();
+    ROU.pool = null; ROU.poolKey = '';
+    if(!ROU.locks[0]) ROU.result[0] = null;
+    ROU.placesState = ''; ROU.placesNote = '';
+    renderRouControls(); renderRouSlots(); renderRouResult();
+  } else if(scr === 'stay'){
+    STAY.area = homeAreaObj();
+    loadStay();
+  } else {
+    state.pick = {type:'home'};
+    state.custom = null; state.customPlan = null;
+    GEO.lat = null; GEO.lng = null; GEO.err = '';
+    clearSearch();
+    renderSetupKeepScroll();
+  }
+}
+function openHomeModal(returnScreen){
+  HOME_RETURN = returnScreen || null;
+  var m = document.getElementById('homeModal'); if(!m) return;
+  var inp = document.getElementById('homeInput');
+  var err = document.getElementById('homeErr');
+  var del = document.getElementById('homeDelBtn');
+  if(err) err.textContent = '';
+  if(inp) inp.value = HOME ? (HOME.q || HOME.label) : '';
+  if(del) del.hidden = !HOME;
+  m.hidden = false;
+  try{ if(inp) setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 80); }catch(e){}
+}
+function closeHomeModal(){
+  var m = document.getElementById('homeModal'); if(m) m.hidden = true;
+  HOME_RETURN = null;
+}
+function homeSave(){
+  if(HOME_BUSY) return;
+  var inp = document.getElementById('homeInput');
+  var err = document.getElementById('homeErr');
+  var btn = document.getElementById('homeSaveBtn');
+  var v = inp ? inp.value.trim() : '';
+  if(!v){ if(err) err.textContent = '동네·주소·역 이름을 입력해 주세요.'; return; }
+  HOME_BUSY = true;
+  if(btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+  if(err) err.textContent = '';
+  function done(home){
+    HOME_BUSY = false;
+    if(btn){ btn.disabled = false; btn.textContent = '저장'; }
+    if(!home){ if(err) err.textContent = '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'; return; }
+    try{ lsSet(HOME_KEY, JSON.stringify(home)); }catch(e){}
+    HOME = home;
+    var m = document.getElementById('homeModal'); if(m) m.hidden = true;
+    toast(homeBtnLabel() + ' 저장했어요');
+    homeApplyToScreen();
+  }
+  function fallback(){ done({ q:v, label: homeShortLabel(v, null), addr:'', lat:null, lng:null }); }
+  try{
+    fetch(apiEndpoint() + '?geocode=1&q=' + encodeURIComponent(v), { headers:{'Accept':'application/json'} })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(d && d.ok && d.center && isFinite(+d.center.lat) && isFinite(+d.center.lng)){
+          var c = d.center;
+          done({ q:v, label: homeShortLabel(v, c), addr:String(c.addr || ''), lat:+c.lat, lng:+c.lng });
+        } else fallback();
+      }, fallback);
+  }catch(e){ fallback(); }
+}
 function wishKey(id){ return 'akg.wish.'+id; }
 function isWish(id){ return lsGet(wishKey(id))==='1'; }
 function toggleWish(id){ var on = isWish(id); if(on){ lsDel(wishKey(id)); } else { lsSet(wishKey(id),'1'); } return !on; }
@@ -1412,6 +1529,11 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
         if(isFunPlay(s)) score -= 5.5;
         else score += 1.5;
       }
+      /* 교차 검증·공공 인증 배지(빠방 인기·방탈출 추천·블루리본·지자체·인스타 핫플·느좋 카페) 장소를 우선 */
+      var sb = (s.badges || []).join(' ');
+      if(/빠방 인기|방탈출 추천/.test(sb)) score -= 3.0;
+      if(/느좋 카페/.test(sb)) score -= 2.5;
+      if(/블루리본|지자체·업무추진비|지자체|인스타 핫플|네이버·구글/.test(sb)) score -= 1.5;
       /* 지루한 공원·산책로·전시관·박물관은 뒤로 */
       var boringTxt = (s.name||'') + ' ' + (s.category_name||'') + ' ' + (s.note||'');
       if(s.cat === 'see') score += 3.0;
@@ -1714,6 +1836,8 @@ function openHoursHTML(s){
 }
 function badgeClass(t){
   if(/블루리본/.test(t)) return 'br';
+  if(/인스타|네이버|구글|웹 실시간|웹 교차/.test(t)) return 'mapv';
+  if(/모범|안심식당|백년가게|착한가격|위생등급|지자체|업무추진비|공공|인증|빠방|방탈출|느좋/.test(t)) return 'cert';
   if(/무료|1,000원/.test(t)) return 'free';
   if(/휴무/.test(t)) return 'closed';
   if(/진행 중|시작 전|개장|12월 행사|\d{1,2}\/\d{1,2}/.test(t)) return 'event';
@@ -1721,15 +1845,25 @@ function badgeClass(t){
 }
 function badgesHTML(s){
   /* 평점 문자열 배지는 상단 별점 배지(★ 4.4 (128))로 대신 표시하므로 중복 제거 */
-  return (s.badges||[]).filter(function(b){ return !/^평점\s/.test(b) && !/^★/.test(b); }).slice(0,5).map(function(b){
+  return (s.badges||[]).filter(function(b){ return !/^평점\s/.test(b) && !/^★/.test(b); }).slice(0,6).map(function(b){
     return '<span class="badge '+badgeClass(b)+'">'+esc(b)+'</span>';
   }).join('');
+}
+/* 방탈출 매장 여부 · 빠방 검색 링크 (web.bbabang.net 직거래는 429 차단이라 검색으로 연결) */
+function isEscapeRoomSpot(s){
+  if(!s || s.cat !== 'play') return false;
+  var txt = (s.name||'') + ' ' + (s.category_name||'') + ' ' + (s.note||'');
+  return /방탈출|이스케이프|미스테리|탈출게임|키이스케이프|제로월드|지구별|단편선|포인트나인|넥스트에디션|비트포비아|플레이더월드|상상락원|셜록홈즈|이스케이프시티/.test(txt);
+}
+function bbabangSearchURL(s){
+  var q = ((s.name || '') + ' ' + String(s.sub || '').replace(/\s*·\s*/g, ' ') + ' 빠방 방탈출').replace(/\s+/g, ' ').trim();
+  return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(q);
 }
 function hoursLine(s){
   var out = [];
   if(s.cat==='event'){
     out.push('<span>'+esc(s.hoursNote || '시간 확인 필요')+'</span>');
-    if(s.from) out.push('<span>'+s.from.replace(/-/g,'.')+' ~ '+s.to.replace(/-/g,'.')+'</span>');
+    if(s.from) out.push('<span>'+s.from.replace(/-/g,'.')+(s.to ? (' ~ '+s.to.replace(/-/g,'.')) : '')+'</span>');
     return '<div class="hours">'+out.join('')+'</div>';
   }
   if(s.open===0 && s.close>=1440){
@@ -1754,8 +1888,10 @@ function linksHTML(s){
   var google = '<a'+gCls+' href="'+esc(googlePlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'구글지도</a>';
   var kakao = '<a href="'+esc(kakaoLink(s))+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>';
   var order = (pref==='google') ? (google + naver + kakao) : (naver + google + kakao);
-  return '<div class="links">'+order+
-    '<button type="button" class="fav '+(isWish(s.id)?'on':'')+'" data-act="wish" data-id="'+s.id+'" aria-pressed="'+(isWish(s.id)?'true':'false')+'" aria-label="찜">'+heartIcon()+'</button></div>';
+  var src = (s.cat === 'event' && s.place_url && /^https?:\/\//i.test(s.place_url)) ? '<a class="primary" href="'+esc(s.place_url)+'" target="_blank" rel="noopener">'+pinIcon()+'행사 출처</a>' : '';
+  var bb = isEscapeRoomSpot(s) ? '<a class="bbabanglink" href="'+esc(bbabangSearchURL(s))+'" target="_blank" rel="noopener">🔐 빠방에서 평점·예약 보기</a>' : '';
+  return '<div class="links">'+src+order+
+    '<button type="button" class="fav '+(isWish(s.id)?'on':'')+'" data-act="wish" data-id="'+s.id+'" aria-pressed="'+(isWish(s.id)?'true':'false')+'" aria-label="찜">'+heartIcon()+'</button>'+bb+'</div>';
 }
 function photoQueryOf(s){
   if(s.cat === 'event' || s.cat === 'see') return s.name;
@@ -1862,7 +1998,7 @@ function cardHTML(step, idx, compact){
         locHTML+
         menuHTML(s)+
         '<div class="badges">'+badgesHTML(s)+'</div>'+
-        (s.cat==='event'&&s.from? '<div class="hours"><span>'+s.from.slice(5).replace('-','.')+'~'+s.to.slice(5).replace('-','.')+'</span></div>':'')+
+        (s.cat==='event'&&s.from? '<div class="hours"><span>'+s.from.slice(5).replace('-','.')+(s.to ? ('~'+s.to.slice(5).replace('-','.')) : '')+'</span></div>':'')+
       '</div></div>'+
       linksHTML(s)+'</div></div>';
   }
@@ -1997,14 +2133,67 @@ function rtFailCopy(reason){
 }
 function rtLoadingHTML(name){
   return '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">'+esc(name)+' 찾는 중</h1><p class="rsub">실시간 카카오 로컬 검색</p></div>'+
+    '<h1 class="rtitle">'+esc(name)+' 찾는 중</h1><p class="rsub">블루리본·지자체·지도 교차 검증</p></div>'+
     '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(name)+' 실제 가게를 찾고 있어요</b>'+
-    '<span>맛집 · 카페 · 놀거리 · 볼거리를 불러오고 있어요. 잠시만 기다려 주세요.</span></div>';
+    '<span>맛집 · 카페 · 놀거리 · 볼거리 · 행사를 불러오고 있어요. 잠시만 기다려 주세요.</span></div>';
+}
+function rtFetchJson(url, timeoutMs){
+  var timer = null;
+  var timeout = new Promise(function(resolve){
+    timer = setTimeout(function(){ resolve({_fail:'network'}); }, timeoutMs || 9000);
+  });
+  var req;
+  try {
+    req = fetch(url, { headers:{'Accept':'application/json'} }).then(function(res){
+      if(!res.ok){
+        return res.json().catch(function(){ return null; }).then(function(j){
+          if(j && j.reason) return {_fail: j.reason};
+          if(res.status === 404) return {_fail: 'not_found'};
+          if(res.status === 503) return {_fail: 'no_api_key'};
+          return {_fail: 'http_' + res.status};
+        });
+      }
+      return res.json().catch(function(){ return {_fail: 'bad_json'}; });
+    }, function(){ return {_fail: 'network'}; });
+  } catch(e){
+    req = Promise.resolve({_fail: 'network'});
+  }
+  return Promise.race([req, timeout]).then(function(data){ if(timer) clearTimeout(timer); return data; });
+}
+/* 반경 선택 UI 없이 내부적으로 2km→5km→10km 자동 확장해 6곳 이상을 채운다 */
+function rtRadiiFrom(start){
+  var base = [2000, 5000, 10000];
+  var st = Math.max(1000, Math.round(start || 2000));
+  var out = base.filter(function(r){ return r >= st; });
+  if(!out.length) out = [st];
+  return out;
+}
+function rtFetchPlacesWithExpand(makeUrl, radii, seq, onDone){
+  var idx = 0;
+  function step(){
+    var rad = radii[idx];
+    rtFetchJson(makeUrl(rad) + '&limit=100', 9000).then(function(data){
+      if(seq !== RT_SEQ) return;
+      if(Array.isArray(data)) data = {ok:true, places:data};
+      var failed = (!data || data._fail || data.ok !== true);
+      if(failed){
+        if(data && data._fail === 'network' && idx < radii.length - 1){ idx++; step(); return; }
+        onDone({fail: true, reason: (data && (data.reason || data._fail)) || 'error'});
+        return;
+      }
+      var places = data.places || data.items || data.spots || [];
+      if(!Array.isArray(places)) places = [];
+      places = places.filter(function(p){ return p && p.name && isFinite(+p.lat) && isFinite(+p.lng) && p.cat; });
+      if(places.length < 6 && idx < radii.length - 1){ idx++; step(); return; }
+      onDone({fail: false, data: data, places: places, radius: rad});
+    });
+  }
+  step();
 }
 function goRealtimeCoords(lat, lng, fallbackName, radius){
   if(radius) RT_RADIUS = radius;
-  var rad = RT_RADIUS || 2000;
   var label = fallbackName || '현위치';
+  var radii = rtRadiiFrom(RT_RADIUS || 2000);
   RT_LOADING = {name:label};
   state.custom = label; state.customPlan = null;
   state.course = null; state.plan = null;
@@ -2014,42 +2203,22 @@ function goRealtimeCoords(lat, lng, fallbackName, radius){
   if(typeof fetch !== 'function'){
     RT_LOADING = null; if(seq === RT_SEQ) rtFail(label, 'network'); return;
   }
-  var url = apiEndpoint() + '?lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=' + rad;
-  var timer = null;
-  var timeout = new Promise(function(resolve){
-    timer = setTimeout(function(){ resolve({_fail:'network'}); }, 9000);
-  });
-  var req;
-  try {
-    req = fetch(url, { headers:{'Accept':'application/json'} }).then(function(res){
-      if(!res.ok){
-        return res.json().catch(function(){ return null; }).then(function(j){
-          if(j && j.reason) return {_fail: j.reason};
-          return {_fail: 'http_' + res.status};
-        });
-      }
-      return res.json().catch(function(){ return {_fail: 'bad_json'}; });
-    }, function(){ return {_fail: 'network'}; });
-  } catch(e){
-    req = Promise.resolve({_fail: 'network'});
-  }
-  Promise.race([req, timeout]).then(function(data){
-    if(timer) clearTimeout(timer);
-    if(seq !== RT_SEQ) return;
+  rtFetchPlacesWithExpand(function(rad){
+    return apiEndpoint() + '?lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=' + rad;
+  }, radii, seq, function(res){
     RT_LOADING = null;
-    if(Array.isArray(data)) data = {ok:true, places:data};
-    if(!data || data._fail || data.ok !== true){
-      rtFail(label, (data && (data.reason || data._fail)) || 'error');
-      return;
-    }
-    var places = data.places || data.items || data.spots || [];
-    if(!Array.isArray(places)) places = [];
-    places = places.filter(function(p){ return p && p.name && isFinite(+p.lat) && isFinite(+p.lng) && p.cat; });
+    if(res.fail){ rtFail(label, res.reason); return; }
+    var places = res.places, data = res.data;
     if(!places.length){ rtFail(label, 'empty'); return; }
     var center = (data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng))
       ? data.center : {lat:lat, lng:lng, addr:''};
     var areaName = (center.name || center.addr || '').trim();
-    var displayName = areaName ? ('현위치 · ' + areaName) : '현위치';
+    var displayName;
+    if(String(label).indexOf('우리집') === 0){
+      displayName = label;
+    } else {
+      displayName = areaName ? ('현위치 · ' + areaName) : '현위치';
+    }
     GEO.label = displayName;
     state.custom = displayName;
     rtApply(displayName, center, places);
@@ -2085,10 +2254,10 @@ function requestGeo(){
 }
 
 function goRealtime(name, radius, recentLabel){
-  if(radius) RT_RADIUS = radius;
-  var rad = RT_RADIUS || 2000;
   name = String(name || '').trim();
   if(!name) return;
+  if(radius) RT_RADIUS = radius;
+  var radii = rtRadiiFrom(RT_RADIUS || 2000);
   recentAdd(recentLabel || name, name);
   RT_LOADING = {name:name};
   state.custom = name; state.customPlan = null;
@@ -2099,39 +2268,12 @@ function goRealtime(name, radius, recentLabel){
   if(typeof fetch !== 'function'){
     RT_LOADING = null; if(seq === RT_SEQ) rtFail(name, 'network'); return;
   }
-  var url = apiEndpoint() + '?q=' + encodeURIComponent(name) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=' + rad;
-  var timer = null;
-  var timeout = new Promise(function(resolve){
-    timer = setTimeout(function(){ resolve({_fail:'network'}); }, 9000);
-  });
-  var req;
-  try {
-    req = fetch(url, { headers:{'Accept':'application/json'} }).then(function(res){
-      if(!res.ok){
-        return res.json().catch(function(){ return null; }).then(function(j){
-          if(j && j.reason) return {_fail: j.reason};
-          if(res.status === 404) return {_fail: 'not_found'};
-          if(res.status === 503) return {_fail: 'no_api_key'};
-          return {_fail: 'http_' + res.status};
-        });
-      }
-      return res.json().catch(function(){ return {_fail: 'bad_json'}; });
-    }, function(){ return {_fail: 'network'}; });
-  } catch(e){
-    req = Promise.resolve({_fail: 'network'});
-  }
-  Promise.race([req, timeout]).then(function(data){
-    if(timer) clearTimeout(timer);
-    if(seq !== RT_SEQ) return;
+  rtFetchPlacesWithExpand(function(rad){
+    return apiEndpoint() + '?q=' + encodeURIComponent(name) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=' + rad;
+  }, radii, seq, function(res){
     RT_LOADING = null;
-    if(Array.isArray(data)) data = {ok:true, places:data};
-    if(!data || data._fail || data.ok !== true){
-      rtFail(name, (data && (data.reason || data._fail)) || 'error');
-      return;
-    }
-    var places = data.places || data.items || data.spots || [];
-    if(!Array.isArray(places)) places = [];
-    places = places.filter(function(p){ return p && p.name && isFinite(+p.lat) && isFinite(+p.lng) && p.cat; });
+    if(res.fail){ rtFail(name, res.reason); return; }
+    var places = res.places, data = res.data;
     if(!places.length){ rtFail(name, 'empty'); return; }
     var center = (data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng))
       ? data.center : {lat:+places[0].lat, lng:+places[0].lng, addr:''};
@@ -2139,14 +2281,7 @@ function goRealtime(name, radius, recentLabel){
     if(state.when === 'now') runNow(); else runTrip();
   });
 }
-
 /* ---------- 렌더: 탭 ---------- */
-function radiusChipsHTML(prefix){
-  var opts = [{v:1000,l:'1km'},{v:2000,l:'2km'},{v:5000,l:'5km'},{v:10000,l:'10km'},{v:20000,l:'20km'}];
-  return '<div class="radbar"><span>'+(prefix||'검색 반경')+'</span>'+opts.map(function(o){
-    return '<button type="button" class="chip" data-act="rt-rad" data-v="'+o.v+'" aria-pressed="'+(RT_RADIUS===o.v)+'">'+o.l+'</button>';
-  }).join('')+'</div>';
-}
 function renderTabs(){
   var el = document.getElementById('tabs');
   if(!el) return;
@@ -2189,6 +2324,7 @@ function selectedPick(){
   if(p && p.type === 'region' && regionById(p.id)) return p;
   if(p && p.type === 'anchor' && anchorById(p.id)) return p;
   if(p && p.type === 'custom' && p.name) return p;
+  if(p && p.type === 'home' && HOME) return p;
   if(p && p.type === 'geo' && GEO.lat !== null && GEO.lng !== null) return p;
   return {type:'anchor', id:currentAnchor().id};
 }
@@ -2197,6 +2333,7 @@ function pickLabel(p){
   if(p.type === 'region'){ var r = regionById(p.id); return r ? r.name : ''; }
   if(p.type === 'anchor'){ var a = anchorById(p.id); return a ? a.name : ''; }
   if(p.type === 'custom') return p.name || '';
+  if(p.type === 'home') return homeLabelShort();
   if(p.type === 'geo') return '현위치';
   return '';
 }
@@ -2204,7 +2341,8 @@ function pickSubLabel(p){
   p = p || selectedPick();
   if(p.type === 'region'){ var r = regionById(p.id); return r ? (r.county || '') : ''; }
   if(p.type === 'anchor'){ var a = anchorById(p.id); return a ? (a.sub || '') : ''; }
-  if(p.type === 'custom') return '실시간 카카오 로컬 검색으로 찾아요';
+  if(p.type === 'custom') return '블루리본·지자체·지도 교차 검증으로 찾아요';
+  if(p.type === 'home') return HOME ? ((HOME.addr || HOME.q) + ' · 저장된 우리집 기준') : '';
   if(p.type === 'geo') return (GEO.label && GEO.label.indexOf('현위치 · ') === 0) ? GEO.label.replace('현위치 · ', '') : '내 현재 위치 주변';
   return '';
 }
@@ -2360,9 +2498,11 @@ function setupHTML(){
   }
   var pickExtra = '';
   if(pick.type === 'geo'){
-    pickExtra = '<div class="pk-note">아래 ‘현위치 추천 보기’를 누르면 현재 위치 반경 '+Math.round((RT_RADIUS||2000)/1000)+'km 안의 실제 맛집·카페·놀거리를 불러와요.</div>'+radiusChipsHTML('반경');
+    pickExtra = '<div class="pk-note">아래 ‘현위치 추천 보기’를 누르면 현재 위치 주변의 실제 맛집·카페·놀거리·행사를 불러와요.</div>';
   } else if(pick.type === 'custom'){
-    pickExtra = '<div class="pk-note">아래 ‘'+esc(pickName)+' 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</div>'+radiusChipsHTML('반경');
+    pickExtra = '<div class="pk-note">아래 ‘'+esc(pickName)+' 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리·행사를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</div>';
+  } else if(pick.type === 'home'){
+    pickExtra = '<div class="pk-note">아래 ‘'+esc(pickName)+' 추천 보기’를 누르면 우리집 주변의 실제 맛집·카페·놀거리·행사를 불러와요.</div><button type="button" class="rousml" data-act="home-edit" style="margin-top:7px">🏠 우리집 변경</button>';
   } else if(pick.type === 'region'){
     pickExtra = '<div class="pk-note">아래 ‘'+esc(pickName)+' 추천 보기’ 버튼을 누르면 이 지역의 실제 가게를 실시간으로 불러와요.</div>';
   }
@@ -2407,6 +2547,7 @@ function setupHTML(){
           '<input id="regionSearch" type="search" autocomplete="off" placeholder="동네·역·장소 검색 (예: 연희동, 강남역, 철원)" aria-label="지역 및 동네 검색">'+
         '</div>'+
         '<button type="button" class="locbtn" data-act="geo" aria-pressed="'+geoOn+'"'+(GEO.loading?' disabled':'')+'>'+(GEO.loading?'찾는 중…':'📍 현위치')+'</button>'+
+        '<button type="button" class="homebtn" data-act="home-btn" aria-pressed="'+((pick.type==='home')?'true':'false')+'">'+esc(homeBtnLabel())+'</button>'+
       '</div>'+
       recentHTML()+
       '<div id="searchDrop" class="drop" hidden></div>'+
@@ -2419,7 +2560,7 @@ function setupHTML(){
         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg></button>'+
     '</section>'+
 
-    '<p class="fineprint">장소 정보는 실시간 카카오 로컬 검색 기준이며, 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>';
+    '<p class="fineprint">장소 정보는 블루리본·지자체·지도 교차 검증 기준이며, 영업시간은 방문 전에 한 번 더 확인해 주세요.</p>';
 }
 function stayEntryHTML(){
   return '<button type="button" class="staybanner" data-act="open-stay">'+
@@ -2459,14 +2600,12 @@ function rtEmptyHTML(c){
 function nowResultHTML(c){
   var a = c.anchor;
   var isRt = !!a.rt;
-  var expanded = c.radius > 1000;
   var line;
   if(!c.steps.length) line = isRt
     ? '<b>'+esc(a.name)+'</b> 주변 실시간 결과 중 지금 조건에 맞는 곳이 없었어요.'
-    : '<b>반경 10km 안에</b> 지금 갈 만한 곳이 없었어요. 아래 바로 할 수 있는 대안을 봐 주세요.';
-  else if(expanded) line = '가까운 곳부터 찾다가 <b>반경 '+(c.radius/1000)+'km</b>까지 넓혀 '+c.steps.length+'곳을 골랐어요.';
-  else line = '<b>반경 1km 안에서</b> '+c.steps.length+'곳을 골랐어요.';
-  var sub = (c.cat==='all'?'전체':catTabLabel(c.cat))+(isRt?' · 실시간 카카오 검색':'');
+    : '<b>'+esc(a.name)+'</b> 주변에서 지금 갈 만한 곳이 없었어요. 아래 바로 할 수 있는 대안을 봐 주세요.';
+  else line = '<b>'+esc(a.name)+'</b> 기준으로 지금 갈 만한 <b>'+c.steps.length+'곳</b>을 골랐어요.';
+  var sub = (c.cat==='all'?'전체':catTabLabel(c.cat))+(isRt?' · 블루리본·지자체·지도 교차 검증':'');
   var body;
   if(!c.steps.length){
     body = (isRt ? rtEmptyHTML(c) : fallbackHTML(c)) + upcomingHTML(c);
@@ -2479,10 +2618,8 @@ function nowResultHTML(c){
       '<div>오늘('+wdName(c.wd)+'요일) 쉬는 곳 <b>'+c.excludedClosed+'곳</b>은 먼저 뺐어요.</div></div>' : '';
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">'+esc(a.name+' 코스')+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p>'+
-    (isRt ? radiusChipsHTML('반경 넓히기') : '')+'</div>'+
+    '<h1 class="rtitle">'+esc(a.name+' 코스')+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
     courseMapHTML(a, c.steps, c.move)+
-    challengeBannerHTML()+
     pinBannerHTML()+
     '<div class="result"><div class="side">'+
       '<div class="expandline"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M8 3v10"/></svg><div>'+line+'</div></div>'+
@@ -2493,7 +2630,7 @@ function nowResultHTML(c){
         '<button type="button" class="ab-ghost" data-act="reroll">다른 조합</button></div>'
       : '<div class="actionbar"><button type="button" class="ab-primary" data-act="back">지역 바꾸기</button></div>')+
     (isRt
-      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>에서 시간 제한 없이 추천 장소를 뽑았어요. <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시해요. 방문 전에 영업시간만 확인해 주세요.</p>'
+      ? '<p class="fineprint">블루리본·지자체·지도 교차 검증으로 찾은 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>에서 시간 제한 없이 추천 장소를 뽑았어요. <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시해요. 방문 전에 영업시간만 확인해 주세요.</p>'
       : '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 시간 제한 없이 보여 드리며, 영업시간은 방문 전에 확인해 주세요.</p>');
 }
 
@@ -2510,7 +2647,7 @@ function fallbackHTML(c){
   }
   var head = '';
   if(c.move === 'walk'){
-    head = '<button type="button" class="retrybtn" data-act="retry-car">반경 넓혀 다시 찾기'+
+    head = '<button type="button" class="retrybtn" data-act="retry-car">🚗 차로 다시 찾기'+
       '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg></button>';
   }
   var movesHTML = alts.map(function(it){
@@ -2559,7 +2696,7 @@ function tripResultHTML(p){
   var isRt = p.regions.some(function(id){ var r = regionById(id); return !!(r && r.rt); });
   var rnames = p.regions.map(function(r){ var rr = regionById(r); return rr ? rr.short : r; }).join(' · ');
   var title = rnames + ' · ' + p.nights + '박' + p.days + '일';
-  var sub = p.start.getFullYear()+'.'+pad2(p.start.getMonth()+1)+'.'+pad2(p.start.getDate())+'('+wdName(p.start.getDay())+') 출발'+(isRt?' · 실시간 카카오 검색':'');
+  var sub = p.start.getFullYear()+'.'+pad2(p.start.getMonth()+1)+'.'+pad2(p.start.getDate())+'('+wdName(p.start.getDay())+') 출발'+(isRt?' · 블루리본·지자체·지도 교차 검증':'');
   var daysHTML = p.plan.map(function(d, i){
     var reg = regionById(d.zone) || {short:d.zone};
     var wkc = d.wd===0?'sun':(d.wd===6?'sat':'');
@@ -2586,11 +2723,11 @@ function tripResultHTML(p){
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
     '<h1 class="rtitle">'+esc(title)+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
-    startBox + challengeBannerHTML() + pinBannerHTML() + daysHTML +
+    startBox + pinBannerHTML() + daysHTML +
     '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-trip">이 일정 담기</button>'+
     '<button type="button" class="ab-ghost" data-act="reroll">다시 짜기</button></div>'+
     (isRt
-      ? '<p class="fineprint">실시간 카카오 로컬 검색 결과로 짠 일정이에요. <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시돼요. 검색 결과에 영업시간이 없어 <b>09:00~23:00</b> 영업으로 배치했으니 방문 전에 확인해 주세요.</p>'
+      ? '<p class="fineprint">블루리본·지자체·지도 교차 검증 결과로 짠 일정이에요. <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시돼요. 검색 결과에 영업시간이 없어 <b>09:00~23:00</b> 영업으로 배치했으니 방문 전에 확인해 주세요.</p>'
       : '<p class="fineprint">하루 3~5곳을 골라 카테고리를 섞어 배치했어요. 그날의 <b>요일 휴무</b>는 미리 빼고, 닫는 시간에 맞춰 마지막 코스를 줄입니다.</p>');
 }
 
@@ -2741,7 +2878,8 @@ function aiSpotOf(p){
            reviews:(p.reviews !== undefined ? p.reviews : null), blogReviewCount:(p.blogReviewCount !== undefined ? p.blogReviewCount : null),
            hoursText:(p.hoursText !== undefined ? p.hoursText : null), breakText:(p.breakText !== undefined ? p.breakText : null),
            isOpenNow:(p.isOpenNow === true || p.isOpenNow === false) ? p.isOpenNow : null,
-           openStatusText:(p.openStatusText !== undefined ? p.openStatusText : null), openInfo:(p.openInfo !== undefined ? p.openInfo : null) };
+           openStatusText:(p.openStatusText !== undefined ? p.openStatusText : null), openInfo:(p.openInfo !== undefined ? p.openInfo : null),
+           badges:(Array.isArray(p.badges) ? p.badges.slice() : []) };
     AI_PLACES[p.id] = ex;
   } else {
     if(!ex.place_url && (p.place_url || p.url)) ex.place_url = p.place_url || p.url;
@@ -2754,6 +2892,7 @@ function aiSpotOf(p){
     if(ex.isOpenNow === null || ex.isOpenNow === undefined){ if(p.isOpenNow === true || p.isOpenNow === false) ex.isOpenNow = p.isOpenNow; }
     if(!ex.openStatusText && p.openStatusText) ex.openStatusText = p.openStatusText;
     if(!ex.openInfo && p.openInfo) ex.openInfo = p.openInfo;
+    if((!ex.badges || !ex.badges.length) && Array.isArray(p.badges) && p.badges.length) ex.badges = p.badges.slice();
   }
   return ex;
 }
@@ -2792,6 +2931,7 @@ function aiPlaceCardHTML(p, i){
         openHoursHTML(s)+
         '<div class="aip-sub">'+esc(subs.join(' · '))+'</div>'+
         userLocLine(s)+
+        ((s.badges||[]).length ? '<div class="badges">'+badgesHTML(s)+'</div>' : '')+
         (p.reason ? '<p class="aip-reason">'+esc(p.reason)+'</p>' : '')+
       '</div>'+
     '</div>'+
@@ -2800,7 +2940,7 @@ function aiPlaceCardHTML(p, i){
 }
 function aiChatHTML(){
   if(!AI.msgs.length && !AI.loading){
-    return '<div class="ai-welcome"><b>무엇이든 물어보세요</b>동네 이름과 원하는 분위기를 함께 말해 주시면 좋아요. 실시간 카카오 지도 검색으로 실제 장소를 찾아 코스로 추천해 드려요.<br>예: “연남동 비 오는 날 실내 데이트 코스 짜줘”, “철원 동송읍 조용한 카페 찾아줘”</div>';
+    return '<div class="ai-welcome"><b>무엇이든 물어보세요</b>동네 이름과 원하는 분위기를 함께 말해 주시면 좋아요. 블루리본·지자체·지도·인스타 교차 검증으로 실제 장소를 찾아 코스로 추천해 드려요.<br>예: “연남동 비 오는 날 실내 데이트 코스 짜줘”, “철원 동송읍 조용한 카페 찾아줘”</div>';
   }
   var out = AI.msgs.map(function(m){
     if(m.role === 'user'){
@@ -2808,7 +2948,7 @@ function aiChatHTML(){
     }
     var places = Array.isArray(m.places) ? m.places : [];
     var cards = places.length ? '<div class="aiplaces">'+places.map(function(p, i){ return aiPlaceCardHTML(p, i); }).join('')+'</div>' : '';
-    var engineTxt = m.engine === 'llm' ? '✨ AI 답변' : (m.engine === 'smart-local' ? '실시간 카카오 검색 기반' : '');
+    var engineTxt = m.engine === 'llm' ? '✨ AI 답변' : (m.engine === 'smart-local' ? '블루리본·지자체·지도 교차 검증 기반' : '');
     var meta = m.error
       ? '<div class="aimeta"><span class="aiengine">다시 시도해 주세요</span>'+(m.retryQ ? '<button type="button" class="ai-retry" data-act="ai-ask" data-q="'+esc(m.retryQ)+'">다시 질문하기</button>' : '')+'</div>'
       : (engineTxt ? '<div class="aimeta"><span class="aiengine">'+esc(engineTxt)+'</span></div>' : '');
@@ -3007,6 +3147,7 @@ function rouAreaInfo(){
   }
   if(state.custom) return {type:'query', q: state.custom, label: state.custom};
   var pk2 = selectedPick();
+  if(pk2.type === 'home' && HOME) return homeAreaObj();
   if(pk2.type === 'region'){ var pkr2 = regionById(pk2.id); if(pkr2) return {type:'query', q:(pkr2.q || pkr2.name), label:pkr2.name}; }
   var a = currentAnchor(), r = regionById(a.region);
   var rl = (r && r.name && r.name !== a.name) ? ' · ' + r.name : '';
@@ -3099,6 +3240,7 @@ function rouShellHTML(){
           '<button type="button" class="rousml" data-act="rou-area-apply">적용</button>'+
           '<button type="button" class="rousml" data-act="rou-random-area">🎲 랜덤 동네</button>'+
           '<button type="button" class="rousml" data-act="rou-geo" id="rouGeoBtn">📍 현위치</button>'+
+          '<button type="button" class="rousml" data-act="rou-home" id="rouHomeBtn">'+esc(homeBtnLabel())+'</button>'+
         '</div></div>'+
         '<div id="rouAreaSelectWrap"></div>'+
         '<div class="rounow" id="rouNowArea"></div>'+
@@ -3170,10 +3312,12 @@ function renderRouControls(){
   }
   var na = document.getElementById('rouNowArea');
   if(na){
-    na.innerHTML = '지금 기준 동네 <b>'+esc(ai.label)+'</b> · 강도 <b>'+ROU_INT[ROU.intensity]+'</b>' + (ai.type === 'geo' ? ' (현위치 좌표 기준)' : '');
+    na.innerHTML = '지금 기준 동네 <b>'+esc(ai.label)+'</b> · 강도 <b>'+ROU_INT[ROU.intensity]+'</b>' + (ai.type === 'geo' ? (ai.home ? ' (저장한 우리집 좌표 기준)' : ' (현위치 좌표 기준)') : '');
   }
   var gb = document.getElementById('rouGeoBtn');
   if(gb) gb.textContent = ROU.geoLoading ? '찾는 중…' : '📍 현위치';
+  var hb = document.getElementById('rouHomeBtn');
+  if(hb){ hb.textContent = homeBtnLabel(); hb.setAttribute('aria-pressed', String(!!(ROU.area && ROU.area.home))); }
 }
 function rouPlaceExtraHTML(p){
   if(!p) return '';
@@ -3490,6 +3634,7 @@ function stayAreaInfo(){
   }
   if(state.custom) return {type:'query', q:state.custom, label:state.custom};
   var pk3 = selectedPick();
+  if(pk3.type === 'home' && HOME) return homeAreaObj();
   if(pk3.type === 'region'){ var pkr3 = regionById(pk3.id); if(pkr3) return {type:'query', q:(pkr3.q || pkr3.name), label:pkr3.name}; }
   var a = currentAnchor(), r = regionById(a.region);
   if(r && r.q) return {type:'query', q:r.q, label:r.name + (a.name && a.name !== r.name ? ' · ' + a.name : '')};
@@ -3521,6 +3666,7 @@ function stayShellHTML(){
           '<button type="button" class="rousml" data-act="stay-area-apply">적용</button>'+
           '<button type="button" class="rousml" data-act="stay-random-area">🎲 랜덤 동네</button>'+
           '<button type="button" class="rousml" data-act="stay-geo" id="stayGeoBtn">📍 현위치</button>'+
+          '<button type="button" class="rousml" data-act="stay-home" id="stayHomeBtn">'+esc(homeBtnLabel())+'</button>'+
         '</div></div>'+
         '<div id="stayAreaSelectWrap"></div>'+
         '<div class="rounow" id="stayNow"></div>'+
@@ -3556,6 +3702,8 @@ function renderStay(){
   }
   var gb = document.getElementById('stayGeoBtn');
   if(gb) gb.textContent = STAY.geoLoading ? '찾는 중…' : '📍 현위치';
+  var hb = document.getElementById('stayHomeBtn');
+  if(hb){ hb.textContent = homeBtnLabel(); hb.setAttribute('aria-pressed', String(!!(STAY.area && STAY.area.home))); }
   renderStayResults();
 }
 function stayCardHTML(p, i, isLodging){
@@ -3925,6 +4073,11 @@ function go(){
     goRealtimeCoords(GEO.lat, GEO.lng, GEO.label || '현위치');
     return;
   }
+  if(p.type === 'home' && HOME){
+    if(homeHasCoords()) goRealtimeCoords(HOME.lat, HOME.lng, homeLabelShort());
+    else goRealtime(HOME.q, null, homeLabelShort());
+    return;
+  }
   if(p.type === 'custom'){ goRealtime(p.name); return; }
   if(p.type === 'region'){
     var r = regionById(p.id);
@@ -3960,6 +4113,7 @@ function saveTrip(){
 }
 
 document.addEventListener('click', function(ev){
+  if(ev.target && ev.target.id === 'homeModal'){ closeHomeModal(); return; }
   var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
   if(!el) return;
   var act = el.getAttribute('data-act');
@@ -4023,28 +4177,39 @@ document.addEventListener('click', function(ev){
   if(act==='ai-clear'){ AI.seq++; AI.msgs = []; AI.loading = false; AI.area = null; AI._anchorKey = null; renderAI(); return; }
   if(act==='go'){ go(); return; }
   if(act==='geo'){ requestGeo(); return; }
+  if(act==='home-btn'){
+    if(HOME){
+      state.pick = {type:'home'}; state.custom = null; state.customPlan = null;
+      GEO.lat = null; GEO.lng = null; GEO.err = '';
+      clearSearch(); renderSetupKeepScroll(); toast('🏠 ' + homeLabelShort());
+    } else openHomeModal('setup');
+    return;
+  }
+  if(act==='home-edit'){ openHomeModal('setup'); return; }
+  if(act==='home-cancel'){ closeHomeModal(); return; }
+  if(act==='home-save'){ homeSave(); return; }
+  if(act==='home-clear'){
+    lsDel(HOME_KEY); HOME = null; closeHomeModal();
+    if(state.pick && state.pick.type === 'home'){ state.pick = {type:'anchor', id:currentAnchor().id}; }
+    toast('우리집 등록을 지웠어요'); renderSetupKeepScroll(); return;
+  }
+  if(act==='rou-home'){
+    if(HOME){
+      ROU.area = homeAreaObj(); ROU.pool = null; ROU.poolKey = '';
+      if(!ROU.locks[0]) ROU.result[0] = null;
+      ROU.placesState = ''; ROU.placesNote = '';
+      renderRouControls(); renderRouSlots(); toast('🏠 ' + homeLabelShort());
+    } else openHomeModal('roulette');
+    return;
+  }
+  if(act==='stay-home'){
+    if(HOME){ STAY.area = homeAreaObj(); loadStay(); toast('🏠 ' + homeLabelShort()); }
+    else openHomeModal('stay');
+    return;
+  }
   if(act==='focus-search'){
     var si = document.getElementById('regionSearch');
     if(si){ si.focus(); si.scrollIntoView({behavior:'smooth', block:'center'}); }
-    return;
-  }
-  if(act==='rt-rad'){
-    var rv = parseInt(el.getAttribute('data-v'), 10);
-    if(!rv || isNaN(rv)) return;
-    RT_RADIUS = rv;
-    if(state.screen === 'result'){
-      if(GEO.lat !== null && GEO.lng !== null && RT && String(RT.query||'').indexOf('현위치') === 0){
-        goRealtimeCoords(GEO.lat, GEO.lng, '현위치', rv);
-      } else if(RT && RT.center && isFinite(+RT.center.lat) && isFinite(+RT.center.lng) && GEO.lat !== null && GEO.lng !== null && Math.abs(RT.center.lat - GEO.lat) < 0.001){
-        goRealtimeCoords(GEO.lat, GEO.lng, '현위치', rv);
-      } else if(RT && RT.query){
-        goRealtime(RT.query, rv);
-      } else if(state.custom){
-        goRealtime(state.custom, rv);
-      }
-    } else {
-      renderSetupKeepScroll();
-    }
     return;
   }
   if(act==='pick-anchor'){
@@ -4067,7 +4232,6 @@ document.addEventListener('click', function(ev){
   if(act==='nowtime'){ state.now.time = el.getAttribute('data-v') || ''; renderSetupKeepScroll(); return; }
   if(act==='minutes'){ state.now.minutes = +el.getAttribute('data-v'); renderSetupKeepScroll(); return; }
   if(act==='userloc'){ requestUserLoc(false); return; }
-  if(act==='challenge'){ chalReroll(); return; }
   if(act==='cat'){
     state.cat = el.getAttribute('data-cat');
     if(state.screen==='result'){
@@ -4078,7 +4242,7 @@ document.addEventListener('click', function(ev){
     return;
   }
   if(act==='reroll'){
-    state.variant++; state.chal = null; state.chalNote = '';
+    state.variant++;
     if(state.seoulMode && state.when==='now'){ goRealtime(nextSeoulHub()); return; }
     if(RT && state.when==='now'){ runNow(); return; }
     if(state.custom){ runNow(); return; }
@@ -4148,6 +4312,10 @@ document.addEventListener('change', function(ev){
   if(ev.target && ev.target.id==='stayAreaSelect'){ staySelectArea(ev.target.value); return; }
 });
 document.addEventListener('keydown', function(ev){
+  if(ev.target && ev.target.id==='homeInput' && ev.key === 'Enter'){
+    if(ev.isComposing || ev.keyCode === 229) return;
+    ev.preventDefault(); homeSave(); return;
+  }
   if(ev.target && ev.target.id==='rouAreaInput' && ev.key === 'Enter'){
     if(ev.isComposing || ev.keyCode === 229) return;
     ev.preventDefault(); rouApplyArea(); return;
