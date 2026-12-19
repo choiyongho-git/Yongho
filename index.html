@@ -3074,7 +3074,7 @@ function pinBuildBoard(w, h){
   var row = 0;
   for(var y = 96; y < 696; y += 38, row++){
     var off = (row % 2) ? 18 : 0;
-    for(var x = W + 14 + off; x <= w - W - 12; x += 36){
+    for(var x = W + 30 + off; x <= w - W - 28; x += 36){
       var near = false;
       for(var j=0;j<b.bars.length;j++){
         if(pinDistSeg(x, y, b.bars[j].x1, b.bars[j].y1, b.bars[j].x2, b.bars[j].y2).d < 36){ near = true; break; }
@@ -3102,15 +3102,15 @@ function pinBuildBoard(w, h){
   pinAddBar(b, neckL, 1724, W, 1910, 4, 'funnel');
   pinAddBar(b, neckR, 1724, w-W, 1910, 4, 'funnel');
   b.bumpers = [
-    { x:w*0.27, y:1540, r:19, color:'#00F5A0', hit:0 },
-    { x:w*0.73, y:1540, r:19, color:'#22D3EE', hit:0 },
-    { x:cx,     y:1608, r:17, color:'#FF4D6D', hit:0 },
-    { x:w*0.28, y:1832, r:20, color:'#FF6B35', hit:0 },
-    { x:w*0.72, y:1832, r:20, color:'#00F5A0', hit:0 },
-    { x:cx,     y:1892, r:18, color:'#22D3EE', hit:0 }
+    { x:w*0.31, y:1540, r:16, color:'#00F5A0', hit:0 },
+    { x:w*0.69, y:1540, r:16, color:'#22D3EE', hit:0 },
+    { x:cx,     y:1610, r:15, color:'#FF4D6D', hit:0 },
+    { x:w*0.32, y:1830, r:16, color:'#FF6B35', hit:0 },
+    { x:w*0.68, y:1830, r:16, color:'#00F5A0', hit:0 },
+    { x:cx,     y:1892, r:15, color:'#22D3EE', hit:0 }
   ];
   for(var y3 = 1955; y3 < 2065; y3 += 44){
-    for(var x3 = W + 24; x3 <= w - W - 18; x3 += 42){
+    for(var x3 = W + 38; x3 <= w - W - 36; x3 += 40){
       b.pegs.push({ x:x3, y:y3, r:2.5, hue:0 });
     }
   }
@@ -3309,7 +3309,7 @@ function pinDraw(){
       ctx.beginPath(); ctx.moveTo(sp.hx, hy); ctx.lineTo(sp.hx + Math.cos(ang2)*sp.len, hy + Math.sin(ang2)*sp.len); ctx.stroke();
     }
     ctx.restore();
-    ctx.beginPath(); ctx.arc(sp.hx, hy, 13, 0, Math.PI*2); ctx.fillStyle = '#0B1020'; ctx.fill();
+    ctx.beginPath(); ctx.arc(sp.hx, hy, 15, 0, Math.PI*2); ctx.fillStyle = '#0B1020'; ctx.fill();
     ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 2.2; ctx.stroke();
     ctx.beginPath(); ctx.arc(sp.hx, hy, 4, 0, Math.PI*2); ctx.fillStyle = '#FFD166'; ctx.fill();
   });
