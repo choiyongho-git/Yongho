@@ -281,7 +281,7 @@ function isYouthDrop(cn, pn) {
 /* ---------- 영화관 분류 ----------
    실제 영화 상영관(영화관·CGV·롯데시네마·메가박스·자동차극장·독립/작은영화관)만 남기고
    DVD방·멀티방·성인극장·노래방·만화카페 등은 제외한다. */
-var CINEMA_DROP_RE = /DVD|디비디|멀티방|성인|성인용품|노래방|만화|비디오|오락|PC방|피씨방|피시방|룸카페|숙박|모텔|호텔|여관|펜션|키즈|유아|왁싱|마사지/;
+var CINEMA_DROP_RE = /DVD|디비디|멀티방|성인|성인용품|노래방|만화|비디오|오락|PC방|피씨방|피시방|룸카페|숙박|모텔|호텔|여관|펜션|키즈|유아|왁싱|마사지|스튜디오|제작사|촬영장|방송/;
 var CINEMA_CAT_RE = /영화관|영화 ?상영|상영관|시네마|영화,?\s*예술/;
 var CINEMA_BRAND_RE = /CGV|씨지브이|롯데시네마|LOTTE ?CINEMA|메가박스|MEGABOX|씨네큐|CINEQ|자동차극장|드라이브인|드라이브 ?인|작은영화관|독립영화관|시네마테크|영화의전당/i;
 function cinemaKindOf(doc) {
@@ -588,11 +588,11 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   }
   if (cat === 'walk') {
     /* 산책 스팟: 반경 내 산책로·공원·둘레길·하천·호수공원·전망대·숲길·궁궐·유원지 등을 조회 */
-    ['산책로', '공원', '둘레길', '하천', '호수공원', '전망대', '숲길', '야경', '수변공원', '생태공원', '궁궐', '궁', '유원지', '폭포', '해변 산책', '가볼만한곳'].forEach(function(kw) {
+    ['산책로', '공원', '둘레길', '하천', '호수공원', '전망대', '숲길', '야경', '수변공원', '생태공원', '궁궐', '고궁', '유원지', '폭포', '해변 산책', '도보여행', '성곽길', '가볼만한곳'].forEach(function(kw) {
       jobs.push({ endpoint: 'keyword', hint: 'walk', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
     });
     /* 카카오 관광명소(AT4) 카테고리도 함께 조회해 궁궐·명소·산책길을 빠짐없이 */
-    jobs.push({ endpoint: 'category', hint: 'walk', params: { category_group_code: 'AT4', x: center.lng, y: center.lat, radius: radius, size: 20, page: 1, sort: 'distance' } });
+    jobs.push({ endpoint: 'category', hint: 'walk', params: { category_group_code: 'AT4', x: center.lng, y: center.lat, radius: radius, size: 45, page: 1, sort: 'distance' } });
     /* 코스 2·3코스용: 같은 반경 안의 실제 카페·식당을 함께 조회 (walkCompanion) */
     jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'CE7', x: center.lng, y: center.lat, radius: radius, size: 12, page: 1, sort: 'distance' } });
     jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'FD6', x: center.lng, y: center.lat, radius: radius, size: 6, page: 1, sort: 'distance' } });
