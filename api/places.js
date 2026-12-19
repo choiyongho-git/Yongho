@@ -664,7 +664,7 @@ module.exports = async function handler(req, res) {
     var admin = adminOf(center.addr, q);
     var jobs = buildJobs(cat, q, center, radius, tier, admin);
     var settled = await Promise.all(jobs.map(function(job) {
-      return kakao(job.endpoint, job.params, key, job.timeout).then(function(r) {
+      return kakao(job.endpoint, job.params, key, job.timeout || 4000).then(function(r) {
         return { job: job, r: r };
       }, function() {
         return { job: job, r: null };
@@ -771,14 +771,14 @@ module.exports = async function handler(req, res) {
       out.forEach(function(p) { var meta = outById[p.id]; if (meta) p._refScore = (meta.model ? 2 : 0) + (meta.gov ? 2 : 0); });
     }
 
-    /* 실제 평점 조회: 상위 15곳을 1.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 rating 을 붙인다 */
+    /* 실제 평점 조회: 상위 15곳을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 rating 을 붙인다 */
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
     var ratingTargets = pickRatingTargets(out, cat, 15);
     var ratedCount = 0;
     if (ratingTargets.length) {
       var ratingRes = await Promise.allSettled(ratingTargets.map(function(p) {
-        return kakaoMapRating(String(p.id).replace(/^k/, ''), 1500);
+        return kakaoMapRating(String(p.id).replace(/^k/, ''), 2500);
       }));
       ratingRes.forEach(function(r, i) {
         if (r.status !== 'fulfilled' || !r.value) return;
