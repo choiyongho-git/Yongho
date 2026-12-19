@@ -467,6 +467,114 @@
     .actionbar .ab-primary{max-width:320px}
     .ai-inputbar{margin:6px 0 0; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
   }
+  /* ---------- 🔥 극한 룰렛 · 🎱 내기 핀볼 ---------- */
+  .roubtn{display:inline-flex; align-items:center; gap:3px; border:1px solid var(--mark); background:var(--mark); color:#fff8f2;
+    border-radius:999px; padding:7px 9px; font-size:11px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+  .roubtn:active{transform:translateY(1px)}
+  .roubanner{display:flex; align-items:center; gap:11px; width:100%; margin:8px 0 0; padding:12px 14px; border-radius:16px;
+    background:linear-gradient(135deg,#c94f28,#a5321a); color:#fff8f2; border:1px solid #a5321a; box-shadow:var(--shadow); text-align:left}
+  .roubanner .abi{display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:rgba(0,0,0,.16); font-size:19px; flex:none}
+  .roubanner .abitxt{min-width:0; flex:1}
+  .roubanner b{display:block; font-family:var(--display); font-size:16.5px; font-weight:400; letter-spacing:-.01em; line-height:1.2}
+  .roubanner .abitxt span{display:block; margin-top:2px; font-size:11.5px; opacity:.88; line-height:1.45}
+  .roubanner .abgo{flex:none; font-size:15px; opacity:.9}
+  .rouwrap{display:flex; flex-direction:column; padding-bottom:10px}
+  .roumodes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin:2px 0 0; padding:4px; border-radius:14px; background:var(--paper2); border:1px solid var(--line)}
+  .roumode{padding:10px 2px; border-radius:11px; font-size:12px; font-weight:700; color:var(--muted); text-align:center; white-space:nowrap}
+  .roumode[aria-pressed="true"]{background:var(--ink); color:var(--paper); box-shadow:var(--shadow)}
+  .roupanel{margin-top:10px}
+  .rouctl{margin-top:0; padding:12px 13px; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:var(--shadow)}
+  .rourow{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .rourow + .rourow{margin-top:9px}
+  .rourow .rlbl{flex:none; font-size:11.5px; font-weight:700; color:var(--muted); width:48px}
+  .rouchips{display:flex; flex-wrap:wrap; gap:5px; min-width:0; flex:1}
+  .rouchip{padding:7px 12px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper2); font-size:12.5px; font-weight:600; white-space:nowrap; color:var(--ink)}
+  .rouchip[aria-pressed="true"]{background:var(--mark); border-color:var(--mark); color:#fff8f2}
+  .rouarea{display:flex; align-items:center; gap:6px; flex-wrap:wrap; flex:1; min-width:0}
+  .rouarea .searchbox{flex:1 1 130px; padding:8px 10px; min-width:0}
+  .rouarea .searchbox input{font-size:13px}
+  .rousml{flex:none; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--paper2); font-size:12px; font-weight:600; white-space:nowrap; color:var(--ink)}
+  .rousml:active{transform:translateY(1px)}
+  .rounow{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+  .rounow b{color:var(--ink)}
+  .roucards{display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px}
+  .roucard{position:relative; padding:11px 13px 12px; border:1.5px solid var(--line); border-radius:16px; background:var(--card); box-shadow:var(--shadow); overflow:hidden}
+  .roucard.spinning{border-color:var(--mark); background:var(--paper2)}
+  .roucard.done{border-color:var(--sign)}
+  .roucard.locked{border-style:dashed; background:var(--paper2)}
+  .roucard-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .roulabel{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--muted)}
+  .roulock{font-size:11px; padding:4px 9px; border-radius:999px; border:1px solid var(--line); background:var(--paper2); color:var(--muted); white-space:nowrap}
+  .roulock[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+  .rouval{font-family:var(--display); font-size:22px; line-height:1.22; letter-spacing:-.01em; margin-top:5px; min-height:1.3em; word-break:keep-all}
+  .roucard.spinning .rouval{color:var(--mark); opacity:.85}
+  .rounote{font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.5; min-height:1.1em}
+  .rouspinbtn{width:100%; margin-top:10px; height:54px; border-radius:15px; background:var(--mark); color:#fff8f2; font-size:17px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 12px 22px -14px rgba(201,79,40,.75)}
+  .rouspinbtn:disabled{opacity:.65; cursor:wait}
+  .rouspinbtn:active{transform:translateY(1px)}
+  .roures{margin-top:12px; scroll-margin-top:64px}
+  .rousum{padding:12px 13px; border-radius:16px; border:1px solid var(--sign); background:var(--card); box-shadow:var(--shadow)}
+  .rousum-t{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--sign); text-transform:uppercase}
+  .rousum-l{margin-top:6px; font-size:12.5px; line-height:1.7}
+  .rousum-l b{font-weight:700}
+  .roucopy{margin-top:9px; display:inline-flex; align-items:center; gap:5px; padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:var(--paper2); font-size:12px; font-weight:700; color:var(--ink)}
+  .rouplaces{margin-top:10px}
+  .rouplaces-h{display:flex; align-items:baseline; gap:7px; margin:0 0 7px; flex-wrap:wrap}
+  .rouplaces-h b{font-family:var(--display); font-size:15.5px; font-weight:400}
+  .rouplaces-h span{font-size:11px; color:var(--muted)}
+  .rouplace{margin-bottom:8px}
+  .rouplace .thumb{aspect-ratio:16/7}
+  .rouplace .body{padding:10px 12px 12px}
+  .rouplace h3{font-family:var(--display); font-size:16.5px; line-height:1.2; letter-spacing:-.01em; margin:2px 0 0}
+  .rouplace .sub{font-size:10.5px; color:var(--muted); margin-top:2px}
+  .rouplace .note{font-size:11.5px; color:var(--muted); line-height:1.55; margin:5px 0 0}
+  .roumsg{padding:14px 13px; border-radius:14px; border:1px dashed var(--line); background:var(--paper2); font-size:12px; color:var(--muted); line-height:1.6; display:flex; align-items:center; gap:9px}
+  .roumsg .rtspinner{width:18px; height:18px; margin:0; border-width:2px; flex:none}
+  .roumsg b{display:block; color:var(--ink); font-size:12.5px}
+  .pinbox{margin-top:0; padding:12px 13px; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:var(--shadow)}
+  .pinbox .rourow .rlbl{width:60px}
+  .pinnameinput{flex:1 1 120px; min-width:0; display:flex; align-items:center; gap:6px; padding:7px 10px; border:1.5px solid var(--line); border-radius:11px; background:var(--paper2)}
+  .pinnameinput:focus-within{border-color:var(--sign)}
+  .pinnameinput input{flex:1; min-width:0; border:0; outline:0; background:none; font:inherit; font-size:13px; color:var(--ink)}
+  .pinnames{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
+  .pinname{display:inline-flex; align-items:center; gap:5px; padding:5px 6px 5px 10px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper2); font-size:12.5px; font-weight:600}
+  .pinname i{width:9px; height:9px; border-radius:50%; display:inline-block; font-style:normal; flex:none}
+  .pinname button{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--line); color:var(--ink); font-size:12px; line-height:1}
+  .pinname button:disabled{opacity:.35; cursor:not-allowed}
+  .pinrule{display:flex; gap:6px; flex-wrap:wrap}
+  .pincanvas-wrap{margin-top:10px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#10241c; position:relative; line-height:0}
+  .pincanvas-wrap canvas{display:block; width:100%; height:420px}
+  .pinresult{margin-top:10px; padding:14px 13px; border-radius:16px; border:1.5px solid var(--mark); background:var(--mark-soft); text-align:center}
+  .pinresult .pr-k{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--mark)}
+  .pinresult .pr-w{font-family:var(--display); font-size:23px; letter-spacing:-.01em; margin-top:4px; line-height:1.25; word-break:keep-all}
+  .pinresult .pr-s{font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.55; word-break:keep-all}
+  .pinresult .roucopy{background:var(--card)}
+  .dartstage{display:flex; justify-content:center; margin-top:12px}
+  .dartboard{--ang:0deg; position:relative; width:min(268px,76vw); aspect-ratio:1/1; border-radius:50%;
+    background:conic-gradient(from 0deg,#c94f28 0 30deg,#18211d 30deg 60deg,#0f5f41 60deg 90deg,#18211d 90deg 120deg,#c94f28 120deg 150deg,#18211d 150deg 180deg,#0f5f41 180deg 210deg,#18211d 210deg 240deg,#c94f28 240deg 270deg,#18211d 270deg 300deg,#0f5f41 300deg 330deg,#18211d 330deg 360deg);
+    border:6px solid var(--ink); box-shadow:var(--shadow); transition:box-shadow .2s}
+  .dartboard.hit{box-shadow:0 0 0 6px rgba(201,79,40,.3), var(--shadow)}
+  .dartring{position:absolute; border-radius:50%; border:2px solid rgba(255,248,242,.26); pointer-events:none}
+  .dartring.r1{inset:9%}
+  .dartring.r2{inset:20%; border-color:rgba(255,248,242,.4)}
+  .dartring.r3{inset:31%; border-color:rgba(255,248,242,.55)}
+  .dartneedle{position:absolute; left:50%; bottom:50%; width:0; height:46%; transform-origin:50% 100%; transform:rotate(var(--ang)); pointer-events:none}
+  .dartneedle:after{content:""; position:absolute; left:-5px; top:0; width:10px; height:100%; border-radius:5px 5px 0 0;
+    background:linear-gradient(to top,#ffd166 0 58%,#fff8f2 58% 100%); box-shadow:0 0 10px rgba(255,209,102,.7)}
+  .dartboard.spinning .dartneedle{animation:dartspin .45s linear infinite}
+  @keyframes dartspin{from{transform:rotate(var(--ang))} to{transform:rotate(calc(var(--ang) + 360deg))}}
+  .dartcenter{position:absolute; inset:23%; border-radius:50%; background:var(--card); box-shadow:inset 0 0 0 2px var(--line),0 6px 16px -8px rgba(0,0,0,.6);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px 10px; overflow:hidden}
+  .dartname{font-family:var(--display); font-size:clamp(21px,6.6vw,29px); line-height:1.1; letter-spacing:-.01em; word-break:keep-all}
+  .dartprov{font-family:var(--mono); font-size:10px; letter-spacing:.06em; color:var(--muted); margin-top:4px}
+  .dartw{font-family:var(--display); font-size:27px; line-height:1.15; margin-top:5px; letter-spacing:-.01em; word-break:keep-all}
+  .dartw small{font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.04em; margin-left:6px; vertical-align:4px}
+  .dartcharm{margin-top:8px; font-size:13.5px; line-height:1.6; font-weight:600; word-break:keep-all}
+  .darttags{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
+  .darttags span{font-family:var(--mono); font-size:10px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--paper2); color:var(--muted)}
+  .dartgo{margin-top:12px; height:50px; font-size:15.5px}
+
   @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
 </style>
 </head>
@@ -485,6 +593,7 @@
       </div>
     </div>
     <div class="topactions">
+      <button type="button" class="roubtn" data-act="open-roulette" aria-label="극한 룰렛 열기">🔥 룰렛</button>
       <button type="button" class="aibtn" data-act="open-ai" aria-label="AI에게 질문하기">✨ AI 질문</button>
       <button type="button" class="savedbtn" data-act="saved" aria-label="찜과 일정 보관함">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.4-9C1.1 8.4 3 5 6.3 5c2 0 3.3 1.1 4 2.1.4.5 1 .5 1.4 0 .7-1 2-2.1 4-2.1 3.3 0 5.2 3.4 3.7 7-1.8 4.3-9.4 9-9.4 9z"/></svg>
@@ -497,6 +606,7 @@
 
   <main>
     <section id="s-setup"></section>
+    <section id="s-roulette" hidden></section>
     <section id="s-ai" hidden></section>
     <section id="s-result" hidden></section>
     <section id="s-saved" hidden></section>
@@ -1142,7 +1252,7 @@ function applyPhotoToImg(img, data){
 }
 function hydrateRealPhotos(){
   if(typeof fetch !== 'function') return;
-  var imgs = document.querySelectorAll('#s-result img.thumbimg[data-photo-q]');
+  var imgs = document.querySelectorAll('#s-result img.thumbimg[data-photo-q], #s-roulette img.thumbimg[data-photo-q]');
   if(!imgs || !imgs.length) return;
   var ep = photoEndpoint();
   Array.prototype.forEach.call(imgs, function(img){
@@ -1157,7 +1267,7 @@ function hydrateRealPhotos(){
       .then(function(d){
         if(!d || !d.ok || !d.url){ PHOTO_CACHE[q] = {ok:false}; return; }
         PHOTO_CACHE[q] = d;
-        var cur = document.querySelectorAll('#s-result img.thumbimg[data-photo-q]');
+        var cur = document.querySelectorAll('#s-result img.thumbimg[data-photo-q], #s-roulette img.thumbimg[data-photo-q]');
         Array.prototype.forEach.call(cur, function(el){
           if(el.getAttribute('data-photo-q') === q) applyPhotoToImg(el, d);
         });
@@ -1599,6 +1709,12 @@ function setupHTML(){
     '<button type="button" class="aibanner" data-act="open-ai">'+
       '<span class="abi" aria-hidden="true">✨</span>'+
       '<span class="abitxt"><b>AI에게 바로 물어보기</b><span>“연남동 비 오는 날 실내 데이트 코스 짜줘”처럼 편하게 물어보세요</span></span>'+
+      '<span class="abgo" aria-hidden="true">→</span>'+
+    '</button>'+
+
+    '<button type="button" class="roubanner" data-act="open-roulette">'+
+      '<span class="abi" aria-hidden="true">🔥</span>'+
+      '<span class="abitxt"><b>🔥 극한 룰렛 · 내기 핀볼 · 전국 다트</b><span>3칸 슬롯으로 “어디로 + 얼마로 + 무슨 미션”을 뽑고, 친구들 내기 핀볼과 전국 다트까지 한 번에</span></span>'+
       '<span class="abgo" aria-hidden="true">→</span>'+
     '</button>'+
 
@@ -2116,14 +2232,1020 @@ function openAI(){
   else window.scrollTo(0, 0);
 }
 
+/* ============================================================
+   🔥 극한 룰렛 · 🎱 내기 핀볼 · 🗺️ 전국 다트
+   ============================================================ */
+var ROU_INT = { mild:'가볍게', spicy:'매운맛', extreme:'극한 🔥' };
+var ROU_AREAS = ['홍대입구','연남동','한남동','강남역','잠실 송리단길','을지로','여의도','압구정 로데오','익선동','북촌','망원동','신촌','대학로','성수동','연희동','철원 동송읍','강릉 안목','경주 황리단길','부산 전포동','전주 객리단길','제주 서귀포'];
+var ROU_WHERE = {
+  mild: [
+    {t:'반경 1km 안 아무 곳', n:'기준 동네에서 가까운 곳', mode:'near', radius:1000},
+    {t:'반경 2km 끝자락', n:'기준점에서 2km 떨어진 쪽', mode:'point', dist:2000, radius:1200},
+    {t:'버스·지하철 3정거장 뒤', n:'3정거장쯤 떨어진 동네', mode:'point', dist:1600, radius:1200},
+    {t:'반경 3km 아무 곳', n:'조금 넓게 3km', mode:'near', radius:3000},
+    {t:'동네 큰길 옆 골목', n:'큰길에서 한 블록 안쪽 카페·가게', mode:'near', radius:1200, cat:'cafe'},
+    {t:'가까운 공원·전망', n:'걸어서 닿는 볼거리', mode:'near', radius:2000, cat:'see'}
+  ],
+  spicy: [
+    {t:'반경 5km 끝점', n:'기준점에서 5km 떨어진 방향', mode:'point', dist:5000, radius:1500},
+    {t:'아무 버스·지하철 5정거장 뒤', n:'5정거장쯤 떨어진 동네', mode:'point', dist:2800, radius:1500},
+    {t:'낯선 골목', n:'큰길 말고 골목 안쪽 카페·가게', mode:'near', radius:2000, cat:'cafe'},
+    {t:'반경 7km 아무 곳', n:'아무 방향 7km', mode:'near', radius:7000},
+    {t:'동네 제일 높은 곳', n:'전망·공원·산 쪽', mode:'near', radius:4000, cat:'see'},
+    {t:'이 동네 제일 먼 끝', n:'반경 끝자락 아무 곳', mode:'point', dist:6500, radius:1500},
+    {t:'역에서 제일 먼 출구 쪽', n:'역 뒤편 동네', mode:'point', dist:2200, radius:1200}
+  ],
+  extreme: [
+    {t:'반경 10km 끝점', n:'기준점에서 10km 떨어진 방향', mode:'point', dist:10000, radius:2000},
+    {t:'아무 버스·지하철 10정거장 뒤', n:'10정거장쯤 떨어진 동네', mode:'point', dist:5000, radius:2000},
+    {t:'낯선 골목 깊숙이', n:'골목 안쪽 아무 가게', mode:'near', radius:2500, cat:'cafe'},
+    {t:'동네 제일 높은 곳', n:'전망·공원·산 쪽', mode:'near', radius:5000, cat:'see'},
+    {t:'반경 15km 아무 곳', n:'아무 방향 15km', mode:'point', dist:15000, radius:2500},
+    {t:'서울 랜덤 생활권', n:'서울 14개 생활권 중 무작위', mode:'randomSeoul'},
+    {t:'가장 먼 쪽 끝', n:'기준점에서 8km 떨어진 방향', mode:'point', dist:8000, radius:2000}
+  ]
+};
+var ROU_MONEY = {
+  mild: [
+    {t:'3,000원 이하', n:'커피 한 잔 값으로 버티기'},
+    {t:'10,000원 한도', n:'만 원 안에서 끝내기'},
+    {t:'5,000원 이하', n:'5천 원의 행복'},
+    {t:'편한 만큼 쓰기', n:'정해진 한도 없이'}
+  ],
+  spicy: [
+    {t:'0원 챌린지', n:'지갑 닫고 돈 안 쓰기'},
+    {t:'3,000원 이하', n:'커피 한 잔 값으로 버티기'},
+    {t:'10,000원 한도', n:'만 원 안에서 끝내기'},
+    {t:'오늘만 5만 원 플렉스', n:'한 번쯤 질러 보기'},
+    {t:'현금 5,000원만', n:'카드 두고 현금 5천 원만'},
+    {t:'1,000원 이하', n:'동전으로만 버티기'}
+  ],
+  extreme: [
+    {t:'0원 챌린지', n:'지갑 닫고 돈 안 쓰기'},
+    {t:'오늘만 5만 원 플렉스', n:'한 번쯤 질러 보기'},
+    {t:'10만 원 플렉스', n:'오늘은 아끼지 않는다'},
+    {t:'1,000원 이하', n:'동전으로만 버티기'},
+    {t:'딱 10,000원 한도', n:'만 원 안에서 끝내기'},
+    {t:'전액 몰빵', n:'오늘 쓸 돈 전부 걸기'}
+  ]
+};
+var ROU_MISSION = {
+  mild: [
+    {t:'가장 낯선 간판 들어가기', n:'눈에 안 익은 간판 아무 가게나'},
+    {t:'사장님 추천 메뉴 그대로 먹기', n:'“뭐가 제일 맛있어요?” 묻고 그대로', cat:'food'},
+    {t:'이어폰 빼고 30분 걷기', n:'음악 없이 동네 소리만 듣기'},
+    {t:'평소 안 가는 길로 20분', n:'직진 금지, 오른쪽만 따라가기'},
+    {t:'가게에서 제일 싼 메뉴 시키기', n:'가성비 1순위', cat:'food'},
+    {t:'사진 3장 찍고 제일 못 찍은 것 남기기', n:'보정 없이 그대로 올리기'}
+  ],
+  spicy: [
+    {t:'사장님 추천 메뉴 그대로 먹기', n:'“뭐가 제일 맛있어요?” 묻고 그대로', cat:'food'},
+    {t:'생전 안 먹어본 메뉴 1순위 시키기', n:'메뉴판에서 처음 보는 걸로', cat:'food'},
+    {t:'이어폰 빼고 30분 걷기', n:'음악 없이 동네 소리만 듣기'},
+    {t:'후기 10개 이하 숨은 가게 찾기', n:'사람 적은 조용한 가게', cat:'cafe'},
+    {t:'무조건 도보 40분 이동', n:'교통은 없다'},
+    {t:'가장 낯선 간판 들어가기', n:'눈에 안 익은 간판 아무 가게나'},
+    {t:'메뉴판 1페이지 첫 줄 시키기', n:'고민 없이 첫 줄', cat:'food'},
+    {t:'지나가는 사람에게 이 동네 맛집 하나 물어보기', n:'용기 1회 쓸 것', cat:'food'}
+  ],
+  extreme: [
+    {t:'생전 안 먹어본 메뉴 1순위 시키기', n:'메뉴판에서 처음 보는 걸로', cat:'food'},
+    {t:'사장님 추천 메뉴 그대로 먹기', n:'“뭐가 제일 맛있어요?” 묻고 그대로', cat:'food'},
+    {t:'후기 10개 이하 숨은 가게 찾기', n:'사람 적은 조용한 가게', cat:'cafe'},
+    {t:'무조건 도보 40분 이동', n:'교통은 없다'},
+    {t:'이어폰 빼고 30분 걷기', n:'음악 없이 동네 소리만 듣기'},
+    {t:'가장 낯선 간판 들어가기', n:'눈에 안 익은 간판 아무 가게나'},
+    {t:'아무 가게 들어가 “제일 비싼 메뉴” 가격만 묻고 나오기', n:'멘탈 1회 소모'},
+    {t:'가게 이름에 내 이름 글자 들어간 곳 찾기', n:'보이면 무조건 들어가기'},
+    {t:'가장 좁아 보이는 골목 끝까지 걸어가기', n:'막다른 길이면 다시 나오기'}
+  ]
+};
+var ROU = {
+  mode:'slot', intensity:'spicy',
+  area:null, geoLoading:false,
+  locks:[false,false,false], result:[null,null,null], lastPicks:['','',''],
+  spinning:false, round:0, seq:0,
+  places:[], placesState:'', placesNote:'', placesLabel:'',
+  centerCache:{}, lastHub:'', timers:[]
+};
+function rouAreaInfo(){
+  if(ROU.area) return ROU.area;
+  if(GEO.lat !== null && GEO.lng !== null && !state.custom){
+    var gl = (GEO.label && GEO.label !== '현위치') ? ' · ' + GEO.label.replace(/^현위치 · /, '') : '';
+    return {type:'geo', lat:GEO.lat, lng:GEO.lng, label:'현위치' + gl};
+  }
+  if(state.custom) return {type:'query', q: state.custom, label: state.custom};
+  var a = currentAnchor(), r = regionById(a.region);
+  return {type:'query', q:a.name, label:a.name + (r ? ' · ' + r.name : ''), anchorId:a.id};
+}
+function rouClearTimers(){ ROU.timers.forEach(function(t){ clearInterval(t); clearTimeout(t); }); ROU.timers = []; }
+function rouPool(i){
+  var k = ROU.intensity;
+  if(i === 0) return ROU_WHERE[k];
+  if(i === 1) return ROU_MONEY[k];
+  return ROU_MISSION[k];
+}
+function rouPick(i){
+  var pool = rouPool(i);
+  var cands = pool.filter(function(x){ return x.t !== ROU.lastPicks[i]; });
+  if(!cands.length) cands = pool;
+  return cands[Math.floor(Math.random() * cands.length)];
+}
+function rouShellHTML(){
+  var labels = ['📍 어디로','💸 얼마로','🎲 무슨 미션'];
+  var cards = [0,1,2].map(function(i){
+    return '<div class="roucard" id="rouCard'+i+'">'+
+      '<div class="roucard-top"><span class="roulabel">'+labels[i]+'</span>'+
+        '<button type="button" class="roulock" id="rouLock'+i+'" data-act="rou-lock" data-i="'+i+'" aria-pressed="false">🔓 고정</button></div>'+
+      '<div class="rouval" id="rouVal'+i+'">'+(i===0?'어디로?':(i===1?'얼마로?':'무슨 미션?'))+'</div>'+
+      '<div class="rounote" id="rouNote'+i+'">룰렛을 돌려 정해요</div>'+
+    '</div>';
+  }).join('');
+  return '<div class="rouwrap">'+
+    '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>첫 화면으로</button>'+
+      '<h1 class="rtitle">🔥 극한 룰렛</h1><p class="rsub">3칸 슬롯으로 오늘을 걸거나 · 친구 내기 핀볼 · 전국 다트까지</p></div>'+
+    '<div class="roumodes" role="tablist" aria-label="룰렛 모드">'+
+      '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="slot" aria-pressed="true">🎲 미션 슬롯</button>'+
+      '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="pin" aria-pressed="false">🎱 내기 핀볼</button>'+
+      '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="dart" aria-pressed="false">🗺️ 전국 다트</button>'+
+    '</div>'+
+    '<div class="roupanel" id="rouSlotPanel">'+
+      '<div class="rouctl">'+
+        '<div class="rourow"><span class="rlbl">강도</span><div class="rouchips" id="rouIntChips"></div></div>'+
+        '<div class="rourow"><span class="rlbl">동네</span><div class="rouarea">'+
+          '<div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'+
+          '<input id="rouAreaInput" type="search" autocomplete="off" placeholder="동네 바꾸기 (예: 연희동)" aria-label="룰렛 동네 검색"></div>'+
+          '<button type="button" class="rousml" data-act="rou-area-apply">적용</button>'+
+          '<button type="button" class="rousml" data-act="rou-random-area">🎲 랜덤 동네</button>'+
+          '<button type="button" class="rousml" data-act="rou-geo" id="rouGeoBtn">📍 현위치</button>'+
+        '</div></div>'+
+        '<div class="rounow" id="rouNowArea"></div>'+
+      '</div>'+
+      '<div class="roucards">'+cards+'</div>'+
+      '<button type="button" class="rouspinbtn" id="rouSpinBtn" data-act="rou-spin">🎰 룰렛 돌리기</button>'+
+      '<div class="roures" id="rouRes"></div>'+
+    '</div>'+
+    '<div class="roupanel" id="rouPinPanel" hidden>'+
+      '<div class="pinbox">'+
+        '<div class="rourow"><span class="rlbl">내기 종목</span><div class="rouchips" id="pinBetChips"></div></div>'+
+        '<div class="rourow"><div class="pinnameinput" style="flex:1"><input id="pinBetInput" type="text" autocomplete="off" placeholder="직접 입력 (예: 첫 잔 쏘기)" aria-label="내기 종목 직접 입력"></div>'+
+          '<button type="button" class="rousml" data-act="pin-bet-custom">적용</button></div>'+
+        '<div class="rounow" id="pinBetNow"></div>'+
+        '<div class="rourow" style="margin-top:10px"><span class="rlbl">참가자</span><div class="pinnameinput" style="flex:1"><input id="pinNameInput" type="text" autocomplete="off" maxlength="8" placeholder="이름 입력 (예: 민수)" aria-label="참가자 이름"></div>'+
+          '<button type="button" class="rousml" data-act="pin-add">추가</button></div>'+
+        '<div class="pinnames" id="pinNames"></div>'+
+        '<div class="rourow" style="margin-top:8px"><button type="button" class="rousml" data-act="pin-reset">기본 5명으로</button><span class="rounow" style="margin:0" id="pinCount"></span></div>'+
+        '<div class="rourow" style="margin-top:10px"><span class="rlbl">당첨 규칙</span><div class="pinrule">'+
+          '<button type="button" class="rouchip" data-act="pin-rule" data-v="last" aria-pressed="true">꼴찌가 당첨</button>'+
+          '<button type="button" class="rouchip" data-act="pin-rule" data-v="first" aria-pressed="false">1등이 당첨</button>'+
+        '</div></div>'+
+      '</div>'+
+      '<div class="pincanvas-wrap" id="pinWrap"><canvas id="pinCanvas" aria-label="내기 핀볼 보드"></canvas></div>'+
+      '<button type="button" class="rouspinbtn" id="pinStartBtn" data-act="pin-start">🎱 핀볼 시작</button>'+
+      '<div id="pinResult"></div>'+
+    '</div>'+
+    '<div class="roupanel" id="rouDartPanel" hidden>'+
+      '<div class="rouctl">'+
+        '<div class="rourow"><span class="rlbl">권역</span><div class="rouchips" id="dartFilters"></div></div>'+
+        '<div class="rounow" id="dartNow"></div>'+
+      '</div>'+
+      '<div class="dartstage"><div class="dartboard" id="dartBoard">'+
+        '<div class="dartring r1"></div><div class="dartring r2"></div><div class="dartring r3"></div>'+
+        '<div class="dartneedle" id="dartNeedle"></div>'+
+        '<div class="dartcenter"><div class="dartname" id="dartName">전국</div><div class="dartprov" id="dartProv">다트를 던져 떠날 곳을 정해요</div></div>'+
+      '</div></div>'+
+      '<button type="button" class="rouspinbtn" id="dartBtn" data-act="dart-throw">🎯 다트 던지기</button>'+
+      '<div class="roures" id="dartRes"></div>'+
+    '</div>'+
+  '</div>';
+}
+function renderRoulette(){
+  var el = document.getElementById('s-roulette');
+  if(!el) return;
+  if(!el.getAttribute('data-built') || !document.getElementById('rouSlotPanel')){
+    el.innerHTML = rouShellHTML();
+    el.setAttribute('data-built', '1');
+  }
+  el.querySelectorAll('.roumode').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === ROU.mode)); });
+  var sp = document.getElementById('rouSlotPanel'), pp = document.getElementById('rouPinPanel'), dp = document.getElementById('rouDartPanel');
+  if(sp) sp.hidden = ROU.mode !== 'slot';
+  if(pp) pp.hidden = ROU.mode !== 'pin';
+  if(dp) dp.hidden = ROU.mode !== 'dart';
+  if(ROU.mode === 'slot'){ renderRouControls(); renderRouSlots(); renderRouResult(); }
+  else if(ROU.mode === 'pin'){ pinEnsure(); renderPinUI(); }
+  else { renderDartPanel(); }
+}
+function renderRouControls(){
+  var chips = document.getElementById('rouIntChips');
+  if(chips){
+    chips.innerHTML = ['mild','spicy','extreme'].map(function(k){
+      return '<button type="button" class="rouchip" data-act="rou-intensity" data-v="'+k+'" aria-pressed="'+(ROU.intensity===k)+'">'+ROU_INT[k]+'</button>';
+    }).join('');
+  }
+  var na = document.getElementById('rouNowArea');
+  if(na){
+    var ai = rouAreaInfo();
+    na.innerHTML = '지금 기준 동네 <b>'+esc(ai.label)+'</b> · 강도 <b>'+ROU_INT[ROU.intensity]+'</b>' + (ai.type === 'geo' ? ' (현위치 좌표 기준)' : '');
+  }
+  var gb = document.getElementById('rouGeoBtn');
+  if(gb) gb.textContent = ROU.geoLoading ? '찾는 중…' : '📍 현위치';
+}
+function renderRouSlots(){
+  for(var i=0;i<3;i++){
+    var card = document.getElementById('rouCard'+i);
+    var val = document.getElementById('rouVal'+i);
+    var note = document.getElementById('rouNote'+i);
+    var lock = document.getElementById('rouLock'+i);
+    if(!card) continue;
+    card.classList.toggle('locked', !!ROU.locks[i]);
+    if(lock){ lock.setAttribute('aria-pressed', String(!!ROU.locks[i])); lock.textContent = ROU.locks[i] ? '🔒 고정됨' : '🔓 고정'; }
+    if(ROU.spinning) continue;
+    var r = ROU.result[i];
+    if(r){ val.textContent = r.t; note.textContent = r.n || ''; card.classList.add('done'); }
+    else { val.textContent = i===0?'어디로?':(i===1?'얼마로?':'무슨 미션?'); note.textContent = '룰렛을 돌려 정해요'; card.classList.remove('done'); }
+  }
+  var btn = document.getElementById('rouSpinBtn');
+  if(btn){ btn.disabled = !!ROU.spinning; btn.textContent = ROU.spinning ? '🎰 돌아가는 중…' : '🎰 룰렛 돌리기'; }
+}
+function rouSpin(){
+  if(ROU.spinning) return;
+  for(var i=0;i<3;i++){ if(ROU.locks[i] && !ROU.result[i]) ROU.locks[i] = false; }
+  if(ROU.locks[0] && ROU.locks[1] && ROU.locks[2]){ toast('세 칸 다 고정돼 있어요. 하나는 풀어 주세요'); return; }
+  ROU.spinning = true;
+  ROU.round++;
+  ROU.seq++;
+  ROU.places = []; ROU.placesState = ''; ROU.placesNote = '';
+  var res = document.getElementById('rouRes'); if(res) res.innerHTML = '';
+  rouClearTimers();
+  var nOpen = [0,1,2].filter(function(k){ return !ROU.locks[k]; }).length;
+  var finished = 0;
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
+  [0,1,2].forEach(function(i){
+    if(ROU.locks[i]) return;
+    var pick = rouPick(i);
+    var pool = rouPool(i);
+    var val = document.getElementById('rouVal'+i), note = document.getElementById('rouNote'+i), card = document.getElementById('rouCard'+i);
+    if(card){ card.classList.add('spinning'); card.classList.remove('done'); }
+    var startDelay = reduce ? 0 : i * 220;
+    var stopAfter = reduce ? 120 : (900 + i * 180 + Math.floor(Math.random() * 160));
+    var cyc = setInterval(function(){
+      var c = pool[Math.floor(Math.random() * pool.length)];
+      if(val) val.textContent = c.t;
+      if(note) note.textContent = c.n || '';
+    }, 65);
+    ROU.timers.push(cyc);
+    var st = setTimeout(function(){
+      clearInterval(cyc);
+      if(val) val.textContent = pick.t;
+      if(note) note.textContent = pick.n || '';
+      if(card){ card.classList.remove('spinning'); card.classList.add('done'); }
+      ROU.result[i] = pick;
+      ROU.lastPicks[i] = pick.t;
+      finished++;
+      if(finished === nOpen) rouSpinDone();
+    }, startDelay + stopAfter);
+    ROU.timers.push(st);
+  });
+  renderRouSlots();
+}
+function rouSpinDone(){
+  ROU.spinning = false;
+  renderRouSlots();
+  ROU.placesState = 'loading';
+  ROU.places = []; ROU.placesNote = ''; ROU.placesLabel = '';
+  renderRouResult();
+  try { var rr = document.getElementById('rouRes'); if(rr && rr.scrollIntoView) rr.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){}
+  fetchRouPlaces();
+}
+function rouSummary(){
+  var w = ROU.result[0], m = ROU.result[1], mi = ROU.result[2];
+  if(!w || !m || !mi) return null;
+  return { where:w, money:m, mission:mi, area:rouAreaInfo() };
+}
+function rouCopyText(){
+  var s = rouSummary(); if(!s) return '';
+  var lines = ['🔥 극한 룰렛 결과 (' + ROU_INT[ROU.intensity] + ')'];
+  lines.push('📍 동네: ' + (ROU.placesLabel || s.area.label));
+  lines.push('📍 어디로: ' + s.where.t + (s.where.n ? ' — ' + s.where.n : ''));
+  lines.push('💸 얼마로: ' + s.money.t + (s.money.n ? ' — ' + s.money.n : ''));
+  lines.push('🎲 무슨 미션: ' + s.mission.t + (s.mission.n ? ' — ' + s.mission.n : ''));
+  if(ROU.places.length) lines.push('🏁 추천 장소: ' + ROU.places.map(function(p){ return p.name; }).join(', '));
+  return lines.join('\n');
+}
+function copyText(t, okMsg){
+  if(!t) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ toast(okMsg || '복사했어요'); }, function(){ fallbackCopy(t, okMsg); });
+  } else fallbackCopy(t, okMsg);
+}
+function fallbackCopy(t, okMsg){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    toast(ok ? (okMsg || '복사했어요') : '복사가 막혔어요. 길게 눌러 복사해 주세요');
+  }catch(e){ toast('복사가 막혔어요'); }
+}
+function rouDistTxt(m){ return m >= 1000 ? (m/1000).toFixed(1) + 'km' : Math.round(m) + 'm'; }
+function rouPlaceCardHTML(p, i){
+  var s = aiSpotOf(p) || p;
+  var dist = (p.distance !== null && p.distance !== undefined) ? ' · ' + rouDistTxt(p.distance) : '';
+  var pq = photoQueryOf(s);
+  return '<div class="spot rouplace">'+
+    '<div class="thumb" data-cat="'+esc(s.cat||'see')+'"><img class="thumbimg" src="'+esc(p.img||'')+'" data-fallback="'+esc(p.img||'')+'" data-photo-q="'+esc(pq)+'" alt="'+esc(s.name)+' 사진" loading="lazy"><span class="phototag">대표 이미지</span></div>'+
+    '<div class="body">'+
+      '<div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+' · '+(i+1)+'번 후보'+esc(dist)+'</div>'+
+      '<h3>'+esc(s.name)+'</h3>'+
+      '<div class="sub">'+esc(s.sub || s.addr || '')+'</div>'+
+      (p.note ? '<div class="note">'+esc(p.note)+'</div>' : '')+
+      linksHTML(s)+
+    '</div>'+
+  '</div>';
+}
+function renderRouResult(){
+  var el = document.getElementById('rouRes'); if(!el) return;
+  var s = rouSummary();
+  if(!s){ el.innerHTML = ''; return; }
+  var html = '<div class="rousum">'+
+    '<div class="rousum-t">🎰 룰렛 결과 · ' + esc(ROU_INT[ROU.intensity]) + (ROU.placesLabel ? ' · ' + esc(ROU.placesLabel) : '') + '</div>'+
+    '<div class="rousum-l">'+
+      '<div>📍 <b>어디로</b> · ' + esc(s.where.t) + '</div>'+
+      '<div>💸 <b>얼마로</b> · ' + esc(s.money.t) + '</div>'+
+      '<div>🎲 <b>무슨 미션</b> · ' + esc(s.mission.t) + '</div>'+
+    '</div>'+
+    '<button type="button" class="roucopy" data-act="rou-copy">📋 미션 결과 복사</button>'+
+  '</div>';
+  var ph = '<div class="rouplaces" id="rouPlaces">';
+  if(ROU.placesState === 'loading'){
+    ph += '<div class="roumsg"><span class="rtspinner" aria-hidden="true"></span><div><b>이 동네 실제 장소를 찾고 있어요</b>미션 분위기에 맞는 곳을 실시간 카카오 검색으로 불러옵니다</div></div>';
+  } else if(ROU.placesState === 'ok'){
+    ph += '<div class="rouplaces-h"><b>🏁 여기서 미션!</b><span>' + esc(ROU.placesLabel) + ' 주변 실제 장소 ' + ROU.places.length + '곳</span></div>';
+    ph += ROU.places.map(function(p, i){ return rouPlaceCardHTML(p, i); }).join('');
+    if(ROU.placesNote) ph += '<div class="expandline"><div>' + esc(ROU.placesNote) + '</div></div>';
+  } else if(ROU.placesState === 'error'){
+    ph += '<div class="roumsg"><div><b>장소를 불러오지 못했어요</b>' + esc(ROU.placesNote || '잠시 뒤 다시 돌려보거나 다른 동네로 바꿔 보세요.') + '</div></div>';
+  }
+  ph += '</div>';
+  el.innerHTML = html + ph;
+  hydrateRealPhotos();
+}
+function rouApiUrl(params){
+  var ep = apiEndpoint();
+  var qs = [];
+  Object.keys(params).forEach(function(k){
+    if(params[k] !== undefined && params[k] !== null && params[k] !== '') qs.push(k + '=' + encodeURIComponent(params[k]));
+  });
+  return ep + (ep.indexOf('?') >= 0 ? '&' : '?') + qs.join('&');
+}
+function rouFetchJSON(url, timeoutMs){
+  if(typeof fetch !== 'function') return Promise.resolve({ok:false, reason:'network'});
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = setTimeout(function(){ if(ctrl){ try { ctrl.abort(); } catch(e){} } }, timeoutMs || 9000);
+  return fetch(url, { headers:{'Accept':'application/json'}, signal: ctrl ? ctrl.signal : undefined })
+    .then(function(res){ return res.json().catch(function(){ return {ok:false, reason:'bad_json'}; }).then(function(j){ clearTimeout(timer); return j || {ok:false, reason:'bad_json'}; }); },
+          function(){ clearTimeout(timer); return {ok:false, reason:'network'}; })
+    .catch(function(){ clearTimeout(timer); return {ok:false, reason:'network'}; });
+}
+function rouErrCopy(reason, empty){
+  if(reason === 'no_api_key') return '실시간 서버에 카카오 키가 아직 연결되지 않았어요.';
+  if(reason === 'not_found' || reason === 'bad_json') return '지금 주소에서는 실시간 서버를 찾을 수 없어요. Vercel 주소에서 열어 주세요.';
+  if(reason === 'network') return '실시간 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+  if(empty || reason === 'empty' || reason === 'no_result') return '이 주변에서 조건에 맞는 장소를 찾지 못했어요. 다른 동네나 강도로 다시 돌려보세요.';
+  return '지금은 장소를 불러오지 못했어요. 잠시 뒤 다시 돌려보세요.';
+}
+function offsetPoint(lat, lng, distM, bearingDeg){
+  var R0 = 6371000, br = bearingDeg * Math.PI / 180, d = distM / R0;
+  var la1 = lat * Math.PI / 180, lo1 = lng * Math.PI / 180;
+  var la2 = Math.asin(Math.sin(la1) * Math.cos(d) + Math.cos(la1) * Math.sin(d) * Math.cos(br));
+  var lo2 = lo1 + Math.atan2(Math.sin(br) * Math.sin(d) * Math.cos(la1), Math.cos(d) - Math.sin(la1) * Math.sin(la2));
+  return { lat: la2 * 180 / Math.PI, lng: lo2 * 180 / Math.PI };
+}
+function rouResolveCenter(area){
+  var key = area.type === 'geo' ? ('geo:' + area.lat.toFixed(3) + ',' + area.lng.toFixed(3)) : ('q:' + area.q);
+  if(ROU.centerCache[key] && ROU.centerCache[key].center) return Promise.resolve(ROU.centerCache[key]);
+  var url = area.type === 'geo'
+    ? rouApiUrl({lat:area.lat, lng:area.lng, cat:'all', mode:'now', radius:1200, limit:20})
+    : rouApiUrl({q:area.q, cat:'all', mode:'now', radius:1200, limit:20});
+  return rouFetchJSON(url).then(function(d){
+    if(d && d.ok && d.center && isFinite(+d.center.lat) && isFinite(+d.center.lng)){
+      var rec = {center:{lat:+d.center.lat, lng:+d.center.lng, addr:d.center.addr||'', name:d.center.name||''}, key:key};
+      ROU.centerCache[key] = rec;
+      return rec;
+    }
+    return {error:(d && d.reason) || 'error'};
+  });
+}
+function finishRouPlaces(all, seq){
+  if(seq !== ROU.seq) return;
+  var list = (all || []).filter(function(p){ return p && p.name && p.cat && isFinite(+p.lat) && isFinite(+p.lng); });
+  if(!list.length){ ROU.placesState = 'error'; ROU.placesNote = rouErrCopy('', true); renderRouResult(); return; }
+  var nonEvent = list.filter(function(p){ return p.cat !== 'event'; });
+  var pool = nonEvent.length >= 3 ? nonEvent : list;
+  var seen = {}, uniq = [];
+  pool.forEach(function(p){ if(!seen[p.name]){ seen[p.name] = 1; uniq.push(p); } });
+  var top = uniq.slice(0, 24), picked = [], copy = top.slice();
+  while(picked.length < 3 && copy.length){
+    picked.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+  }
+  ROU.places = picked;
+  ROU.placesState = 'ok';
+  renderRouResult();
+}
+function fetchRouPlaces(){
+  var s = rouSummary(); if(!s) return;
+  var seq = ROU.seq;
+  var where = s.where, area = s.area;
+  ROU.placesState = 'loading'; ROU.placesLabel = '';
+  renderRouResult();
+  var targetArea = area;
+  if(where.mode === 'randomSeoul'){
+    var hub = SEOUL_HUBS[Math.floor(Math.random() * SEOUL_HUBS.length)];
+    if(hub === ROU.lastHub) hub = SEOUL_HUBS[(SEOUL_HUBS.indexOf(hub) + 1) % SEOUL_HUBS.length];
+    ROU.lastHub = hub;
+    targetArea = {type:'query', q:hub, label:'서울 · ' + hub};
+  }
+  var areaTxt = targetArea.type === 'geo' ? '현위치' : ('“' + targetArea.q + '”');
+  ROU.placesLabel = areaTxt + (where.mode === 'point' ? ' · ' + where.t : (where.mode === 'randomSeoul' ? ' (랜덤 생활권)' : ''));
+  var cat = where.cat || (s.mission && s.mission.cat) || 'all';
+  rouResolveCenter(targetArea).then(function(rec){
+    if(seq !== ROU.seq) return;
+    if(rec.error || !rec.center){ ROU.placesState = 'error'; ROU.placesNote = rouErrCopy(rec.error, true); renderRouResult(); return; }
+    var c = rec.center;
+    function nearParams(){ return targetArea.type === 'geo' ? {lat:targetArea.lat, lng:targetArea.lng} : {q:targetArea.q}; }
+    var req;
+    if(where.mode === 'point'){
+      var pt = offsetPoint(c.lat, c.lng, where.dist, Math.floor(Math.random() * 360));
+      req = rouFetchJSON(rouApiUrl({lat:pt.lat.toFixed(6), lng:pt.lng.toFixed(6), cat:cat, mode:'now', radius:where.radius || 1500, limit:30}))
+        .then(function(d){
+          if(d && d.ok && Array.isArray(d.places) && d.places.length) return d;
+          var p2 = nearParams();
+          p2.cat = cat; p2.mode = 'now'; p2.radius = Math.max(2500, where.radius || 1500); p2.limit = 30;
+          return rouFetchJSON(rouApiUrl(p2)).then(function(d2){
+            if(d2 && d2.ok && Array.isArray(d2.places) && d2.places.length){ d2._fallback = true; return d2; }
+            return d2 || d;
+          });
+        });
+    } else {
+      var p1 = nearParams();
+      p1.cat = cat; p1.mode = 'now'; p1.radius = where.radius || 1500; p1.limit = 30;
+      req = rouFetchJSON(rouApiUrl(p1));
+    }
+    return req.then(function(d){
+      if(seq !== ROU.seq) return;
+      var places = (d && d.ok && Array.isArray(d.places)) ? d.places : [];
+      if(!places.length){ ROU.placesState = 'error'; ROU.placesNote = rouErrCopy(d && d.reason, true); renderRouResult(); return; }
+      ROU.placesNote = (d && d._fallback) ? '그 끝점에 가게가 없어서, 기준 동네에서 대신 골랐어요.' : '';
+      finishRouPlaces(places, seq);
+    });
+  }).catch(function(){
+    if(seq !== ROU.seq) return;
+    ROU.placesState = 'error'; ROU.placesNote = rouErrCopy('network'); renderRouResult();
+  });
+}
+function rouRandomArea(){
+  var cur = rouAreaInfo();
+  var pool = ROU_AREAS.filter(function(x){ return cur.type !== 'query' || (x.indexOf(cur.q) < 0 && cur.q.indexOf(x) < 0); });
+  if(!pool.length) pool = ROU_AREAS;
+  var pick = pool[Math.floor(Math.random() * pool.length)];
+  ROU.area = {type:'query', q:pick, label:pick};
+  renderRouControls();
+  toast('동네: ' + pick);
+}
+function rouApplyArea(){
+  var inp = document.getElementById('rouAreaInput');
+  var v = inp ? inp.value.trim() : '';
+  if(!v){ toast('동네 이름을 입력해 주세요'); return; }
+  ROU.area = {type:'query', q:v, label:v};
+  if(inp) inp.value = '';
+  renderRouControls();
+  toast('동네: ' + v);
+}
+function rouGeo(){
+  if(ROU.geoLoading) return;
+  if(!navigator || !navigator.geolocation){ toast('이 브라우저에서는 현위치를 쓸 수 없어요'); return; }
+  ROU.geoLoading = true; renderRouControls();
+  navigator.geolocation.getCurrentPosition(function(pos){
+    ROU.geoLoading = false;
+    ROU.area = {type:'geo', lat:+pos.coords.latitude.toFixed(6), lng:+pos.coords.longitude.toFixed(6), label:'현위치'};
+    renderRouControls(); toast('현위치를 기준으로 잡았어요');
+  }, function(){
+    ROU.geoLoading = false; renderRouControls(); toast('위치 권한이 없어 현위치를 못 잡았어요');
+  }, {enableHighAccuracy:false, timeout:8000, maximumAge:120000});
+}
+function openRoulette(){
+  if(state.screen === 'roulette') return;
+  state.prev = state.screen;
+  show('roulette');
+}
+
+/* ---------- 🎱 내기 핀볼 ---------- */
+var PIN_COLORS = ['#ef7f57','#4fae86','#6ea8ff','#ffd166','#c792ea','#ff6b9d','#3ddad7','#b5e655','#ff9f43','#a0a8ff'];
+var PIN_BETS = [
+  {id:'food', emoji:'💸', label:'음식값 몰빵'},
+  {id:'taxi', emoji:'🚕', label:'택시 1명 낙오'},
+  {id:'coffee', emoji:'☕', label:'커피 쏘기'},
+  {id:'errand', emoji:'🏃', label:'심부름 당첨'}
+];
+var PIN_DEFAULT = ['민수','지훈','서연','예린','도윤'];
+var PIN = {
+  bet:{id:'taxi', emoji:'🚕', label:'택시 1명 낙오'},
+  names:PIN_DEFAULT.slice(),
+  rule:'last', running:false, raf:0, seq:0, board:null, result:null
+};
+function pinBuildBoard(w, h){
+  var b = { w:w, h:h, finishY: h - 58, pegs:[], bars:[], balls:[], order:[], time:0, winner:null };
+  b.bars.push({x1:w*0.08, y1:h*0.30, x2:w*0.32, y2:h*0.36, r:4});
+  b.bars.push({x1:w*0.92, y1:h*0.30, x2:w*0.68, y2:h*0.36, r:4});
+  b.bars.push({x1:w*0.14, y1:h*0.56, x2:w*0.36, y2:h*0.52, r:4});
+  b.bars.push({x1:w*0.86, y1:h*0.56, x2:w*0.64, y2:h*0.52, r:4});
+  b.bars.push({x1:w*0.36, y1:h*0.74, x2:w*0.50, y2:h*0.79, r:4});
+  b.bars.push({x1:w*0.64, y1:h*0.74, x2:w*0.50, y2:h*0.79, r:4});
+  var row = 0, top = 62, bottom = b.finishY - 46, rowGap = 30, colGap = 31;
+  for(var y = top; y <= bottom; y += rowGap, row++){
+    var offset = (row % 2) ? colGap / 2 : 0;
+    for(var x = 18 + offset; x <= w - 14; x += colGap){
+      var nearBar = false;
+      for(var j=0;j<b.bars.length;j++){
+        if(distToSeg(x, y, b.bars[j].x1, b.bars[j].y1, b.bars[j].x2, b.bars[j].y2).d < 12){ nearBar = true; break; }
+      }
+      if(nearBar) continue;
+      b.pegs.push({x:x, y:y, r:3.2, glow: (row % 4 === 2 && Math.round(x) % 3 === 0) ? 1 : 0});
+    }
+  }
+  return b;
+}
+function distToSeg(px, py, x1, y1, x2, y2){
+  var dx = x2 - x1, dy = y2 - y1, l2 = dx*dx + dy*dy;
+  var t = l2 ? ((px - x1)*dx + (py - y1)*dy) / l2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  var cx = x1 + t*dx, cy = y1 + t*dy;
+  return { d: Math.sqrt((px - cx)*(px - cx) + (py - cy)*(py - cy)), cx:cx, cy:cy };
+}
+function pinEnsure(){
+  var wrap = document.getElementById('pinWrap');
+  var canvas = document.getElementById('pinCanvas');
+  if(!wrap || !canvas) return PIN.board;
+  if(PIN.running) return PIN.board;
+  var w = Math.round(wrap.clientWidth);
+  if(!w) return PIN.board;
+  var h = Math.round(Math.min(540, Math.max(360, w * 1.34)));
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(!PIN.board || PIN.board.w !== w || PIN.board.h !== h){
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    canvas.style.height = h + 'px';
+    PIN.board = pinBuildBoard(w, h);
+    pinDraw();
+  }
+  return PIN.board;
+}
+function renderPinUI(){
+  var bets = document.getElementById('pinBetChips');
+  if(bets){
+    bets.innerHTML = PIN_BETS.map(function(x){
+      return '<button type="button" class="rouchip" data-act="pin-bet" data-v="'+x.id+'" aria-pressed="'+(PIN.bet.id===x.id)+'">'+x.emoji+' '+esc(x.label)+'</button>';
+    }).join('');
+  }
+  var bn = document.getElementById('pinBetNow');
+  if(bn) bn.innerHTML = '지금 내기 <b>'+esc(PIN.bet.emoji + ' ' + PIN.bet.label)+'</b>' + (PIN.bet.id === 'custom' ? ' (직접 입력)' : '');
+  var names = document.getElementById('pinNames');
+  if(names){
+    names.innerHTML = PIN.names.map(function(nm, i){
+      return '<span class="pinname"><i style="background:'+PIN_COLORS[i % PIN_COLORS.length]+'"></i>'+esc(nm)+
+        '<button type="button" data-act="pin-rm" data-i="'+i+'" aria-label="'+esc(nm)+' 빼기"'+((PIN.running || PIN.names.length <= 2) ? ' disabled' : '')+'>×</button></span>';
+    }).join('');
+  }
+  var cnt = document.getElementById('pinCount');
+  if(cnt) cnt.textContent = PIN.names.length + '명 · 2~10명';
+  document.querySelectorAll('[data-act="pin-rule"]').forEach(function(btn){
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-v') === PIN.rule));
+  });
+  var sb = document.getElementById('pinStartBtn');
+  if(sb){ sb.disabled = !!PIN.running; sb.textContent = PIN.running ? '🎱 공이 떨어지는 중…' : (PIN.result ? '🎱 다시 돌리기' : '🎱 핀볼 시작'); }
+  var rEl = document.getElementById('pinResult');
+  if(rEl){
+    if(PIN.result && !PIN.running){
+      var r = PIN.result;
+      var ruleTxt = r.rule === 'first' ? '1등이 당첨' : '꼴찌가 당첨';
+      var col = PIN_COLORS[r.idx % PIN_COLORS.length];
+      var orderTxt = r.order.map(function(i){ return PIN.names[i]; }).join(' → ');
+      rEl.innerHTML = '<div class="pinresult">'+
+        '<div class="pr-k">🎱 핀볼 결과 · ' + ruleTxt + '</div>'+
+        '<div class="pr-w"><span style="color:'+col+'">●</span> ' + esc(r.bet.emoji + ' ' + r.bet.label + ' 당첨: ' + r.name) + '</div>'+
+        '<div class="pr-s">' + esc(PIN.names.length + '명 중 ' + (r.rule === 'first' ? '가장 먼저 결승선 통과한 1등' : '가장 늦게 결승선에 도착한 꼴찌')) + '<br>결승 순서: ' + esc(orderTxt) + '</div>'+
+        '<button type="button" class="roucopy" data-act="pin-copy">📋 결과 복사</button>'+
+      '</div>';
+    } else rEl.innerHTML = '';
+  }
+}
+function pinCopyText(){
+  if(!PIN.result) return '';
+  var r = PIN.result;
+  var lines = ['🎱 내기 핀볼 결과'];
+  lines.push('내기: ' + r.bet.emoji + ' ' + r.bet.label);
+  lines.push('규칙: ' + (r.rule === 'first' ? '1등이 당첨' : '꼴찌가 당첨'));
+  lines.push('당첨: ' + r.name);
+  lines.push('결승 순서: ' + r.order.map(function(i){ return PIN.names[i]; }).join(' → '));
+  return lines.join('\n');
+}
+function pinDraw(){
+  var canvas = document.getElementById('pinCanvas');
+  var b = PIN.board;
+  if(!canvas || !b) return;
+  var ctx = canvas.getContext('2d');
+  if(!ctx) return;
+  var dpr = canvas.width / b.w;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var w = b.w, h = b.h;
+  var g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#16352a'); g.addColorStop(1, '#0c1b15');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(255,255,255,.045)'; ctx.fillRect(0, 0, w, 44);
+  ctx.fillStyle = 'rgba(255,248,242,.62)'; ctx.font = '600 11px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('출발선', w/2, 10);
+  var fh = h - b.finishY;
+  for(var i=0;i<Math.ceil(w/12);i++){
+    ctx.fillStyle = (i % 2 === 0) ? 'rgba(255,248,242,.13)' : 'rgba(255,248,242,.035)';
+    ctx.fillRect(i*12, b.finishY, 12, fh);
+  }
+  ctx.strokeStyle = 'rgba(239,127,87,.95)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, b.finishY); ctx.lineTo(w, b.finishY); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,248,242,.55)'; ctx.font = '600 9.5px Pretendard, system-ui, sans-serif';
+  ctx.fillText('결승선', w/2, b.finishY + 8);
+  b.pegs.forEach(function(p){
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = p.glow ? '#ffd166' : 'rgba(255,248,242,.78)'; ctx.fill();
+    if(p.glow){
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 2.6, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(255,209,102,.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+  });
+  b.bars.forEach(function(bar){
+    ctx.strokeStyle = '#ef7f57'; ctx.lineCap = 'round'; ctx.lineWidth = bar.r*2;
+    ctx.beginPath(); ctx.moveTo(bar.x1, bar.y1); ctx.lineTo(bar.x2, bar.y2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,248,242,.28)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(bar.x1, bar.y1 - 1.6); ctx.lineTo(bar.x2, bar.y2 - 1.6); ctx.stroke();
+  });
+  var n = b.balls.length;
+  b.balls.forEach(function(ball){
+    var x = ball.x, y = ball.y;
+    var labelBelow = false;
+    if(ball.finished){
+      var slot = n <= 1 ? 0.5 : ball.rank / (n + 1);
+      x = w * slot; y = b.finishY + 15;
+      labelBelow = true;
+    }
+    if(b.winner !== null && b.winner === ball.idx && ball.finished){
+      ctx.beginPath(); ctx.arc(x, y, ball.r + 8, 0, Math.PI*2); ctx.fillStyle = 'rgba(255,209,102,.20)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, ball.r + 4, 0, Math.PI*2); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(x, y, ball.r, 0, Math.PI*2); ctx.fillStyle = ball.color; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+    if(ball.finished){
+      ctx.fillStyle = '#0e1311'; ctx.font = '800 ' + Math.round(ball.r * 0.95) + 'px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(ball.rank), x, y + 0.5);
+    } else {
+      ctx.beginPath(); ctx.arc(x - ball.r*0.3, y - ball.r*0.35, ball.r*0.28, 0, Math.PI*2); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+    }
+    var fsz = 10.5;
+    ctx.font = '700 ' + fsz + 'px Pretendard, system-ui, sans-serif';
+    var tw = ctx.measureText(ball.name).width;
+    var lw = tw + 9, lh = fsz + 5.5;
+    var lx = Math.max(2, Math.min(w - lw - 2, x - lw/2));
+    var ly = labelBelow ? (y + ball.r + 2) : (y - ball.r - lh - 2);
+    if(ly + lh > h - 2) ly = h - lh - 2;
+    if(ly < 2) ly = 2;
+    if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(lx, ly, lw, lh, 5); ctx.fillStyle = 'rgba(14,19,17,.88)'; ctx.fill(); ctx.strokeStyle = ball.color; ctx.lineWidth = 1.2; ctx.stroke(); }
+    else { ctx.fillStyle = 'rgba(14,19,17,.88)'; ctx.fillRect(lx, ly, lw, lh); }
+    ctx.fillStyle = '#fff8f2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ball.name, lx + lw/2, ly + lh/2 + 0.5);
+  });
+  if(!b.balls.length){
+    ctx.fillStyle = 'rgba(255,248,242,.62)'; ctx.font = '600 13px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('참가자를 정하고 「🎱 핀볼 시작」을 누르면', w/2, h/2 - 10);
+    ctx.fillText('공이 동시에 떨어집니다', w/2, h/2 + 12);
+  }
+}
+function pinStep(b, f){
+  if(f > 2.5) f = 2.5;
+  var G = 0.155, maxV = 8.5;
+  b.time += f;
+  b.balls.forEach(function(ball){
+    if(ball.finished) return;
+    ball.vy += G * f;
+    var sp = Math.sqrt(ball.vx*ball.vx + ball.vy*ball.vy);
+    if(sp > maxV){ ball.vx *= maxV/sp; ball.vy *= maxV/sp; }
+    var steps = Math.max(1, Math.ceil(f * 1.5));
+    var sf = f / steps;
+    for(var s=0; s<steps && !ball.finished; s++){
+      ball.x += ball.vx * sf;
+      ball.y += ball.vy * sf;
+      if(ball.x < ball.r){ ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.6; }
+      if(ball.x > b.w - ball.r){ ball.x = b.w - ball.r; ball.vx = -Math.abs(ball.vx) * 0.6; }
+      for(var i=0;i<b.pegs.length;i++){
+        var p = b.pegs[i];
+        var dx = ball.x - p.x, dy = ball.y - p.y;
+        var rr = ball.r + p.r;
+        if(dy > rr || dy < -rr || dx > rr || dx < -rr) continue;
+        var d2 = dx*dx + dy*dy;
+        if(d2 < rr*rr){
+          var d = Math.sqrt(d2) || 0.001;
+          var nx = dx/d, ny = dy/d;
+          ball.x = p.x + nx*rr; ball.y = p.y + ny*rr;
+          var vn = ball.vx*nx + ball.vy*ny;
+          if(vn < 0){ ball.vx -= 1.62*vn*nx; ball.vy -= 1.62*vn*ny; }
+          var kick = (Math.random()*2 - 1) * 0.9;
+          ball.vx += -ny*kick; ball.vy += nx*kick*0.35;
+          if(p.glow){ ball.vx *= 1.08; ball.vy *= 1.08; }
+        }
+      }
+      for(var j=0;j<b.bars.length;j++){
+        var bar = b.bars[j];
+        var ds = distToSeg(ball.x, ball.y, bar.x1, bar.y1, bar.x2, bar.y2);
+        var brr = ball.r + bar.r;
+        if(ds.d < brr){
+          var nx2, ny2;
+          if(ds.d < 0.001){ nx2 = 0; ny2 = -1; } else { nx2 = (ball.x - ds.cx)/ds.d; ny2 = (ball.y - ds.cy)/ds.d; }
+          ball.x = ds.cx + nx2*brr; ball.y = ds.cy + ny2*brr;
+          var vn2 = ball.vx*nx2 + ball.vy*ny2;
+          if(vn2 < 0){ ball.vx -= 1.7*vn2*nx2; ball.vy -= 1.7*vn2*ny2; }
+          var k2 = (Math.random()*2 - 1) * 0.5;
+          ball.vx += -ny2*k2;
+        }
+      }
+      for(var k=0;k<b.balls.length;k++){
+        var o = b.balls[k]; if(o === ball || o.finished) continue;
+        var ddx = ball.x - o.x, ddy = ball.y - o.y, rsum = ball.r + o.r;
+        var dd2 = ddx*ddx + ddy*ddy;
+        if(dd2 < rsum*rsum && dd2 > 0.0001){
+          var dd = Math.sqrt(dd2), nnx = ddx/dd, nny = ddy/dd;
+          var overlap = (rsum - dd) / 2;
+          ball.x += nnx*overlap; ball.y += nny*overlap;
+          o.x -= nnx*overlap; o.y -= nny*overlap;
+          var relN = (ball.vx - o.vx)*nnx + (ball.vy - o.vy)*nny;
+          if(relN < 0){
+            var imp = -(1.45) * relN / 2;
+            ball.vx += imp*nnx; ball.vy += imp*nny;
+            o.vx -= imp*nnx; o.vy -= imp*nny;
+          }
+        }
+      }
+      if(ball.y + ball.r >= b.finishY){
+        ball.finished = true;
+        ball.rank = b.order.length + 1;
+        b.order.push(ball.idx);
+        ball.y = b.finishY - ball.r;
+      }
+    }
+    if(!ball.finished){
+      if(Math.abs(ball.vx) + Math.abs(ball.vy) < 0.25) ball.slowT = (ball.slowT || 0) + f; else ball.slowT = 0;
+      if(ball.slowT > 25){ ball.vx += (Math.random()*2 - 1) * 1.6; ball.vy = Math.max(ball.vy, 0.6); ball.slowT = 0; }
+    }
+  });
+  if(b.time > 700){
+    b.balls.forEach(function(ball){ if(!ball.finished && Math.random() < 0.06 * f) ball.vx += (Math.random()*2 - 1) * 1.2; });
+  }
+  var allDone = b.balls.length > 0 && b.balls.every(function(x){ return x.finished; });
+  if(allDone && PIN.running){ PIN.running = false; pinFinish(b); }
+}
+function pinFinish(b){
+  var n = b.order.length;
+  var winnerIdx = n ? (PIN.rule === 'first' ? b.order[0] : b.order[n - 1]) : null;
+  if(winnerIdx === null || winnerIdx === undefined) return;
+  b.winner = winnerIdx;
+  PIN.result = { idx:winnerIdx, name:PIN.names[winnerIdx], rule:PIN.rule, bet:PIN.bet, order:b.order.slice() };
+  PIN.running = false;
+  pinDraw();
+  renderPinUI();
+  toast('당첨: ' + PIN.result.name);
+  try { var rEl = document.getElementById('pinResult'); if(rEl && rEl.scrollIntoView) rEl.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){}
+}
+function pinStart(){
+  if(PIN.running) return;
+  if(PIN.names.length < 2){ toast('참가자를 2명 이상 넣어 주세요'); return; }
+  var wrap = document.getElementById('pinWrap');
+  if(!wrap || !wrap.clientWidth) return;
+  var old = pinEnsure();
+  var b = pinBuildBoard(Math.round(wrap.clientWidth), old ? old.h : Math.round(Math.min(540, Math.max(360, wrap.clientWidth * 1.34))));
+  PIN.board = b;
+  var canvas = document.getElementById('pinCanvas');
+  if(canvas && !canvas.width){ var dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(b.w*dpr); canvas.height = Math.round(b.h*dpr); canvas.style.height = b.h + 'px'; }
+  var n = PIN.names.length;
+  var r = n <= 5 ? 11 : n <= 8 ? 9.5 : 8.5;
+  var margin = r + 10, span = (b.w - margin*2) / n;
+  var lanes = PIN.names.map(function(_, i){ return i; });
+  for(var i=lanes.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t = lanes[i]; lanes[i] = lanes[j]; lanes[j] = t; }
+  b.balls = PIN.names.map(function(name, i){
+    var lane = lanes.indexOf(i);
+    var x = margin + span*(lane + 0.5) + (Math.random()*8 - 4);
+    return { name:name, color:PIN_COLORS[i % PIN_COLORS.length], idx:i, x:x, y:16 + (i % 2)*4, vx:(Math.random()*1.2 - 0.6), vy:0.4 + Math.random()*0.3, r:r, finished:false, rank:0, slowT:0 };
+  });
+  b.order = []; b.time = 0; b.winner = null;
+  PIN.result = null;
+  PIN.running = true;
+  var mySeq = ++PIN.seq;
+  renderPinUI();
+  var last = 0;
+  function frame(ts){
+    if(mySeq !== PIN.seq) return;
+    if(!last) last = ts;
+    var dt = Math.min(32, ts - last); last = ts;
+    pinStep(b, dt / 16.667);
+    pinDraw();
+    if(PIN.running) PIN.raf = requestAnimationFrame(frame);
+  }
+  PIN.raf = requestAnimationFrame(frame);
+}
+function pinAddName(){
+  var inp = document.getElementById('pinNameInput');
+  var v = inp ? inp.value.trim() : '';
+  if(!v){ toast('이름을 입력해 주세요'); return; }
+  if(PIN.names.length >= 10){ toast('최대 10명까지 넣을 수 있어요'); return; }
+  if(PIN.names.indexOf(v) >= 0){ toast('이미 있는 이름이에요'); return; }
+  PIN.names.push(v.slice(0, 8));
+  if(inp) inp.value = '';
+  renderPinUI();
+}
+function pinApplyCustomBet(){
+  var inp = document.getElementById('pinBetInput');
+  var v = inp ? inp.value.trim() : '';
+  if(!v){ toast('내기 종목을 입력해 주세요'); return; }
+  PIN.bet = {id:'custom', emoji:'🎯', label:v.slice(0, 24)};
+  if(inp) inp.value = '';
+  renderPinUI();
+  toast('내기: ' + PIN.bet.label);
+}
+
+/* ---------- 🗺️ 전국 다트 ---------- */
+var DART_FILTERS = [
+  {id:'all', label:'전국 전체'},
+  {id:'escape', label:'수도권 밖만(탈출!)'},
+  {id:'sea', label:'바다·섬'},
+  {id:'mountain', label:'산·시골'}
+];
+var DART_POOL = [
+  {name:'철원', prov:'강원', q:'철원군', f:['escape','mountain'], charm:'DMZ 접경의 한탄강 잔도와 고석정, 노동당사까지 걷는 길'},
+  {name:'속초', prov:'강원', q:'속초시', f:['escape','sea'], charm:'바다 보며 회 한 접시 + 동피랑 벽화마을 산책'},
+  {name:'강릉', prov:'강원', q:'강릉시', f:['escape','sea'], charm:'안목 커피거리 한 잔, 경포호와 바다를 한 번에'},
+  {name:'양양', prov:'강원', q:'양양군', f:['escape','sea'], charm:'서핑의 성지, 낙산사와 남애항 일몰'},
+  {name:'단양', prov:'충북', q:'단양군', f:['escape','mountain'], charm:'소백산 아래 남한강, 도담삼봉과 만천하 스카이워크'},
+  {name:'경주', prov:'경북', q:'경주시', f:['escape'], charm:'천년 고분과 황리단길, 밤의 동궁과 월지'},
+  {name:'안동', prov:'경북', q:'안동시', f:['escape','mountain'], charm:'하회마을과 찜닭, 고즈넉한 유교 문화의 고장'},
+  {name:'통영', prov:'경남', q:'통영시', f:['escape','sea'], charm:'동피랑 벽화마을과 케이블카, 해산물 한 상'},
+  {name:'거제', prov:'경남', q:'거제시', f:['escape','sea'], charm:'남해 바다와 바람의 언덕, 외도 보타니아'},
+  {name:'남해', prov:'경남', q:'남해군', f:['escape','sea'], charm:'독일마을과 다랭이마을, 한려해상 바다 전망'},
+  {name:'여수', prov:'전남', q:'여수시', f:['escape','sea'], charm:'밤바다와 낭만포차, 오동도 해안 산책'},
+  {name:'순천', prov:'전남', q:'순천시', f:['escape'], charm:'순천만 갈대밭과 낙안읍성, 원도심 카페 골목'},
+  {name:'담양', prov:'전남', q:'담양군', f:['escape','mountain'], charm:'죽녹원 대나무숲과 메타세쿼이아 길, 떡갈비'},
+  {name:'전주', prov:'전북', q:'전주시', f:['escape'], charm:'한옥마을과 객리단길, 시장 먹거리 순례'},
+  {name:'군산', prov:'전북', q:'군산시', f:['escape','sea'], charm:'근대 골목과 초원사진관, 해망굴 야경'},
+  {name:'목포', prov:'전남', q:'목포시', f:['escape','sea'], charm:'해상케이블카와 근대역사문화거리, 유달산 노을'},
+  {name:'태안', prov:'충남', q:'태안군', f:['escape','sea'], charm:'안면도 해변과 몽산포, 서해 노을 한 장'},
+  {name:'부여', prov:'충남', q:'부여군', f:['escape'], charm:'백제의 숨결, 부소산성과 궁남지 야경'},
+  {name:'공주', prov:'충남', q:'공주시', f:['escape'], charm:'무령왕릉과 공산성, 제민천 카페 골목'},
+  {name:'제주', prov:'제주', q:'제주시', f:['escape','sea'], charm:'제주 원도심 골목과 동문시장, 해안 드라이브'},
+  {name:'서귀포', prov:'제주', q:'서귀포시', f:['escape','sea'], charm:'중문색달해변과 올레시장, 천지연 폭포'},
+  {name:'울릉', prov:'경북', q:'울릉군', f:['escape','sea'], charm:'독도 가는 섬, 행남해안산책로와 나리분지'},
+  {name:'포항', prov:'경북', q:'포항시', f:['escape','sea'], charm:'영일대 해수욕장과 스페이스워크, 죽도시장'},
+  {name:'보령', prov:'충남', q:'보령시', f:['escape','sea'], charm:'대천해수욕장과 무창포 갯벌, 서해 바람'},
+  {name:'제천', prov:'충북', q:'제천시', f:['escape','mountain'], charm:'의림지 산책과 청풍호, 케이블카'},
+  {name:'영월', prov:'강원', q:'영월군', f:['escape','mountain'], charm:'동강 절벽과 청령포, 한반도 지형까지'},
+  {name:'평창', prov:'강원', q:'평창군', f:['escape','mountain'], charm:'백룡동굴과 월정사 전나무숲, 대관령 바람'},
+  {name:'무주', prov:'전북', q:'무주군', f:['escape','mountain'], charm:'덕유산 아래 반딧불마을과 구천동 계곡'},
+  {name:'남원', prov:'전북', q:'남원시', f:['escape','mountain'], charm:'광한루원과 춘향테마파크, 지리산 자락'},
+  {name:'가평', prov:'경기', q:'가평군', f:['mountain'], charm:'쁘띠프랑스와 자라섬, 잣향기 푸른숲'},
+  {name:'양평', prov:'경기', q:'양평군', f:['mountain'], charm:'두물머리 일출과 용문산, 수제 막국수'},
+  {name:'강화', prov:'인천', q:'강화군', f:['sea'], charm:'평화전망대와 고인돌 유적, 섬 골목 걷기'},
+  {name:'파주', prov:'경기', q:'파주시', f:[], charm:'헤이리 예술마을과 임진각, 출판도시 카페'},
+  {name:'인천', prov:'인천', q:'인천 중구', f:['sea'], charm:'차이나타운 짜장면과 월미도 바다, 송도 야경'},
+  {name:'춘천', prov:'강원', q:'춘천시', f:['escape'], charm:'소양강 스카이워크와 닭갈비 골목'},
+  {name:'원주', prov:'강원', q:'원주시', f:['escape'], charm:'뮤지엄 산과 간현 난지길, 골목 카페'},
+  {name:'충주', prov:'충북', q:'충주시', f:['escape'], charm:'충주호와 탄금대 강바람, 중앙탑 야경'},
+  {name:'청주', prov:'충북', q:'청주시', f:['escape'], charm:'수암골 벽화마을과 성안길 카페 골목'},
+  {name:'천안', prov:'충남', q:'천안시', f:['escape'], charm:'독립기념관과 각원사, 병천 순대 한 접시'},
+  {name:'진도', prov:'전남', q:'진도군', f:['escape','sea'], charm:'울돌목 바다와 운림산방, 진도개'},
+  {name:'완도', prov:'전남', q:'완도군', f:['escape','sea'], charm:'청해진 유적과 완도수목원, 장보고 기념관'},
+  {name:'고성', prov:'강원', q:'고성군', f:['escape','sea'], charm:'청간정과 화진포, DMZ 바다 산책'},
+  {name:'인제', prov:'강원', q:'인제군', f:['escape','mountain'], charm:'내린천과 원대리 자작나무숲, 방동약수'},
+  {name:'홍천', prov:'강원', q:'홍천군', f:['escape','mountain'], charm:'알파카 월드와 수타사, 은행나무숲'},
+  {name:'태백', prov:'강원', q:'태백시', f:['escape','mountain'], charm:'태백산과 철암탄광역, 365세이프타운'},
+  {name:'정선', prov:'강원', q:'정선군', f:['escape','mountain'], charm:'화암동굴과 레일바이크, 아우라지 뗏목'},
+  {name:'합천', prov:'경남', q:'합천군', f:['escape','mountain'], charm:'해인사 팔만대장경과 황매산, 영상테마파크'},
+  {name:'하동', prov:'경남', q:'하동군', f:['escape','mountain'], charm:'섬진강과 최참판댁, 악양 대나무밭'},
+  {name:'보성', prov:'전남', q:'보성군', f:['escape','mountain'], charm:'초록 차밭 물결과 율포해변, 벌교 꼬막'},
+  {name:'사천', prov:'경남', q:'사천시', f:['escape','sea'], charm:'삼천포대교와 바다케이블카, 다솔사'},
+  {name:'서산', prov:'충남', q:'서산시', f:['escape','sea'], charm:'간월도 낙조와 마애여래삼존상, 어리굴젓'},
+  {name:'아산', prov:'충남', q:'아산시', f:['escape'], charm:'현충사와 지중해마을, 온천 한 탕'},
+  {name:'연천', prov:'경기', q:'연천군', f:['mountain'], charm:'재인폭포와 한탄강 지질공원, 전곡리 유적'}
+];
+var DART = { filter:'all', spinning:false, result:null, last:'', seq:0, iv:null };
+function dartFilterLabel(id){ for(var i=0;i<DART_FILTERS.length;i++){ if(DART_FILTERS[i].id === id) return DART_FILTERS[i].label; } return id; }
+function dartPool(){
+  return DART_POOL.filter(function(p){ return DART.filter === 'all' || (p.f || []).indexOf(DART.filter) >= 0; });
+}
+function renderDartPanel(){
+  var fEl = document.getElementById('dartFilters');
+  if(fEl){
+    fEl.innerHTML = DART_FILTERS.map(function(x){
+      return '<button type="button" class="rouchip" data-act="dart-filter" data-v="'+x.id+'" aria-pressed="'+(DART.filter===x.id)+'">'+esc(x.label)+'</button>';
+    }).join('');
+  }
+  var now = document.getElementById('dartNow');
+  if(now) now.innerHTML = '권역 <b>'+esc(dartFilterLabel(DART.filter))+'</b> · 후보 <b>'+dartPool().length+'곳</b> · 다트를 던지면 그 지역 코스로 바로 이어져요';
+  var btn = document.getElementById('dartBtn');
+  if(btn){ btn.disabled = !!DART.spinning; btn.textContent = DART.spinning ? '🎯 다트 날아가는 중…' : (DART.result ? '🎯 다시 던지기' : '🎯 다트 던지기'); }
+  renderDartResult();
+}
+function renderDartResult(){
+  var el = document.getElementById('dartRes'); if(!el) return;
+  var p = DART.result;
+  if(!p){ el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="rousum">'+
+    '<div class="rousum-t">🗺️ 다트가 꽂힌 곳 · ' + esc(dartFilterLabel(DART.filter)) + '</div>'+
+    '<div class="dartw">' + esc(p.name) + '<small>' + esc(p.prov) + '</small></div>'+
+    '<div class="dartcharm">“' + esc(p.charm) + '”</div>'+
+    '<div class="darttags">' + ((p.f && p.f.length) ? p.f.map(function(f){ return '<span>'+esc(dartFilterLabel(f))+'</span>'; }).join('') : '<span>수도권</span>') + '</div>'+
+    '<button type="button" class="rouspinbtn dartgo" data-act="dart-go">🧭 이 지역 코스 바로 보기</button>'+
+    '<button type="button" class="roucopy" data-act="dart-copy">📋 결과 복사</button>'+
+  '</div>';
+}
+function dartThrow(){
+  if(DART.spinning) return;
+  var pool = dartPool();
+  if(!pool.length){ toast('이 권역 후보가 없어요'); return; }
+  var cands = pool.filter(function(p){ return p.name !== DART.last; });
+  if(!cands.length) cands = pool;
+  var pick = cands[Math.floor(Math.random() * cands.length)];
+  DART.spinning = true; DART.result = null;
+  var mySeq = ++DART.seq;
+  var nameEl = document.getElementById('dartName'), provEl = document.getElementById('dartProv'), board = document.getElementById('dartBoard');
+  var btn = document.getElementById('dartBtn'), res = document.getElementById('dartRes');
+  if(res) res.innerHTML = '';
+  if(btn){ btn.disabled = true; btn.textContent = '🎯 다트 날아가는 중…'; }
+  if(board){ board.classList.remove('hit'); board.classList.add('spinning'); board.style.setProperty('--ang', Math.floor(Math.random()*360) + 'deg'); }
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
+  var total = reduce ? 150 : 1500;
+  var t0 = Date.now();
+  if(DART.iv) clearInterval(DART.iv);
+  DART.iv = setInterval(function(){
+    if(mySeq !== DART.seq){ clearInterval(DART.iv); return; }
+    if(Date.now() - t0 >= total){ clearInterval(DART.iv); DART.iv = null; dartDecel(mySeq, pool, pick); return; }
+    var c = pool[Math.floor(Math.random() * pool.length)];
+    if(nameEl) nameEl.textContent = c.name;
+    if(provEl) provEl.textContent = c.prov;
+  }, 55);
+}
+function dartDecel(mySeq, pool, pick){
+  var steps = 4, k = 0;
+  var nameEl = document.getElementById('dartName'), provEl = document.getElementById('dartProv');
+  function next(){
+    if(mySeq !== DART.seq) return;
+    k++;
+    if(k >= steps){ dartLand(pick, mySeq); return; }
+    var c = pool[Math.floor(Math.random() * pool.length)];
+    if(nameEl) nameEl.textContent = c.name;
+    if(provEl) provEl.textContent = c.prov;
+    setTimeout(next, 90 + k * 70);
+  }
+  setTimeout(next, 120);
+}
+function dartLand(p, mySeq){
+  if(mySeq !== DART.seq) return;
+  DART.spinning = false; DART.result = p; DART.last = p.name;
+  var nameEl = document.getElementById('dartName'), provEl = document.getElementById('dartProv'), board = document.getElementById('dartBoard');
+  if(nameEl) nameEl.textContent = p.name;
+  if(provEl) provEl.textContent = p.prov;
+  if(board){ board.classList.remove('spinning'); board.classList.add('hit'); board.style.setProperty('--ang', Math.floor(Math.random()*360) + 'deg'); }
+  setTimeout(function(){ if(board) board.classList.remove('hit'); }, 700);
+  var btn = document.getElementById('dartBtn');
+  if(btn){ btn.disabled = false; btn.textContent = '🎯 다시 던지기'; }
+  renderDartResult();
+  toast('다트: ' + p.name);
+}
+function dartCopyText(){
+  var p = DART.result; if(!p) return '';
+  return ['🗺️ 전국 다트 결과', '📍 ' + p.name + ' · ' + p.prov, '“' + p.charm + '”', '권역: ' + dartFilterLabel(DART.filter)].join('\n');
+}
+function dartGo(){
+  var p = DART.result; if(!p) return;
+  RT_RADIUS = 5000;
+  goRealtime(p.q, 5000);
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+
 /* ---------- 화면 전환 ---------- */
 function show(screen, fromPop){
   var prev = state.screen;
   state.screen = screen;
-  ['setup','ai','result','saved'].forEach(function(s){
+  ['setup','roulette','ai','result','saved'].forEach(function(s){
     var el = document.getElementById('s-'+s);
     if(el) el.hidden = (s!==screen);
   });
+  if(screen === 'roulette') renderRoulette();
   if(screen === 'ai') renderAI();
   renderTabs();
   updateBadge();
@@ -2145,6 +3267,7 @@ window.addEventListener('popstate', function(){
 function render(){
   if(state.screen==='result'){ renderResult(); }
   else if(state.screen==='saved'){ renderSaved(); }
+  else if(state.screen==='roulette'){ renderRoulette(); }
   else { renderSetup(); }
   show(state.screen);
 }
@@ -2215,6 +3338,43 @@ document.addEventListener('click', function(ev){
   var act = el.getAttribute('data-act');
   if(act==='group'){ state.group = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='open-ai'){ openAI(); return; }
+  if(act==='open-roulette'){ openRoulette(); return; }
+  if(act==='rou-mode'){ ROU.mode = el.getAttribute('data-v')==='pin' ? 'pin' : (el.getAttribute('data-v')==='dart' ? 'dart' : 'slot'); renderRoulette(); return; }
+  if(act==='rou-intensity'){ var ri = el.getAttribute('data-v'); if(ROU_MONEY[ri]) ROU.intensity = ri; renderRouControls(); return; }
+  if(act==='rou-lock'){
+    if(ROU.spinning) return;
+    var li = +el.getAttribute('data-i');
+    if(!ROU.locks[li] && !ROU.result[li]){ toast('먼저 한 번 돌려서 칸을 채워 주세요'); return; }
+    ROU.locks[li] = !ROU.locks[li];
+    renderRouSlots(); return;
+  }
+  if(act==='rou-spin'){ rouSpin(); return; }
+  if(act==='rou-copy'){ copyText(rouCopyText(), '미션 결과를 복사했어요'); return; }
+  if(act==='rou-random-area'){ rouRandomArea(); return; }
+  if(act==='rou-area-apply'){ rouApplyArea(); return; }
+  if(act==='rou-geo'){ rouGeo(); return; }
+  if(act==='pin-bet'){
+    var bv = el.getAttribute('data-v');
+    for(var bi=0;bi<PIN_BETS.length;bi++){ if(PIN_BETS[bi].id===bv){ PIN.bet = {id:PIN_BETS[bi].id, emoji:PIN_BETS[bi].emoji, label:PIN_BETS[bi].label}; break; } }
+    renderPinUI(); return;
+  }
+  if(act==='pin-bet-custom'){ pinApplyCustomBet(); return; }
+  if(act==='pin-add'){ pinAddName(); return; }
+  if(act==='pin-rm'){
+    if(PIN.running) return;
+    if(PIN.names.length <= 2){ toast('최소 2명은 있어야 해요'); return; }
+    var rmi = +el.getAttribute('data-i');
+    if(rmi >= 0 && rmi < PIN.names.length){ PIN.names.splice(rmi, 1); PIN.result = null; renderPinUI(); }
+    return;
+  }
+  if(act==='pin-reset'){ PIN.names = PIN_DEFAULT.slice(); PIN.result = null; renderPinUI(); return; }
+  if(act==='pin-rule'){ PIN.rule = el.getAttribute('data-v')==='first' ? 'first' : 'last'; renderPinUI(); return; }
+  if(act==='pin-start'){ pinStart(); return; }
+  if(act==='pin-copy'){ copyText(pinCopyText(), '핀볼 결과를 복사했어요'); return; }
+  if(act==='dart-filter'){ DART.filter = el.getAttribute('data-v') || 'all'; renderDartPanel(); return; }
+  if(act==='dart-throw'){ dartThrow(); return; }
+  if(act==='dart-copy'){ copyText(dartCopyText(), '다트 결과를 복사했어요'); return; }
+  if(act==='dart-go'){ dartGo(); return; }
   if(act==='ai-ask'){ askAI(el.getAttribute('data-q')); return; }
   if(act==='ai-send'){
     var aiInp = document.getElementById('aiInput');
@@ -2388,6 +3548,18 @@ document.addEventListener('change', function(ev){
   }
 });
 document.addEventListener('keydown', function(ev){
+  if(ev.target && ev.target.id==='rouAreaInput' && ev.key === 'Enter'){
+    if(ev.isComposing || ev.keyCode === 229) return;
+    ev.preventDefault(); rouApplyArea(); return;
+  }
+  if(ev.target && ev.target.id==='pinNameInput' && ev.key === 'Enter'){
+    if(ev.isComposing || ev.keyCode === 229) return;
+    ev.preventDefault(); pinAddName(); return;
+  }
+  if(ev.target && ev.target.id==='pinBetInput' && ev.key === 'Enter'){
+    if(ev.isComposing || ev.keyCode === 229) return;
+    ev.preventDefault(); pinApplyCustomBet(); return;
+  }
   if(ev.target && ev.target.id==='aiInput' && ev.key === 'Enter'){
     if(ev.isComposing || ev.keyCode === 229) return;
     ev.preventDefault();
@@ -2428,6 +3600,10 @@ document.addEventListener('error', function(ev){
     box.removeChild(t);
   }
 }, true);
+
+window.addEventListener('resize', function(){
+  if(state.screen === 'roulette' && ROU.mode === 'pin' && !PIN.running){ pinEnsure(); }
+});
 
 /* ---------- 시작 ---------- */
 (function init(){
