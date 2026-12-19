@@ -11,9 +11,9 @@
 'use strict';
 
 var KAKAO_BASE = 'https://dapi.kakao.com/v2/local/search/';
-var VALID_CATS = ['all', 'cafe', 'food', 'play', 'see', 'event', 'stay'];
-var STAY = { food: 60, cafe: 45, play: 50, see: 40, event: 60, stay: 120 };
-var CAT_ORDER = { stay: 0, food: 1, cafe: 2, play: 3, see: 4, event: 5 };
+var VALID_CATS = ['all', 'cafe', 'food', 'play', 'see', 'event', 'stay', 'cinema', 'walk'];
+var STAY = { food: 60, cafe: 45, play: 50, see: 40, event: 60, stay: 120, cinema: 120, walk: 40 };
+var CAT_ORDER = { stay: 0, food: 1, cafe: 2, play: 3, see: 4, event: 5, cinema: 6, walk: 7 };
 var STAY_TIERS = {
   all: { label: '전체', words: ['호텔', '모텔', '펜션', '게스트하우스', '리조트'] },
   budget: { label: '가성비', words: ['게스트하우스', '모텔', '호스텔', '여관'] },
@@ -278,6 +278,63 @@ function isYouthDrop(cn, pn) {
   return false;
 }
 
+/* ---------- 영화관 분류 ----------
+   실제 영화 상영관(영화관·CGV·롯데시네마·메가박스·자동차극장·독립/작은영화관)만 남기고
+   DVD방·멀티방·성인극장·노래방·만화카페 등은 제외한다. */
+var CINEMA_DROP_RE = /DVD|디비디|멀티방|성인|성인용품|노래방|만화|비디오|오락|PC방|피씨방|피시방|룸카페|숙박|모텔|호텔|여관|펜션|키즈|유아|왁싱|마사지/;
+var CINEMA_CAT_RE = /영화관|영화 ?상영|상영관|시네마|영화,?\s*예술/;
+var CINEMA_BRAND_RE = /CGV|씨지브이|롯데시네마|LOTTE ?CINEMA|메가박스|MEGABOX|씨네큐|CINEQ|자동차극장|드라이브인|드라이브 ?인|작은영화관|독립영화관|시네마테크|영화의전당/i;
+function cinemaKindOf(doc) {
+  var cn = String(doc.category_name || '');
+  var pn = String(doc.place_name || '');
+  var hay = cn + ' ' + pn;
+  if (CINEMA_DROP_RE.test(hay)) return null;
+  /* 연극·공연 소극장은 영화관이 아니다 */
+  if (/연극|소극장|공연장|아트홀/.test(hay) && !/영화관|시네마|CGV|롯데시네마|메가박스/i.test(hay)) return null;
+  var isCat = CINEMA_CAT_RE.test(cn);
+  var isBrand = CINEMA_BRAND_RE.test(pn);
+  if (!isCat && !isBrand) return null;
+  return 'cinema';
+}
+function cinemaBrandOf(name) {
+  var n = String(name || '');
+  if (/CGV|씨지브이/i.test(n)) return 'CGV';
+  if (/롯데시네마|LOTTE ?CINEMA/i.test(n)) return '롯데시네마';
+  if (/메가박스|MEGABOX/i.test(n)) return '메가박스';
+  if (/씨네큐|CINEQ/i.test(n)) return '씨네큐';
+  if (/자동차극장|드라이브인|드라이브 ?인/i.test(n)) return '자동차극장';
+  if (/작은영화관|독립영화관|시네마테크|커뮤니티시네마/i.test(n)) return '독립·작은영화관';
+  return '영화관';
+}
+
+/* ---------- 산책 스팟 분류 ----------
+   산책로·공원·둘레길·하천길·호수공원·전망대·숲길·궁궐·성곽길·유원지 등 걷기 좋은 곳만 남긴다.
+   아파트 어린이놀이터·주차장·행정시설·운동장 등은 제외한다. */
+var WALK_DROP_RE = /아파트|어린이|놀이터|키즈|주차|단지|행정|주민센터|체육|운동장|축구|야구|테니스|골프|수영장|배드민턴|게이트볼|물놀이|유아|학교|병원|약국|상가|마트|음식|카페|숙박|호텔|모텔|펜션|상담|분양|부동산|사무소|복지|회관|주유|충전소|은행|학원|교회|성당|묘지|공동|정수장|하수|발전|송전|철탑|공업|산업|농장|축사|창고|공장|터미널|주유소|지하철|전철역|정류장/;
+var WALK_NAME_RE = /산책로|산책길|둘레길|숲길|하천|천변|호수|수변|전망대|생태|습지|폭포|계곡|저수지|성곽|궁궐|유원지|공원|정원|광장|명소|관광지|유적|한옥마을|숲|산책|트레킹|강변|해안|해변|올레길|물길|수목원|박물관|미술관|기념관|전시관|문화재|사적지|마을/;
+var WALK_CAT_RE = /공원|산책|관광,?\s*명소|궁궐|하천|호수|전망대|유원지|관광지|문화재|유적|해변|자연|숲|수목원|정원/;
+function walkKindOf(doc) {
+  var cn = String(doc.category_name || '');
+  var pn = String(doc.place_name || '');
+  var hay = cn + ' ' + pn;
+  if (WALK_DROP_RE.test(hay)) return null;
+  var isCat = WALK_CAT_RE.test(cn);
+  var isName = WALK_NAME_RE.test(pn);
+  if (!isCat && !isName) return null;
+  /* 식당·카페·매장 업종은 이름에 '공원'이 들어가도 산책 스팟이 아니다 */
+  if (/음식점|카페|제과|베이커리|주점|호프|편의점|의류|판매|소매|부동산/.test(cn)) return null;
+  return 'walk';
+}
+/* 대표 산책 스팟 가산: 산책로·둘레길·호수·하천·궁궐·성곽·전망대 같은 '걷는 목적' 이름을 우선 */
+function walkRankScore(p) {
+  var txt = (p.name || '') + ' ' + (p.category_name || '');
+  var s = ratingScoreOf(p) * 1.2;
+  if (/산책로|둘레길|숲길|호수|수변|전망대|하천|천변|생태|성곽|궁궐|폭포|계곡|물길|올레길/.test(txt)) s += 1.3;
+  else if (/공원|유원지|수목원|정원/.test(txt)) s += 0.8;
+  if (p.rating !== null && p.rating !== undefined && Number(p.rating) >= 4.3) s += 0.5;
+  return s;
+}
+
 /* 행사 분류: 팝업스토어·축제·전시·플리마켓·공연 등 실제 행사성 키워드 */
 var EVENT_RE = /팝업|페스티벌|페스타|축제|행사|전시|전시회|플리마켓|플리 ?마켓|박람회|야시장|빛초롱|초롱|불꽃|공연|콘서트|아트페어|페어|쇼케이스|무대|팝업스토어|체험전|미디어아트|카운트다운|해맞이|크리스마스 ?마켓|마켓/;
 
@@ -297,6 +354,8 @@ function catOf(doc, hint) {
   }
   if (SKIP_RE.test(cn + ' ' + pn)) return null;
   if (isYouthDrop(cn, pn)) return null;
+  if (hint === 'cinema') return cinemaKindOf(doc) ? 'cinema' : null;
+  if (hint === 'walk') return walkKindOf(doc) ? 'walk' : null;
   if (hint === 'event') {
     return EVENT_RE.test(cn + ' ' + pn) ? 'event' : null;
   }
@@ -384,6 +443,16 @@ function pickImg(cat, text) {
     return './assets/play_leisure.jpg';
   }
   if (cat === 'event') return './assets/event_festival.jpg';
+  if (cat === 'cinema') {
+    if (/자동차|드라이브/.test(t)) return './assets/see_night.jpg';
+    return './assets/see_museum.jpg';
+  }
+  if (cat === 'walk') {
+    if (/야경|전망|밤|석촌|호수/.test(t)) return './assets/see_night.jpg';
+    if (/해변|바다|해안|하천|천변|강변|폭포|계곡/.test(t)) return './assets/see_nature.jpg';
+    if (/궁|한옥|성곽|유적/.test(t)) return './assets/see_hanok.jpg';
+    return './assets/play_walk.jpg';
+  }
   /* see */
   if (/해변|해수욕장|바다|해안|갯벌/.test(t)) return './assets/see_beach.jpg';
   if (/한옥|궁|고궁|전통|사찰|절|유적|서원|성당/.test(t)) return './assets/see_hanok.jpg';
@@ -422,12 +491,17 @@ function normalize(doc, cat, dist) {
   var badges = ['실시간'];
   if (isStay) badges.push('숙소');
   if (cat === 'cafe' && (BAR_RE.test(cn) || /와인|칵테일/.test(cn))) badges.push('한잔');
+  var cinemaBrand = (cat === 'cinema') ? cinemaBrandOf(name + ' ' + cn) : null;
+  if (cat === 'cinema' && cinemaBrand && cinemaBrand !== '영화관') badges.push(cinemaBrand);
   var dTxt = fmtDist(dist);
   if (dTxt) badges.push(dTxt);
 
-  var cnTxt = cn ? cn.replace(/\s*>\s*/g, ' · ') : (cat === 'cafe' ? '카페' : cat === 'food' ? '음식점' : cat === 'play' ? '놀거리' : cat === 'event' ? '행사' : cat === 'stay' ? '숙소' : '볼거리');
+  var cnTxt = cn ? cn.replace(/\s*>\s*/g, ' · ') : (cat === 'cafe' ? '카페' : cat === 'food' ? '음식점' : cat === 'play' ? '놀거리' : cat === 'event' ? '행사' : cat === 'stay' ? '숙소' : cat === 'cinema' ? '영화관' : cat === 'walk' ? '산책 스팟' : '볼거리');
   var note = isStay ? (cnTxt + ' · 숙소 유형·등급 기준 추천이며 실시간 요금은 지도·예약처에서 확인해 주세요.')
-                    : (cnTxt + ' · 방문 전 영업시간을 확인해 주세요.');
+                    : (cat === 'cinema' ? (cnTxt + ' · 🎟️ 상영시간표 버튼으로 오늘의 상영 시간을 확인해 주세요.')
+                    : (cat === 'walk' ? (cnTxt + ' · 방문 전 영업시간을 확인해 주세요.')
+                    : (cnTxt + ' · 방문 전 영업시간을 확인해 주세요.')));
+  var timetableUrl = (cat === 'cinema') ? ('https://search.naver.com/search.naver?query=' + encodeURIComponent(name + ' 상영시간표')) : null;
 
   return {
     id: 'k' + String(doc.id),
@@ -466,6 +540,8 @@ function normalize(doc, cat, dist) {
     place_url: doc.place_url || '',
     phone: doc.phone || '',
     category_name: cn,
+    cinemaBrand: cinemaBrand || null,
+    timetableUrl: timetableUrl || null,
     distance: (typeof dist === 'number' && isFinite(dist)) ? Math.round(dist) : null
   };
 }
@@ -498,6 +574,23 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   var jobs = [];
   var c = { x: center.lng, y: center.lat, radius: radius, size: 15 };
 
+  if (cat === 'cinema') {
+    /* 영화관: 체인 브랜드 + 일반 영화관 + 자동차극장 + 독립·작은영화관. 모두 반경 내만 조회한다. */
+    ['영화관', 'CGV', '롯데시네마', '메가박스', '자동차극장', '독립영화관', '작은영화관', '시네큐'].forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: 'cinema', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 10, page: 1, sort: 'distance' } });
+    });
+    return jobs;
+  }
+  if (cat === 'walk') {
+    /* 산책 스팟: 반경 내 산책로·공원·둘레길·하천·호수공원·전망대·숲길·궁궐·유원지 등을 조회 */
+    ['산책로', '공원', '둘레길', '하천', '호수공원', '전망대', '숲길', '야경', '수변공원', '생태공원', '궁궐', '유원지', '폭포', '해변 산책', '가볼만한곳'].forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: 'walk', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+    });
+    /* 코스 2·3코스용: 같은 반경 안의 실제 카페·식당을 함께 조회 (walkCompanion) */
+    jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'CE7', x: center.lng, y: center.lat, radius: radius, size: 12, page: 1, sort: 'distance' } });
+    jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'FD6', x: center.lng, y: center.lat, radius: radius, size: 6, page: 1, sort: 'distance' } });
+    return jobs;
+  }
   if (cat === 'stay') {
     /* 숙박(AD5) 카테고리를 45개씩 2페이지까지 + 호텔·모텔·펜션·게하·리조트 키워드를 넓게 조회해
        20~45곳 이상을 모은다. 가격대·종류 필터는 수집 후 분류(stayKindOf/stayMatchesTier)로 건다. */
@@ -971,6 +1064,8 @@ function pickRatingTargets(out, cat, cap, tier) {
   else if (cat === 'play') quotas = { play: 14 };
   else if (cat === 'see') quotas = { see: 10 };
   else if (cat === 'event') quotas = { event: 6 };
+  else if (cat === 'cinema') quotas = { cinema: cap };
+  else if (cat === 'walk') quotas = { walk: 16, cafe: 6, food: 2 };
   else { quotas = {}; quotas[cat] = cap; }
   var picked = [], seen = {};
   function take(k, n) {
@@ -983,7 +1078,7 @@ function pickRatingTargets(out, cat, cap, tier) {
     }
   }
   Object.keys(quotas).forEach(function(k) { take(k, quotas[k]); });
-  ['food', 'cafe', 'play', 'see', 'stay', 'event'].forEach(function(k) {
+  ['food', 'cafe', 'play', 'see', 'stay', 'event', 'cinema', 'walk'].forEach(function(k) {
     if (picked.length >= cap) return;
     take(k, cap - picked.length);
   });
@@ -1613,7 +1708,7 @@ module.exports = async function handler(req, res) {
     }
 
     /* 교차 검증: 블루리본·지자체 업무추진비·네이버/구글·인스타 핫플 (로컬 검색과 병렬 실행) */
-    var verifyPromise = (cat !== 'stay' && cat !== 'event') ? collectVerifyDocs(admin, q, key) : Promise.resolve([]);
+    var verifyPromise = (cat !== 'stay' && cat !== 'event' && cat !== 'cinema' && cat !== 'walk') ? collectVerifyDocs(admin, q, key) : Promise.resolve([]);
 
     var jobs = buildJobs(cat, q, center, radius, tier, admin, regionCtx);
     var settled = await Promise.all(jobs.map(function(job) {
@@ -1656,7 +1751,9 @@ module.exports = async function handler(req, res) {
         seen[doc.id] = 1;
         var dc = catOf(doc, item.job.hint);
         if (!dc) return;
-        if (cat !== 'all' && dc !== cat) return;
+        /* 산책 코스용 동반 카페·식당(walkCompanion)은 cat=walk에서만 함께 허용한다 */
+        var isWalkCompanion = (cat === 'walk' && dc !== 'walk' && (dc === 'cafe' || dc === 'food'));
+        if (cat !== 'all' && dc !== cat && !isWalkCompanion) return;
         /* 행사는 기준 지역(주소에 시·구·군·동 포함)에 실제로 있는 것만 남긴다 */
         if (dc === 'event' && !localEventInRegion(doc, regionCtx)) return;
         var dLat = parseFloat(doc.y), dLng = parseFloat(doc.x);
@@ -1666,6 +1763,7 @@ module.exports = async function handler(req, res) {
         if (!isFinite(dist)) dist = haversine(center, { lat: dLat, lng: dLng });
         if (dist > limitDist) return;
         var place = normalize(doc, dc, dist);
+        if (isWalkCompanion) place.walkCompanion = true;
         out.push(place);
         outById[place.id] = { place: place, model: (tag === 'model'), gov: (tag === 'gov'), review: false, score: 0 };
       });
@@ -1697,7 +1795,7 @@ module.exports = async function handler(req, res) {
 
     /* 지자체 회계·모범음식점·리뷰 언급을 짧은 타임아웃으로 병렬 확인 (실패해도 기본 결과 유지) */
     var foodRecs = out.filter(function(p) { return p.cat === 'food'; });
-    if (foodRecs.length && admin) {
+    if (foodRecs.length && admin && cat !== 'walk' && cat !== 'cinema') {
       var blogDocs = [];
       try {
         var blogQueries = [
@@ -1833,6 +1931,8 @@ module.exports = async function handler(req, res) {
         if (cat === 'all' && p.cat === 'play' && funScoreOf(p) > 0) return 0.5;
         return CAT_ORDER[p.cat] === undefined ? 9 : CAT_ORDER[p.cat];
       }
+      /* 산책 탭: 산책 스팟을 먼저, 동반 카페·식당은 뒤에 (각각 점수·거리순) */
+      if (cat === 'walk' && (a.cat === 'walk') !== (b.cat === 'walk')) return a.cat === 'walk' ? -1 : 1;
       var ca = catRank(a), cb = catRank(b);
       if (ca !== cb) return ca - cb;
       /* 지금 행사 탭: 카카오 로컬 실제 행사 장소를 먼저, 웹 검색으로 보강한 행사는 그 뒤에 */
@@ -1841,7 +1941,12 @@ module.exports = async function handler(req, res) {
         var wb = String(b.id).indexOf('web_ev_') === 0 ? 1 : 0;
         if (wa !== wb) return wa - wb;
       }
-      var isEat = (a.cat === 'food' || a.cat === 'cafe' || a.cat === 'stay');
+      var isEat = (a.cat === 'food' || a.cat === 'cafe' || a.cat === 'stay' || a.cat === 'cinema' || a.cat === 'walk');
+      /* 산책 스팟은 대표 걷기 스팟 우선 점수(walkRankScore)로 정렬 */
+      if (cat === 'walk' && a.cat === 'walk' && b.cat === 'walk') {
+        var wsa = walkRankScore(a), wsb = walkRankScore(b);
+        if (wsa !== wsb) return wsb - wsa;
+      }
       /* 식당·카페·숙소: 카카오맵 평점 + 교차검증·인증 가산점으로 정렬(별점 있는 숙소를 미조회 숙소보다 위로) */
       if (isEat) {
         var qa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + (a._refScore || 0);
@@ -1873,6 +1978,11 @@ module.exports = async function handler(req, res) {
         nonEv.slice(0, Math.max(0, limit - evKeep.length)).forEach(function(p) { keepIds[p.id] = 1; });
         evKeep.forEach(function(p) { keepIds[p.id] = 1; });
         out = out.filter(function(p) { return keepIds[p.id]; }).slice(0, limit);
+      } else if (cat === 'walk') {
+        /* 산책 스팟은 모두 유지하고, 남는 자리는 동반 카페·식당으로 채운다 */
+        var wKeep = out.filter(function(p) { return p.cat === 'walk'; }).slice(0, limit);
+        var wComp = out.filter(function(p) { return p.cat !== 'walk'; }).slice(0, Math.max(0, limit - wKeep.length));
+        out = wKeep.concat(wComp);
       } else {
         out = out.slice(0, limit);
       }
