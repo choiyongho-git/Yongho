@@ -858,6 +858,13 @@ function extractEventDates(text) {
     var y = kstNowDate().getFullYear();
     out.from = y + '-' + pad(m2[1]) + '-' + pad(m2[2]);
     out.to = y + '-' + pad(m2[3]) + '-' + pad(m2[4]);
+    return out;
+  }
+  var m3 = /(\d{1,2})월\s*(\d{1,2})일\s*(?:~|-|–|부터)\s*(\d{1,2})일/.exec(t);
+  if (m3) {
+    var y3 = kstNowDate().getFullYear();
+    out.from = y3 + '-' + pad(m3[1]) + '-' + pad(m3[2]);
+    out.to = y3 + '-' + pad(m3[1]) + '-' + pad(m3[3]);
   }
   return out;
 }
@@ -870,11 +877,30 @@ function buildWebEvents(docs, center, regionLabel, query) {
     var url = String(d.url || d.link || '').trim();
     if (!title || title.length < 6) return;
     if (EVENT_SPAM_RE.test(title + ' ' + desc)) return;
-    if (!EVENT_RE.test(title + ' ' + desc)) return;
+    if (/namu\.wiki|dcinside\.com|fmkorea|todayhumor|ppomppu|instiz|theqoo|dogdrip|82cook|mlbpark|humoruniv|slrclub/.test(url.toLowerCase())) return;
+    if (!EVENT_RE.test(title) && !(EVENT_RE.test(desc) && desc.length >= 40)) return;
+    /* 현재 연·월(예: 2026년 12월)과 무관한 지난 행사·기사는 거른다 */
+    var textAll = title + ' ' + desc;
+    var nowK = kstNowDate(), curY = nowK.getFullYear(), curM = nowK.getMonth() + 1;
+    function p2(n) { n = String(n); return n.length < 2 ? ('0' + n) : n; }
+    var years = textAll.match(/20\d{2}/g) || [];
+    if (years.length && years.indexOf(String(curY)) < 0) return;
+    var dates = extractEventDates(textAll);
+    var monthHit = false;
+    if (dates.from) {
+      var curYm = curY + '-' + p2(curM);
+      if (String(dates.from).slice(0, 7) === curYm || String(dates.to || '').slice(0, 7) === curYm) monthHit = true;
+    }
+    if (!monthHit) {
+      var mset = {};
+      var mmre = /(?:^|[^\d])(\d{1,2})\s*월/g, mx;
+      while ((mx = mmre.exec(textAll))) { var mn = parseInt(mx[1], 10); if (mn >= 1 && mn <= 12) mset[mn] = 1; }
+      var mkeys = Object.keys(mset);
+      if (mkeys.length && !mset[curM]) return;
+    }
     var key = normalizeEventKey(title);
     if (!key || seen[key]) return;
     seen[key] = 1;
-    var dates = extractEventDates(title + ' ' + desc);
     var host = '';
     try { host = (new URL(url)).hostname.replace(/^www\./, ''); } catch (e) { host = ''; }
     var name = title.replace(/\s*[-–:|]\s*(네이버\s*블로그|네이버\s*포스트|티스토리|다음\s*블로그|카카오\s*맵|인스타그램).*$/i, '').trim().slice(0, 70);
@@ -1380,6 +1406,12 @@ module.exports = async function handler(req, res) {
       }
       var ca = catRank(a), cb = catRank(b);
       if (ca !== cb) return ca - cb;
+      /* 지금 행사 탭: 카카오 로컬 실제 행사 장소를 먼저, 웹 검색으로 보강한 행사는 그 뒤에 */
+      if (a.cat === 'event' && b.cat === 'event') {
+        var wa = String(a.id).indexOf('web_ev_') === 0 ? 1 : 0;
+        var wb = String(b.id).indexOf('web_ev_') === 0 ? 1 : 0;
+        if (wa !== wb) return wa - wb;
+      }
       var isEat = (a.cat === 'food' || a.cat === 'cafe');
       /* 식당·카페: 카카오맵 평점 + 블루리본/지자체 인증/교차 검증/인스타 핫플 가산점으로 정렬 */
       if (isEat) {
