@@ -1698,7 +1698,10 @@ function setupHTML(){
     picked += '<div class="customcard"><b>📍 '+esc(state.custom)+'</b><span>‘바로 추천 보기’를 누르면 실시간으로 이 동네 맛집·카페·놀거리를 불러와요. 연결이 안 되면 지도 검색으로 안내할게요.</span>'+radiusChipsHTML('반경')+'</div>';
   } else if(now){
     var a = currentAnchor(), r = regionById(a.region);
-    picked += '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b><span>'+esc(r ? r.name : '')+'</span></div>';
+    var subTxt = '';
+    if(r && r.name && r.name !== a.name) subTxt = r.name;
+    else if(r && r.county && r.county !== a.name) subTxt = r.county;
+    picked += '<div class="pickedline">선택한 곳 <b>'+esc(a.name)+'</b>'+(subTxt ? '<span>'+esc(subTxt)+'</span>' : '')+'</div>';
   } else {
     var names = state.trip.regions.map(function(id){ var r = regionById(id); return r ? r.name : ''; }).filter(Boolean).join(' · ');
     picked += '<div class="pickedline">선택한 지역 <b>'+esc(names)+'</b><span>여러 지역을 고를 수 있어요</span></div>';
