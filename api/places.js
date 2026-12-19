@@ -439,7 +439,7 @@ function normalize(doc, cat, dist) {
     lat: parseFloat(doc.y),
     lng: parseFloat(doc.x),
     rating: null,
-    reviews: null,
+    reviews: [],
     reviewCount: null,
     blogReviewCount: null,
     photoUrl: null,
@@ -701,6 +701,57 @@ function statusFromSchedule(v, nowMin) {
   if (code === 'CLOSED' || code === 'PREPARING') return { isOpenNow: false, openStatusText: '🔴 영업종료' };
   return { isOpenNow: null, openStatusText: null };
 }
+/* ---------- 카카오맵 panel3 실제 방문자 리뷰 추출 (최대 3개 · 없으면 빈 배열 · 가짜 리뷰 금지) ---------- */
+function cleanReviewText(s, maxLen) {
+  var t = String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  if (maxLen && t.length > maxLen) t = t.slice(0, maxLen).replace(/\s+\S*$/, '') + '…';
+  return t;
+}
+function parseReviews(body, placeId) {
+  if (!body) return [];
+  var out = [];
+  var km = (body.kakaomap_review && Array.isArray(body.kakaomap_review.reviews)) ? body.kakaomap_review.reviews : [];
+  km.forEach(function(r) {
+    if (!r) return;
+    var txt = cleanReviewText(r.contents, 160);
+    if (!txt) return;
+    var st = parseFloat(r.star_rating);
+    out.push({
+      source: 'kakaomap',
+      rating: (isFinite(st) && st > 0) ? Math.min(5, Math.round(st * 10) / 10) : null,
+      text: txt,
+      date: String(r.registered_at || r.updated_at || '').slice(0, 10) || null,
+      author: (r.meta && r.meta.owner && r.meta.owner.nickname) ? String(r.meta.owner.nickname) : null,
+      url: 'https://place.map.kakao.com/' + encodeURIComponent(placeId)
+    });
+  });
+  /* 카카오맵 방문자 리뷰를 우선(최신순), 부족하면 블로그 리뷰 스니펫으로 최대 3개 채움 */
+  out.sort(function(a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+  out = out.slice(0, 3);
+  if (out.length < 3 && body.blog_review && Array.isArray(body.blog_review.reviews)) {
+    var blogs = [];
+    body.blog_review.reviews.forEach(function(r) {
+      if (!r) return;
+      var title = cleanReviewText(r.title, 80);
+      var content = cleanReviewText(r.contents, 140);
+      var txt = (title && content && content.indexOf(title) !== 0) ? (title + ' — ' + content) : (title || content);
+      if (!txt) return;
+      blogs.push({
+        source: 'blog',
+        rating: null,
+        text: txt.length > 180 ? txt.slice(0, 180) + '…' : txt,
+        date: String(r.registered_at || '').slice(0, 10) || null,
+        author: r.author ? String(r.author) : null,
+        url: r.origin_url || ('https://place.map.kakao.com/' + encodeURIComponent(placeId))
+      });
+    });
+    blogs.sort(function(a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    out = out.concat(blogs.slice(0, 3 - out.length));
+  }
+  return out.slice(0, 3);
+}
+
 /* ---------- 카카오맵 panel3 공식 업체 사진 추출 ----------
    photos.photos[] 의 매장주 제공(MYSTORE) → 카카오맵 리뷰사진(KMAPREVIEW) 순서.
    언론사·뉴스 도메인 이미지는 공식 사진이라도 제외한다. */
@@ -819,11 +870,14 @@ async function kakaoMapRating(placeId, ms) {
         var photoUrl = pickPanelPhoto(body);
         var hg = parseHotelGrade(body);
         var gc = parseGovCerts(body);
+        var rvs = parseReviews(body, placeId);
         diag.hours = !!oh;
+        diag.reviews = rvs.length;
         v = {
           rating: (cnt > 0 && isFinite(avg) && avg > 0) ? Math.round(avg * 10) / 10 : null,
           reviewCount: cnt,
           blogReviewCount: blog,
+          reviews: rvs,
           photoUrl: photoUrl || null,
           hotelGrade: hg.hotelGrade,
           hotelGradeText: hg.hotelGradeText,
@@ -1278,7 +1332,7 @@ function buildWebEvents(docs, center, regionLabel, query, rctx) {
       addr: (center && center.addr) || regionLabel || '',
       lat: center ? +center.lat : 0,
       lng: center ? +center.lng : 0,
-      rating: null, reviews: null, reviewCount: null, blogReviewCount: null, photoUrl: null,
+      rating: null, reviews: [], reviewCount: null, blogReviewCount: null, photoUrl: null,
       hotelGrade: null, hotelGradeText: null, stayTags: null,
       hoursText: null, breakText: null, isOpenNow: null, openStatusText: null, openInfo: null,
       open: null, close: null, closed: [], hoursNote: desc ? desc.slice(0, 80) : null,
@@ -1702,7 +1756,7 @@ module.exports = async function handler(req, res) {
       var v = outv && outv.v;
       if (!v) return false;
       p.reviewCount = (v.reviewCount !== null && v.reviewCount !== undefined) ? v.reviewCount : null;
-      p.reviews = p.reviewCount;
+      p.reviews = Array.isArray(v.reviews) ? v.reviews : [];
       p.blogReviewCount = (v.blogReviewCount !== null && v.blogReviewCount !== undefined) ? v.blogReviewCount : null;
       if (v.rating !== null && v.rating !== undefined) { p.rating = v.rating; ratedCount++; }
       if (v.photoUrl) p.photoUrl = v.photoUrl;

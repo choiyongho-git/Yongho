@@ -524,7 +524,8 @@ function normalize(doc, cat, distM, label) {
     place_url: doc.place_url || '',
     category_name: cn,
     leaf: leaf,
-    phone: doc.phone || ''
+    phone: doc.phone || '',
+    reviews: []
   };
 }
 
@@ -1120,10 +1121,12 @@ async function kakaoMapRating(placeId, ms) {
         var oh = body.open_hours ? parseOpenHours(body.open_hours) : null;
         var photoUrl = pickPanelPhoto(body);
         var gcAsk = parseGovCertsAsk(body);
+        var rvsAsk = parseReviewsAsk(body, placeId);
         v = {
           rating: (cnt > 0 && isFinite(avg) && avg > 0) ? Math.round(avg * 10) / 10 : null,
           reviewCount: cnt,
           blogReviewCount: blog,
+          reviews: rvsAsk,
           photoUrl: photoUrl || null,
           govCerts: gcAsk,
           hoursText: oh ? oh.hoursText : null,
@@ -1145,6 +1148,56 @@ async function kakaoMapRating(placeId, ms) {
   }
   return { v: withCurrentStatus(v), diag: diag };
 }
+/* 카카오맵 panel3 실제 방문자 리뷰 추출 (최대 3개 · 없으면 빈 배열 · 가짜 리뷰 금지) */
+function cleanReviewTextAsk(s, maxLen) {
+  var t = String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  if (maxLen && t.length > maxLen) t = t.slice(0, maxLen).replace(/\s+\S*$/, '') + '…';
+  return t;
+}
+function parseReviewsAsk(body, placeId) {
+  if (!body) return [];
+  var out = [];
+  var km = (body.kakaomap_review && Array.isArray(body.kakaomap_review.reviews)) ? body.kakaomap_review.reviews : [];
+  km.forEach(function(r) {
+    if (!r) return;
+    var txt = cleanReviewTextAsk(r.contents, 160);
+    if (!txt) return;
+    var st = parseFloat(r.star_rating);
+    out.push({
+      source: 'kakaomap',
+      rating: (isFinite(st) && st > 0) ? Math.min(5, Math.round(st * 10) / 10) : null,
+      text: txt,
+      date: String(r.registered_at || r.updated_at || '').slice(0, 10) || null,
+      author: (r.meta && r.meta.owner && r.meta.owner.nickname) ? String(r.meta.owner.nickname) : null,
+      url: 'https://place.map.kakao.com/' + encodeURIComponent(placeId)
+    });
+  });
+  out.sort(function(a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+  out = out.slice(0, 3);
+  if (out.length < 3 && body.blog_review && Array.isArray(body.blog_review.reviews)) {
+    var blogs = [];
+    body.blog_review.reviews.forEach(function(r) {
+      if (!r) return;
+      var title = cleanReviewTextAsk(r.title, 80);
+      var content = cleanReviewTextAsk(r.contents, 140);
+      var txt = (title && content && content.indexOf(title) !== 0) ? (title + ' — ' + content) : (title || content);
+      if (!txt) return;
+      blogs.push({
+        source: 'blog',
+        rating: null,
+        text: txt.length > 180 ? txt.slice(0, 180) + '…' : txt,
+        date: String(r.registered_at || '').slice(0, 10) || null,
+        author: r.author ? String(r.author) : null,
+        url: r.origin_url || ('https://place.map.kakao.com/' + encodeURIComponent(placeId))
+      });
+    });
+    blogs.sort(function(a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    out = out.concat(blogs.slice(0, 3 - out.length));
+  }
+  return out.slice(0, 3);
+}
+
 /* 지자체 공공 인증(gov_certifications) 파싱 */
 function parseGovCertsAsk(body) {
   var list = (body && (body.gov_certifications || body.certification_infos)) || [];
@@ -1165,7 +1218,7 @@ function parseGovCertsAsk(body) {
 function applyRatingToCand(c, v) {
   if (!c || !v) return;
   c.reviewCount = (v.reviewCount !== null && v.reviewCount !== undefined) ? v.reviewCount : null;
-  c.reviews = c.reviewCount;
+  c.reviews = Array.isArray(v.reviews) ? v.reviews : [];
   c.blogReviewCount = (v.blogReviewCount !== null && v.blogReviewCount !== undefined) ? v.blogReviewCount : null;
   if (v.rating !== null && v.rating !== undefined) c.rating = v.rating;
   if (v.photoUrl) c.photoUrl = v.photoUrl;
@@ -1507,7 +1560,7 @@ module.exports = async function handler(req, res) {
         place_url: c.place_url,
         rating: (c.rating !== undefined ? c.rating : null),
         reviewCount: (c.reviewCount !== undefined ? c.reviewCount : null),
-        reviews: (c.reviews !== undefined ? c.reviews : null),
+        reviews: (Array.isArray(c.reviews) ? c.reviews : []),
         blogReviewCount: (c.blogReviewCount !== undefined ? c.blogReviewCount : null),
         photoUrl: (c.photoUrl !== undefined ? c.photoUrl : null),
         hoursText: (c.hoursText !== undefined ? c.hoursText : null),
