@@ -3436,13 +3436,13 @@ function pinCameraUpdate(b, f){
 function pinStep(b, f){
   if(f > 2.5) f = 2.5;
   b.time += f; b.seconds = (b.seconds || 0) + f / 60;
-  /* 페이스 조절: 전체 구슬의 중간 진행률이 목표(약 13.5초)보다 뒤처지면 중력을 올리고, 너무 빠르면 줄인다 */
+  /* 페이스 조절: 전체 구슬의 중간 진행률이 목표(약 15초)보다 뒤처지면 중력을 올리고, 너무 빠르면 줄인다 */
   var midY = b.finishY;
   if(b.balls.length){
     var prog = b.balls.map(function(x){ return x.finished ? b.finishY : x.y; }).sort(function(a, c){ return a - c; });
     midY = prog[Math.floor(prog.length / 2)];
   }
-  var targetLead = Math.min(1, b.seconds / 13.5) * b.finishY;
+  var targetLead = Math.min(1, b.seconds / 15.0) * b.finishY;
   var pace = 1;
   if(b.seconds < 11 && midY > targetLead * 1.05) pace = 0.55;
   else if(midY < targetLead * 0.92) pace = 1.55;
