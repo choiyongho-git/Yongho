@@ -1716,6 +1716,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       if(dayTime && isNightOnly(s)) score += 30;
       /* 한 코스 안에서 카테고리가 다양하게 나오도록 가중치 */
       if(cats[s.cat]) score += (s.cat === 'food' ? 4.5 : 2.0);
+      if(s.cat === 'solo' && cats['sk:' + (s.realCat||'')]) score += 4.0;
       if(last && last.cat === s.cat) score += 1.8;
       if(s.cat === 'event') score -= 0.2;
       /* 20~30대 찐 놀거리(방탈출·보드게임·사격·양궁·VR·클라이밍·공방·오락실·코인노래방·LP바·루프탑·포토부스·소품샵) 대폭 가산 */
@@ -1766,6 +1767,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
     var picked = {spot:sp, arrive:arrive, stay:stay, leg:leg};
     used[picked.spot.id] = 1;
     cats[picked.spot.cat] = (cats[picked.spot.cat]||0) + 1;
+    if(sp.cat === 'solo') cats['sk:' + (sp.realCat||'')] = (cats['sk:' + (sp.realCat||'')]||0) + 1;
     out.push(picked);
     t = picked.arrive + picked.stay;
     last = picked.spot;
