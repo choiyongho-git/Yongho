@@ -866,6 +866,15 @@ function pickStayRatingTargets(out, cap, tier) {
     return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
   });
   if (tier === 'premium') return sorted.slice(0, cap);
+  if (tier === 'budget' || tier === 'mid') {
+    /* 호텔 후보의 호텔등급을 먼저 확인해 4·5성급·특급 브랜드가 가성비/적당히에 섞이지 않게 한다 */
+    var htl = [], rest = [];
+    sorted.forEach(function(p) {
+      var k = p.stayKind || stayKindOf(p);
+      if (k === 'hotel') htl.push(p); else rest.push(p);
+    });
+    return htl.concat(rest).slice(0, cap);
+  }
   var buckets = { hotel: [], motel: [], pension: [] };
   sorted.forEach(function(p) {
     var k = p.stayKind || stayKindOf(p);
