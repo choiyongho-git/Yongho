@@ -166,8 +166,10 @@ function catOf(doc, hint) {
   var pn = String(doc.place_name || '');
 
   if (hint === 'stay') {
-    /* 숙박(AD5) 또는 숙소 키워드 매칭만 소개한다 */
-    if (code === 'AD5' || STAY_RE.test(cn + ' ' + pn)) return 'stay';
+    /* 숙박(AD5) 또는 숙소 키워드 매칭만 소개한다. 부동산·예약대행·관리업체는 제외 */
+    var stayTxt = cn + ' ' + pn;
+    if (/부동산|중개|예약센터|숙박예약|예약대행|상담|분양|숙박시설관리|관리,운영|여행사|컨설팅/.test(stayTxt)) return null;
+    if (code === 'AD5' || STAY_RE.test(stayTxt)) return 'stay';
     return null;
   }
   if (SKIP_RE.test(cn + ' ' + pn)) return null;
