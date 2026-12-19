@@ -3301,9 +3301,9 @@ function pinDraw(){
       ctx.beginPath(); ctx.moveTo(sp.hx, hy); ctx.lineTo(sp.hx + Math.cos(ang2)*sp.len, hy + Math.sin(ang2)*sp.len); ctx.stroke();
     }
     ctx.restore();
-    ctx.beginPath(); ctx.arc(sp.hx, hy, 8, 0, Math.PI*2); ctx.fillStyle = '#0B1020'; ctx.fill();
-    ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.beginPath(); ctx.arc(sp.hx, hy, 2.5, 0, Math.PI*2); ctx.fillStyle = '#FFD166'; ctx.fill();
+    ctx.beginPath(); ctx.arc(sp.hx, hy, 13, 0, Math.PI*2); ctx.fillStyle = '#0B1020'; ctx.fill();
+    ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(sp.hx, hy, 4, 0, Math.PI*2); ctx.fillStyle = '#FFD166'; ctx.fill();
   });
   /* 결승선 */
   if(b.finishY < bot + 30 && b.finishY + 30 > top){
@@ -3428,13 +3428,16 @@ function pinCameraUpdate(b, f){
 function pinStep(b, f){
   if(f > 2.5) f = 2.5;
   b.time += f; b.seconds = (b.seconds || 0) + f / 60;
-  /* 페이스 조절: 목표 완주(약 13.5초)보다 뒤처지면 중력을 올리고, 너무 빠르면 줄인다 */
-  var leadY = 0;
-  b.balls.forEach(function(x){ if(!x.finished && x.y > leadY) leadY = x.y; });
+  /* 페이스 조절: 전체 구슬의 중간 진행률이 목표(약 13.5초)보다 뒤처지면 중력을 올리고, 너무 빠르면 줄인다 */
+  var midY = b.finishY;
+  if(b.balls.length){
+    var prog = b.balls.map(function(x){ return x.finished ? b.finishY : x.y; }).sort(function(a, c){ return a - c; });
+    midY = prog[Math.floor(prog.length / 2)];
+  }
   var targetLead = Math.min(1, b.seconds / 13.5) * b.finishY;
   var pace = 1;
-  if(b.seconds < 10.5 && leadY > targetLead * 1.06) pace = 0.5;
-  else if(leadY < targetLead * 0.9) pace = 1.65;
+  if(b.seconds < 11 && midY > targetLead * 1.05) pace = 0.55;
+  else if(midY < targetLead * 0.92) pace = 1.55;
   var G = 0.34 * pace, maxV = 9.5;
   for(var si=0; si<b.spinners.length; si++) b.spinners[si].ang += b.spinners[si].omega * f;
   var late = b.seconds > 15.0;
@@ -3513,6 +3516,16 @@ function pinStep(b, f){
         for(var sj=0; sj<b.spinners.length; sj++){
           var s2 = b.spinners[sj];
           if(ball.y < s2.hy - s2.len - 20 || ball.y > s2.hy + s2.len + 20) continue;
+          /* 중심 허브는 단단한 원으로 막아 날 사이에 끼지 않게 한다 */
+          var hdx = ball.x - s2.hx, hdy = ball.y - s2.hy, hrr = ball.r + 15;
+          var hd2 = hdx*hdx + hdy*hdy;
+          if(hd2 < hrr*hrr && hd2 > 0.0001){
+            var hd = Math.sqrt(hd2), hnx = hdx/hd, hny = hdy/hd;
+            ball.x = s2.hx + hnx*hrr; ball.y = s2.hy + hny*hrr;
+            var hvn = ball.vx*hnx + ball.vy*hny;
+            if(hvn < 0){ ball.vx -= 1.5*hvn*hnx; ball.vy -= 1.5*hvn*hny; }
+            ball.vx += hnx * 1.4; ball.vy += hny * 1.4 - 0.4;
+          }
           for(var ai=0; ai<s2.arms; ai++){
             var a = s2.ang + ai * Math.PI * 2 / s2.arms;
             var tx = s2.hx + Math.cos(a) * s2.len, ty = s2.hy + Math.sin(a) * s2.len;
@@ -3573,7 +3586,7 @@ function pinStep(b, f){
         ball.x += (Math.random()*2 - 1) * 4;
         ball.lastBest = ball.y;
         ball.nudge = (ball.nudge || 0) + 1;
-        if(ball.nudge >= 6 && !ball.finale){ ball.finale = true; ball.vy = Math.max(ball.vy, 5.0); }
+        if(ball.nudge >= 8 && !ball.finale){ ball.finale = true; ball.vy = Math.max(ball.vy, 5.0); }
       }
     }
   });
