@@ -616,6 +616,7 @@ module.exports = async function handler(req, res) {
   limit = Math.max(1, Math.min(120, limit));
 
   try {
+    var tStart = Date.now();
     var center = null;
     if (hasPoint) {
       center = { lat: lat, lng: lng, addr: q || '', matched: q || '' };
@@ -776,21 +777,33 @@ module.exports = async function handler(req, res) {
     var ratingDiag = [];
     var ratingTargets = pickRatingTargets(out, cat, 15);
     var ratedCount = 0;
+    function applyRatingValue(p, outv) {
+      if (debugRating && outv && outv.diag) ratingDiag.push(outv.diag);
+      var v = outv && outv.v;
+      if (!v) return false;
+      p.reviewCount = (v.reviewCount !== null && v.reviewCount !== undefined) ? v.reviewCount : null;
+      p.reviews = p.reviewCount;
+      p.blogReviewCount = (v.blogReviewCount !== null && v.blogReviewCount !== undefined) ? v.blogReviewCount : null;
+      if (v.rating !== null && v.rating !== undefined) { p.rating = v.rating; ratedCount++; }
+      return true;
+    }
     if (ratingTargets.length) {
       var ratingRes = await Promise.allSettled(ratingTargets.map(function(p) {
         return kakaoMapRating(String(p.id).replace(/^k/, ''), 2500);
       }));
+      var retryList = [];
       ratingRes.forEach(function(r, i) {
-        if (r.status !== 'fulfilled' || !r.value) return;
-        var v = r.value.v;
-        if (debugRating && r.value.diag) ratingDiag.push(r.value.diag);
-        if (!v) return;
-        var p = ratingTargets[i];
-        p.reviewCount = (v.reviewCount !== null && v.reviewCount !== undefined) ? v.reviewCount : null;
-        p.reviews = p.reviewCount;
-        p.blogReviewCount = (v.blogReviewCount !== null && v.blogReviewCount !== undefined) ? v.blogReviewCount : null;
-        if (v.rating !== null && v.rating !== undefined) { p.rating = v.rating; ratedCount++; }
+        if (r.status !== 'fulfilled' || !applyRatingValue(ratingTargets[i], r.value)) retryList.push(ratingTargets[i]);
       });
+      /* 서버리스 콜드 스타트에서 첫 병렬 조회가 느려 타임아웃된 곳만 한 번 더 시도 (전체 6.5초 예산 안에서) */
+      if (retryList.length && (Date.now() - tStart) < 6500) {
+        var retryRes = await Promise.allSettled(retryList.map(function(p) {
+          return kakaoMapRating(String(p.id).replace(/^k/, ''), 1500);
+        }));
+        retryRes.forEach(function(r, i) {
+          if (r.status === 'fulfilled') applyRatingValue(retryList[i], r.value);
+        });
+      }
     }
 
     out.sort(function(a, b) {
