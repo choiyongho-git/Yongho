@@ -488,23 +488,24 @@ function flattenDoc(d) {
 }
 
 /* ---------- 3) 검색 작업 목록 ---------- */
-function buildJobs(cat, q, center, radius, tier, admin) {
+function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   var jobs = [];
   var c = { x: center.lng, y: center.lat, radius: radius, size: 15 };
 
   if (cat === 'stay') {
     /* 숙박(AD5) 카테고리를 45개씩 2페이지까지 + 호텔·모텔·펜션·게하·리조트 키워드를 넓게 조회해
        20~45곳 이상을 모은다. 가격대·종류 필터는 수집 후 분류(stayKindOf/stayMatchesTier)로 건다. */
-    var stayPrefix = q ? (q + ' ') : '';
     jobs.push({ endpoint: 'category', hint: 'stay', params: { category_group_code: 'AD5', x: center.lng, y: center.lat, radius: radius, size: 45, page: 1, sort: 'distance' } });
     jobs.push({ endpoint: 'category', hint: 'stay', params: { category_group_code: 'AD5', x: center.lng, y: center.lat, radius: radius, size: 45, page: 2, sort: 'distance' } });
     var stayKws = (tier === 'premium')
       ? ['호텔', '리조트', '풀빌라', '특급 호텔', '부티크 호텔']
       : ['호텔', '모텔', '펜션', '게스트하우스', '리조트', '여관', '풀빌라'];
     stayKws.forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'stay', params: { query: stayPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
-      if (kw === '호텔' || kw === '모텔') {
-        jobs.push({ endpoint: 'keyword', hint: 'stay', params: { query: stayPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 2, sort: 'distance' } });
+      /* '연희동 호텔'처럼 지역명을 붙이면 그 동네 이름의 업소만 걸리므로 키워드만 넣고 x·y·radius 로 반경 제한 */
+      jobs.push({ endpoint: 'keyword', hint: 'stay', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
+      jobs.push({ endpoint: 'keyword', hint: 'stay', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 2, sort: 'distance' } });
+      if (kw === '호텔' || kw === '모텔' || kw === '펜션') {
+        jobs.push({ endpoint: 'keyword', hint: 'stay', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 3, sort: 'distance' } });
       }
     });
     return jobs;
@@ -551,14 +552,15 @@ function buildJobs(cat, q, center, radius, tier, admin) {
       jobs.push({ endpoint: 'keyword', hint: null, params: { query: q + ' 가볼만한곳', x: center.lng, y: center.lat, radius: radius, size: 10, page: 1, sort: 'accuracy' } });
     }
   }
-  /* 지금 행사: 팝업스토어·축제·전시회를 지역명 키워드로 실시간 조회 (cat=event, all 공통) */
+  /* 지금 행사: 팝업스토어·축제·전시회를 기준 지역(시·구·군) 키워드로 실시간 조회 (cat=event, all 공통)
+     · 반경이 겹쳐도 다른 시·구·군 행사가 끼지 않도록 수집 후 주소 지역 일치 필터를 건다 */
   if (wantEvent) {
-    var evPrefix = q ? (q + ' ') : (admin ? (admin + ' ') : '');
+    var evPrefix = (regionCtx && regionCtx.queryRegion) ? (regionCtx.queryRegion + ' ') : (q ? (q + ' ') : (admin ? (admin + ' ') : ''));
     var evKw = (cat === 'event')
       ? ['팝업스토어', '축제 행사', '전시회', '축제', '행사']
       : ['팝업스토어', '축제 행사', '전시회'];
     evKw.forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: evPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: (cat === 'event' ? 12 : 6), page: 1, sort: 'accuracy' } });
+      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: evPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: (cat === 'event' ? 15 : 6), page: 1, sort: 'distance' } });
     });
   }
   /* 맛집 조회에는 해당 구·군의 모범음식점·현지인/공무원 언급 식당을 보조 풀로 병렬 조회한다 */
@@ -1001,7 +1003,169 @@ function extractEventDates(text) {
   }
   return out;
 }
-function buildWebEvents(docs, center, regionLabel, query) {
+/* ---------- 3-c-0) 행사 지역 일치 필터 ----------
+   "현위치 철원인데 종로구 행사가 나오면 어떡해" — 다른 시·도/구·군 행사가 섞이지 않게
+   카카오 로컬 행사는 주소에 기준 지역명이 있어야 하고, 웹·블로그 보강 행사는 제목·스니펫에
+   기준 지역명이 실제로 있어야 하며 다른 지역 지명이 있으면 탈락시킨다. */
+var KR_REGION_GROUPS = {
+  '서울': ['서울특별시', '서울', '종로구', '중구', '용산구', '성동구', '광진구', '동대문구', '중랑구', '성북구', '강북구', '도봉구', '노원구', '은평구', '서대문구', '마포구', '양천구', '강서구', '구로구', '금천구', '영등포구', '동작구', '관악구', '서초구', '강남구', '송파구', '강동구'],
+  '부산': ['부산광역시', '부산', '중구', '서구', '동구', '영도구', '부산진구', '동래구', '남구', '북구', '해운대구', '사하구', '금정구', '강서구', '연제구', '수영구', '사상구', '기장군'],
+  '대구': ['대구광역시', '대구', '중구', '동구', '서구', '남구', '북구', '수성구', '달서구', '달성군', '군위군'],
+  '인천': ['인천광역시', '인천', '중구', '동구', '미추홀구', '연수구', '남동구', '부평구', '계양구', '서구', '강화군', '옹진군'],
+  '광주': ['광주광역시', '광주', '동구', '서구', '남구', '북구', '광산구'],
+  '대전': ['대전광역시', '대전', '동구', '중구', '서구', '유성구', '대덕구'],
+  '울산': ['울산광역시', '울산', '중구', '남구', '동구', '북구', '울주군'],
+  '세종': ['세종특별자치시', '세종시'],
+  '경기': ['경기도', '수원시', '성남시', '고양시', '용인시', '부천시', '안산시', '안양시', '화성시', '평택시', '파주시', '김포시', '광명시', '군포시', '하남시', '오산시', '이천시', '안성시', '의정부시', '남양주시', '구리시', '포천시', '양주시', '동두천시', '과천시', '여주시', '연천군', '가평군', '양평군', '광주시', '시흥시', '분당구', '수정구', '중원구', '덕양구', '일산동구', '일산서구', '기흥구', '수지구', '처인구', '단원구', '상록구', '동안구', '만안구', '영통구', '권선구', '장안구', '팔달구', '소사구', '오정구', '원미구'],
+  '강원': ['강원특별자치도', '강원도', '강원', '춘천시', '원주시', '강릉시', '동해시', '삼척시', '속초시', '태백시', '철원군', '화천군', '양구군', '인제군', '홍천군', '횡성군', '영월군', '평창군', '정선군', '고성군', '양양군'],
+  '충북': ['충청북도', '충북', '청주시', '충주시', '제천시', '보은군', '옥천군', '영동군', '증평군', '진천군', '괴산군', '음성군', '단양군'],
+  '충남': ['충청남도', '충남', '천안시', '공주시', '보령시', '아산시', '서산시', '논산시', '계룡시', '당진시', '금산군', '부여군', '서천군', '청양군', '홍성군', '예산군', '태안군'],
+  '전북': ['전북특별자치도', '전라북도', '전북', '전주시', '군산시', '익산시', '정읍시', '남원시', '김제시', '완주군', '진안군', '무주군', '장수군', '임실군', '순창군', '고창군', '부안군'],
+  '전남': ['전라남도', '전남', '목포시', '여수시', '순천시', '나주시', '광양시', '담양군', '곡성군', '구례군', '고흥군', '보성군', '화순군', '장흥군', '강진군', '해남군', '영암군', '무안군', '함평군', '영광군', '장성군', '완도군', '진도군', '신안군'],
+  '경북': ['경상북도', '경북', '포항시', '경주시', '김천시', '안동시', '구미시', '영주시', '영천시', '상주시', '문경시', '경산시', '의성군', '청송군', '영양군', '영덕군', '청도군', '고령군', '성주군', '칠곡군', '예천군', '봉화군', '울진군', '울릉군'],
+  '경남': ['경상남도', '경남', '창원시', '진주시', '통영시', '사천시', '김해시', '밀양시', '거제시', '양산시', '의령군', '함안군', '창녕군', '고성군', '남해군', '하동군', '산청군', '함양군', '거창군', '합천군'],
+  '제주': ['제주특별자치도', '제주도', '제주시', '서귀포시', '제주']
+};
+var KR_PROVINCE_BASES = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
+/* 다른 지역 행사 글에서 자주 보이는 핫플 동네 이름 */
+var KR_HOT_DONGS = ['성수동', '연남동', '연희동', '망원동', '합정동', '상수동', '익선동', '삼청동', '한남동', '이태원동', '압구정동', '청담동', '신사동', '논현동', '역삼동', '삼성동', '대치동', '잠실동', '문정동', '가산동', '영등포동', '여의도동', '신촌동', '혜화동', '동숭동', '이화동', '창천동', '서교동', '동교동', '화양동', '전포동', '광안동', '부전동', '정자동', '행신동', '화정동'];
+var KR_SCAN_NAMES = (function() {
+  var out = [], seen = {};
+  Object.keys(KR_REGION_GROUPS).forEach(function(p) {
+    KR_REGION_GROUPS[p].forEach(function(n) {
+      if (!n || n.length < 2 || seen[n]) return;
+      if (n === '서구') return; /* '서구적·서구식' 같은 일반 단어 오탐 방지 */
+      seen[n] = 1; out.push(n);
+    });
+  });
+  return out;
+})();
+function stripAdminSuffix(s) {
+  return String(s || '').trim().replace(/(특별자치도|특별자치시|특별시|광역시|도|시|군|구)$/g, '');
+}
+function cityLevelBaseOf(q) {
+  var m = /^(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)(특별시|광역시|특별자치시|특별자치도|도)?$/.exec(String(q || '').trim());
+  return m ? m[1] : '';
+}
+var KR_CITY_SUFFIX_RE = /(특별시|광역시|특별자치시|특별자치도|도)$/;
+var KR_DIST_SUFFIX_RE = /(시|군|구)$/;
+var KR_TOWN_SUFFIX_RE = /(동|읍|면|리)$/;
+function buildRegionCtx(center, q, admin) {
+  var addr = String((center && center.addr) || '');
+  var toks = addr.split(/\s+/).filter(Boolean);
+  var cityTok = String((center && center.region1) || '');
+  var admins = [], dongs = [], qDongs = [];
+  toks.forEach(function(t) {
+    if (KR_CITY_SUFFIX_RE.test(t)) { if (!cityTok) cityTok = t; return; }
+    if (KR_DIST_SUFFIX_RE.test(t)) { if (admins.indexOf(t) < 0) admins.push(t); return; }
+    if (KR_TOWN_SUFFIX_RE.test(t) && t.length >= 2) { if (dongs.indexOf(t) < 0) dongs.push(t); }
+  });
+  if (center && center.region2 && admins.indexOf(center.region2) < 0) admins.unshift(center.region2);
+  if (center && center.region3 && dongs.indexOf(center.region3) < 0) dongs.unshift(center.region3);
+  if (!cityTok) {
+    for (var i = 0; i < toks.length; i++) {
+      if (KR_PROVINCE_BASES.indexOf(stripAdminSuffix(toks[i])) >= 0) { cityTok = toks[i]; break; }
+    }
+  }
+  var qs = String(q || '').trim();
+  var cityBase = cityLevelBaseOf(qs);
+  var cityLevel = !!cityBase;
+  if (cityLevel) {
+    cityTok = cityBase;
+    admins = []; dongs = []; qDongs = [];
+  } else if (qs) {
+    qs.split(/\s+/).forEach(function(t) {
+      if (/(동|읍|면)$/.test(t) && t.length >= 2) {
+        if (qDongs.indexOf(t) < 0) qDongs.push(t);
+        if (dongs.indexOf(t) < 0) dongs.push(t);
+      }
+    });
+  }
+  if (!admins.length && !cityLevel && admin && admin.length >= 2 && admin !== qs) admins.push(admin);
+  var adminBases = [];
+  admins.forEach(function(a) {
+    var b = stripAdminSuffix(a);
+    if (b && b.length >= 2 && adminBases.indexOf(b) < 0) adminBases.push(b);
+  });
+  var cityBaseName = stripAdminSuffix(cityTok);
+  if (!cityBaseName && cityBase) cityBaseName = cityBase;
+  if (cityBaseName === '제주도') cityBaseName = '제주';
+  var tokens = [];
+  function addTok(arr, x) { x = String(x || '').trim(); if (x && x.length >= 2 && arr.indexOf(x) < 0) arr.push(x); }
+  if (cityLevel) {
+    addTok(tokens, cityBaseName);
+    addTok(tokens, cityTok);
+  } else {
+    admins.forEach(function(a) { addTok(tokens, a); });
+    adminBases.forEach(function(b) { addTok(tokens, b); });
+    dongs.forEach(function(d) { addTok(tokens, d); });
+  }
+  /* 다른 지역 이름 판별: 기준 지역으로 허용되는 지명 집합 */
+  var compat = {};
+  function mark(n) { n = String(n || '').trim(); if (n.length >= 2) compat[n] = 1; }
+  tokens.forEach(mark);
+  if (cityBaseName) {
+    mark(cityBaseName);
+    mark(cityBaseName + '특별시'); mark(cityBaseName + '광역시'); mark(cityBaseName + '특별자치시');
+    mark(cityBaseName + '특별자치도'); mark(cityBaseName + '도');
+    if (cityBaseName === '제주') { mark('제주도'); mark('제주특별자치도'); }
+    if (cityLevel) {
+      (KR_REGION_GROUPS[cityBase] || []).forEach(function(n) {
+        mark(n);
+        var b = stripAdminSuffix(n);
+        if (b && b.length >= 2 && KR_PROVINCE_BASES.indexOf(b) < 0) mark(b);
+      });
+    }
+  }
+  var queryRegion = cityLevel
+    ? cityBase
+    : [admins.join(' '), (qDongs.length ? qDongs.join(' ') : (q ? '' : ((center && center.region3) || '')))].filter(Boolean).join(' ').trim();
+  if (!queryRegion) queryRegion = String(q || (center && (center.matched || center.addr)) || admin || '').trim();
+  return {
+    cityLevel: cityLevel, cityBase: cityBaseName, cityTok: cityTok,
+    admins: admins, adminBases: adminBases, dongs: dongs, qDongs: qDongs,
+    tokens: tokens, compat: compat, queryRegion: queryRegion, addr: addr
+  };
+}
+function localEventInRegion(doc, ctx) {
+  if (!ctx) return true;
+  if (!ctx.tokens.length) return false;
+  var addr = String((doc && doc.address_name) || '') + ' ' + String((doc && doc.road_address_name) || '');
+  if (!addr.trim()) return false;
+  for (var i = 0; i < ctx.tokens.length; i++) {
+    if (ctx.tokens[i].length >= 2 && addr.indexOf(ctx.tokens[i]) >= 0) return true;
+  }
+  return false;
+}
+function otherRegionIn(text, ctx) {
+  var t = String(text || '');
+  if (!t || !ctx) return '';
+  if (/전국/.test(t)) return '전국';
+  for (var i = 0; i < KR_SCAN_NAMES.length; i++) {
+    var nm = KR_SCAN_NAMES[i];
+    if (t.indexOf(nm) >= 0 && !ctx.compat[nm]) return nm;
+  }
+  if (!ctx.cityLevel) {
+    for (var j = 0; j < KR_HOT_DONGS.length; j++) {
+      var dn = KR_HOT_DONGS[j];
+      if (t.indexOf(dn) >= 0 && !ctx.compat[dn]) return dn;
+    }
+  }
+  return '';
+}
+function eventTextInRegion(text, ctx) {
+  if (!ctx) return true;
+  var t = String(text || '');
+  if (!t) return false;
+  var hit = false;
+  for (var i = 0; i < ctx.tokens.length; i++) {
+    if (ctx.tokens[i].length >= 2 && t.indexOf(ctx.tokens[i]) >= 0) { hit = true; break; }
+  }
+  if (!hit) return false;
+  return !otherRegionIn(t, ctx);
+}
+
+function buildWebEvents(docs, center, regionLabel, query, rctx) {
   var out = [], seen = {};
   (docs || []).forEach(function(d, i) {
     if (!d) return;
@@ -1014,6 +1178,8 @@ function buildWebEvents(docs, center, regionLabel, query) {
     if (!EVENT_RE.test(title) && !(EVENT_RE.test(desc) && desc.length >= 40)) return;
     /* 현재 연·월(예: 2026년 12월)과 무관한 지난 행사·기사는 거른다 */
     var textAll = title + ' ' + desc;
+    /* 기준 지역 일치: 제목·스니펫에 기준 지역명이 실제로 있어야 하고, 다른 지역/전국 모음글은 탈락 */
+    if (rctx && !eventTextInRegion(textAll, rctx)) return;
     var nowK = kstNowDate(), curY = nowK.getFullYear(), curM = nowK.getMonth() + 1;
     function p2(n) { n = String(n); return n.length < 2 ? ('0' + n) : n; }
     var years = textAll.match(/20\d{2}/g) || [];
@@ -1272,6 +1438,9 @@ module.exports = async function handler(req, res) {
             var shortName = [reg.region_2depth_name, reg.region_3depth_name].filter(Boolean).join(' ');
             center.addr = reg.address_name || shortName || '';
             center.matched = shortName || reg.address_name || '';
+            center.region1 = reg.region_1depth_name || '';
+            center.region2 = reg.region_2depth_name || '';
+            center.region3 = reg.region_3depth_name || '';
           }
         } catch (e) { /* optional */ }
       }
@@ -1292,6 +1461,7 @@ module.exports = async function handler(req, res) {
     }
 
     var admin = adminOf(center.addr, q);
+    var regionCtx = buildRegionCtx(center, q, admin);
 
     /* 지오코딩 전용: 우리집 등록 등에 쓸 좌표만 바로 돌려준다 */
     if (String(qp.geocode || '') === '1') {
@@ -1302,8 +1472,8 @@ module.exports = async function handler(req, res) {
       return;
     }
 
-    /* 실시간 행사 보강: 현재 연·월(KST) + 지역 웹·블로그 검색 (로컬 검색과 병렬 실행) */
-    var eventRegion = String(q || center.matched || center.addr || admin || '').trim();
+    /* 실시간 행사 보강: 현재 연·월(KST) + 기준 지역(시·구·군·동) 웹·블로그 검색 (로컬 검색과 병렬 실행) */
+    var eventRegion = (regionCtx && regionCtx.queryRegion) ? regionCtx.queryRegion : String(q || center.matched || center.addr || admin || '').trim();
     var eventWebPromise = null;
     if (cat === 'event' || cat === 'all') {
       var evQuery = kstYearMonth() + ' ' + eventRegion + ' 팝업스토어 축제 전시 행사';
@@ -1325,7 +1495,7 @@ module.exports = async function handler(req, res) {
     /* 교차 검증: 블루리본·지자체 업무추진비·네이버/구글·인스타 핫플 (로컬 검색과 병렬 실행) */
     var verifyPromise = (cat !== 'stay' && cat !== 'event') ? collectVerifyDocs(admin, q, key) : Promise.resolve([]);
 
-    var jobs = buildJobs(cat, q, center, radius, tier, admin);
+    var jobs = buildJobs(cat, q, center, radius, tier, admin, regionCtx);
     var settled = await Promise.all(jobs.map(function(job) {
       return kakao(job.endpoint, job.params, key, job.timeout || 4000).then(function(r) {
         return { job: job, r: r };
@@ -1366,6 +1536,8 @@ module.exports = async function handler(req, res) {
         var dc = catOf(doc, item.job.hint);
         if (!dc) return;
         if (cat !== 'all' && dc !== cat) return;
+        /* 행사는 기준 지역(주소에 시·구·군·동 포함)에 실제로 있는 것만 남긴다 */
+        if (dc === 'event' && !localEventInRegion(doc, regionCtx)) return;
         var dLat = parseFloat(doc.y), dLng = parseFloat(doc.x);
         if (!isFinite(dLat) || !isFinite(dLng)) return;
         var dist = (doc.distance !== undefined && doc.distance !== null && doc.distance !== '')
@@ -1386,7 +1558,7 @@ module.exports = async function handler(req, res) {
       try {
         var evDocs = await eventWebPromise;
         if (evDocs && evDocs.length) {
-          var webEvs = buildWebEvents(evDocs, center, eventRegion, evQuery);
+          var webEvs = buildWebEvents(evDocs, center, eventRegion, evQuery, regionCtx);
           var evKeys = {};
           out.forEach(function(p) { if (p.cat === 'event') evKeys[normalizeEventKey(p.name)] = 1; });
           webEvs.forEach(function(ev) {
@@ -1548,8 +1720,8 @@ module.exports = async function handler(req, res) {
         var wb = String(b.id).indexOf('web_ev_') === 0 ? 1 : 0;
         if (wa !== wb) return wa - wb;
       }
-      var isEat = (a.cat === 'food' || a.cat === 'cafe');
-      /* 식당·카페: 카카오맵 평점 + 블루리본/지자체 인증/교차 검증/인스타 핫플 가산점으로 정렬 */
+      var isEat = (a.cat === 'food' || a.cat === 'cafe' || a.cat === 'stay');
+      /* 식당·카페·숙소: 카카오맵 평점 + 교차검증·인증 가산점으로 정렬(별점 있는 숙소를 미조회 숙소보다 위로) */
       if (isEat) {
         var qa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + (a._refScore || 0);
         var qb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) + (b._refScore || 0);
