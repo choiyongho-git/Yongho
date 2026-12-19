@@ -575,13 +575,14 @@
   .dartgo{margin-top:12px; height:50px; font-size:15.5px}
 
   @media (max-width:430px){
-    .brand b{font-size:15px}
-    .brand .mark{width:30px; height:30px}
-    .brand span{font-size:9px; letter-spacing:.12em}
+    .brand{gap:7px; min-width:0}
+    .brand .mark{width:28px; height:28px}
+    .brand b{font-size:14.5px; white-space:nowrap}
+    .brand span{display:none}
     .topactions{gap:4px}
-    .aibtn{padding:6px 8px; font-size:10.5px}
-    .roubtn{padding:6px 8px; font-size:10.5px}
-    .savedbtn{padding:6px 9px; font-size:11px}
+    .aibtn{padding:6px 7px; font-size:10.5px}
+    .roubtn{padding:6px 7px; font-size:10.5px}
+    .savedbtn{padding:6px 8px; font-size:11px; gap:4px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
 </style>
