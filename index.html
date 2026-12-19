@@ -28,7 +28,7 @@
     --sign:#00F5A0; --sign-ink:#03130C; --mark:#FF4D6D; --mark-soft:rgba(255,77,109,.16);
     --cyan:#22D3EE; --lime:#00F5A0; --orange:#FF6B35;
     --cafe:#FBBF24; --food:#FF6B6B; --play:#A78BFA; --see:#22D3EE; --event:#00F5A0;
-    --cinema:#FB7185; --walk:#4ADE80;
+    --cinema:#FB7185; --walk:#4ADE80; --solo:#60A5FA;
     --accent:#22D3EE; --accent-soft:rgba(34,211,238,.12);
     --on-accent:#04110C;
     --glow-mint:0 0 0 1px rgba(0,245,160,.38),0 0 20px -4px rgba(0,245,160,.6);
@@ -397,6 +397,7 @@
   .thumbfallback.cat-event{background:linear-gradient(135deg,#0f6b45,#38a273)}
   .thumbfallback.cat-cinema{background:linear-gradient(135deg,#7a1730,#d14862)}
   .thumbfallback.cat-walk{background:linear-gradient(135deg,#14532d,#22c55e)}
+  .thumbfallback.cat-solo{background:linear-gradient(135deg,#172554,#3b82f6)}
   .cthumb{flex:none; width:64px; height:64px; border-radius:11px; overflow:hidden; background:var(--paper2); position:relative}
   .cthumb.failed{display:flex; align-items:center; justify-content:center}
   .cthumb.failed .thumbfallback{font-size:0}
@@ -704,6 +705,7 @@
   .thumbfallback.cat-event{background:linear-gradient(135deg,#043228,#0b8f68)}
   .thumbfallback.cat-cinema{background:linear-gradient(135deg,#3b0a18,#a12a45)}
   .thumbfallback.cat-walk{background:linear-gradient(135deg,#0b2f1a,#1f9d55)}
+  .thumbfallback.cat-solo{background:linear-gradient(135deg,#0f1d3d,#2563eb)}
   .warn{background:rgba(255,77,109,.08); border-color:rgba(255,77,109,.35); color:#FF8FA3}
   .expandline{background:var(--card2); border-color:var(--line)}
   .rtbadge{background:linear-gradient(135deg,#00F5A0,#22D3EE); color:#03130C}
@@ -758,7 +760,7 @@
   .rousum-place{display:flex; align-items:center; gap:5px; margin-top:7px; font-size:11.5px; color:var(--muted); flex-wrap:wrap}
   .rousum-links{display:flex; flex-wrap:wrap; gap:4px; margin-top:7px}
 
-  :root{ --stay:#F472B6; --cinema:#FB7185; --walk:#4ADE80; }
+  :root{ --stay:#F472B6; --cinema:#FB7185; --walk:#4ADE80; --solo:#60A5FA; }
   .brand{background:none; border:0; padding:0; text-align:left; cursor:pointer}
   .brand:active{transform:translateY(1px)}
   .staybanner{display:flex; align-items:center; gap:11px; width:100%; margin:8px 0 0; padding:12px 14px; border-radius:16px;
@@ -978,6 +980,27 @@
   .wc-coursebtn a.google{color:#7CB1FF; border-color:rgba(26,115,232,.5)}
   .wc-notes{margin-top:9px; font-size:10.5px; color:var(--muted); line-height:1.5}
   .links a.cinema-tt{background:linear-gradient(135deg,#FB7185,#FF9A8B); color:#2B0810; border-color:rgba(251,113,133,.6)}
+
+  /* ---------- 결과 내 키워드 검색 ---------- */
+  .rsearch{padding:8px 16px 0; background:var(--bar)}
+  .rsearch[hidden]{display:none}
+  .rsearch-box{display:flex; align-items:center; gap:8px; padding:9px 12px; border-radius:14px; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow)}
+  .rsearch-box:focus-within{border-color:var(--walk); box-shadow:0 0 0 2px rgba(74,222,128,.18)}
+  .rsearch-ic{flex:none; font-size:13px; opacity:.85}
+  .rsearch-box input{flex:1; min-width:0; border:0; outline:0; background:none; font:inherit; font-size:13px; color:var(--ink)}
+  .rsearch-box input::placeholder{color:var(--muted); opacity:.85}
+  .rsearch-x{flex:none; width:24px; height:24px; border-radius:50%; border:1px solid var(--line); background:var(--card2); color:var(--ink); font-size:14px; line-height:1; display:grid; place-items:center}
+  .rsearch-x[hidden]{display:none}
+  .kwhead{margin:2px 0 0}
+  .kwchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .kwchips button{padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card2); color:var(--ink); font-size:11.5px; font-weight:700}
+  .solocard{margin:14px 0 18px; padding:16px 15px 15px; border-radius:20px; border:1px solid rgba(96,165,250,.4);
+    background:linear-gradient(160deg,rgba(96,165,250,.16),rgba(14,19,32,.94) 58%); box-shadow:0 14px 30px -22px rgba(96,165,250,.7)}
+  .solocard .wc-k{color:#93C5FD}
+  .solocard .wc-head b{color:#93C5FD}
+  .solocard .wc-num{background:rgba(96,165,250,.16)}
+  .solocard .wc-tag{color:#93C5FD; background:rgba(96,165,250,.12); border-color:rgba(96,165,250,.32)}
+  .solocard .wc-arrow{color:rgba(147,197,253,.75)}
 </style>
 </head>
 <body>
@@ -1010,6 +1033,13 @@
     <button type="button" class="mainnavbtn" data-act="open-ai" data-nav="ai" aria-pressed="false">✨ AI</button>
   </nav>
 
+  <div class="rsearch" id="rsearch" hidden>
+    <div class="rsearch-box">
+      <span class="rsearch-ic" aria-hidden="true">🔍</span>
+      <input id="rsearchInput" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="이 지역에서 바로 찾기 · 예: 노래방, 라멘, PC방, 서점" aria-label="이 지역에서 키워드로 찾기">
+      <button type="button" id="rsearchClear" class="rsearch-x" data-act="kw-clear" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+  </div>
   <nav class="tabs" id="tabs" aria-label="카테고리" hidden></nav>
 
   <main>
@@ -1067,9 +1097,10 @@ var CATS = [
   {id:'see',   label:'볼거리',      color:'var(--see)'},
   {id:'event', label:'지금 행사',    color:'var(--event)'},
   {id:'cinema',label:'🎬 영화관',    color:'var(--cinema)'},
-  {id:'walk',  label:'🌿 산책 코스', color:'var(--walk)'}
+  {id:'walk',  label:'🌿 산책 코스', color:'var(--walk)'},
+  {id:'solo',  label:'🎧 혼자 놀기', color:'var(--solo)'}
 ];
-var CATLABEL = {cafe:'카페', food:'맛집', play:'놀거리', see:'볼거리', event:'행사', cinema:'영화관', walk:'산책'};
+var CATLABEL = {cafe:'카페', food:'맛집', play:'놀거리', see:'볼거리', event:'행사', cinema:'영화관', walk:'산책', solo:'혼자 놀기'};
 
 /* 도/권역 안에서 먼저 고를 하위 단위 (경상 → 부산 → 사상구 식 드릴다운) */
 var SUB_GROUPS = {
@@ -1205,7 +1236,7 @@ var state = {
   custom:null,
   pick:{type:'anchor', id:'a_seoul'},
   group:'seoul', cat:'all', subProv:null, regionFold:false,
-  semantic:null,
+  semantic:null, kw:'',
   course:null, plan:null, customPlan:null, variant:0,
   userLoc:null, chal:null, chalNote:''
 };
@@ -1692,6 +1723,12 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
         if(isFunPlay(s)) score -= 5.5;
         else score += 1.5;
       }
+      /* 혼자 놀기: 혼밥·카공·서점·만화카페·전시·영화관·산책 같은 혼놀 스팟을 먼저 */
+      if(s.cat === 'solo'){
+        var sn = (s.name||'') + ' ' + (s.soloTag||'') + ' ' + (s.category_name||'');
+        if(/조용|카공|스터디|독서|혼밥|혼자|1인|라멘|돈까스|국밥|백반|카레|우동|덮밥|만화카페|코인노래방|오락실|서점|책방|북카페|전시|미술관|영화관|산책|공원/.test(sn)) score -= 3.5;
+        if(s.bookStore) score -= 1.0;
+      }
       /* 산책 코스: 대표 걷기 스팟(산책로·둘레길·호수·하천·궁궐·성곽·전망대)을 먼저 */
       if(s.cat === 'walk'){
         var wn = (s.name||'') + ' ' + (s.category_name||'');
@@ -1708,7 +1745,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       /* 지루한 공원·산책로·전시관·박물관은 뒤로 */
       var boringTxt = (s.name||'') + ' ' + (s.category_name||'') + ' ' + (s.note||'');
       if(s.cat === 'see') score += 3.0;
-      if(s.cat !== 'walk' && BORING_RE.test(boringTxt)) score += 5.0;
+      if(s.cat !== 'walk' && s.cat !== 'solo' && BORING_RE.test(boringTxt)) score += 5.0;
       score += partyScore(s, state.party);
       score += (variant > 0 ? (hashStr(s.id + ':' + variant) % 100) / 35 : (hashStr(s.id) % 100) / 260);
       ranked.push({s:s, score:score});
@@ -1923,6 +1960,7 @@ function hashStr(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h ^= s.charC
 function pinIcon(){ return '<svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14s4.5-4.2 4.5-7.2A4.5 4.5 0 0 0 3.5 6.8C3.5 9.8 8 14 8 14z"/><circle cx="8" cy="6.6" r="1.4"/></svg>'; }
 function heartIcon(){ return '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.4-9C1.1 8.4 3 5 6.3 5c2 0 3.3 1.1 4 2.1.4.5 1 .5 1.4 0 .7-1 2-2.1 4-2.1 3.3 0 5.2 3.4 3.7 7-1.8 4.3-9.4 9-9.4 9z"/></svg>'; }
 function catFallbackSVG(cat){
+  if(cat==='solo') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';
   if(cat==='cinema') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4M10 10l4 2-4 2z"/></svg>';
   if(cat==='walk') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-4.2-7-7.4-7-11a7 7 0 0 1 14 0c0 3.6-2.5 6.8-7 11z"/><path d="M9 11c1.5-2.4 4.5-2.4 6 0"/></svg>';
   if(cat==='cafe') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/></svg>';
@@ -1936,6 +1974,7 @@ function catColor(cat){
   if(cat==='stay') return 'var(--stay)';
   if(cat==='cinema') return 'var(--cinema)';
   if(cat==='walk') return 'var(--walk)';
+  if(cat==='solo') return 'var(--solo)';
   return cat==='cafe'?'var(--cafe)': cat==='food'?'var(--food)': cat==='play'?'var(--play)': cat==='see'?'var(--see)': 'var(--event)';
 }
 function catTabLabel(cat){
@@ -2061,6 +2100,7 @@ function hoursLine(s){
   if(s.cat==='event'){
     out.push('<span>'+esc(s.hoursNote || '시간 확인 필요')+'</span>');
     if(s.from) out.push('<span>'+s.from.replace(/-/g,'.')+(s.to ? (' ~ '+s.to.replace(/-/g,'.')) : '')+'</span>');
+    else if(s.to) out.push('<span>~ '+s.to.replace(/-/g,'.')+' 까지</span>');
     return '<div class="hours">'+out.join('')+'</div>';
   }
   if(s.open===0 && s.close>=1440){
@@ -2090,7 +2130,7 @@ function linksHTML(s){
   var google = '<a'+gCls+' href="'+esc(googlePlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'구글지도</a>';
   var kakao = '<a href="'+esc(kakaoLink(s))+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>';
   var order = (pref==='google') ? (google + naver + kakao) : (naver + google + kakao);
-  var tt = (s.cat === 'cinema') ? '<a class="cinema-tt" href="'+esc(cinemaTimetableURL(s))+'" target="_blank" rel="noopener">🎟️ 상영시간표</a>' : '';
+  var tt = ((s.cat === 'cinema') || (s.realCat === 'cinema')) ? '<a class="cinema-tt" href="'+esc(cinemaTimetableURL(s))+'" target="_blank" rel="noopener">🎟️ 상영시간표</a>' : '';
   var src = (s.cat === 'event' && s.place_url && /^https?:\/\//i.test(s.place_url)) ? '<a class="primary" href="'+esc(s.place_url)+'" target="_blank" rel="noopener">'+pinIcon()+'행사 출처</a>' : '';
   var bb = isEscapeRoomSpot(s) ? '<a class="bbabanglink" href="'+esc(bbabangSearchURL(s))+'" target="_blank" rel="noopener">🔐 빠방에서 평점·예약 보기</a>' : '';
   return '<div class="links">'+tt+src+order+
@@ -2314,7 +2354,7 @@ function cardHTML(step, idx, compact){
         locHTML+
         menuHTML(s)+
         '<div class="badges">'+badgesHTML(s)+'</div>'+
-        (s.cat==='event'&&s.from? '<div class="hours"><span>'+s.from.slice(5).replace('-','.')+(s.to ? ('~'+s.to.slice(5).replace('-','.')) : '')+'</span></div>':'')+
+        (s.cat==='event'&&(s.from||s.to)? '<div class="hours"><span>'+((s.from?s.from.slice(5).replace('-','.'):'')+(s.to ? ((s.from?'~':'~ ')+s.to.slice(5).replace('-','.')) : ''))+'</span></div>':'')+
         reviewToggleHTML(s) + reviewBoxHTML(s) +
       '</div></div>'+
       linksHTML(s)+'</div></div>';
@@ -2428,13 +2468,14 @@ var SEM_TAGS = [
   {id:'food', label:'맛집', cat:'food', re:/맛집|맛있는|밥|식당|먹거리|먹을|고기|삼겹|갈비|구이|초밥|라멘|국밥|파스타|피자|치킨|분식|떡볶이|족발|감자탕|냉면|국수|물회|브런치|오마카세|한식|중식|양식|일식|버거|쌀국수|덮밥|마라|만두|돈까스|우동/},
   {id:'drink', label:'술 한잔', cat:'cafe', re:/술집|한잔|이자카야|호프|맥주|와인|칵테일|하이볼|포차|주점|곱창|소주|펍|위스키/},
   {id:'cafe', label:'카페', cat:'cafe', re:/카페|커피|디저트|베이커리|빵집|빵|케이크|마카롱|빙수|찻집|로스터리|핸드드립/},
+  {id:'solo', label:'혼자·혼놀', cat:'solo', re:/혼자|혼밥|혼술|혼영|혼놀|1인|솔로|카공/i},
   {id:'walk', label:'산책로', cat:'walk', re:/산책|걷기|걷고|걸어|둘레길|공원|하천|호수공원|수변|숲길|트레킹|강변|산책로|야경/i},
   {id:'night', label:'야경', cat:'see', re:/야경|야간|노을|일몰|라이트|빛축제|밤바다|야시장/},
   {id:'cinema', label:'영화관', cat:'cinema', re:/영화관|영화|시네마|CGV|씨지브이|메가박스|롯데시네마|씨네큐|상영시간표|영화표|팝콘|극장/i},
+  {id:'book', label:'서점·책방', cat:'see', re:/서점|책방|북카페|독립서점|중고서점|책\s*사고|책\s*읽/},
   {id:'culture', label:'전시·볼거리', cat:'see', re:/전시|박물관|미술관|갤러리|볼거리|공연|도서관|문화|역사|유적/},
   {id:'hot', label:'핫플·팝업', cat:'all', re:/핫플|팝업|팝업스토어|쇼핑|시장/},
   {id:'group', label:'모임·친구', cat:'all', re:/친구|모임|단체|회식|엠티|MT/i},
-  {id:'solo', label:'혼자', cat:'all', re:/혼자|혼밥|혼술|1인|솔로/},
   {id:'family', label:'가족', cat:'all', re:/가족|부모님|아이|어린이|키즈/}
 ];
 
@@ -2899,10 +2940,13 @@ function goRealtime(name, radius, recentLabel){
   });
 }
 /* 영화관·산책 탭처럼 cat=all 응답에 없는 카테고리는 같은 중심 좌표로 다시 조회한다 */
+function rtWantedCat(c){ return (c==='cinema' || c==='walk' || c==='solo') ? c : 'all'; }
 function rtRefetchCat(newCat){
   if(!RT || !RT.center) return;
   var center = RT.center, name = RT.query || '현위치';
   var radii = rtRadiiFrom(RT_RADIUS || 2000);
+  state.kw = '';
+  syncResultSearch();
   RT_LOADING = {name:name};
   state.custom = name; state.customPlan = null;
   state.course = null; state.plan = null;
@@ -2922,6 +2966,60 @@ function rtRefetchCat(newCat){
     if(RT){ RT.loadedCat = data.cat || newCat; RT.loadedRadius = res.radius || RT_RADIUS; }
     if(state.when === 'now') runNow(); else runTrip();
   });
+}
+/* 결과 화면 키워드 검색: 현재 지역 좌표 반경 안에서 카카오 로컬 키워드 검색(kw=) */
+function rtKeywordSearch(term){
+  term = String(term || '').trim();
+  if(!term || !RT || !RT.center) return;
+  var center = RT.center, name = RT.query || '현위치';
+  state.kw = term;
+  state.course = null; state.plan = null; state.customPlan = null;
+  state.screen = 'result';
+  RT_LOADING = {name: name + ' · ‘' + term + '’'};
+  render();
+  var seq = ++RT_SEQ;
+  var rad = Math.max(1000, RT.loadedRadius || RT_RADIUS || 2000);
+  var url = apiEndpoint() + '?lat=' + encodeURIComponent(center.lat) + '&lng=' + encodeURIComponent(center.lng) + '&kw=' + encodeURIComponent(term) + '&radius=' + rad + '&limit=60';
+  rtFetchJson(url, 9500).then(function(data){
+    if(seq !== RT_SEQ) return;
+    RT_LOADING = null;
+    if(Array.isArray(data)) data = {ok:true, places:data};
+    var list = (data && (data.ok === true || Array.isArray(data.places)) && Array.isArray(data.places)) ? data.places : [];
+    list = list.filter(function(p){ return p && p.name && isFinite(+p.lat) && isFinite(+p.lng) && p.cat; });
+    var c2 = (data && data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng)) ? data.center : center;
+    rtApply(name, c2, list);
+    if(RT){ RT.loadedCat='kw'; RT.kw=term; RT.kwPlaces=list; RT.loadedRadius=rad; RT.count=list.length; }
+    state.cat = 'all';
+    render();
+  });
+}
+function rtClearKeyword(){
+  state.kw = '';
+  syncResultSearch();
+  if(!RT || !RT.center) { render(); return; }
+  if(RT.loadedCat === 'kw' || RT.kw){
+    RT.kw = null; RT.kwPlaces = null;
+    rtRefetchCat(rtWantedCat(state.cat));
+    return;
+  }
+  var want = rtWantedCat(state.cat);
+  if((RT.loadedCat || 'all') !== want){ rtRefetchCat(want); return; }
+  runNow();
+}
+function syncResultSearch(){
+  var box = document.getElementById('rsearch');
+  var inp = document.getElementById('rsearchInput');
+  var clr = document.getElementById('rsearchClear');
+  if(!box) return;
+  var show = (state.screen === 'result') && !!RT && !RT_LOADING && !(state.custom && state.customPlan);
+  box.hidden = !show;
+  if(!show) return;
+  if(inp){
+    var area = (RT && RT.query) ? RT.query : '이 지역';
+    inp.placeholder = '🔍 ' + area + '에서 바로 찾기 · 예: 노래방, 라멘, PC방, 서점';
+    if(document.activeElement !== inp) inp.value = state.kw || '';
+  }
+  if(clr) clr.hidden = !(state.kw || (inp && inp.value));
 }
 /* ---------- 렌더: 탭 ---------- */
 function renderTabs(){
@@ -3199,11 +3297,31 @@ function renderResult(){
   if(!el) return;
   if(RT_LOADING){ el.innerHTML = rtLoadingHTML(RT_LOADING.name); return; }
   var html;
-  if(state.custom && state.customPlan) html = customResultHTML(state.customPlan);
+  if(RT && RT.kw && !(state.custom && state.customPlan)) html = kwResultHTML();
+  else if(state.custom && state.customPlan) html = customResultHTML(state.customPlan);
   else if(state.when==='now' && state.course) html = nowResultHTML(state.course);
   else html = tripResultHTML(state.plan);
   el.innerHTML = html + stayEntryHTML();
   hydrateRealPhotos();
+}
+function kwResultHTML(){
+  var a = currentAnchor();
+  var list = (RT && RT.kwPlaces) || [];
+  var kw = (RT && RT.kw) || state.kw || '';
+  var rad = (RT && RT.loadedRadius) ? RT.loadedRadius : 2000;
+  var head = '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
+    '<h1 class="rtitle">‘'+esc(kw)+'’ 검색 결과<span class="rtbadge">실시간</span></h1><p class="rsub">'+esc(a.name)+' 주변 · '+(rad>=1000?(rad/1000)+'km':rad+'m')+' 반경</p></div>'+
+    '<div class="maplinks"><div class="maplinks-t">지도에서 ‘'+esc(kw)+'’ 바로 찾기</div><div class="maplinks-b">'+searchMapLinks(a.name + ' ' + kw)+'</div></div>'+
+    pinBannerHTML();
+  if(!list.length){
+    return head + '<div class="empty"><b>'+esc(a.name)+'</b> 주변에서 ‘'+esc(kw)+'’에 맞는 곳을 찾지 못했어요.<br>다른 검색어를 넣거나 × 를 눌러 원래 결과로 돌아가 보세요.</div>' +
+      '<div class="actionbar"><button type="button" class="ab-ghost" data-act="kw-clear">× 검색 지우고 원래 결과</button></div>';
+  }
+  var meta = '<p class="resultmeta">'+esc(a.name+' 반경 안에서 ‘'+kw+'’ 실제 검색 결과 '+list.length+'곳 · ★ 평점·리뷰·영업시간은 카카오맵 실제 정보가 확인된 곳만 표시해요')+'</p>';
+  var cards = list.map(function(p){ return cardHTML({spot:p}, 0, false); }).join('');
+  return head + meta + '<div class="timeline">'+cards+'</div>' +
+    '<div class="actionbar"><button type="button" class="ab-ghost" data-act="kw-clear">× 검색 지우고 원래 결과</button></div>' +
+    '<p class="fineprint">‘'+esc(kw)+'’ 키워드로 이 지역 반경 안을 실제 검색한 결과예요. 방문 전에 영업시간을 확인해 주세요.</p>';
 }
 function courseMapHTML(anchor, steps, mode){
   var pref = getMapPref();
@@ -3291,6 +3409,62 @@ function walkCourseHTML(c){
     '<div class="wc-notes">도보 시간은 직선거리 기준 예상치예요. 영업시간·입장료는 방문 전에 확인해 주세요.</div>' +
   '</div>';
 }
+function soloCourseHTML(c){
+  var a = c.anchor;
+  var sp = (c.steps || []).map(function(st){ return st && st.spot; }).filter(function(s){ return s && s.cat === 'solo'; });
+  if(!sp.length) return '';
+  var main = sp[0];
+  var picks = [main];
+  function kindOf(s){ return (s && (s.realCat || s.soloKind)) || 'solo'; }
+  /* 2·3코스는 첽子 종류가 다른 곳으로 고른다 (예: 카페 → 서점 → 산책) */
+  for(var i=1;i<sp.length && picks.length<3;i++){
+    var s = sp[i];
+    if(picks.indexOf(s) >= 0) continue;
+    var kinds = picks.map(kindOf);
+    if(kinds.indexOf(kindOf(s)) < 0) picks.push(s);
+  }
+  for(var j=1;j<sp.length && picks.length<3;j++){ if(sp[j] && picks.indexOf(sp[j]) < 0) picks.push(sp[j]); }
+  var numIcons = ['1️⃣','2️⃣','3️⃣'];
+  function stopHTML(s, idx){
+    var prv = picks[Math.max(0, idx - 1)];
+    var meta = [];
+    if(idx === 0){
+      if(s.rating !== null && s.rating !== undefined) meta.push(ratingPlain(s));
+      if(s.distance !== null && s.distance !== undefined && isFinite(+s.distance)) meta.push('검색 지점에서 ' + (+s.distance >= 1000 ? (s.distance/1000).toFixed(1) + 'km' : Math.round(s.distance) + 'm'));
+    } else {
+      var dd = distM(prv, s);
+      meta.push('도보 약 ' + Math.max(1, Math.round(dd / 78)) + '분 · ' + (dd >= 1000 ? (dd/1000).toFixed(1) + 'km' : Math.round(dd) + 'm'));
+      if(s.rating !== null && s.rating !== undefined) meta.push(ratingPlain(s));
+    }
+    if(s.sub) meta.unshift(s.sub);
+    var tag = s.soloTag || '혼자';
+    return '<div class="wc-stop"><span class="wc-num" aria-hidden="true">'+numIcons[idx]+'</span>' +
+      '<div class="wc-main"><div class="wc-name">'+esc(s.name)+'<span class="wc-tag">'+esc(tag)+'</span></div>' +
+        '<div class="wc-meta">'+meta.map(function(m){ return '<span>'+esc(m)+'</span>'; }).join('')+'</div>' +
+        '<div class="wc-links">' +
+          '<a class="naver" href="'+esc(naverPlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'길찾기</a>' +
+          '<a class="kakao" href="'+esc(kakaoLink(s))+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>' +
+          (s.bookStore ? '<a href="'+esc(naverSearchURL(s.name + ' 리뷰'))+'" target="_blank" rel="noopener">📖 책 목록·리뷰</a>' : '') +
+        '</div></div></div>';
+  }
+  var flow = picks.map(function(s, i){ return (i ? '<div class="wc-arrow" aria-hidden="true">↓</div>' : '') + stopHTML(s, i); }).join('');
+  var courseSteps = picks.map(function(s){ return {spot:s}; });
+  var mapBtns = '';
+  if(courseSteps.length >= 2){
+    mapBtns = '<div class="wc-coursebtn">' +
+      '<a class="naver" href="'+esc(naverCourseURL(null, courseSteps, 'walk'))+'" target="_blank" rel="noopener">🗺️ 네이버지도로 이 코스 걷기</a>' +
+      '<a class="google" href="'+esc(googleCourseURL(null, courseSteps, 'walk'))+'" target="_blank" rel="noopener">구글지도로 이 코스 걷기</a>' +
+    '</div>';
+  }
+  return '<div class="walkcourse solocard">' +
+    '<div class="wc-k">🎧 오늘의 혼자 놀기 코스 · '+esc(a.name)+' 주변 실제 조회</div>' +
+    '<div class="wc-head">오늘은 혼자 <b>'+esc(main.name)+'</b>에서 시간 보내기 어때요?</div>' +
+    '<div class="wc-sub">'+esc(a.name)+' 반경 안에서 실제로 조회된 혼자 가기 좋은 곳을 추려서 이어 붙였어요.</div>' +
+    '<div class="wc-flow">'+flow+'</div>' +
+    mapBtns +
+    '<div class="wc-notes">혼자 편하게 머물기 좋은 곳 위주로 골랐어요. 영업시간·좌석은 방문 전에 확인해 주세요.</div>' +
+  '</div>';
+}
 function nowResultHTML(c){
   var a = c.anchor;
   var isRt = !!a.rt;
@@ -3300,8 +3474,10 @@ function nowResultHTML(c){
   if(!c.steps.length){
     body = (isRt ? rtEmptyHTML(c) : fallbackHTML(c)) + upcomingHTML(c);
   } else {
-    var walkCard = (c.cat === 'walk' && isRt) ? walkCourseHTML(c) : '';
-    body = walkCard + '<div class="timeline">'+stepsHTML(c.steps,false)+'</div>';
+    var specialCard = '';
+    if(c.cat === 'walk' && isRt) specialCard = walkCourseHTML(c);
+    else if(c.cat === 'solo' && isRt) specialCard = soloCourseHTML(c);
+    body = specialCard + '<div class="timeline">'+stepsHTML(c.steps,false)+'</div>';
   }
   /* 상단 안내 박스 여러 개 → 작은 회색 한 줄로 통합 */
   var meta = [];
@@ -3312,13 +3488,14 @@ function nowResultHTML(c){
     meta.push(catTxt);
     if(c.cat === 'cinema') meta.push('🎟️ 상영시간표 버튼으로 시간 확인');
     if(c.cat === 'walk') meta.push('아래 카드는 코스에 담긴 산책 스팟부터 차례로');
+    if(c.cat === 'solo') meta.push('혼자 편하게 가기 좋은 곳 위주로 추렸어요');
     if(c.notice) meta.push(c.notice);
     if(c.excludedClosed>0) meta.push('오늘(' + wdName(c.wd) + '요일) 쉬는 곳 ' + c.excludedClosed + '곳 제외');
     if(c.cat === 'all') meta.push('추천 조합 중 하나 · 아래 ‘다른 조합’을 누르면 새로 뽑아요');
   }
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">'+esc(a.name + (c.cat==='walk' ? ' 산책 코스' : (c.cat==='cinema' ? ' 영화관' : ' 코스')))+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
+    '<h1 class="rtitle">'+esc(a.name + (c.cat==='walk' ? ' 산책 코스' : (c.cat==='cinema' ? ' 영화관' : (c.cat==='solo' ? ' 혼자 놀기' : ' 코스'))))+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
     courseMapHTML(a, c.steps, c.move)+
     pinBannerHTML()+
     '<p class="resultmeta">'+esc(meta.join(' · '))+'</p>'+
@@ -4839,6 +5016,7 @@ function show(screen, fromPop){
   if(screen === 'stay') renderStay();
   if(screen === 'result' || screen === 'stay' || screen === 'ai') autoUserLoc();
   renderTabs();
+  syncResultSearch();
   renderMainNav();
   updateBadge();
   if(screen!=='saved' && screen!=='ai') window.scrollTo(0,0);
@@ -4898,7 +5076,7 @@ function nextSeoulHub(){
 }
 function go(){
   var p = selectedPick();
-  state.variant = 0; state.cat = 'all'; state.seoulMode = false;
+  state.variant = 0; state.cat = 'all'; state.seoulMode = false; state.kw = '';
   if(p.type === 'geo' && GEO.lat !== null && GEO.lng !== null){
     goRealtimeCoords(GEO.lat, GEO.lng, GEO.label || '현위치');
     return;
@@ -5138,16 +5316,18 @@ document.addEventListener('click', function(ev){
     if(state.screen==='result'){
       if(RT_LOADING) return;
       if(state.custom && state.customPlan) return;
-      /* 영화관·산책은 전용 조회가 필요하고, 거기서 빠져나올 때도 cat=all로 다시 채운다 */
+      if(state.kw){ state.kw = ''; syncResultSearch(); }
+      /* 영화관·산책·혼자 놀기는 전용 조회가 필요하고, 거기서 빠져나올 때도 cat=all로 다시 채운다 */
       if(RT && RT.center && state.when==='now'){
-        var loaded = RT.loadedCat || 'all';
-        var want = (ncat==='cinema' || ncat==='walk') ? ncat : 'all';
-        if(loaded !== want){ rtRefetchCat(want); return; }
+        var loaded = (RT.kw ? 'kw' : (RT.loadedCat || 'all'));
+        var want = rtWantedCat(ncat);
+        if(loaded !== want){ RT.kw = null; RT.kwPlaces = null; rtRefetchCat(want); return; }
       }
       if(state.when==='now') runNow(); else runTrip();
     } else { renderTabs(); }
     return;
   }
+  if(act==='kw-clear'){ rtClearKeyword(); return; }
   if(act==='reroll'){
     state.variant++;
     if(state.seoulMode && state.when==='now'){ goRealtime(nextSeoulHub()); return; }
@@ -5206,6 +5386,11 @@ document.addEventListener('click', function(ev){
 });
 document.addEventListener('input', function(ev){
   if(ev.target && ev.target.id==='regionSearch'){ renderDrop(ev.target.value); return; }
+  if(ev.target && ev.target.id==='rsearchInput'){
+    var c = document.getElementById('rsearchClear');
+    if(c) c.hidden = !ev.target.value;
+    return;
+  }
 });
 document.addEventListener('change', function(ev){
   if(ev.target && ev.target.id==='nowTimeInput'){
@@ -5219,6 +5404,18 @@ document.addEventListener('change', function(ev){
   if(ev.target && ev.target.id==='stayAreaSelect'){ staySelectArea(ev.target.value); return; }
 });
 document.addEventListener('keydown', function(ev){
+  if(ev.target && ev.target.id==='rsearchInput' && ev.key === 'Enter'){
+    if(ev.isComposing || ev.keyCode === 229) return;
+    ev.preventDefault();
+    var kv = ev.target.value.trim();
+    if(!kv){ rtClearKeyword(); return; }
+    ev.target.blur();
+    rtKeywordSearch(kv);
+    return;
+  }
+  if(ev.target && ev.target.id==='rsearchInput' && ev.key === 'Escape'){
+    ev.preventDefault(); rtClearKeyword(); return;
+  }
   if(ev.target && ev.target.id==='homeInput' && ev.key === 'Enter'){
     if(ev.isComposing || ev.keyCode === 229) return;
     ev.preventDefault(); homeSave(); return;

@@ -11,9 +11,9 @@
 'use strict';
 
 var KAKAO_BASE = 'https://dapi.kakao.com/v2/local/search/';
-var VALID_CATS = ['all', 'cafe', 'food', 'play', 'see', 'event', 'stay', 'cinema', 'walk'];
-var STAY = { food: 60, cafe: 45, play: 50, see: 40, event: 60, stay: 120, cinema: 120, walk: 40 };
-var CAT_ORDER = { stay: 0, food: 1, cafe: 2, play: 3, see: 4, event: 5, cinema: 6, walk: 7 };
+var VALID_CATS = ['all', 'cafe', 'food', 'play', 'see', 'event', 'stay', 'cinema', 'walk', 'solo'];
+var STAY = { food: 60, cafe: 45, play: 50, see: 40, event: 60, stay: 120, cinema: 120, walk: 40, solo: 60 };
+var CAT_ORDER = { stay: 0, food: 1, cafe: 2, play: 3, see: 4, event: 5, cinema: 6, walk: 7, solo: 8 };
 var STAY_TIERS = {
   all: { label: '전체', words: ['호텔', '모텔', '펜션', '게스트하우스', '리조트'] },
   budget: { label: '가성비', words: ['게스트하우스', '모텔', '호스텔', '여관'] },
@@ -339,6 +339,73 @@ function walkRankScore(p) {
   return s;
 }
 
+/* ---------- 서점·책방 분류 ----------
+   독립서점·북카페·교보문고·영풍문고·알라딘 중고서점 같은 실제 서점만 남기고
+   문구점·참고서/학원교재 판매점·복사집은 제외한다. */
+var BOOK_RE = /서점|책방|북카페|북 ?스토어|중고서적|고서점|독립서점|교보문고|영풍문고|알라딘|반디앤루니스|예스24|북스토어|책 ?가게/;
+var BOOK_DROP_RE = /문구|문방구|참고서|교재|학원|교습|방문판매|복사|인쇄|프린트|학용품|완구|잡화|편의점|전산|OA|사무용품/;
+function bookKindOf(doc) {
+  var cn = String(doc.category_name || '');
+  var pn = String(doc.place_name || '');
+  var hay = cn + ' ' + pn;
+  if (BOOK_DROP_RE.test(hay)) return false;
+  if (!BOOK_RE.test(hay)) return false;
+  if (/음식점|카페|주점|호프/.test(cn) && !/북카페/.test(hay)) return false;
+  return true;
+}
+
+/* ---------- 혼자 놀기 분류 ----------
+   조용한 카페·카공, 혼밥(라멘·돈까스·국밥·백반·카레·우동·덮밥), 만화카페·코인노래방·오락실·서점·전시·영화관·산책로.
+   고기/구이/호프/술집/방탈출/단체석 같은 다인 위주 장소는 제외한다. */
+var SOLO_DROP_RE = /고기|구이|삼겹|갈비|곱창|막창|족발|보쌈|호프|맥주|주점|이자카야|포차|술집|뷔페|방탈출|단체|모임|회식|파티|룸|키즈|유아|PC방|피씨방|피시방|당구|볼링|사우나|찜질방|아파트|부동산|병원|약국|학원|미용|네일|왁싱|마사지|세탁|스크린골프|노래연습장/;
+var SOLO_GOOD_RE = /조용|카공|스터디|독서|1인|혼밥|혼자|혼놀|라멘|돈까스|국밥|백반|카레|우동|덮밥|카운터|바테이블|만화카페|코인노래방|오락실|서점|책방|북카페|독립서점|교보문고|영풍문고|알라딘|전시|미술관|영화관|산책|공원|도서관/;
+function soloAllowed(p) {
+  var txt = (p.name || '') + ' ' + (p.category_name || '');
+  if (SOLO_DROP_RE.test(txt)) {
+    /* 혼밥·1인 명시된 곳은 예외적으로 살림 */
+    if (!/혼밥|혼자|1인\s?(석|전용|식사)/.test(txt)) return false;
+  }
+  if (/노래방/.test(txt) && !/코인\s?노래방/.test(txt)) return false;
+  if (/방탈출/.test(txt)) return false;
+  return true;
+}
+function soloRankScore(p) {
+  var txt = (p.name || '') + ' ' + (p.category_name || '') + ' ' + (p.soloTag || '');
+  var s = ratingScoreOf(p) * 1.0;
+  if (SOLO_GOOD_RE.test(txt)) s += 2.0;
+  if (p.bookStore) s += 1.5;
+  if (/카공|스터디|독서|조용|혼밥|혼자|1인/.test(txt)) s += 0.8;
+  return s;
+}
+function soloTagOf(cat, p) {
+  if (cat === 'cafe') return '☕ 카페';
+  if (cat === 'food') return '🍜 혼밥';
+  if (cat === 'play') return '🎮 혼놀';
+  if (cat === 'cinema') return '🎬 영화관';
+  if (cat === 'walk') return '🌿 산책';
+  if (cat === 'see') return (p && p.bookStore) ? '📚 서점' : '🖼️ 전시·문화';
+  return '혼자';
+}
+/* 키워드 검색(kw) 전용 완화 분류: 일반 catOf가 놓치는 서점·산책·영화관도 잡아준다 */
+function catOfLoose(doc) {
+  var cn = String(doc.category_name || '');
+  var pn = String(doc.place_name || '');
+  if (SKIP_RE.test(cn + ' ' + pn)) return null;
+  if (isYouthDrop(cn, pn)) return null;
+  var dc = catOf(doc, null);
+  if (dc) return dc;
+  if (bookKindOf(doc)) return 'see';
+  if (cinemaKindOf(doc)) return 'cinema';
+  if (walkKindOf(doc)) return 'walk';
+  var code = String(doc.category_group_code || '');
+  if (code === 'CE7') return 'cafe';
+  if (code === 'FD6') return 'food';
+  if (code === 'AD5') return null;
+  if (/음식점|카페|제과|베이커리/.test(cn)) return /카페|커피|제과|베이커리|디저트/.test(cn) ? 'cafe' : 'food';
+  if (/문화|예술|전시|미술|공연/.test(cn)) return 'see';
+  return 'play';
+}
+
 /* 행사 분류: 팝업스토어·축제·전시·플리마켓·공연 등 실제 행사성 키워드 */
 var EVENT_RE = /팝업|페스티벌|페스타|축제|행사|전시|전시회|플리마켓|플리 ?마켓|박람회|야시장|빛초롱|초롱|불꽃|공연|콘서트|아트페어|페어|쇼케이스|무대|팝업스토어|체험전|미디어아트|카운트다운|해맞이|크리스마스 ?마켓|마켓/;
 
@@ -360,6 +427,7 @@ function catOf(doc, hint) {
   if (isYouthDrop(cn, pn)) return null;
   if (hint === 'cinema') return cinemaKindOf(doc) ? 'cinema' : null;
   if (hint === 'walk') return walkKindOf(doc) ? 'walk' : null;
+  if (hint === 'book') return bookKindOf(doc) ? 'see' : null;
   if (hint === 'event') {
     return EVENT_RE.test(cn + ' ' + pn) ? 'event' : null;
   }
@@ -497,6 +565,8 @@ function normalize(doc, cat, dist) {
   if (cat === 'cafe' && (BAR_RE.test(cn) || /와인|칵테일/.test(cn))) badges.push('한잔');
   var cinemaBrand = (cat === 'cinema') ? cinemaBrandOf(name + ' ' + cn) : null;
   if (cat === 'cinema' && cinemaBrand && cinemaBrand !== '영화관') badges.push(cinemaBrand);
+  var bookStore = bookKindOf(doc);
+  if (bookStore) badges.push('📚 서점');
   var dTxt = fmtDist(dist);
   if (dTxt) badges.push(dTxt);
 
@@ -546,6 +616,7 @@ function normalize(doc, cat, dist) {
     category_name: cn,
     cinemaBrand: cinemaBrand || null,
     timetableUrl: timetableUrl || null,
+    bookStore: !!bookStore,
     distance: (typeof dist === 'number' && isFinite(dist)) ? Math.round(dist) : null
   };
 }
@@ -574,10 +645,31 @@ function flattenDoc(d) {
 }
 
 /* ---------- 3) 검색 작업 목록 ---------- */
+function buildKwJobs(kw, center, radius) {
+  return [
+    { endpoint: 'keyword', hint: 'kw', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 45, page: 1, sort: 'distance' } },
+    { endpoint: 'keyword', hint: 'kw', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 45, page: 2, sort: 'distance' } },
+    { endpoint: 'keyword', hint: 'kw', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 30, page: 1, sort: 'accuracy' } }
+  ];
+}
 function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   var jobs = [];
   var c = { x: center.lng, y: center.lat, radius: radius, size: 15 };
 
+  if (cat === 'solo') {
+    /* 혼자 놀기: 조용한 카페·카공 / 혼밥 메뉴 / 만화카페·코인노래방·오락실 / 서점 / 전시 / 영화관 / 산책 */
+    var soloKws = [
+      ['조용한 카페', null], ['카공 카페', null], ['독서 카페', null],
+      ['혼밥', null], ['라멘', null], ['돈까스', null], ['국밥', null], ['백반', null], ['카레', null], ['우동', null], ['덮밥', null],
+      ['만화카페', 'play'], ['코인노래방', 'play'], ['오락실', 'play'], ['전시', null],
+      ['서점', 'book'], ['독립서점', 'book'], ['책방', 'book'], ['북카페', 'book'], ['교보문고', 'book'], ['영풍문고', 'book'], ['알라딘 중고서점', 'book'],
+      ['영화관', 'cinema'], ['산책로', 'walk'], ['공원', 'walk']
+    ];
+    soloKws.forEach(function(pair) {
+      jobs.push({ endpoint: 'keyword', hint: pair[1], params: { query: pair[0], x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+    });
+    return jobs;
+  }
   if (cat === 'cinema') {
     /* 영화관: 체인 브랜드 + 일반 영화관 + 자동차극장 + 독립·작은영화관. 모두 반경 내만 조회한다. */
     ['영화관', 'CGV', '롯데시네마', '메가박스', '자동차극장', '독립영화관', '작은영화관', '시네큐'].forEach(function(kw) {
@@ -635,6 +727,12 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   }
   if (wantSee && cat !== 'play') {
     jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'CT1', x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+  }
+  /* 서점·책방 보강 (볼거리/문화 탭): 독립서점·북카페·교보/영풍/알라딘 중고서점 */
+  if (cat === 'see') {
+    ['서점', '독립서점', '책방', '북카페', '교보문고', '영풍문고', '알라딘 중고서점'].forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: 'book', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+    });
   }
   if (wantPlay) {
     var actPrefix = q ? (q + ' ') : '';
@@ -1054,6 +1152,10 @@ function pickRatingTargets(out, cat, cap, tier) {
   out.forEach(function(p) { (byCat[p.cat] || (byCat[p.cat] = [])).push(p); });
   function order(list) {
     return list.slice().sort(function(a, b) {
+      if (cat === 'solo') {
+        var sa = soloRankScore(a), sb = soloRankScore(b);
+        if (sa !== sb) return sb - sa;
+      }
       var fa = funScoreOf(a), fb = funScoreOf(b);
       if (fa !== fb) return fb - fa;
       var ra = a._refScore || 0, rb = b._refScore || 0;
@@ -1074,6 +1176,7 @@ function pickRatingTargets(out, cat, cap, tier) {
   else if (cat === 'event') quotas = { event: 6 };
   else if (cat === 'cinema') quotas = { cinema: cap };
   else if (cat === 'walk') quotas = { walk: 16, cafe: 6, food: 2 };
+  else if (cat === 'solo') quotas = { solo: cap };
   else { quotas = {}; quotas[cat] = cap; }
   var picked = [], seen = {};
   function take(k, n) {
@@ -1148,29 +1251,105 @@ function normalizeEventKey(s) {
 function normalizeNameKey(s) {
   return String(s || '').replace(/\s+/g, '').replace(/[^\w가-힣]/g, '').toLowerCase();
 }
+function kstTodayIso() {
+  var k = kstNowDate();
+  function p(n) { return n < 10 ? ('0' + n) : String(n); }
+  return k.getFullYear() + '-' + p(k.getMonth() + 1) + '-' + p(k.getDate());
+}
+function ymdStr(y, m, d) {
+  y = +y; m = +m; d = +d;
+  if (!(y >= 2020 && y <= 2099 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+  return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
+}
+function inferEventYear(m, d, nowK) {
+  var y = nowK.getFullYear();
+  var nowT = Date.UTC(nowK.getFullYear(), nowK.getMonth(), nowK.getDate());
+  var t = Date.UTC(y, m - 1, d);
+  /* 45일 넘게 과거로 잡히면 내년 행사로 본다 (예: 12월 글의 '1.5') */
+  if (t < nowT - 45 * 86400000) y += 1;
+  return y;
+}
+/* 행사 기간 파싱 (KST 오늘 기준)
+   반환: { from, to, expired, hasDate }
+   · YYYY.MM.DD~YYYY.MM.DD / MM.DD~MM.DD / M월 D일~M월 D일 / ~12/18 / 12월 15일까지
+   · 종료일이 오늘(KST)보다 이전이거나 '성황리 종료·지난·마감됨' 같은 문구가 있으면 expired=true */
+function parseEventPeriod(text) {
+  var t = String(text || '').replace(/\u00a0/g, ' ');
+  var nowK = kstNowDate();
+  var today = kstTodayIso();
+  var ivs = [];
+  var m;
+  /* 1) YYYY.MM.DD ~ [YYYY.]MM.DD */
+  var reFull = /(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*(?:~|∼|-|–|—|부터|to)\s*(?:(20\d{2})\s*[.\-\/]\s*)?(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
+  while ((m = reFull.exec(t))) {
+    var fy = +m[1], fm = +m[2], fd = +m[3], ty = m[4] ? +m[4] : +m[1], tm = +m[5], td = +m[6];
+    if (ty === fy && (tm < fm || (tm === fm && td < fd))) ty = fy + 1;
+    var fa = ymdStr(fy, fm, fd), ea = ymdStr(ty, tm, td);
+    if (fa && ea && fa <= ea) ivs.push({ from: fa, to: ea });
+  }
+  /* 2) MM.DD ~ MM.DD / MM/DD ~ MM/DD (연도 없음) */
+  var reMd = /(?:^|[^\d.])(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*(?:~|∼|-|–|—|부터|to)\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?!\d)/g;
+  while ((m = reMd.exec(t))) {
+    var fm2 = +m[1], fd2 = +m[2], tm2 = +m[3], td2 = +m[4];
+    if (fm2 < 1 || fm2 > 12 || tm2 < 1 || tm2 > 12 || fd2 < 1 || fd2 > 31 || td2 < 1 || td2 > 31) continue;
+    var fy2 = inferEventYear(fm2, fd2, nowK);
+    var ty2 = (tm2 < fm2) ? (fy2 + 1) : fy2;
+    var fb = ymdStr(fy2, fm2, fd2), eb = ymdStr(ty2, tm2, td2);
+    if (fb && eb && fb <= eb) ivs.push({ from: fb, to: eb });
+  }
+  /* 3) [YYYY년] M월 D일 ~ [M월] D일 */
+  var reKo = /(?:(20\d{2})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*(?:~|∼|-|–|—|부터|to)\s*(?:(20\d{2})\s*년\s*)?(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일/g;
+  while ((m = reKo.exec(t))) {
+    var fm3 = +m[2], fd3 = +m[3], tm3 = m[5] ? +m[5] : +m[2], td3 = +m[6];
+    if (fm3 < 1 || fm3 > 12 || tm3 < 1 || tm3 > 12) continue;
+    var fy3 = m[1] ? +m[1] : inferEventYear(fm3, fd3, nowK);
+    var ty3 = m[4] ? +m[4] : fy3;
+    if (ty3 === fy3 && !m[4] && tm3 < fm3) ty3 = fy3 + 1;
+    var fc = ymdStr(fy3, fm3, fd3), ec = ymdStr(ty3, tm3, td3);
+    if (fc && ec && fc <= ec) ivs.push({ from: fc, to: ec });
+  }
+  /* 4) 종료일만 있는 경우: '~12/18', '12월 15일까지', '12.15 마감' */
+  var endCands = [];
+  var reEnd1 = /(?:~|∼)\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?!\d)/g;
+  while ((m = reEnd1.exec(t))) {
+    var em = +m[1], ed = +m[2];
+    if (em >= 1 && em <= 12 && ed >= 1 && ed <= 31) endCands.push([em, ed]);
+  }
+  var reEnd2 = /(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일\s*(?:까지|마감|종료|폐막)/g;
+  while ((m = reEnd2.exec(t))) {
+    var em2 = m[1] ? +m[1] : (nowK.getMonth() + 1), ed2 = +m[2];
+    if (em2 >= 1 && em2 <= 12 && ed2 >= 1 && ed2 <= 31) endCands.push([em2, ed2]);
+  }
+  var reEnd3 = /(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*(?:까지|마감|종료|폐막)/g;
+  while ((m = reEnd3.exec(t))) {
+    var em3 = +m[1], ed3 = +m[2];
+    if (em3 >= 1 && em3 <= 12 && ed3 >= 1 && ed3 <= 31) endCands.push([em3, ed3]);
+  }
+  if (!ivs.length && endCands.length) {
+    for (var ci = 0; ci < endCands.length; ci++) {
+      var ey = inferEventYear(endCands[ci][0], endCands[ci][1], nowK);
+      var ee = ymdStr(ey, endCands[ci][0], endCands[ci][1]);
+      if (ee) ivs.push({ from: null, to: ee });
+    }
+  }
+  var out = { from: null, to: null, expired: false, hasDate: !!ivs.length };
+  if (ivs.length) {
+    ivs.sort(function(a, b) { return String(a.to).localeCompare(String(b.to)); });
+    out.to = ivs[ivs.length - 1].to;
+    var froms = ivs.map(function(x) { return x.from; }).filter(Boolean).sort();
+    out.from = froms.length ? froms[0] : null;
+  }
+  var endedKw = /(성황리(?:에)?\s*종료|성황리에?\s*마무리|종료\s*됐|종료됨|종료\s*되었|종료되었|이미\s*종료|운영\s*종료|막을\s*내렸|폐막했|폐막\s*됨|끝났|마감\s*됐|마감되었|지난\s*(?:달|주|해|해의|가을|겨울|여름|봄)\s*(?:열린|열렸|개최|진행|축제|행사))/;
+  if (endedKw.test(t)) out.expired = true;
+  if (out.to && out.to < today) out.expired = true;
+  if (out.from && out.from < today && out.to && out.to < today) out.expired = true;
+  return out;
+}
 function extractEventDates(text) {
-  var t = String(text || '');
+  var p = parseEventPeriod(text);
   var out = {};
-  function pad(x) { x = String(x); return x.length < 2 ? ('0' + x) : x; }
-  var m = /(20\d{2})[.\-\/]\s*(\d{1,2})[.\-\/]\s*(\d{1,2})\s*(?:~|-|–|—|부터|까지|to)\s*(?:(20\d{2})[.\-\/]\s*)?(\d{1,2})[.\-\/]\s*(\d{1,2})/.exec(t);
-  if (m) {
-    out.from = m[1] + '-' + pad(m[2]) + '-' + pad(m[3]);
-    out.to = (m[4] || m[1]) + '-' + pad(m[5]) + '-' + pad(m[6]);
-    return out;
-  }
-  var m2 = /(\d{1,2})월\s*(\d{1,2})일\s*(?:~|-|–|부터)\s*(\d{1,2})월\s*(\d{1,2})일/.exec(t);
-  if (m2) {
-    var y = kstNowDate().getFullYear();
-    out.from = y + '-' + pad(m2[1]) + '-' + pad(m2[2]);
-    out.to = y + '-' + pad(m2[3]) + '-' + pad(m2[4]);
-    return out;
-  }
-  var m3 = /(\d{1,2})월\s*(\d{1,2})일\s*(?:~|-|–|부터)\s*(\d{1,2})일/.exec(t);
-  if (m3) {
-    var y3 = kstNowDate().getFullYear();
-    out.from = y3 + '-' + pad(m3[1]) + '-' + pad(m3[2]);
-    out.to = y3 + '-' + pad(m3[1]) + '-' + pad(m3[3]);
-  }
+  if (p.from) out.from = p.from;
+  if (p.to) out.to = p.to;
   return out;
 }
 /* ---------- 3-c-0) 행사 지역 일치 필터 ----------
@@ -1405,21 +1584,23 @@ function buildWebEvents(docs, center, regionLabel, query, rctx) {
     if (rctx && !eventTextInRegion(textAll, rctx)) return;
     var nowK = kstNowDate(), curY = nowK.getFullYear(), curM = nowK.getMonth() + 1;
     function p2(n) { n = String(n); return n.length < 2 ? ('0' + n) : n; }
-    var years = textAll.match(/20\d{2}/g) || [];
-    if (years.length && years.indexOf(String(curY)) < 0) return;
-    var dates = extractEventDates(textAll);
-    var monthHit = false;
-    if (dates.from) {
-      var curYm = curY + '-' + p2(curM);
-      if (String(dates.from).slice(0, 7) === curYm || String(dates.to || '').slice(0, 7) === curYm) monthHit = true;
-    }
-    if (!monthHit) {
+    var textAll = title + ' ' + desc;
+    /* KST 오늘 기준 기간 파싱: 종료일이 오늘보다 이전이거나 이미 종료 문구가 있으면 무조건 탈락 */
+    var per = parseEventPeriod(textAll);
+    if (per.expired) return;
+    if (per.to && per.to > (curY + 1) + '-' + p2(curM) + '-' + p2(nowK.getDate())) return; /* 1년 넘게 먼 행사는 제외 */
+    if (per.hasDate) {
+      /* 날짜가 확인되었고 오늘 이후 종료라면 연·월 필터 없이 통과 */
+    } else {
+      var years = textAll.match(/20\d{2}/g) || [];
+      if (years.length && years.indexOf(String(curY)) < 0) return;
       var mset = {};
       var mmre = /(?:^|[^\d])(\d{1,2})\s*월/g, mx;
       while ((mx = mmre.exec(textAll))) { var mn = parseInt(mx[1], 10); if (mn >= 1 && mn <= 12) mset[mn] = 1; }
       var mkeys = Object.keys(mset);
       if (mkeys.length && !mset[curM]) return;
     }
+    var dates = { from: per.from, to: per.to };
     var key = normalizeEventKey(title);
     if (!key || seen[key]) return;
     seen[key] = 1;
@@ -1609,6 +1790,7 @@ module.exports = async function handler(req, res) {
 
   var qp = parseQuery(req.url || '');
   var q = String(qp.q || '').trim();
+  var kw = String(qp.kw || '').trim().slice(0, 40);
 
   var lat = parseFloat(qp.lat), lng = parseFloat(qp.lng);
   var hasPoint = isFinite(lat) && isFinite(lng) && (lat !== 0 || lng !== 0);
@@ -1620,6 +1802,8 @@ module.exports = async function handler(req, res) {
 
   var cat = String(qp.cat || 'all').trim().toLowerCase();
   if (VALID_CATS.indexOf(cat) < 0) cat = 'all';
+  var isKw = !!kw;
+  var isSolo = (cat === 'solo');
   var tier = String(qp.tier || 'all').trim().toLowerCase();
   if (!STAY_TIERS[tier]) tier = 'all';
   var mode = String(qp.mode || '').trim();
@@ -1716,9 +1900,9 @@ module.exports = async function handler(req, res) {
     }
 
     /* 교차 검증: 블루리본·지자체 업무추진비·네이버/구글·인스타 핫플 (로컬 검색과 병렬 실행) */
-    var verifyPromise = (cat !== 'stay' && cat !== 'event' && cat !== 'cinema' && cat !== 'walk') ? collectVerifyDocs(admin, q, key) : Promise.resolve([]);
+    var verifyPromise = (!isKw && !isSolo && cat !== 'stay' && cat !== 'event' && cat !== 'cinema' && cat !== 'walk') ? collectVerifyDocs(admin, q, key) : Promise.resolve([]);
 
-    var jobs = buildJobs(cat, q, center, radius, tier, admin, regionCtx);
+    var jobs = isKw ? buildKwJobs(kw, center, radius) : buildJobs(cat, q, center, radius, tier, admin, regionCtx);
     var settled = await Promise.all(jobs.map(function(job) {
       return kakao(job.endpoint, job.params, key, job.timeout || 4000).then(function(r) {
         return { job: job, r: r };
@@ -1757,11 +1941,11 @@ module.exports = async function handler(req, res) {
           return;
         }
         seen[doc.id] = 1;
-        var dc = catOf(doc, item.job.hint);
+        var dc = isKw ? catOfLoose(doc) : catOf(doc, item.job.hint);
         if (!dc) return;
         /* 산책 코스용 동반 카페·식당(walkCompanion)은 cat=walk에서만 함께 허용한다 */
         var isWalkCompanion = (cat === 'walk' && dc !== 'walk' && (dc === 'cafe' || dc === 'food'));
-        if (cat !== 'all' && dc !== cat && !isWalkCompanion) return;
+        if (cat !== 'all' && dc !== cat && !isWalkCompanion && !isSolo && !isKw) return;
         /* 행사는 기준 지역(주소에 시·구·군·동 포함)에 실제로 있는 것만 남긴다 */
         if (dc === 'event' && !localEventInRegion(doc, regionCtx)) return;
         var dLat = parseFloat(doc.y), dLng = parseFloat(doc.x);
@@ -1772,6 +1956,28 @@ module.exports = async function handler(req, res) {
         if (dist > limitDist) return;
         var place = normalize(doc, dc, dist);
         if (isWalkCompanion) place.walkCompanion = true;
+        if (isSolo) {
+          /* 혼자 놀기: 다인 위주 장소는 제외하고, 원래 업종을 soloTag로 붙인다 */
+          if (dc === 'event' || !soloAllowed(place)) return;
+          place.realCat = dc;
+          place.soloKind = dc;
+          place.soloTag = soloTagOf(dc, place);
+          place.cat = 'solo';
+          place.badges = [place.soloTag].concat((place.badges || []).filter(function(b) { return b !== place.soloTag; }));
+          if (dc === 'cinema' && !place.cinemaBrand) place.cinemaBrand = cinemaBrandOf(place.name + ' ' + place.category_name);
+        } else if (item.job.hint === 'book' && dc === 'see') {
+          /* 볼거리 탭의 서점 보강 결과 */
+          place.bookStore = true;
+          place._verifyScore = (place._verifyScore || 0) + 2.5;
+          place.badges = ['📚 서점'].concat((place.badges || []).filter(function(b) { return b !== '📚 서점'; }));
+        }
+        /* 카카오 로컬 행사도 상호에 날짜·종료 문구가 있으면 KST 오늘 기준으로 걸러낸다 */
+        if (dc === 'event') {
+          var evPer = parseEventPeriod(String(doc.place_name || '') + ' ' + String(doc.category_name || ''));
+          if (evPer.expired) return;
+          if (evPer.from) place.from = evPer.from;
+          if (evPer.to) place.to = evPer.to;
+        }
         out.push(place);
         outById[place.id] = { place: place, model: (tag === 'model'), gov: (tag === 'gov'), review: false, score: 0 };
       });
@@ -1803,7 +2009,7 @@ module.exports = async function handler(req, res) {
 
     /* 지자체 회계·모범음식점·리뷰 언급을 짧은 타임아웃으로 병렬 확인 (실패해도 기본 결과 유지) */
     var foodRecs = out.filter(function(p) { return p.cat === 'food'; });
-    if (foodRecs.length && admin && cat !== 'walk' && cat !== 'cinema') {
+    if (foodRecs.length && admin && cat !== 'walk' && cat !== 'cinema' && !isSolo && !isKw) {
       var blogDocs = [];
       try {
         var blogQueries = [
@@ -1854,7 +2060,9 @@ module.exports = async function handler(req, res) {
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
     var ratingCap = (cat === 'stay') ? 60 : 24;
-    var ratingTargets = pickRatingTargets(out, cat, ratingCap, tier).filter(function(p) { return String(p.id).indexOf('web_ev_') !== 0; });
+    var ratingTargets = isKw
+      ? out.slice().sort(function(a, b) { return (a.distance === null ? 1e9 : a.distance) - (b.distance === null ? 1e9 : b.distance); }).slice(0, 24)
+      : pickRatingTargets(out, cat, ratingCap, tier).filter(function(p) { return String(p.id).indexOf('web_ev_') !== 0; });
     var ratedCount = 0;
     var hoursCount = 0;
     function applyRatingValue(p, outv) {
@@ -1934,6 +2142,20 @@ module.exports = async function handler(req, res) {
     }
 
     out.sort(function(a, b) {
+      /* 키워드 검색 결과: 평점·교차검증 점수 → 거리순 */
+      if (isKw) {
+        var kqa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0);
+        var kqb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0);
+        if (kqa !== kqb) return kqb - kqa;
+        var kda = a.distance === null ? 1e9 : a.distance, kdb = b.distance === null ? 1e9 : b.distance;
+        if (kda !== kdb) return kda - kdb;
+        return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+      }
+      /* 혼자 놀기: 혼놀 적합도 점수 우선 */
+      if (cat === 'solo') {
+        var sra = soloRankScore(a), srb = soloRankScore(b);
+        if (sra !== srb) return srb - sra;
+      }
       /* cat=all: 방탈출·보드게임·사격·VR·클라이밍·공방 같은 찐 놀거리(play)를 최상단으로 */
       function catRank(p) {
         if (cat === 'all' && p.cat === 'play' && funScoreOf(p) > 0) return 0.5;
@@ -1949,7 +2171,7 @@ module.exports = async function handler(req, res) {
         var wb = String(b.id).indexOf('web_ev_') === 0 ? 1 : 0;
         if (wa !== wb) return wa - wb;
       }
-      var isEat = (a.cat === 'food' || a.cat === 'cafe' || a.cat === 'stay' || a.cat === 'cinema' || a.cat === 'walk');
+      var isEat = (a.cat === 'food' || a.cat === 'cafe' || a.cat === 'stay' || a.cat === 'cinema' || a.cat === 'walk' || a.cat === 'solo');
       /* 산책 스팟은 대표 걷기 스팟 우선 점수(walkRankScore)로 정렬 */
       if (cat === 'walk' && a.cat === 'walk' && b.cat === 'walk') {
         var wsa = walkRankScore(a), wsb = walkRankScore(b);
@@ -2000,6 +2222,7 @@ module.exports = async function handler(req, res) {
     send(res, 200, {
       ok: true,
       query: q || null,
+      kw: kw || null,
       cat: cat,
       tier: forcedTier,
       tierLabel: forcedTier ? STAY_TIERS[forcedTier].label : null,
