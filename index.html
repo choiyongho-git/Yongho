@@ -3432,7 +3432,14 @@ function pinCameraUpdate(b, f){
 function pinStep(b, f){
   if(f > 2.5) f = 2.5;
   b.time += f; b.seconds = (b.seconds || 0) + f / 60;
-  var G = (b.seconds < 10 ? 0.24 : 0.27), maxV = 9.5;
+  /* 페이스 조절: 목표 완주(약 13.5초)보다 뒤처지면 중력을 올리고, 너무 빠르면 줄인다 */
+  var leadY = 0;
+  b.balls.forEach(function(x){ if(!x.finished && x.y > leadY) leadY = x.y; });
+  var targetLead = Math.min(1, b.seconds / 13.5) * b.finishY;
+  var pace = 1;
+  if(b.seconds < 10.5 && leadY > targetLead * 1.06) pace = 0.5;
+  else if(leadY < targetLead * 0.9) pace = 1.65;
+  var G = 0.34 * pace, maxV = 9.5;
   for(var si=0; si<b.spinners.length; si++) b.spinners[si].ang += b.spinners[si].omega * f;
   var late = b.seconds > 15.0;
   if(late){
@@ -3466,8 +3473,8 @@ function pinStep(b, f){
             if(ds.d < 0.0001){ nx = 0; ny = -1; } else { nx = (ball.x - ds.cx)/ds.d; ny = (ball.y - ds.cy)/ds.d; }
             ball.x = ds.cx + nx * rr; ball.y = ds.cy + ny * rr;
             var vn = ball.vx*nx + ball.vy*ny;
-            if(vn < 0){ ball.vx -= 1.35 * vn * nx; ball.vy -= 1.35 * vn * ny; }
-            ball.vx += -ny * ((Math.random()*2 - 1) * 0.16);
+            if(vn < 0){ ball.vx -= 1.26 * vn * nx; ball.vy -= 1.26 * vn * ny; }
+            ball.vx += -ny * ((Math.random()*2 - 1) * 0.14);
           }
         }
         /* 못 */
@@ -3482,8 +3489,8 @@ function pinStep(b, f){
             var pnx = dx/pd, pny = dy/pd;
             ball.x = p.x + pnx*prr; ball.y = p.y + pny*prr;
             var pvn = ball.vx*pnx + ball.vy*pny;
-            if(pvn < 0){ ball.vx -= 1.55*pvn*pnx; ball.vy -= 1.55*pvn*pny; }
-            ball.vx += -pny * ((Math.random()*2 - 1) * 0.5);
+            if(pvn < 0){ ball.vx -= 1.32*pvn*pnx; ball.vy -= 1.32*pvn*pny; }
+            ball.vx += -pny * ((Math.random()*2 - 1) * 0.42);
             if(p.hue){ ball.vx *= 1.05; ball.vy *= 1.04; }
           }
         }
