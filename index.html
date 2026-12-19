@@ -2795,7 +2795,11 @@ function rtFetchPlacesWithExpand(makeUrl, radii, seq, onDone){
       var places = data.places || data.items || data.spots || [];
       if(!Array.isArray(places)) places = [];
       places = places.filter(function(p){ return p && p.name && isFinite(+p.lat) && isFinite(+p.lng) && p.cat; });
-      if(places.length < 6 && idx < radii.length - 1){ idx++; step(); return; }
+      /* 영화관·산책은 동반 카페·식당을 빼고 해당 카테고리 장소 수로 반경 확장을 판단한다 */
+      var wantCat = data.cat || 'all';
+      var primary = (wantCat === 'all') ? places : places.filter(function(p){ return p.cat === wantCat; });
+      var minNeed = (wantCat === 'walk' || wantCat === 'cinema') ? 8 : 6;
+      if(primary.length < minNeed && idx < radii.length - 1){ idx++; step(); return; }
       onDone({fail: false, data: data, places: places, radius: rad});
     });
   }

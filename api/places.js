@@ -588,11 +588,12 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   }
   if (cat === 'walk') {
     /* 산책 스팟: 반경 내 산책로·공원·둘레길·하천·호수공원·전망대·숲길·궁궐·유원지 등을 조회 */
-    ['산책로', '공원', '둘레길', '하천', '호수공원', '전망대', '숲길', '야경', '수변공원', '생태공원', '궁궐', '고궁', '유원지', '폭포', '해변 산책', '도보여행', '성곽길', '가볼만한곳'].forEach(function(kw) {
+    ['산책로', '공원', '둘레길', '하천', '호수공원', '전망대', '숲길', '야경', '수변공원', '생태공원', '궁궐', '궁', '고궁', '유원지', '폭포', '해변 산책', '도보여행', '성곽길', '가볼만한곳'].forEach(function(kw) {
       jobs.push({ endpoint: 'keyword', hint: 'walk', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
     });
-    /* 카카오 관광명소(AT4) 카테고리도 함께 조회해 궁궐·명소·산책길을 빠짐없이 */
+    /* 카카오 관광명소(AT4) 카테고리도 90곳까지 조회해 궁궐·명소·산책길을 빠짐없이 */
     jobs.push({ endpoint: 'category', hint: 'walk', params: { category_group_code: 'AT4', x: center.lng, y: center.lat, radius: radius, size: 45, page: 1, sort: 'distance' } });
+    jobs.push({ endpoint: 'category', hint: 'walk', params: { category_group_code: 'AT4', x: center.lng, y: center.lat, radius: radius, size: 45, page: 2, sort: 'distance' } });
     /* 코스 2·3코스용: 같은 반경 안의 실제 카페·식당을 함께 조회 (walkCompanion) */
     jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'CE7', x: center.lng, y: center.lat, radius: radius, size: 12, page: 1, sort: 'distance' } });
     jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'FD6', x: center.lng, y: center.lat, radius: radius, size: 6, page: 1, sort: 'distance' } });
