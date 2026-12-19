@@ -1,5 +1,5 @@
 /* ============================================================
-   /api/ask — 놀거리 레이더 AI 질문 (Vercel Serverless Function)
+   /api/ask — 가는중인곳 AI 질문 (Vercel Serverless Function)
 
    POST /api/ask
    body: { question, context: { regionName, lat, lng, party, radius, timeStr }, history: [] }
@@ -832,7 +832,10 @@ function buildSmartAnswer(o) {
     else lines.push('추천 장소: ' + names.join(', '));
     lines.push('');
     o.places.forEach(function(p, i) {
-      lines.push((i + 1) + '. ' + p.name + ' — ' + p.reason);
+      var extra = [];
+      if (ratingTextOf(p)) extra.push('카카오맵 ' + ratingTextOf(p));
+      if (p.hoursText) extra.push('오늘 ' + p.hoursText + (p.openStatusText ? ' ' + p.openStatusText : ''));
+      lines.push((i + 1) + '. ' + p.name + ' — ' + p.reason + (extra.length ? ' · ' + extra.join(' · ') : ''));
     });
     lines.push('');
     if (o.widened) lines.push('가까운 곳에서 못 찾아 반경 ' + Math.round(o.radius / 1000) + 'km까지 넓혀서 찾았어요.');
@@ -853,13 +856,238 @@ function buildSmartAnswer(o) {
   return lines.join('\n');
 }
 
+/* ---------- 6-b) 카카오맵 panel3 실제 평점·영업시간 조회 ----------
+   카카오 로컬 검색은 별점·영업시간을 주지 않으므로, 카카오맵 상세(panel3)의
+   kakaomap_review.score_set(별점·리뷰)과 open_hours(영업시간)를 실제로 읽는다.
+   실패·미조회는 null 로 두고 가짜 값은 절대 만들지 않는다. */
+var RATING_TTL = 30 * 60 * 1000;
+var RATING_NEG_TTL = 60 * 1000;
+var RATING_CACHE = {};
+var RATING_MAX = 300;
+var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소/;
+function kstMinutesNow() {
+  var now = new Date();
+  var k = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+  return k.getHours() * 60 + k.getMinutes();
+}
+function hhmmToMin(s) {
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '').trim());
+  if (!m) return null;
+  var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+  if (!isFinite(h) || !isFinite(mi)) return null;
+  if (h === 24 && mi === 0) return 1440;
+  return h * 60 + mi;
+}
+function parseTimeRange(txt) {
+  var s = String(txt || '');
+  if (/24\s*시간|종일|상시/.test(s) && !/\d{1,2}:\d{2}/.test(s)) return { allDay: true };
+  var m = /(\d{1,2}:\d{2})\s*(?:~|-|–|—|부터)\s*(\d{1,2}:\d{2})/.exec(s);
+  if (!m) return null;
+  var a = hhmmToMin(m[1]), b = hhmmToMin(m[2]);
+  if (a === null || b === null) return null;
+  return { start: a, end: b };
+}
+function parseOpenHours(oh) {
+  if (!oh || typeof oh !== 'object') return null;
+  var headline = oh.headline || {};
+  var week = (oh.week_from_today && Array.isArray(oh.week_from_today.week_periods)) ? oh.week_from_today.week_periods : null;
+  var today = null;
+  if (week) {
+    for (var i = 0; i < week.length && !today; i++) {
+      var days = week[i] && week[i].days;
+      if (!Array.isArray(days)) continue;
+      for (var j = 0; j < days.length; j++) {
+        if (days[j] && days[j].is_highlight) { today = days[j]; break; }
+      }
+    }
+    if (!today) {
+      for (var r = 0; r < week.length && !today; r++) {
+        var d0 = week[r] && week[r].days && week[r].days[0];
+        if (d0) today = d0;
+      }
+    }
+  }
+  var hoursText = '', breakText = '', offToday = false, allDay = false;
+  var openRanges = [], breakRanges = [];
+  if (today) {
+    if (today.off_days_desc && !today.on_days) {
+      offToday = true; hoursText = String(today.off_days_desc || '휴무일');
+    } else if (today.on_days) {
+      hoursText = String(today.on_days.start_end_time_desc || '').trim();
+      var rg = parseTimeRange(hoursText);
+      if (rg && rg.allDay) allDay = true;
+      else if (rg) openRanges.push(rg);
+      var bts = Array.isArray(today.on_days.break_times_desc) ? today.on_days.break_times_desc : [];
+      bts.forEach(function(bt) {
+        var brg = parseTimeRange(bt);
+        if (brg && !brg.allDay) {
+          breakRanges.push(brg);
+          var clean = String(bt).replace(/\s*브레이크\s*타임\s*/g, '').trim();
+          if (clean) breakText = breakText ? (breakText + ' / ' + clean) : clean;
+        }
+      });
+    }
+  }
+  if (!hoursText && headline.display_text) {
+    hoursText = String(headline.display_text) + (headline.display_text_info ? ' (' + headline.display_text_info + ')' : '');
+  }
+  if (!hoursText && !headline.code) return null;
+  return {
+    hoursText: hoursText || null,
+    breakText: breakText || null,
+    offToday: offToday,
+    allDay: allDay,
+    openRanges: openRanges,
+    breakRanges: breakRanges,
+    headlineCode: headline.code ? String(headline.code) : null,
+    openInfo: headline.display_text_info ? String(headline.display_text_info) : null
+  };
+}
+function statusFromSchedule(v, nowMin) {
+  if (!v) return { isOpenNow: null, openStatusText: null };
+  if (v.offToday) return { isOpenNow: false, openStatusText: '🔴 오늘 휴무' };
+  if (v.allDay) return { isOpenNow: true, openStatusText: '🟢 영업중' };
+  var ranges = Array.isArray(v.openRanges) ? v.openRanges : [];
+  if (ranges.length) {
+    var inRange = ranges.some(function(r) {
+      if (r.start === r.end) return true;
+      if (r.end > r.start) return nowMin >= r.start && nowMin < r.end;
+      return nowMin >= r.start || nowMin < r.end;
+    });
+    var breaks = Array.isArray(v.breakRanges) ? v.breakRanges : [];
+    var inBreak = breaks.some(function(r) {
+      if (r.end > r.start) return nowMin >= r.start && nowMin < r.end;
+      return nowMin >= r.start || nowMin < r.end;
+    });
+    if (inBreak) return { isOpenNow: false, openStatusText: '🟡 브레이크타임' };
+    if (inRange) return { isOpenNow: true, openStatusText: '🟢 영업중' };
+    return { isOpenNow: false, openStatusText: '🔴 영업종료' };
+  }
+  var code = String(v.headlineCode || '');
+  if (code === 'OPEN') return { isOpenNow: true, openStatusText: '🟢 영업중' };
+  if (code === 'DAY_OFF') return { isOpenNow: false, openStatusText: '🔴 오늘 휴무' };
+  if (code === 'BREAK_TIME') return { isOpenNow: false, openStatusText: '🟡 브레이크타임' };
+  if (code === 'CLOSED' || code === 'PREPARING') return { isOpenNow: false, openStatusText: '🔴 영업종료' };
+  return { isOpenNow: null, openStatusText: null };
+}
+/* 카카오맵 panel3 공식 업체 사진 추출 (매장주 제공 MYSTORE → KMAPREVIEW 순서, 언론사 도메인 제외) */
+var PHOTO_BLOCK_RE = /hankyung|mk\.co\.kr|chosun|joongang|donga|yna\.|sedaily|edaily|fnnews|newsis|mt\.co\.kr|asiae|heraldcorp|khan\.|hani\.|ilbo|daily|news|press/i;
+function pickPanelPhoto(body) {
+  var list = (body && body.photos && Array.isArray(body.photos.photos)) ? body.photos.photos : [];
+  var order = ['MYSTORE', 'VENDOR', 'KMAPREVIEW'];
+  for (var w = 0; w < order.length; w++) {
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (!p || p.type !== order[w]) continue;
+      if (p.media_type && p.media_type !== 'PHOTO') continue;
+      var u = String(p.url || '');
+      if (!/^https?:\/\//i.test(u)) continue;
+      if (u.indexOf('http://') === 0) u = 'https://' + u.slice(7);
+      if (PHOTO_BLOCK_RE.test(u)) continue;
+      return u;
+    }
+  }
+  var main = (body && body.summary && body.summary.main_photo_url) ? String(body.summary.main_photo_url) : '';
+  if (main && /^https?:\/\//i.test(main) && !PHOTO_BLOCK_RE.test(main) && !/blog|postfiles|kakaocdn\.net\/dn/i.test(main)) {
+    return main.indexOf('http://') === 0 ? ('https://' + main.slice(7)) : main;
+  }
+  return '';
+}
+function withCurrentStatus(v) {
+  if (!v) return v;
+  var st = statusFromSchedule(v, kstMinutesNow());
+  var out = {};
+  Object.keys(v).forEach(function(k) { out[k] = v[k]; });
+  out.isOpenNow = st.isOpenNow;
+  out.openStatusText = st.openStatusText;
+  return out;
+}
+async function kakaoMapRating(placeId, ms) {
+  var now = Date.now();
+  var hit = RATING_CACHE[placeId];
+  if (hit) {
+    var ttl = (hit.v && (hit.v.rating !== null || hit.v.hoursText)) ? RATING_TTL : RATING_NEG_TTL;
+    if ((now - hit.t) < ttl) return { v: withCurrentStatus(hit.v), diag: { id: placeId, cached: true } };
+  }
+  var url = 'https://place.map.kakao.com/places/panel3/' + encodeURIComponent(placeId);
+  var v = null;
+  var diag = { id: placeId, status: null, err: '' };
+  try {
+    var r = await withTimeout(fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'appVersion': '6.6.0',
+        'pf': 'PC',
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Referer': 'https://place.map.kakao.com/' + placeId
+      }
+    }), ms || 2500);
+    diag.status = r.status;
+    if (r.ok) {
+      var body = null;
+      try { body = await r.json(); } catch (e) { body = null; diag.err = 'bad_json'; }
+      if (body) {
+        var ps = body.kakaomap_review && body.kakaomap_review.score_set;
+        var cnt = ps ? (parseInt(ps.review_count, 10) || 0) : 0;
+        var avg = ps ? parseFloat(ps.average_score) : NaN;
+        var blog = body.blog_review ? (parseInt(body.blog_review.review_count, 10) || 0) : 0;
+        var oh = body.open_hours ? parseOpenHours(body.open_hours) : null;
+        var photoUrl = pickPanelPhoto(body);
+        v = {
+          rating: (cnt > 0 && isFinite(avg) && avg > 0) ? Math.round(avg * 10) / 10 : null,
+          reviewCount: cnt,
+          blogReviewCount: blog,
+          photoUrl: photoUrl || null,
+          hoursText: oh ? oh.hoursText : null,
+          breakText: oh ? oh.breakText : null,
+          openInfo: oh ? oh.openInfo : null,
+          offToday: oh ? !!oh.offToday : false,
+          allDay: oh ? !!oh.allDay : false,
+          openRanges: oh ? oh.openRanges : [],
+          breakRanges: oh ? oh.breakRanges : [],
+          headlineCode: oh ? oh.headlineCode : null
+        };
+      }
+    }
+  } catch (e) { diag.err = String((e && e.message) || e).slice(0, 80); }
+  if (v) {
+    var keys = Object.keys(RATING_CACHE);
+    if (keys.length > RATING_MAX) delete RATING_CACHE[keys[0]];
+    RATING_CACHE[placeId] = { t: now, v: v };
+  }
+  return { v: withCurrentStatus(v), diag: diag };
+}
+function applyRatingToCand(c, v) {
+  if (!c || !v) return;
+  c.reviewCount = (v.reviewCount !== null && v.reviewCount !== undefined) ? v.reviewCount : null;
+  c.reviews = c.reviewCount;
+  c.blogReviewCount = (v.blogReviewCount !== null && v.blogReviewCount !== undefined) ? v.blogReviewCount : null;
+  if (v.rating !== null && v.rating !== undefined) c.rating = v.rating;
+  if (v.photoUrl) c.photoUrl = v.photoUrl;
+  if (v.hoursText || v.openStatusText) {
+    c.hoursText = v.hoursText || null;
+    c.breakText = v.breakText || null;
+    c.isOpenNow = (v.isOpenNow === true || v.isOpenNow === false) ? v.isOpenNow : null;
+    c.openStatusText = v.openStatusText || null;
+    c.openInfo = v.openInfo || null;
+  }
+}
+function ratingTextOf(c) {
+  var r = (c && c.rating !== null && c.rating !== undefined) ? Number(c.rating) : NaN;
+  if (!isFinite(r) || r <= 0) return '';
+  r = Math.round(r * 10) / 10;
+  var n = (c.reviewCount !== null && c.reviewCount !== undefined) ? Number(c.reviewCount) : NaN;
+  return '★ ' + r.toFixed(1) + ((isFinite(n) && n > 0) ? ' (리뷰 ' + n + ')' : '');
+}
+
 /* ---------- 7) LLM (선택) ---------- */
 var LLM_SYSTEM = [
-  '너는 한국 전국 놀거리·휴가 가이드 앱 "놀거리 레이더"의 AI 도우미다.',
+  '너는 한국 전국 놀거리·휴가 가이드 앱 "가는중인곳"의 AI 도우미다.',
   '반드시 아래에 주어진 실시간 카카오 지도 검색 결과의 장소만 언급하고, 없는 장소나 정보를 지어내지 마라.',
   '한국어 존댓말로 친근하고 간결하게, 인사 → 요약 → 3~5곳 추천 이유와 코스 순서 → 이어서 물어볼 팁 2~3개 순서로 답한다.',
   '마크다운 기호(** 등)는 쓰지 말고 평문과 줄바꿈, 이모지만 사용한다.',
-  '영업시간은 제공되지 않았으니 방문 전 확인을 안내한다.'
+  '각 장소에 제공된 카카오맵 실제 별점·영업시간·영업중 여부는 그대로 활용하고, 제공되지 않은 평점이나 영업시간은 절대 지어내지 마라.'
 ].join(' ');
 
 function buildLLMUserText(info) {
@@ -875,7 +1103,10 @@ function buildLLMUserText(info) {
   if (info.places.length) {
     info.places.forEach(function(p, i) {
       lines.push((i + 1) + '. ' + p.name + ' | ' + (p.label || CAT_LABEL[p.cat]) + ' | ' + p.area + ' | ' +
-        p.addr + ' | ' + p.distTxt + ' | ' + p.reason);
+        p.addr + ' | ' + p.distTxt + ' | ' + p.reason +
+        (ratingTextOf(p) ? ' | 평점 ' + ratingTextOf(p) : '') +
+        (p.openStatusText ? ' | ' + p.openStatusText : '') +
+        (p.hoursText ? ' | 오늘 영업시간 ' + p.hoursText + (p.breakText ? ' (브레이크 ' + p.breakText + ')' : '') : ''));
     });
   } else {
     lines.push('(검색 결과 없음 — 장소를 지어내지 말고, 동네 이름이나 조건을 바꿔 다시 물어보라고 안내하세요.)');
@@ -1108,6 +1339,31 @@ module.exports = async function handler(req, res) {
     scoreCands(cands);
 
     var picked = choosePlaces(cands, wantGroups, intent);
+
+    /* 추천 장소의 실제 카카오맵 평점·영업시간을 병렬 조회해 붙인다 (미조회는 null, 가짜 금지) */
+    if (picked.length && typeof fetch === 'function') {
+      try {
+        var rStart = Date.now();
+        var rateRes = await Promise.allSettled(picked.map(function(c) {
+          return kakaoMapRating(String(c.id).replace(/^k/, ''), 2500);
+        }));
+        var failIdx = [];
+        rateRes.forEach(function(r, i) {
+          var v = (r.status === 'fulfilled' && r.value) ? r.value.v : null;
+          if (v) applyRatingToCand(picked[i], v); else failIdx.push(i);
+        });
+        if (failIdx.length && hasBlogBudget && (Date.now() - rStart) < 3000) {
+          var rateRetry = await Promise.allSettled(failIdx.map(function(i) {
+            return kakaoMapRating(String(picked[i].id).replace(/^k/, ''), 1500);
+          }));
+          rateRetry.forEach(function(r, k) {
+            var v = (r.status === 'fulfilled' && r.value) ? r.value.v : null;
+            if (v) applyRatingToCand(picked[failIdx[k]], v);
+          });
+        }
+      } catch (e) { /* 평점·영업시간 조회가 실패해도 추천은 유지 */ }
+    }
+
     var situation = buildSituation(intent);
     var requestLabel = buildRequestLabel(intent, kws);
 
@@ -1126,6 +1382,16 @@ module.exports = async function handler(req, res) {
         distTxt: c.distTxt,
         url: c.url,
         place_url: c.place_url,
+        rating: (c.rating !== undefined ? c.rating : null),
+        reviewCount: (c.reviewCount !== undefined ? c.reviewCount : null),
+        reviews: (c.reviews !== undefined ? c.reviews : null),
+        blogReviewCount: (c.blogReviewCount !== undefined ? c.blogReviewCount : null),
+        photoUrl: (c.photoUrl !== undefined ? c.photoUrl : null),
+        hoursText: (c.hoursText !== undefined ? c.hoursText : null),
+        breakText: (c.breakText !== undefined ? c.breakText : null),
+        isOpenNow: (c.isOpenNow === true || c.isOpenNow === false) ? c.isOpenNow : null,
+        openStatusText: (c.openStatusText !== undefined ? c.openStatusText : null),
+        openInfo: (c.openInfo !== undefined ? c.openInfo : null),
         reason: buildReason(c, situation),
         category_name: c.category_name,
         leaf: c.leaf,

@@ -17,8 +17,20 @@ var CAT_ORDER = { stay: 0, food: 1, cafe: 2, play: 3, see: 4, event: 5 };
 var STAY_TIERS = {
   budget: { label: '가성비', words: ['게스트하우스', '모텔', '호스텔'] },
   mid: { label: '적당히', words: ['펜션', '비즈니스호텔', '부티크 호텔', '감성숙소'] },
-  premium: { label: '프리미엄', words: ['특급호텔', '리조트', '풀빌라'] }
+  premium: { label: '프리미엄', words: ['호텔', '리조트', '풀빌라', '특급호텔', '4성급 호텔', '5성급 호텔'] }
 };
+/* 프리미엄: 3성급 이상(3·4·5성급·특급호텔·리조트·풀빌라). 모텔·여관·게스트하우스·호스텔·민박·1~2성급 제외 */
+function isPremiumStay(p) {
+  var text = (p && (p.name || p.place_name || '')) + ' ' + (p && (p.category_name || ''));
+  var tags = Array.isArray(p && p.stayTags) ? p.stayTags.join(' ') : '';
+  if (/풀빌라/.test(text)) return true;
+  if (/모텔|여관|여인숙|게스트하우스|게스트 ?하우스|호스텔|유스호스텔|민박|고시원|원룸|모텔텔/.test(text)) return false;
+  var grade = p && (p.hotelGrade !== null && p.hotelGrade !== undefined ? Number(p.hotelGrade) : NaN);
+  if (isFinite(grade) && grade > 0) return grade >= 3;
+  if (/리조트|특급|콘도/.test(text)) return true;
+  if (/리조트|특급|럭셔리호텔/.test(tags)) return true;
+  return false;
+}
 var STAY_RE = /숙박|호텔|모텔|펜션|리조트|게스트하우스|게스트 ?하우스|호스텔|풀빌라|민박|콘도|글램핑|캠핑장|스테이|풀리조트/;
 
 var CORS = {
@@ -342,6 +354,15 @@ function normalize(doc, cat, dist) {
     reviews: null,
     reviewCount: null,
     blogReviewCount: null,
+    photoUrl: null,
+    hotelGrade: null,
+    hotelGradeText: null,
+    stayTags: null,
+    hoursText: null,
+    breakText: null,
+    isOpenNow: null,
+    openStatusText: null,
+    openInfo: null,
     open: null,
     close: null,
     closed: [],
@@ -467,12 +488,175 @@ var RATING_CACHE = {};
 var RATING_MAX = 400;
 var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소/;
 
+/* ---------- 카카오맵 panel3 open_hours 실제 영업시간 파싱 ----------
+   가짜 영업시간은 만들지 않는다. panel3 응답에 open_hours 가 있을 때만 표시한다.
+   · headline.code: OPEN | CLOSED | DAY_OFF | BREAK_TIME 등
+   · week_from_today.week_periods[].days[] 중 is_highlight:true 가 오늘(패널 기준 KST 날짜) */
+function kstMinutesNow() {
+  var now = new Date();
+  var k = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+  return k.getHours() * 60 + k.getMinutes();
+}
+function hhmmToMin(s) {
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '').trim());
+  if (!m) return null;
+  var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+  if (!isFinite(h) || !isFinite(mi)) return null;
+  if (h === 24 && mi === 0) return 1440;
+  return h * 60 + mi;
+}
+function parseTimeRange(txt) {
+  var s = String(txt || '');
+  if (/24\s*시간|종일|상시/.test(s) && !/\d{1,2}:\d{2}/.test(s)) return { allDay: true };
+  var m = /(\d{1,2}:\d{2})\s*(?:~|-|–|—|부터)\s*(\d{1,2}:\d{2})/.exec(s);
+  if (!m) return null;
+  var a = hhmmToMin(m[1]), b = hhmmToMin(m[2]);
+  if (a === null || b === null) return null;
+  return { start: a, end: b };
+}
+function parseOpenHours(oh) {
+  if (!oh || typeof oh !== 'object') return null;
+  var headline = oh.headline || {};
+  var week = (oh.week_from_today && Array.isArray(oh.week_from_today.week_periods)) ? oh.week_from_today.week_periods : null;
+  var today = null;
+  if (week) {
+    for (var i = 0; i < week.length && !today; i++) {
+      var days = week[i] && week[i].days;
+      if (!Array.isArray(days)) continue;
+      for (var j = 0; j < days.length; j++) {
+        if (days[j] && days[j].is_highlight) { today = days[j]; break; }
+      }
+    }
+    if (!today) {
+      for (var r = 0; r < week.length && !today; r++) {
+        var d0 = week[r] && week[r].days && week[r].days[0];
+        if (d0) today = d0;
+      }
+    }
+  }
+  var hoursText = '', breakText = '', offToday = false, allDay = false;
+  var openRanges = [], breakRanges = [];
+  if (today) {
+    if (today.off_days_desc && !today.on_days) {
+      offToday = true; hoursText = String(today.off_days_desc || '휴무일');
+    } else if (today.on_days) {
+      hoursText = String(today.on_days.start_end_time_desc || '').trim();
+      var rg = parseTimeRange(hoursText);
+      if (rg && rg.allDay) allDay = true;
+      else if (rg) openRanges.push(rg);
+      var bts = Array.isArray(today.on_days.break_times_desc) ? today.on_days.break_times_desc : [];
+      bts.forEach(function(bt) {
+        var brg = parseTimeRange(bt);
+        if (brg && !brg.allDay) {
+          breakRanges.push(brg);
+          var clean = String(bt).replace(/\s*브레이크\s*타임\s*/g, '').trim();
+          if (clean) breakText = breakText ? (breakText + ' / ' + clean) : clean;
+        }
+      });
+    }
+  }
+  if (!hoursText && headline.display_text) {
+    hoursText = String(headline.display_text) + (headline.display_text_info ? ' (' + headline.display_text_info + ')' : '');
+  }
+  if (!hoursText && !headline.code) return null;
+  return {
+    hoursText: hoursText || null,
+    breakText: breakText || null,
+    offToday: offToday,
+    allDay: allDay,
+    openRanges: openRanges,
+    breakRanges: breakRanges,
+    headlineCode: headline.code ? String(headline.code) : null,
+    openInfo: headline.display_text_info ? String(headline.display_text_info) : null
+  };
+}
+function statusFromSchedule(v, nowMin) {
+  if (!v) return { isOpenNow: null, openStatusText: null };
+  if (v.offToday) return { isOpenNow: false, openStatusText: '🔴 오늘 휴무' };
+  if (v.allDay) return { isOpenNow: true, openStatusText: '🟢 영업중' };
+  var ranges = Array.isArray(v.openRanges) ? v.openRanges : [];
+  if (ranges.length) {
+    var inRange = ranges.some(function(r) {
+      if (r.start === r.end) return true;
+      if (r.end > r.start) return nowMin >= r.start && nowMin < r.end;
+      return nowMin >= r.start || nowMin < r.end; /* 자정 넘김(17:00~01:00) */
+    });
+    var breaks = Array.isArray(v.breakRanges) ? v.breakRanges : [];
+    var inBreak = breaks.some(function(r) {
+      if (r.end > r.start) return nowMin >= r.start && nowMin < r.end;
+      return nowMin >= r.start || nowMin < r.end;
+    });
+    if (inBreak) return { isOpenNow: false, openStatusText: '🟡 브레이크타임' };
+    if (inRange) return { isOpenNow: true, openStatusText: '🟢 영업중' };
+    return { isOpenNow: false, openStatusText: '🔴 영업종료' };
+  }
+  var code = String(v.headlineCode || '');
+  if (code === 'OPEN') return { isOpenNow: true, openStatusText: '🟢 영업중' };
+  if (code === 'DAY_OFF') return { isOpenNow: false, openStatusText: '🔴 오늘 휴무' };
+  if (code === 'BREAK_TIME') return { isOpenNow: false, openStatusText: '🟡 브레이크타임' };
+  if (code === 'CLOSED' || code === 'PREPARING') return { isOpenNow: false, openStatusText: '🔴 영업종료' };
+  return { isOpenNow: null, openStatusText: null };
+}
+/* ---------- 카카오맵 panel3 공식 업체 사진 추출 ----------
+   photos.photos[] 의 매장주 제공(MYSTORE) → 카카오맵 리뷰사진(KMAPREVIEW) 순서.
+   언론사·뉴스 도메인 이미지는 공식 사진이라도 제외한다. */
+var PHOTO_BLOCK_RE = /hankyung|mk\.co\.kr|chosun|joongang|donga|yna\.|sedaily|edaily|fnnews|newsis|mt\.co\.kr|asiae|heraldcorp|khan\.|hani\.|ilbo|daily|news|press/i;
+function pickPanelPhoto(body) {
+  var list = (body && body.photos && Array.isArray(body.photos.photos)) ? body.photos.photos : [];
+  var order = ['MYSTORE', 'VENDOR', 'KMAPREVIEW'];
+  for (var w = 0; w < order.length; w++) {
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (!p || p.type !== order[w]) continue;
+      if (p.media_type && p.media_type !== 'PHOTO') continue;
+      var u = String(p.url || '');
+      if (!/^https?:\/\//i.test(u)) continue;
+      if (u.indexOf('http://') === 0) u = 'https://' + u.slice(7);
+      if (PHOTO_BLOCK_RE.test(u)) continue;
+      return u;
+    }
+  }
+  var main = (body && body.summary && body.summary.main_photo_url) ? String(body.summary.main_photo_url) : '';
+  if (main && /^https?:\/\//i.test(main) && !PHOTO_BLOCK_RE.test(main) && !/blog|postfiles|kakaocdn\.net\/dn/i.test(main)) {
+    return main.indexOf('http://') === 0 ? ('https://' + main.slice(7)) : main;
+  }
+  return '';
+}
+/* panel3 의 한국관광협회중앙회 호텔등급(gov_certifications) + 추가 태그 */
+function parseHotelGrade(body) {
+  var list = (body && (body.gov_certifications || body.certification_infos)) || [];
+  var grade = null, gradeText = '';
+  if (Array.isArray(list)) {
+    list.forEach(function(g) {
+      var t = String((g && g.title) || '');
+      var m = /호텔등급\s*(\d)\s*성급/.exec(t) || /(\d)\s*성급/.exec(t);
+      if (m) {
+        var n = parseInt(m[1], 10);
+        if (n >= 1 && n <= 5 && (grade === null || n > grade)) { grade = n; gradeText = t; }
+      } else if (/특급/.test(t) && (grade === null || grade < 5)) {
+        grade = grade || 5; gradeText = t;
+      }
+    });
+  }
+  var tags = (body && body.place_add_info && Array.isArray(body.place_add_info.tags)) ? body.place_add_info.tags.map(String) : [];
+  return { hotelGrade: grade, hotelGradeText: gradeText || (grade ? grade + '성급' : null), stayTags: tags };
+}
+function withCurrentStatus(v) {
+  if (!v) return v;
+  var st = statusFromSchedule(v, kstMinutesNow());
+  var out = {};
+  Object.keys(v).forEach(function(k) { out[k] = v[k]; });
+  out.isOpenNow = st.isOpenNow;
+  out.openStatusText = st.openStatusText;
+  return out;
+}
+
 async function kakaoMapRating(placeId, ms) {
   var now = Date.now();
   var hit = RATING_CACHE[placeId];
   if (hit) {
-    var ttl = (hit.v && hit.v.rating !== null) ? RATING_TTL : RATING_NEG_TTL;
-    if ((now - hit.t) < ttl) return { v: hit.v, diag: { id: placeId, cached: true } };
+    var ttl = (hit.v && (hit.v.rating !== null || hit.v.hoursText)) ? RATING_TTL : RATING_NEG_TTL;
+    if ((now - hit.t) < ttl) return { v: withCurrentStatus(hit.v), diag: { id: placeId, cached: true } };
   }
   var url = 'https://place.map.kakao.com/places/panel3/' + encodeURIComponent(placeId);
   var v = null;
@@ -499,10 +683,26 @@ async function kakaoMapRating(placeId, ms) {
         var cnt = ps ? (parseInt(ps.review_count, 10) || 0) : 0;
         var avg = ps ? parseFloat(ps.average_score) : NaN;
         var blog = body.blog_review ? (parseInt(body.blog_review.review_count, 10) || 0) : 0;
+        var oh = body.open_hours ? parseOpenHours(body.open_hours) : null;
+        var photoUrl = pickPanelPhoto(body);
+        var hg = parseHotelGrade(body);
+        diag.hours = !!oh;
         v = {
           rating: (cnt > 0 && isFinite(avg) && avg > 0) ? Math.round(avg * 10) / 10 : null,
           reviewCount: cnt,
-          blogReviewCount: blog
+          blogReviewCount: blog,
+          photoUrl: photoUrl || null,
+          hotelGrade: hg.hotelGrade,
+          hotelGradeText: hg.hotelGradeText,
+          stayTags: hg.stayTags,
+          hoursText: oh ? oh.hoursText : null,
+          breakText: oh ? oh.breakText : null,
+          openInfo: oh ? oh.openInfo : null,
+          offToday: oh ? !!oh.offToday : false,
+          allDay: oh ? !!oh.allDay : false,
+          openRanges: oh ? oh.openRanges : [],
+          breakRanges: oh ? oh.breakRanges : [],
+          headlineCode: oh ? oh.headlineCode : null
         };
       }
     } else {
@@ -514,12 +714,12 @@ async function kakaoMapRating(placeId, ms) {
     if (keys.length > RATING_MAX) delete RATING_CACHE[keys[0]];
     RATING_CACHE[placeId] = { t: now, v: v };
   }
-  return { v: v, diag: diag };
+  return { v: withCurrentStatus(v), diag: diag };
 }
 
-/* 상위 10~15곳만 골라 조회: 식당·카페를 우선하고, 카테고리별 상한을 둔 뒤 남는 자리는 다른 업종으로 채운다 */
+/* 상위 20~24곳을 골라 조회: 식당·카페 후보를 넓게 잡아 코스에 뽑히는 곳에 평점·영업시간이 빠지지 않게 한다 */
 function pickRatingTargets(out, cat, cap) {
-  cap = cap || 15;
+  cap = cap || 24;
   var byCat = {};
   out.forEach(function(p) { (byCat[p.cat] || (byCat[p.cat] = [])).push(p); });
   function order(list) {
@@ -533,8 +733,13 @@ function pickRatingTargets(out, cat, cap) {
     });
   }
   var quotas;
-  if (cat === 'stay') quotas = { stay: 6, food: 9 };
-  else if (cat === 'all') quotas = { food: 8, cafe: 4, play: 2, see: 1 };
+  if (cat === 'stay') quotas = { stay: 6, food: 18 };
+  else if (cat === 'all') quotas = { food: 12, cafe: 8, play: 2, see: 2 };
+  else if (cat === 'food') quotas = { food: 24 };
+  else if (cat === 'cafe') quotas = { cafe: 20 };
+  else if (cat === 'play') quotas = { play: 12 };
+  else if (cat === 'see') quotas = { see: 10 };
+  else if (cat === 'event') quotas = { event: 6 };
   else { quotas = {}; quotas[cat] = cap; }
   var picked = [], seen = {};
   function take(k, n) {
@@ -772,11 +977,13 @@ module.exports = async function handler(req, res) {
       out.forEach(function(p) { var meta = outById[p.id]; if (meta) p._refScore = (meta.model ? 2 : 0) + (meta.gov ? 2 : 0); });
     }
 
-    /* 실제 평점 조회: 상위 15곳을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 rating 을 붙인다 */
+    /* 실제 평점·영업시간 조회: 상위 20~24곳을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다 */
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
-    var ratingTargets = pickRatingTargets(out, cat, 15);
+    var ratingCap = (cat === 'stay' && tier === 'premium') ? 34 : 24;
+    var ratingTargets = pickRatingTargets(out, cat, ratingCap);
     var ratedCount = 0;
+    var hoursCount = 0;
     function applyRatingValue(p, outv) {
       if (debugRating && outv && outv.diag) ratingDiag.push(outv.diag);
       var v = outv && outv.v;
@@ -785,6 +992,17 @@ module.exports = async function handler(req, res) {
       p.reviews = p.reviewCount;
       p.blogReviewCount = (v.blogReviewCount !== null && v.blogReviewCount !== undefined) ? v.blogReviewCount : null;
       if (v.rating !== null && v.rating !== undefined) { p.rating = v.rating; ratedCount++; }
+      if (v.photoUrl) p.photoUrl = v.photoUrl;
+      if (v.hotelGrade !== null && v.hotelGrade !== undefined) { p.hotelGrade = v.hotelGrade; p.hotelGradeText = v.hotelGradeText || null; }
+      if (Array.isArray(v.stayTags) && v.stayTags.length) p.stayTags = v.stayTags;
+      if (v.hoursText || v.openStatusText) {
+        p.hoursText = v.hoursText || null;
+        p.breakText = v.breakText || null;
+        p.isOpenNow = (v.isOpenNow === true || v.isOpenNow === false) ? v.isOpenNow : null;
+        p.openStatusText = v.openStatusText || null;
+        p.openInfo = v.openInfo || null;
+        hoursCount++;
+      }
       return true;
     }
     if (ratingTargets.length) {
@@ -804,6 +1022,13 @@ module.exports = async function handler(req, res) {
           if (r.status === 'fulfilled') applyRatingValue(retryList[i], r.value);
         });
       }
+    }
+
+    /* 프리미엄 숙소: panel3 호텔등급(3성급 이상)·리조트·풀빌라만 남긴다. 없으면 억지로 채우지 않고 빈 배열로 안내 */
+    var premiumEmpty = false;
+    if (cat === 'stay' && tier === 'premium') {
+      out = out.filter(function(p) { return isPremiumStay(p); });
+      if (!out.length) premiumEmpty = true;
     }
 
     out.sort(function(a, b) {
@@ -843,12 +1068,16 @@ module.exports = async function handler(req, res) {
       rawCount: rawCount,
       admin: admin || null,
       ratedCount: ratedCount,
+      hoursCount: hoursCount,
+      premiumEmpty: premiumEmpty,
+      message: premiumEmpty ? '이 지역에는 3성급 이상 프리미엄 숙소가 없어요' : undefined,
       dbg: debugRating ? ratingDiag : undefined,
       ratingInfo: '평점(★)과 리뷰 수는 카카오맵 상세의 실제 별점이며, 실제로 조회된 곳에만 표시해요. 조회되지 않은 곳에는 숫자를 만들지 않습니다.',
+      hoursInfo: '영업시간·영업중 여부는 카카오맵 상세(panel3)의 실제 open_hours 를 현재 KST 시각과 비교한 값이며, 확인되지 않은 곳에는 표시하지 않습니다.',
       refInfo: '식당 배지(🏛️·🏅)는 해당 지자체 공개자료·모범음식점·리뷰 언급이 실제로 검색된 곳에만 표시되며, 참고용이에요. 방문 전 영업시간을 확인해 주세요.',
       generatedAt: new Date().toISOString(),
       places: out
-    }, 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
+    }, 'public, max-age=0, s-maxage=120, stale-while-revalidate=300');
   } catch (e) {
     send(res, 500, { ok: false, reason: 'server_error', message: String((e && e.message) || e) });
   }
