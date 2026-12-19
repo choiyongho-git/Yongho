@@ -562,7 +562,7 @@ function ratingScoreOf(p) {
   var r = Number(p.rating);
   if (!isFinite(r) || r <= 0) return 0;
   var cnt = Math.max(0, Number(p.reviewCount || 0) || 0);
-  var wr = (r * cnt + 4.0 * 5) / (cnt + 5);
+  var wr = (r * cnt + 4.0 * 15) / (cnt + 15);   /* 리뷰 15개 분량의 4.0점 사전분포로 보정 */
   var s = (wr - 3.3) + Math.min(1.6, Math.log(cnt + 1) / Math.LN10) * 0.45;
   if (r < 3.5) s -= 1.2;   /* 저평점은 미조회(0)보다 뒤로 */
   if (CHAIN_RE.test((p.name || '') + ' ' + (p.category_name || ''))) s -= 1.0;
