@@ -462,6 +462,7 @@ function buildJobs(cat, q, center, radius, tier, admin) {
    카카오 로컬 검색(/v2/local/search)은 별점을 주지 않으므로, 카카오맵 상세(panel3)의
    kakaomap_review.score_set 에서 실제 별점·리뷰 수를 읽는다. 실패하면 null (가짜 평점 금지). */
 var RATING_TTL = 30 * 60 * 1000;
+var RATING_NEG_TTL = 60 * 1000; /* 조회 실패·리뷰 0곳은 1분만 기억해 바로 재시도 */
 var RATING_CACHE = {};
 var RATING_MAX = 400;
 var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소/;
@@ -469,9 +470,13 @@ var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|�
 async function kakaoMapRating(placeId, ms) {
   var now = Date.now();
   var hit = RATING_CACHE[placeId];
-  if (hit && (now - hit.t) < RATING_TTL) return hit.v;
+  if (hit) {
+    var ttl = (hit.v && hit.v.rating !== null) ? RATING_TTL : RATING_NEG_TTL;
+    if ((now - hit.t) < ttl) return { v: hit.v, diag: { id: placeId, cached: true } };
+  }
   var url = 'https://place.map.kakao.com/places/panel3/' + encodeURIComponent(placeId);
   var v = null;
+  var diag = { id: placeId, status: null, err: '' };
   try {
     var r = await withTimeout(fetch(url, {
       method: 'GET',
@@ -483,11 +488,14 @@ async function kakaoMapRating(placeId, ms) {
         'Referer': 'https://place.map.kakao.com/' + placeId
       }
     }), ms || 1500);
+    diag.status = r.status;
     if (r.ok) {
       var body = null;
-      try { body = await r.json(); } catch (e) { body = null; }
+      try { body = await r.json(); } catch (e) { body = null; diag.err = 'bad_json'; }
       if (body) {
         var ps = body.kakaomap_review && body.kakaomap_review.score_set;
+        diag.review = !!ps;
+        if (!ps) diag.msg = String(body.msg || body.gw_error_message || Object.keys(body).slice(0, 6).join(',')).slice(0, 120);
         var cnt = ps ? (parseInt(ps.review_count, 10) || 0) : 0;
         var avg = ps ? parseFloat(ps.average_score) : NaN;
         var blog = body.blog_review ? (parseInt(body.blog_review.review_count, 10) || 0) : 0;
@@ -497,14 +505,16 @@ async function kakaoMapRating(placeId, ms) {
           blogReviewCount: blog
         };
       }
+    } else {
+      try { var t = await r.text(); diag.msg = String(t).slice(0, 140); } catch (e) { diag.err = diag.err || 'body_read_fail'; }
     }
-  } catch (e) { v = null; }
+  } catch (e) { diag.err = String((e && e.message) || e).slice(0, 80); }
   if (v) {
     var keys = Object.keys(RATING_CACHE);
     if (keys.length > RATING_MAX) delete RATING_CACHE[keys[0]];
     RATING_CACHE[placeId] = { t: now, v: v };
   }
-  return v;
+  return { v: v, diag: diag };
 }
 
 /* 상위 10~15곳만 골라 조회: 식당·카페를 우선하고, 카테고리별 상한을 둔 뒤 남는 자리는 다른 업종으로 채운다 */
@@ -762,6 +772,8 @@ module.exports = async function handler(req, res) {
     }
 
     /* 실제 평점 조회: 상위 15곳을 1.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 rating 을 붙인다 */
+    var debugRating = String(qp.dbg || '') === '1';
+    var ratingDiag = [];
     var ratingTargets = pickRatingTargets(out, cat, 15);
     var ratedCount = 0;
     if (ratingTargets.length) {
@@ -770,8 +782,10 @@ module.exports = async function handler(req, res) {
       }));
       ratingRes.forEach(function(r, i) {
         if (r.status !== 'fulfilled' || !r.value) return;
+        var v = r.value.v;
+        if (debugRating && r.value.diag) ratingDiag.push(r.value.diag);
+        if (!v) return;
         var p = ratingTargets[i];
-        var v = r.value;
         p.reviewCount = (v.reviewCount !== null && v.reviewCount !== undefined) ? v.reviewCount : null;
         p.reviews = p.reviewCount;
         p.blogReviewCount = (v.blogReviewCount !== null && v.blogReviewCount !== undefined) ? v.blogReviewCount : null;
@@ -816,6 +830,7 @@ module.exports = async function handler(req, res) {
       rawCount: rawCount,
       admin: admin || null,
       ratedCount: ratedCount,
+      dbg: debugRating ? ratingDiag : undefined,
       ratingInfo: '평점(★)과 리뷰 수는 카카오맵 상세의 실제 별점이며, 실제로 조회된 곳에만 표시해요. 조회되지 않은 곳에는 숫자를 만들지 않습니다.',
       refInfo: '식당 배지(🏛️·🏅)는 해당 지자체 공개자료·모범음식점·리뷰 언급이 실제로 검색된 곳에만 표시되며, 참고용이에요. 방문 전 영업시간을 확인해 주세요.',
       generatedAt: new Date().toISOString(),
