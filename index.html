@@ -464,7 +464,7 @@
     .actionbar .ab-primary{max-width:320px}
     .ai-inputbar{margin:6px 0 0; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
   }
-  /* ---------- 🔥 극한 룰렛 · 🔮 마블 룰렛 ---------- */
+  /* ---------- 🔥 극한 룰렛 · 🎱 구슬 룰렛 ---------- */
   .roubtn{display:inline-flex; align-items:center; gap:3px; border:1px solid var(--mark); background:var(--mark); color:#fff8f2;
     border-radius:999px; padding:7px 9px; font-size:11px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
   .roubtn:active{transform:translateY(1px)}
@@ -527,24 +527,21 @@
   .roumsg{padding:14px 13px; border-radius:14px; border:1px dashed var(--line); background:var(--paper2); font-size:12px; color:var(--muted); line-height:1.6; display:flex; align-items:center; gap:9px}
   .roumsg .rtspinner{width:18px; height:18px; margin:0; border-width:2px; flex:none}
   .roumsg b{display:block; color:var(--ink); font-size:12.5px}
-  .pinbox{margin-top:0; padding:12px 13px; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:var(--shadow)}
-  .pinbox .rourow .rlbl{width:60px}
-  .pinnameinput{flex:1 1 120px; min-width:0; display:flex; align-items:center; gap:6px; padding:7px 10px; border:1.5px solid var(--line); border-radius:11px; background:var(--paper2)}
-  .pinnameinput:focus-within{border-color:var(--sign)}
-  .pinnameinput input{flex:1; min-width:0; border:0; outline:0; background:none; font:inherit; font-size:13px; color:var(--ink)}
-  .pinnames{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
-  .pinname{display:inline-flex; align-items:center; gap:5px; padding:5px 6px 5px 10px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper2); font-size:12.5px; font-weight:600}
-  .pinname i{width:9px; height:9px; border-radius:50%; display:inline-block; font-style:normal; flex:none}
-  .pinname button{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--line); color:var(--ink); font-size:12px; line-height:1}
-  .pinname button:disabled{opacity:.35; cursor:not-allowed}
-  .pinrule{display:flex; gap:6px; flex-wrap:wrap}
-  .pincanvas-wrap{margin-top:10px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#10241c; position:relative; line-height:0}
-  .pincanvas-wrap canvas{display:block; width:100%; height:420px}
-  .pinresult{margin-top:10px; padding:14px 13px; border-radius:16px; border:1.5px solid var(--mark); background:var(--mark-soft); text-align:center}
-  .pinresult .pr-k{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--mark)}
-  .pinresult .pr-w{font-family:var(--display); font-size:23px; letter-spacing:-.01em; margin-top:4px; line-height:1.25; word-break:keep-all}
-  .pinresult .pr-s{font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.55; word-break:keep-all}
-  .pinresult .roucopy{background:var(--card)}
+  /* ---------- 🎱 구슬 룰렛 임베드 (lazygyu.github.io/roulette) ---------- */
+  .rouembed{display:flex; flex-direction:column; gap:8px}
+  .rouembed-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:10px 12px; border:1px solid rgba(34,211,238,.35); border-radius:14px; background:var(--card); box-shadow:var(--shadow)}
+  .rouembed-t{min-width:0; display:flex; flex-direction:column; gap:2px}
+  .rouembed-t b{font-family:var(--display); font-weight:400; font-size:16px; letter-spacing:-.01em; color:#F8FAFC}
+  .rouembed-t span{font-size:11px; color:var(--muted); line-height:1.45; word-break:keep-all}
+  .rouembed-open{flex:none; display:inline-flex; align-items:center; gap:4px; padding:8px 11px; border-radius:10px; border:1px solid rgba(0,245,160,.5); background:rgba(0,245,160,.12); color:var(--sign); font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap}
+  .rouembed-open:active{transform:translateY(1px)}
+  .rouembed-frame{border-radius:16px; overflow:hidden; border:1px solid rgba(34,211,238,.35); background:#05070D; box-shadow:0 0 26px -12px rgba(34,211,238,.55), var(--shadow); line-height:0}
+  .rouembed-frame iframe{display:block; width:100%; height:min(72vh, 660px); min-height:580px; border:0; background:#fff}
+  .rouembed-src{display:flex; align-items:center; flex-wrap:wrap; gap:4px; font-size:11px; color:var(--muted); line-height:1.5}
+  .rouembed-src a{color:var(--cyan); text-decoration:underline; text-underline-offset:2px}
+  @media (max-width:430px){
+    .rouembed-frame iframe{height:min(70vh, 620px); min-height:575px}
+  }
   .dartstage{display:flex; justify-content:center; margin-top:12px}
   .dartboard{--ang:0deg; position:relative; width:min(268px,76vw); aspect-ratio:1/1; border-radius:50%;
     background:conic-gradient(from 0deg,#c94f28 0 30deg,#18211d 30deg 60deg,#0f5f41 60deg 90deg,#18211d 90deg 120deg,#c94f28 120deg 150deg,#18211d 150deg 180deg,#0f5f41 180deg 210deg,#18211d 210deg 240deg,#c94f28 240deg 270deg,#18211d 270deg 300deg,#0f5f41 300deg 330deg,#18211d 330deg 360deg);
@@ -654,10 +651,6 @@
   .rousum-t{color:var(--sign)}
   .roucopy{background:var(--card2); border-color:var(--line)}
   .roumsg{background:var(--card2); border-color:var(--line)}
-  .pincanvas-wrap{background:radial-gradient(circle at 50% 0%,#121a30,#05070D 72%); border-color:rgba(34,211,238,.3); box-shadow:0 0 30px -14px rgba(34,211,238,.6) inset}
-  .pinresult{border-color:rgba(255,77,109,.6); background:rgba(255,77,109,.12); box-shadow:0 0 26px -14px rgba(255,77,109,.7)}
-  .pinresult .pr-k{color:#FF8FA3}
-  .pinresult .pr-w{color:#F8FAFC}
   .dartboard{border-color:rgba(34,211,238,.5); box-shadow:0 0 26px -10px rgba(34,211,238,.55),var(--shadow);
     background:conic-gradient(from 0deg,#FF4D6D 0 30deg,#11151f 30deg 60deg,#00C98A 60deg 90deg,#11151f 90deg 120deg,#FF6B35 120deg 150deg,#11151f 150deg 180deg,#22D3EE 180deg 210deg,#11151f 210deg 240deg,#FF4D6D 240deg 270deg,#11151f 270deg 300deg,#00F5A0 300deg 330deg,#11151f 330deg 360deg)}
   .dartboard.hit{box-shadow:0 0 0 6px rgba(0,245,160,.25),0 0 26px -6px rgba(0,245,160,.6)}
@@ -665,18 +658,6 @@
   .dartcenter{background:#0E1320; box-shadow:inset 0 0 0 1px rgba(34,211,238,.35),0 0 22px -8px rgba(34,211,238,.5)}
   .dartneedle:after{background:linear-gradient(to top,#00F5A0 0 62%,#F8FAFC 62% 100%); box-shadow:0 0 12px rgba(0,245,160,.8)}
 
-  /* ---------- 🔮 마블 룰렛 HUD · 미니맵 ---------- */
-  .pin-hud{display:flex; flex-wrap:wrap; gap:4px; margin-top:10px}
-  .pin-hud-chip{display:inline-flex; align-items:center; gap:4px; padding:4px 7px; border-radius:999px; border:1px solid var(--line); background:var(--card2); font-size:10.5px; font-weight:700; color:var(--ink); white-space:nowrap; max-width:100%}
-  .pin-hud-chip.lead{border-color:rgba(0,245,160,.6); box-shadow:0 0 12px -4px rgba(0,245,160,.55)}
-  .pin-hud-chip.tail{border-color:rgba(255,77,109,.6); box-shadow:0 0 12px -4px rgba(255,77,109,.55)}
-  .pin-hud-chip i{width:7px; height:7px; border-radius:50%; flex:none}
-  .pin-hud-chip b{font-family:var(--mono); font-weight:700; color:var(--sign); font-size:10px}
-  .pin-hud-chip em{font-style:normal; color:var(--muted); font-family:var(--mono); font-size:9.5px}
-  .pin-hud-chip .phb{position:relative; width:22px; height:4px; border-radius:2px; background:rgba(255,255,255,.12); overflow:hidden; flex:none}
-  .pin-hud-chip .phb span{display:block; height:100%; background:linear-gradient(90deg,#00F5A0,#22D3EE)}
-  .pincanvas-wrap canvas#pinCanvas{display:block; width:100%; height:500px}
-  .pincanvas-wrap canvas.pin-minimap{position:absolute; right:5px; top:6px; width:24px; height:calc(100% - 12px); pointer-events:none; border-radius:10px; background:rgba(5,8,15,.55); border:1px solid rgba(255,255,255,.12)}
   .rouextra{margin-top:8px}
   .rouextra:empty{display:none}
   .roupl{display:flex; gap:9px; align-items:flex-start}
@@ -758,7 +739,7 @@
   .roubanner .abgo{color:#FF8FA3}
   .staybanner .abgo{color:var(--cyan)}
   .step{padding:13px 13px 14px}
-  .rouctl,.pinbox{padding:12px 12px}
+  .rouctl{padding:12px 12px}
   /* 모바일 가독성·줄바꿈 정돈 */
   .lede,.abitxt span,.aibanner b,.roubanner b,.staybanner b,.staybanner .abitxt span,.roubanner .abitxt span,.aibanner .abitxt span,.stephead b,.micro,.fineprint,.rounote,.roupl-k,.roupl-name,.rousum-big{word-break:keep-all}
   .aibanner,.roubanner,.staybanner{padding:10px 12px; gap:10px}
@@ -1993,7 +1974,7 @@ function setupHTML(){
 
     '<button type="button" class="roubanner" data-act="open-roulette">'+
       '<span class="abi" aria-hidden="true">🔥</span>'+
-      '<span class="abitxt"><b>🔥 극한 룰렛 · 🔮 마블 룰렛 · 전국 다트</b><span>2칸 슬롯으로 실제 장소 + 미션 뽑기 · 마블 룰렛 · 전국 다트</span></span>'+
+      '<span class="abitxt"><b>🔥 극한 룰렛 · 🎱 구슬 룰렛 · 전국 다트</b><span>2칸 슬롯으로 실제 장소 + 미션 뽑기 · 구슬 룰렛 · 전국 다트</span></span>'+
       '<span class="abgo" aria-hidden="true">→</span>'+
     '</button>'+
 
@@ -2520,7 +2501,7 @@ function openAI(){
 }
 
 /* ============================================================
-   🔥 극한 룰렛 · 🔮 마블 룰렛 · 🗺️ 전국 다트
+   🔥 극한 룰렛 · 🎱 구슬 룰렛(임베드) · 🗺️ 전국 다트
    ============================================================ */
 var ROU_INT = { mild:'가볍게', spicy:'매운맛', extreme:'극한 🔥' };
 var ROU_AREAS = ['홍대입구','연남동','한남동','강남역','잠실 송리단길','을지로','여의도','압구정 로데오','익선동','북촌','망원동','신촌','대학로','성수동','연희동','철원 동송읍','강릉 안목','경주 황리단길','부산 전포동','전주 객리단길','제주 서귀포'];
@@ -2647,10 +2628,10 @@ function rouShellHTML(){
   }).join('');
   return '<div class="rouwrap">'+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>첫 화면으로</button>'+
-      '<h1 class="rtitle">🔥 극한 룰렛</h1><p class="rsub">2칸 슬롯으로 오늘을 걸거나 · 친구 마블 룰렛 · 전국 다트까지</p></div>'+
+      '<h1 class="rtitle">🔥 극한 룰렛</h1><p class="rsub">2칸 슬롯으로 오늘을 걸거나 · 구슬 룰렛 · 전국 다트까지</p></div>'+
     '<div class="roumodes" role="tablist" aria-label="룰렛 모드">'+
       '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="slot" aria-pressed="true">🎲 미션 슬롯</button>'+
-      '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="pin" aria-pressed="false">🔮 마블 룰렛</button>'+
+      '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="marble" aria-pressed="false">🎱 구슬 룰렛</button>'+
       '<button type="button" class="roumode" role="tab" data-act="rou-mode" data-v="dart" aria-pressed="false">🗺️ 전국 다트</button>'+
     '</div>'+
     '<div class="roupanel" id="rouSlotPanel">'+
@@ -2670,25 +2651,15 @@ function rouShellHTML(){
       '<button type="button" class="rouspinbtn" id="rouSpinBtn" data-act="rou-spin">🎰 룰렛 돌리기</button>'+
       '<div class="roures" id="rouRes"></div>'+
     '</div>'+
-    '<div class="roupanel" id="rouPinPanel" hidden>'+
-      '<div class="pinbox">'+
-        '<div class="rourow"><span class="rlbl">내기 종목</span><div class="rouchips" id="pinBetChips"></div></div>'+
-        '<div class="rourow"><div class="pinnameinput" style="flex:1"><input id="pinBetInput" type="text" autocomplete="off" placeholder="직접 입력 (예: 첫 잔 쏘기)" aria-label="내기 종목 직접 입력"></div>'+
-          '<button type="button" class="rousml" data-act="pin-bet-custom">적용</button></div>'+
-        '<div class="rounow" id="pinBetNow"></div>'+
-        '<div class="rourow" style="margin-top:10px"><span class="rlbl">참가자</span><div class="pinnameinput" style="flex:1"><input id="pinNameInput" type="text" autocomplete="off" maxlength="8" placeholder="이름 입력 (예: 민수)" aria-label="참가자 이름"></div>'+
-          '<button type="button" class="rousml" data-act="pin-add">추가</button></div>'+
-        '<div class="pinnames" id="pinNames"></div>'+
-        '<div class="rourow" style="margin-top:8px"><button type="button" class="rousml" data-act="pin-reset">기본 5명으로</button><span class="rounow" style="margin:0" id="pinCount"></span></div>'+
-        '<div class="rourow" style="margin-top:10px"><span class="rlbl">당첨 규칙</span><div class="pinrule">'+
-          '<button type="button" class="rouchip" data-act="pin-rule" data-v="last" aria-pressed="true">꼴찌가 당첨</button>'+
-          '<button type="button" class="rouchip" data-act="pin-rule" data-v="first" aria-pressed="false">1등이 당첨</button>'+
-        '</div></div>'+
+    '<div class="roupanel" id="rouMarblePanel" hidden>'+
+      '<div class="rouembed">'+
+        '<div class="rouembed-bar">'+
+          '<div class="rouembed-t"><b>🎱 구슬 룰렛</b><span>구슬을 굴려 당첨자를 뽑는 추첨기 · lazygyu 원작 그대로</span></div>'+
+          '<a class="rouembed-open" href="https://lazygyu.github.io/roulette/" target="_blank" rel="noopener">↗ 전체화면으로 열기</a>'+
+        '</div>'+
+        '<div class="rouembed-frame"><iframe id="rouMarbleFrame" src="https://lazygyu.github.io/roulette/" title="구슬 룰렛 — lazygyu.github.io/roulette" loading="lazy" allow="fullscreen; clipboard-write; autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'+
+        '<div class="rouembed-src"><span>원작 ·</span><a href="https://lazygyu.github.io/roulette/" target="_blank" rel="noopener">lazygyu.github.io/roulette</a><span>를 그대로 가져왔어요. 참가자 이름·당첨 규칙은 안쪽에서 바꿀 수 있어요.</span></div>'+
       '</div>'+
-      '<div class="pin-hud" id="pinHud" aria-live="off"></div>'+
-      '<div class="pincanvas-wrap" id="pinWrap"><canvas id="pinCanvas" aria-label="마블 룰렛 레이스 트랙"></canvas><canvas class="pin-minimap" id="pinMinimap" aria-hidden="true"></canvas></div>'+
-      '<button type="button" class="rouspinbtn" id="pinStartBtn" data-act="pin-start">🔮 마블 룰렛 시작</button>'+
-      '<div id="pinResult"></div>'+
     '</div>'+
     '<div class="roupanel" id="rouDartPanel" hidden>'+
       '<div class="rouctl">'+
@@ -2713,12 +2684,12 @@ function renderRoulette(){
     el.setAttribute('data-built', '1');
   }
   el.querySelectorAll('.roumode').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === ROU.mode)); });
-  var sp = document.getElementById('rouSlotPanel'), pp = document.getElementById('rouPinPanel'), dp = document.getElementById('rouDartPanel');
+  var sp = document.getElementById('rouSlotPanel'), mp = document.getElementById('rouMarblePanel'), dp = document.getElementById('rouDartPanel');
   if(sp) sp.hidden = ROU.mode !== 'slot';
-  if(pp) pp.hidden = ROU.mode !== 'pin';
+  if(mp) mp.hidden = ROU.mode !== 'marble';
   if(dp) dp.hidden = ROU.mode !== 'dart';
   if(ROU.mode === 'slot'){ renderRouControls(); renderRouSlots(); renderRouResult(); }
-  else if(ROU.mode === 'pin'){ pinEnsure(); renderPinUI(); }
+  else if(ROU.mode === 'marble'){ /* lazygyu.github.io/roulette iframe 임베드 — 그대로 표시 */ }
   else { renderDartPanel(); }
 }
 function renderRouControls(){
@@ -3029,677 +3000,6 @@ function openRoulette(){
   if(state.screen === 'roulette') return;
   state.prev = state.screen;
   show('roulette');
-}
-
-/* ---------- 🔮 마블 룰렛 ---------- */
-var PIN_COLORS = ['#00F5A0','#22D3EE','#FF4D6D','#FF6B35','#FFD166','#A78BFA','#FF6B9D','#3DDAD7','#B5E655','#A0A8FF'];
-var PIN_BETS = [
-  {id:'food', emoji:'💸', label:'음식값 몰빵'},
-  {id:'taxi', emoji:'🚕', label:'택시 1명 낙오'},
-  {id:'coffee', emoji:'☕', label:'커피 쏘기'},
-  {id:'errand', emoji:'🏃', label:'심부름 당첨'}
-];
-var PIN_DEFAULT = ['민수','지훈','서연','예린','도윤'];
-var PIN = {
-  bet:{id:'taxi', emoji:'🚕', label:'택시 1명 낙오'},
-  names:PIN_DEFAULT.slice(),
-  rule:'last', running:false, raf:0, seq:0, board:null, result:null
-};
-var PIN_WORLD_H = 2600;
-var PIN_WALL = 6;
-function pinDistSeg(px, py, x1, y1, x2, y2){
-  var dx = x2 - x1, dy = y2 - y1, l2 = dx*dx + dy*dy;
-  var t = l2 ? ((px - x1)*dx + (py - y1)*dy) / l2 : 0;
-  t = Math.max(0, Math.min(1, t));
-  var cx = x1 + t*dx, cy = y1 + t*dy;
-  return { d: Math.sqrt((px - cx)*(px - cx) + (py - cy)*(py - cy)), cx:cx, cy:cy, t:t };
-}
-function pinAddBar(b, x1, y1, x2, y2, r, kind){
-  b.bars.push({ x1:x1, y1:y1, x2:x2, y2:y2, r:r, kind:kind || 'ramp' });
-}
-/* 경사로: 화면 폭과 상관없이 약 28도 각도로 떨어지게 만든다 */
-function pinSlope(b, side, yTop, drop, kind){
-  var W = PIN_WALL, w = b.w;
-  var run = Math.min(w * 0.64, drop * 1.9);
-  var yBot = yTop + drop;
-  if(side === 'L') pinAddBar(b, W, yTop, W + run, yBot, 4, kind || 'ramp');
-  else pinAddBar(b, w - W, yTop, w - W - run, yBot, 4, kind || 'ramp');
-}
-function pinBuildBoard(w, h){
-  var WH = PIN_WORLD_H, W = PIN_WALL;
-  var b = { w:w, viewH:h, worldH:WH, finishY: WH - 74,
-    pegs:[], bars:[], spinners:[], bumpers:[], balls:[], order:[], time:0, seconds:0, finishedAt:0, firstAt:0,
-    winner:null, camY:0, camTarget:0, sections:[] };
-  var cx = w * 0.5;
-  b.sections = [
-    { y0:0,    y1:720,  label:'① 핀 숲',        color:'#22D3EE' },
-    { y0:720,  y1:1420, label:'② 회전 프로펠러', color:'#FF4D6D' },
-    { y0:1420, y1:2080, label:'③ 깔때기·범퍼',  color:'#00F5A0' },
-    { y0:2080, y1:WH,   label:'④ 최종 슬라이드', color:'#FFD166' }
-  ];
-  /* 구간 1: 출발 게이트 & 핀 숲 */
-  pinAddBar(b, w*0.18, 22, w*0.18, 56, 4, 'gate');
-  pinAddBar(b, w*0.82, 22, w*0.82, 56, 4, 'gate');
-  pinSlope(b, 'L', 168, 96, 'ramp');
-  pinSlope(b, 'R', 320, 96, 'ramp');
-  pinSlope(b, 'L', 472, 96, 'ramp');
-  pinSlope(b, 'R', 600, 90, 'ramp');
-  var row = 0;
-  for(var y = 96; y < 696; y += 38, row++){
-    var off = (row % 2) ? 18 : 0;
-    for(var x = W + 30 + off; x <= w - W - 28; x += 36){
-      var near = false;
-      for(var j=0;j<b.bars.length;j++){
-        if(pinDistSeg(x, y, b.bars[j].x1, b.bars[j].y1, b.bars[j].x2, b.bars[j].y2).d < 36){ near = true; break; }
-      }
-      if(near) continue;
-      b.pegs.push({ x:x, y:y, r:2.6, hue:(row % 4 === 1 && (b.pegs.length % 3 === 0)) ? 1 : 0 });
-    }
-  }
-  /* 구간 2: 회전 프로펠러 3개 */
-  pinSlope(b, 'R', 748, 78, 'ramp');
-  pinSlope(b, 'L', 1000, 78, 'ramp');
-  pinSlope(b, 'L', 1200, 68, 'ramp');
-  pinSlope(b, 'R', 1200, 68, 'ramp');
-  b.spinners = [
-    { hx:w*0.36, hy:858,  len:Math.min(78, w*0.23), arms:3, thick:5.5, ang:0.35, omega: 0.038, dir: 1, color:'#FF4D6D' },
-    { hx:w*0.64, hy:1090, len:Math.min(82, w*0.24), arms:3, thick:5.5, ang:1.10, omega:-0.042, dir:-1, color:'#FF6B35' },
-    { hx:w*0.50, hy:1310, len:Math.min(88, w*0.26), arms:3, thick:6.0, ang:2.05, omega: 0.046, dir: 1, color:'#FF4D6D' }
-  ];
-  /* 구간 3: 깔때기 병목 & 탄성 범퍼 */
-  var neckL = cx - w*0.115, neckR = cx + w*0.115;
-  pinAddBar(b, W, 1446, neckL, 1680, 4, 'funnel');
-  pinAddBar(b, w-W, 1446, neckR, 1680, 4, 'funnel');
-  pinAddBar(b, neckL, 1680, neckL, 1724, 4, 'funnel');
-  pinAddBar(b, neckR, 1680, neckR, 1724, 4, 'funnel');
-  pinAddBar(b, neckL, 1724, W, 1910, 4, 'funnel');
-  pinAddBar(b, neckR, 1724, w-W, 1910, 4, 'funnel');
-  b.bumpers = [
-    { x:w*0.31, y:1540, r:16, color:'#00F5A0', hit:0 },
-    { x:w*0.69, y:1540, r:16, color:'#22D3EE', hit:0 },
-    { x:cx,     y:1610, r:15, color:'#FF4D6D', hit:0 },
-    { x:w*0.32, y:1830, r:16, color:'#FF6B35', hit:0 },
-    { x:w*0.68, y:1830, r:16, color:'#00F5A0', hit:0 },
-    { x:cx,     y:1892, r:15, color:'#22D3EE', hit:0 }
-  ];
-  for(var y3 = 1955; y3 < 2065; y3 += 44){
-    for(var x3 = W + 38; x3 <= w - W - 36; x3 += 40){
-      b.pegs.push({ x:x3, y:y3, r:2.5, hue:0 });
-    }
-  }
-  /* 구간 4: 최종 슬라이드 & 결승선 */
-  pinSlope(b, 'L', 2096, 100, 'slide');
-  pinSlope(b, 'R', 2240, 100, 'slide');
-  pinSlope(b, 'L', 2380, 92, 'slide');
-  return b;
-}
-function pinEnsure(){
-  var wrap = document.getElementById('pinWrap');
-  var canvas = document.getElementById('pinCanvas');
-  if(!wrap || !canvas) return PIN.board;
-  if(PIN.running) return PIN.board;
-  var w = Math.round(wrap.clientWidth);
-  if(!w) return PIN.board;
-  var h = Math.round(Math.min(520, Math.max(480, w * 1.4)));
-  var dpr = Math.min(2, window.devicePixelRatio || 1);
-  if(!PIN.board || PIN.board.w !== w || PIN.board.viewH !== h){
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    canvas.style.height = h + 'px';
-    var mc = document.getElementById('pinMinimap');
-    if(mc){ mc.width = Math.round(24 * dpr); mc.height = Math.round((h - 12) * dpr); }
-    PIN.board = pinBuildBoard(w, h);
-    pinRenderHud(PIN.board);
-    pinDraw();
-  }
-  return PIN.board;
-}
-function renderPinUI(){
-  var bets = document.getElementById('pinBetChips');
-  if(bets){
-    bets.innerHTML = PIN_BETS.map(function(x){
-      return '<button type="button" class="rouchip" data-act="pin-bet" data-v="'+x.id+'" aria-pressed="'+(PIN.bet.id===x.id)+'">'+x.emoji+' '+esc(x.label)+'</button>';
-    }).join('');
-  }
-  var bn = document.getElementById('pinBetNow');
-  if(bn) bn.innerHTML = '지금 내기 <b>'+esc(PIN.bet.emoji + ' ' + PIN.bet.label)+'</b>' + (PIN.bet.id === 'custom' ? ' (직접 입력)' : '');
-  var names = document.getElementById('pinNames');
-  if(names){
-    names.innerHTML = PIN.names.map(function(nm, i){
-      return '<span class="pinname"><i style="background:'+PIN_COLORS[i % PIN_COLORS.length]+'"></i>'+esc(nm)+
-        '<button type="button" data-act="pin-rm" data-i="'+i+'" aria-label="'+esc(nm)+' 빼기"'+((PIN.running || PIN.names.length <= 2) ? ' disabled' : '')+'>×</button></span>';
-    }).join('');
-  }
-  var cnt = document.getElementById('pinCount');
-  if(cnt) cnt.textContent = PIN.names.length + '명 · 2~10명';
-  document.querySelectorAll('[data-act="pin-rule"]').forEach(function(btn){
-    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-v') === PIN.rule));
-  });
-  var sb = document.getElementById('pinStartBtn');
-  if(sb){ sb.disabled = !!PIN.running; sb.textContent = PIN.running ? '🔮 구슬이 굴러가는 중…' : (PIN.result ? '🔮 다시 돌리기' : '🔮 마블 룰렛 시작'); }
-  var rEl = document.getElementById('pinResult');
-  if(rEl){
-    if(PIN.result && !PIN.running){
-      var r = PIN.result;
-      var ruleTxt = r.rule === 'first' ? '1등이 당첨' : '꼴찌가 당첨';
-      var col = PIN_COLORS[r.idx % PIN_COLORS.length];
-      var orderTxt = r.order.map(function(i){ return PIN.names[i]; }).join(' → ');
-      rEl.innerHTML = '<div class="pinresult">'+
-        '<div class="pr-k">🔮 마블 룰렛 결과 · ' + ruleTxt + '</div>'+
-        '<div class="pr-w"><span style="color:'+col+'">●</span> ' + esc(r.bet.emoji + ' ' + r.bet.label + ' 당첨: ' + r.name) + '</div>'+
-        '<div class="pr-s">' + esc(PIN.names.length + '명 중 ' + (r.rule === 'first' ? '가장 먼저 결승선 통과한 1등' : '가장 늦게 결승선에 도착한 꼴찌')) + ' · 전원 완주 ' + esc(String(r.elapsed)) + '초<br>결승 순서: ' + esc(orderTxt) + '</div>'+
-        '<button type="button" class="roucopy" data-act="pin-copy">📋 결과 복사</button>'+
-      '</div>';
-    } else rEl.innerHTML = '';
-  }
-}
-function pinCopyText(){
-  if(!PIN.result) return '';
-  var r = PIN.result;
-  var lines = ['🔮 마블 룰렛 결과'];
-  lines.push('내기: ' + r.bet.emoji + ' ' + r.bet.label);
-  lines.push('규칙: ' + (r.rule === 'first' ? '1등이 당첨' : '꼴찌가 당첨'));
-  lines.push('당첨: ' + r.name);
-  lines.push('결승 순서: ' + r.order.map(function(i){ return PIN.names[i]; }).join(' → '));
-  lines.push('전원 완주: ' + r.elapsed + '초');
-  return lines.join('\n');
-}
-function pinRenderHud(b){
-  var hud = document.getElementById('pinHud'); if(!hud || !b) return;
-  if(!b.balls.length){ hud.innerHTML = ''; return; }
-  var list = b.balls.slice().sort(function(a, c){
-    if(a.finished && c.finished) return a.rank - c.rank;
-    if(a.finished) return -1;
-    if(c.finished) return 1;
-    return c.y - a.y;
-  });
-  var n = list.length;
-  var total = b.finishY - 60;
-  var html = '';
-  for(var i=0;i<n;i++){
-    var ball = list[i];
-    var pct = Math.max(0, Math.min(100, Math.round((ball.y - 60) / total * 100)));
-    if(ball.finished) pct = 100;
-    var cls = 'pin-hud-chip' + (i === 0 ? ' lead' : '') + ((i === n - 1 && PIN.rule === 'last') ? ' tail' : '');
-    html += '<span class="'+cls+'"><b>'+esc(String(i+1)+'위')+'</b><i style="background:'+ball.color+'"></i>'+esc(ball.name)+
-      '<span class="phb"><span style="width:'+pct+'%"></span></span><em>'+pct+'%</em></span>';
-  }
-  hud.innerHTML = html;
-}
-function pinDraw(){
-  var canvas = document.getElementById('pinCanvas');
-  var b = PIN.board;
-  if(!canvas || !b) return;
-  var ctx = canvas.getContext('2d'); if(!ctx) return;
-  var dpr = canvas.width / b.w;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  var w = b.w, vh = b.viewH;
-  var cam = b.camY;
-  function sy(y){ return y - cam; }
-  var top = cam - 24, bot = cam + vh + 24;
-  var g = ctx.createLinearGradient(0, 0, 0, vh);
-  g.addColorStop(0, '#0B1024'); g.addColorStop(0.5, '#070B16'); g.addColorStop(1, '#05070D');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, w, vh);
-  /* 구간 배경과 라벨 */
-  b.sections.forEach(function(sec){
-    if(sec.y1 < top || sec.y0 > bot) return;
-    var y0 = Math.max(sec.y0, top), y1 = Math.min(sec.y1, bot);
-    ctx.fillStyle = sec.color; ctx.globalAlpha = 0.055; ctx.fillRect(0, sy(y0), w, y1 - y0); ctx.globalAlpha = 1;
-    if(sec.y0 > top - 4 && sec.y0 < bot){
-      ctx.save(); ctx.strokeStyle = sec.color; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5; ctx.setLineDash([6,6]);
-      ctx.beginPath(); ctx.moveTo(0, sy(sec.y0)); ctx.lineTo(w, sy(sec.y0)); ctx.stroke(); ctx.restore();
-    }
-    var ly = Math.max(sy(sec.y0) + 16, 28);
-    if(ly < vh - 14){
-      ctx.font = '800 10.5px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      var tw = ctx.measureText(sec.label).width;
-      ctx.fillStyle = 'rgba(5,8,15,.72)';
-      if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(8, ly - 10, tw + 14, 20, 8); ctx.fill(); } else ctx.fillRect(8, ly - 10, tw + 14, 20);
-      ctx.fillStyle = sec.color; ctx.fillText(sec.label, 15, ly + 0.5);
-    }
-  });
-  /* 출발 표시 */
-  if(sy(14) > -20 && sy(14) < vh + 20){
-    ctx.fillStyle = '#00F5A0'; ctx.font = '800 10.5px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('START', w/2, sy(12));
-  }
-  /* 좌우 네온 벽 */
-  ctx.save();
-  ctx.strokeStyle = 'rgba(34,211,238,.78)'; ctx.lineWidth = 2.5; ctx.shadowColor = '#22D3EE'; ctx.shadowBlur = 8;
-  ctx.beginPath(); ctx.moveTo(PIN_WALL, 0); ctx.lineTo(PIN_WALL, vh); ctx.moveTo(w - PIN_WALL, 0); ctx.lineTo(w - PIN_WALL, vh); ctx.stroke();
-  ctx.restore();
-  /* 못 */
-  for(var i=0;i<b.pegs.length;i++){
-    var p = b.pegs[i];
-    if(p.y < top || p.y > bot) continue;
-    var py = sy(p.y);
-    ctx.beginPath(); ctx.arc(p.x, py, p.r + 2.2, 0, Math.PI*2); ctx.fillStyle = p.hue ? 'rgba(255,209,102,.22)' : 'rgba(34,211,238,.18)'; ctx.fill();
-    ctx.beginPath(); ctx.arc(p.x, py, p.r, 0, Math.PI*2); ctx.fillStyle = p.hue ? '#FFD166' : '#D6ECF7'; ctx.fill();
-  }
-  /* 경사로·벽 */
-  b.bars.forEach(function(bar){
-    if(Math.max(bar.y1, bar.y2) < top || Math.min(bar.y1, bar.y2) > bot) return;
-    var col = bar.kind === 'ramp' ? '#22D3EE' : bar.kind === 'gate' ? '#00F5A0' : bar.kind === 'funnel' ? '#00F5A0' : '#FFD166';
-    ctx.save();
-    ctx.lineCap = 'round'; ctx.lineWidth = bar.r * 2; ctx.strokeStyle = col;
-    ctx.shadowColor = col; ctx.shadowBlur = 9; ctx.globalAlpha = 0.95;
-    ctx.beginPath(); ctx.moveTo(bar.x1, sy(bar.y1)); ctx.lineTo(bar.x2, sy(bar.y2)); ctx.stroke();
-    ctx.shadowBlur = 0; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.4; ctx.strokeStyle = '#F8FAFC';
-    ctx.beginPath(); ctx.moveTo(bar.x1, sy(bar.y1) - 1.2); ctx.lineTo(bar.x2, sy(bar.y2) - 1.2); ctx.stroke();
-    ctx.restore();
-  });
-  /* 탄성 범퍼 */
-  b.bumpers.forEach(function(bm){
-    if(bm.y < top - 30 || bm.y > bot + 30) return;
-    var by = sy(bm.y);
-    if(bm.hit) bm.hit = Math.max(0, bm.hit - 0.08);
-    var pulse = 1 + bm.hit * 0.28;
-    ctx.save();
-    ctx.shadowColor = bm.color; ctx.shadowBlur = 16;
-    ctx.beginPath(); ctx.arc(bm.x, by, bm.r * pulse, 0, Math.PI*2);
-    var rg = ctx.createRadialGradient(bm.x - bm.r*0.3, by - bm.r*0.3, bm.r*0.15, bm.x, by, bm.r);
-    rg.addColorStop(0, 'rgba(255,255,255,.9)'); rg.addColorStop(0.35, bm.color); rg.addColorStop(1, 'rgba(5,8,15,.95)');
-    ctx.fillStyle = rg; ctx.fill();
-    ctx.lineWidth = 2.2; ctx.strokeStyle = bm.color; ctx.stroke();
-    ctx.restore();
-    ctx.beginPath(); ctx.arc(bm.x, by, bm.r * 0.45, 0, Math.PI*2); ctx.strokeStyle = 'rgba(248,250,252,.75)'; ctx.lineWidth = 1.2; ctx.stroke();
-  });
-  /* 회전 프로펠러 */
-  b.spinners.forEach(function(sp){
-    if(sp.hy < top - sp.len - 20 || sp.hy > bot + sp.len + 20) return;
-    var hy = sy(sp.hy);
-    ctx.save();
-    ctx.shadowColor = sp.color; ctx.shadowBlur = 14;
-    for(var a=0;a<sp.arms;a++){
-      var ang = sp.ang + a * Math.PI * 2 / sp.arms;
-      var tx = sp.hx + Math.cos(ang) * sp.len, ty = hy + Math.sin(ang) * sp.len;
-      ctx.strokeStyle = a === 0 ? '#FF6B35' : sp.color;
-      ctx.lineWidth = sp.thick * 2; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(sp.hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
-    }
-    ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(248,250,252,.55)'; ctx.lineWidth = 1.3;
-    for(var a2=0;a2<sp.arms;a2++){
-      var ang2 = sp.ang + a2 * Math.PI * 2 / sp.arms;
-      ctx.beginPath(); ctx.moveTo(sp.hx, hy); ctx.lineTo(sp.hx + Math.cos(ang2)*sp.len, hy + Math.sin(ang2)*sp.len); ctx.stroke();
-    }
-    ctx.restore();
-    ctx.beginPath(); ctx.arc(sp.hx, hy, 15, 0, Math.PI*2); ctx.fillStyle = '#0B1020'; ctx.fill();
-    ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 2.2; ctx.stroke();
-    ctx.beginPath(); ctx.arc(sp.hx, hy, 4, 0, Math.PI*2); ctx.fillStyle = '#FFD166'; ctx.fill();
-  });
-  /* 결승선 */
-  if(b.finishY < bot + 30 && b.finishY + 30 > top){
-    var fy = sy(b.finishY);
-    var sq = 10;
-    for(var ci=0; ci<Math.ceil(w/sq); ci++){
-      for(var rj=0; rj<2; rj++){
-        ctx.fillStyle = ((ci + rj) % 2 === 0) ? 'rgba(0,245,160,.92)' : 'rgba(248,250,252,.92)';
-        ctx.fillRect(ci*sq, fy + rj*sq, sq, sq);
-      }
-    }
-    ctx.save(); ctx.strokeStyle = '#00F5A0'; ctx.shadowColor = '#00F5A0'; ctx.shadowBlur = 14; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(0, fy); ctx.lineTo(w, fy); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = 'rgba(5,8,15,.72)'; ctx.fillRect(w/2 - 34, fy - 21, 68, 17);
-    ctx.fillStyle = '#00F5A0'; ctx.font = '800 11px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('FINISH', w/2, fy - 12);
-  }
-  /* 구슬 */
-  var n = b.balls.length;
-  b.balls.forEach(function(ball){
-    var x = ball.x, y = ball.y;
-    if(ball.finished){
-      var slot = n <= 1 ? 0.5 : ball.rank / (n + 1);
-      x = PIN_WALL + 12 + (w - PIN_WALL*2 - 24) * slot;
-      y = b.finishY + 42;
-    }
-    var syy = sy(y);
-    if(!ball.finished && (syy < -30 || syy > vh + 30)) return;
-    if(b.winner !== null && b.winner === ball.idx && ball.finished){
-      ctx.beginPath(); ctx.arc(x, syy, ball.r + 9, 0, Math.PI*2); ctx.fillStyle = 'rgba(255,209,102,.22)'; ctx.fill();
-      ctx.beginPath(); ctx.arc(x, syy, ball.r + 5, 0, Math.PI*2); ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 2; ctx.stroke();
-    }
-    ctx.save();
-    ctx.shadowColor = ball.color; ctx.shadowBlur = 14;
-    ctx.beginPath(); ctx.arc(x, syy, ball.r, 0, Math.PI*2);
-    var bg = ctx.createRadialGradient(x - ball.r*0.35, syy - ball.r*0.35, ball.r*0.1, x, syy, ball.r);
-    bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(0.32, ball.color); bg.addColorStop(1, ball.color);
-    ctx.fillStyle = bg; ctx.fill();
-    ctx.restore();
-    ctx.strokeStyle = 'rgba(5,8,15,.55)'; ctx.lineWidth = 1.4; ctx.stroke();
-    if(ball.finished){
-      ctx.fillStyle = '#04110C'; ctx.font = '800 ' + Math.round(ball.r) + 'px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(String(ball.rank), x, syy + 0.5);
-    }
-    var fsz = 10.5;
-    ctx.font = '800 ' + fsz + 'px Pretendard, system-ui, sans-serif';
-    var tw2 = ctx.measureText(ball.name).width;
-    var lw = tw2 + 10, lh = fsz + 6;
-    var lx = Math.max(2, Math.min(w - lw - 2, x - lw/2));
-    var lyy = ball.finished ? (syy + ball.r + 3) : (syy - ball.r - lh - 3);
-    if(lyy < 2) lyy = syy + ball.r + 3;
-    if(lyy + lh > vh - 2) lyy = syy - ball.r - lh - 3;
-    if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(lx, lyy, lw, lh, 5); ctx.fillStyle = 'rgba(5,8,15,.86)'; ctx.fill(); ctx.strokeStyle = ball.color; ctx.lineWidth = 1.3; ctx.stroke(); }
-    else { ctx.fillStyle = 'rgba(5,8,15,.86)'; ctx.fillRect(lx, lyy, lw, lh); }
-    ctx.fillStyle = '#F8FAFC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(ball.name, lx + lw/2, lyy + lh/2 + 0.5);
-  });
-  if(!b.balls.length){
-    ctx.fillStyle = 'rgba(5,8,15,.42)'; ctx.fillRect(0, vh*0.42, w, 90);
-    ctx.fillStyle = 'rgba(248,250,252,.9)'; ctx.font = '700 13px Pretendard, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('참가자를 정하고 「🔮 마블 룰렛 시작」을 누르면', w/2, vh*0.52 - 8);
-    ctx.fillStyle = 'rgba(148,163,184,.95)'; ctx.font = '600 11.5px Pretendard, system-ui, sans-serif';
-    ctx.fillText('구슬이 4구간 2,600px 네온 트랙을 달려요', w/2, vh*0.52 + 14);
-  }
-  pinDrawMinimap(b);
-}
-function pinDrawMinimap(b){
-  var mc = document.getElementById('pinMinimap'); if(!mc || !b) return;
-  var mctx = mc.getContext('2d'); if(!mctx) return;
-  var mw = 24, mh = b.viewH - 12;
-  var mdpr = (mc.width / mw) || 1;
-  mctx.setTransform(mdpr, 0, 0, mdpr, 0, 0);
-  mctx.clearRect(0, 0, mw, mh);
-  var padT = 5, padB = 5, trackH = mh - padT - padB;
-  b.sections.forEach(function(sec){
-    var y0 = padT + trackH * (sec.y0 / b.worldH), y1 = padT + trackH * (sec.y1 / b.worldH);
-    mctx.fillStyle = sec.color; mctx.globalAlpha = 0.32; mctx.fillRect(4, y0, mw - 8, Math.max(1, y1 - y0)); mctx.globalAlpha = 1;
-  });
-  var cy = padT + trackH * (b.camY / b.worldH);
-  var ch = trackH * (b.viewH / b.worldH);
-  mctx.fillStyle = 'rgba(248,250,252,.16)'; mctx.fillRect(2, cy, mw - 4, ch);
-  mctx.strokeStyle = 'rgba(248,250,252,.65)'; mctx.lineWidth = 1; mctx.strokeRect(2.5, cy + 0.5, mw - 5, Math.max(2, ch - 1));
-  var fy = padT + trackH * (b.finishY / b.worldH);
-  mctx.fillStyle = '#00F5A0'; mctx.fillRect(4, fy - 1, mw - 8, 2);
-  b.balls.forEach(function(ball){
-    var bx = mw/2 + (ball.x / b.w - 0.5) * (mw - 12);
-    var by = padT + trackH * (Math.min(ball.y, b.finishY) / b.worldH);
-    mctx.beginPath(); mctx.arc(bx, by, 2.5, 0, Math.PI*2);
-    mctx.fillStyle = ball.color; mctx.fill();
-  });
-}
-function pinCameraUpdate(b, f){
-  var viewH = b.viewH;
-  var unf = b.balls.filter(function(x){ return !x.finished; });
-  var targetY;
-  if(unf.length){
-    var focusY;
-    if(PIN.rule === 'first'){
-      var maxY = -1e9;
-      unf.forEach(function(x){ if(x.y > maxY) maxY = x.y; });
-      focusY = maxY;
-      targetY = focusY - viewH * 0.55;
-    } else {
-      var minY = 1e9;
-      unf.forEach(function(x){ if(x.y < minY) minY = x.y; });
-      var near = unf.filter(function(x){ return x.y <= minY + 80; });
-      var sum = 0; near.forEach(function(x){ sum += x.y; });
-      focusY = near.length ? sum / near.length : minY;
-      targetY = focusY - viewH * 0.38;
-    }
-  } else {
-    targetY = b.worldH - viewH;
-  }
-  var maxCam = b.worldH - viewH;
-  if(targetY < 0) targetY = 0;
-  if(targetY > maxCam) targetY = maxCam;
-  b.camTarget = targetY;
-  b.camY += (targetY - b.camY) * Math.min(1, 0.09 * f);
-  if(b.camY < 0) b.camY = 0;
-  if(b.camY > maxCam) b.camY = maxCam;
-}
-function pinStep(b, f){
-  if(f > 2.5) f = 2.5;
-  b.time += f; b.seconds = (b.seconds || 0) + f / 60;
-  /* 페이스 조절: 전체 구슬의 중간 진행률이 목표(약 15초)보다 뒤처지면 중력을 올리고, 너무 빠르면 줄인다 */
-  var midY = b.finishY;
-  if(b.balls.length){
-    var prog = b.balls.map(function(x){ return x.finished ? b.finishY : x.y; }).sort(function(a, c){ return a - c; });
-    midY = prog[Math.floor(prog.length / 2)];
-  }
-  var targetLead = Math.min(1, b.seconds / 15.0) * b.finishY;
-  var pace = 1;
-  if(b.seconds < 11 && midY > targetLead * 1.05) pace = 0.55;
-  else if(midY < targetLead * 0.92) pace = 1.55;
-  var G = 0.34 * pace, maxV = 9.5;
-  for(var si=0; si<b.spinners.length; si++) b.spinners[si].ang += b.spinners[si].omega * f;
-  var late = b.seconds > 15.0;
-  if(late){
-    b.balls.forEach(function(ball){ if(!ball.finished && !ball.finale) ball.finale = true; });
-  }
-  b.balls.forEach(function(ball){
-    if(ball.finished) return;
-    ball.vy += G * (ball.finale ? 1.15 : 1) * f;
-    if(ball.seconds > 12.0 && !ball.finale && ball.y < b.finishY - 700) ball.vy += 0.05 * f;
-    if(ball.finale && b.seconds > 16.0 && ball.vy < 5.8) ball.vy = 5.8;
-    var limV = ball.finale ? 12.5 : maxV;
-    var spd = Math.sqrt(ball.vx*ball.vx + ball.vy*ball.vy);
-    if(spd > limV){ ball.vx *= limV/spd; ball.vy *= limV/spd; }
-    var steps = Math.max(1, Math.ceil(f * 2));
-    var sf = f / steps;
-    for(var s=0; s<steps && !ball.finished; s++){
-      if(ball.finale){ ball.vx *= 0.94; }
-      ball.x += ball.vx * sf;
-      ball.y += ball.vy * sf;
-      var minX = PIN_WALL + ball.r, maxX = b.w - PIN_WALL - ball.r;
-      if(ball.x < minX){ ball.x = minX; if(ball.vx < 0) ball.vx = -ball.vx * 0.55; }
-      if(ball.x > maxX){ ball.x = maxX; if(ball.vx > 0) ball.vx = -ball.vx * 0.55; }
-      if(!ball.finale){
-        /* 경사로·벽 */
-        for(var j=0;j<b.bars.length;j++){
-          var bar = b.bars[j];
-          var ds = pinDistSeg(ball.x, ball.y, bar.x1, bar.y1, bar.x2, bar.y2);
-          var rr = ball.r + bar.r;
-          if(ds.d < rr){
-            var nx, ny;
-            if(ds.d < 0.0001){ nx = 0; ny = -1; } else { nx = (ball.x - ds.cx)/ds.d; ny = (ball.y - ds.cy)/ds.d; }
-            ball.x = ds.cx + nx * rr; ball.y = ds.cy + ny * rr;
-            var vn = ball.vx*nx + ball.vy*ny;
-            if(vn < 0){ ball.vx -= 1.26 * vn * nx; ball.vy -= 1.26 * vn * ny; }
-            ball.vx += -ny * ((Math.random()*2 - 1) * 0.14);
-          }
-        }
-        /* 못 */
-        for(var i=0;i<b.pegs.length;i++){
-          var p = b.pegs[i];
-          var dx = ball.x - p.x, dy = ball.y - p.y;
-          var prr = ball.r + p.r;
-          if(dy > prr || dy < -prr || dx > prr || dx < -prr) continue;
-          var d2 = dx*dx + dy*dy;
-          if(d2 < prr*prr){
-            var pd = Math.sqrt(d2) || 0.001;
-            var pnx = dx/pd, pny = dy/pd;
-            ball.x = p.x + pnx*prr; ball.y = p.y + pny*prr;
-            var pvn = ball.vx*pnx + ball.vy*pny;
-            if(pvn < 0){ ball.vx -= 1.45*pvn*pnx; ball.vy -= 1.45*pvn*pny; }
-            /* 못 위에 얹히지 않도록 접선 방향으로 확실히 밀어낸다 */
-            var pk = (Math.random()*2 - 1) * 1.15;
-            ball.vx += -pny * pk;
-            ball.vy += pnx * pk * 0.25;
-            if(p.hue){ ball.vx *= 1.05; ball.vy *= 1.04; }
-          }
-        }
-        /* 탄성 범퍼 */
-        for(var bi=0; bi<b.bumpers.length; bi++){
-          var bm = b.bumpers[bi];
-          var bdx = ball.x - bm.x, bdy = ball.y - bm.y;
-          var brr = ball.r + bm.r;
-          var bd2 = bdx*bdx + bdy*bdy;
-          if(bd2 < brr*brr && bd2 > 0.0001){
-            var bd = Math.sqrt(bd2), bnx = bdx/bd, bny = bdy/bd;
-            ball.x = bm.x + bnx*brr; ball.y = bm.y + bny*brr;
-            var bvn = ball.vx*bnx + ball.vy*bny;
-            if(bvn < 0){ ball.vx -= 2.1*bvn*bnx; ball.vy -= 2.1*bvn*bny; }
-            var bk = 2.2 + Math.random()*1.5;
-            ball.vx += bnx * bk; ball.vy += bny * bk * 0.6 - 0.5;
-            bm.hit = 1;
-          }
-        }
-        /* 회전 프로펠러 날 */
-        for(var sj=0; sj<b.spinners.length; sj++){
-          var s2 = b.spinners[sj];
-          if(ball.y < s2.hy - s2.len - 20 || ball.y > s2.hy + s2.len + 20) continue;
-          /* 중심 허브는 단단한 원으로 막아 날 사이에 끼지 않게 한다 */
-          var hdx = ball.x - s2.hx, hdy = ball.y - s2.hy, hrr = ball.r + 15;
-          var hd2 = hdx*hdx + hdy*hdy;
-          if(hd2 < hrr*hrr && hd2 > 0.0001){
-            var hd = Math.sqrt(hd2), hnx = hdx/hd, hny = hdy/hd;
-            ball.x = s2.hx + hnx*hrr; ball.y = s2.hy + hny*hrr;
-            var hvn = ball.vx*hnx + ball.vy*hny;
-            if(hvn < 0){ ball.vx -= 1.5*hvn*hnx; ball.vy -= 1.5*hvn*hny; }
-            ball.vx += hnx * 1.4; ball.vy += hny * 1.4 - 0.4;
-          }
-          for(var ai=0; ai<s2.arms; ai++){
-            var a = s2.ang + ai * Math.PI * 2 / s2.arms;
-            var tx = s2.hx + Math.cos(a) * s2.len, ty = s2.hy + Math.sin(a) * s2.len;
-            var dss = pinDistSeg(ball.x, ball.y, s2.hx, s2.hy, tx, ty);
-            var arr = ball.r + s2.thick;
-            if(dss.d < arr){
-              var snx, sny;
-              if(dss.d < 0.0001){ snx = 0; sny = -1; } else { snx = (ball.x - dss.cx)/dss.d; sny = (ball.y - dss.cy)/dss.d; }
-              ball.x = dss.cx + snx*arr; ball.y = dss.cy + sny*arr;
-              var rx = dss.cx - s2.hx, ry = dss.cy - s2.hy;
-              var svx = -s2.omega * ry, svy = s2.omega * rx;
-              var rvx = ball.vx - svx, rvy = ball.vy - svy;
-              var rvn = rvx*snx + rvy*sny;
-              if(rvn < 0){ rvx -= 1.75 * rvn * snx; rvy -= 1.75 * rvn * sny; }
-              var tang = s2.dir * (0.8 + Math.random()*0.8);
-              ball.vx = rvx + svx + (-sny) * tang * 0.4;
-              ball.vy = rvy + svy + (snx) * tang * 0.4;
-            }
-          }
-        }
-        /* 구슬끼리 충돌 */
-        for(var k=0;k<b.balls.length;k++){
-          var o = b.balls[k]; if(o === ball || o.finished || o.finale) continue;
-          var ddx = ball.x - o.x, ddy = ball.y - o.y, rsum = ball.r + o.r;
-          var dd2 = ddx*ddx + ddy*ddy;
-          if(dd2 < rsum*rsum && dd2 > 0.0001){
-            var dd = Math.sqrt(dd2), nnx = ddx/dd, nny = ddy/dd;
-            var overlap = (rsum - dd) / 2;
-            ball.x += nnx*overlap; ball.y += nny*overlap;
-            o.x -= nnx*overlap; o.y -= nny*overlap;
-            var relN = (ball.vx - o.vx)*nnx + (ball.vy - o.vy)*nny;
-            if(relN < 0){
-              var imp = -(1.45) * relN / 2;
-              ball.vx += imp*nnx; ball.vy += imp*nny;
-              o.vx -= imp*nnx; o.vy -= imp*nny;
-            }
-          }
-        }
-      }
-      if(ball.y + ball.r >= b.finishY){
-        ball.finished = true;
-        ball.rank = b.order.length + 1;
-        b.order.push(ball.idx);
-        ball.y = b.finishY - ball.r;
-        if(b.order.length === 1) b.firstAt = b.seconds;
-        if(b.order.length === b.balls.length) b.finishedAt = b.seconds;
-      }
-    }
-    if(!ball.finished){
-      ball.watch = (ball.watch || 0) + f / 60;
-      ball.maxY = Math.max(ball.maxY === undefined ? ball.y : ball.maxY, ball.y);
-      if(ball.y >= ball.maxY - 1 || ball.y > ball.maxY){ ball.maxY = Math.max(ball.maxY, ball.y); }
-      if(ball.y > (ball.lastBest || 0) + 12){ ball.lastBest = ball.y; ball.watch = 0; }
-      if(ball.watch > 0.95){
-        ball.watch = 0;
-        ball.vx = (Math.random()*2 - 1) * 3.2;
-        ball.vy = Math.max(ball.vy, 3.4 + Math.random()*1.2);
-        ball.x += (Math.random()*2 - 1) * 4;
-        ball.lastBest = ball.y;
-        ball.nudge = (ball.nudge || 0) + 1;
-        if(ball.nudge >= 8 && !ball.finale){ ball.finale = true; ball.vy = Math.max(ball.vy, 5.0); }
-      }
-    }
-  });
-  /* 절대 안전장치: 17.8초가 넘으면 남은 구슬을 진행순으로 결승 처리 */
-  if(b.seconds > 17.8){
-    b.balls.filter(function(x){ return !x.finished; }).sort(function(x,y){ return y.y - x.y; }).forEach(function(ball){
-      ball.finished = true; ball.rank = b.order.length + 1; b.order.push(ball.idx); ball.y = b.finishY - ball.r;
-    });
-    if(b.balls.length && b.balls.every(function(x){ return x.finished; }) && !b.finishedAt) b.finishedAt = b.seconds;
-  }
-  var allDone = b.balls.length > 0 && b.balls.every(function(x){ return x.finished; });
-  if(allDone && PIN.running){ PIN.running = false; pinFinish(b); }
-}
-function pinFinish(b){
-  var n = b.order.length;
-  var winnerIdx = n ? (PIN.rule === 'first' ? b.order[0] : b.order[n - 1]) : null;
-  if(winnerIdx === null || winnerIdx === undefined) return;
-  b.winner = winnerIdx;
-  var elapsed = Math.round((b.finishedAt || b.seconds) * 10) / 10;
-  PIN.result = { idx:winnerIdx, name:PIN.names[winnerIdx], rule:PIN.rule, bet:PIN.bet, order:b.order.slice(), elapsed:elapsed };
-  PIN.running = false;
-  var maxCam = b.worldH - b.viewH;
-  b.camY = maxCam; b.camTarget = maxCam;
-  pinRenderHud(b);
-  pinDraw();
-  renderPinUI();
-  toast('당첨: ' + PIN.result.name);
-  try { var rEl = document.getElementById('pinResult'); if(rEl && rEl.scrollIntoView) rEl.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){}
-}
-function pinStart(){
-  if(PIN.running) return;
-  if(PIN.names.length < 2){ toast('참가자를 2명 이상 넣어 주세요'); return; }
-  var wrap = document.getElementById('pinWrap');
-  if(!wrap || !wrap.clientWidth) return;
-  var w = Math.round(wrap.clientWidth);
-  var h = Math.round(Math.min(520, Math.max(480, w * 1.4)));
-  var b = pinBuildBoard(w, h);
-  PIN.board = b;
-  var canvas = document.getElementById('pinCanvas');
-  var dpr = Math.min(2, window.devicePixelRatio || 1);
-  if(canvas){ canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr); canvas.style.height = h + 'px'; }
-  var mc = document.getElementById('pinMinimap');
-  if(mc){ mc.width = Math.round(24*dpr); mc.height = Math.round((h-12)*dpr); }
-  var n = PIN.names.length;
-  var r = n <= 5 ? 10.5 : n <= 8 ? 9.2 : 8.2;
-  var span = (w - (PIN_WALL + r + 12) * 2) / n;
-  var lanes = PIN.names.map(function(_, i){ return i; });
-  for(var i=lanes.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=lanes[i]; lanes[i]=lanes[j]; lanes[j]=t; }
-  b.balls = PIN.names.map(function(name, i){
-    var lane = lanes.indexOf(i);
-    var x = PIN_WALL + r + 12 + span*(lane + 0.5) + (Math.random()*6 - 3);
-    var y = 66 + (i % 2) * 7;
-    return { name:name, color:PIN_COLORS[i % PIN_COLORS.length], idx:i, x:x, y:y, vx:(Math.random()*0.8 - 0.4), vy:0.8 + Math.random()*0.4, r:r, finished:false, rank:0, maxY:y, lastBest:y, watch:0, nudge:0, finale:false };
-  });
-  b.order = []; b.time = 0; b.seconds = 0; b.winner = null; b.camY = 0; b.camTarget = 0; b.finishedAt = 0; b.firstAt = 0;
-  PIN.result = null;
-  PIN.running = true;
-  var mySeq = ++PIN.seq;
-  renderPinUI();
-  pinRenderHud(b);
-  var last = 0, lastHud = 0;
-  function frame(ts){
-    if(mySeq !== PIN.seq) return;
-    if(!last) last = ts;
-    var dt = Math.min(32, ts - last); last = ts;
-    var f = dt / 16.667;
-    pinStep(b, f);
-    pinCameraUpdate(b, f);
-    pinDraw();
-    if(ts - lastHud > 90){ lastHud = ts; pinRenderHud(b); }
-    if(PIN.running) PIN.raf = requestAnimationFrame(frame);
-  }
-  PIN.raf = requestAnimationFrame(frame);
-}
-function pinAddName(){
-  var inp = document.getElementById('pinNameInput');
-  var v = inp ? inp.value.trim() : '';
-  if(!v){ toast('이름을 입력해 주세요'); return; }
-  if(PIN.names.length >= 10){ toast('최대 10명까지 넣을 수 있어요'); return; }
-  if(PIN.names.indexOf(v) >= 0){ toast('이미 있는 이름이에요'); return; }
-  PIN.names.push(v.slice(0, 8));
-  if(inp) inp.value = '';
-  renderPinUI();
-}
-function pinApplyCustomBet(){
-  var inp = document.getElementById('pinBetInput');
-  var v = inp ? inp.value.trim() : '';
-  if(!v){ toast('내기 종목을 입력해 주세요'); return; }
-  PIN.bet = {id:'custom', emoji:'🎯', label:v.slice(0, 24)};
-  if(inp) inp.value = '';
-  renderPinUI();
-  toast('내기: ' + PIN.bet.label);
 }
 
 /* ---------- 🧳 만약 여행이라면? (가격대별 숙소 + 주변 식당) ---------- */
@@ -4208,7 +3508,7 @@ document.addEventListener('click', function(ev){
   if(act==='home'){ state.screen='setup'; render(); return; }
   if(act==='open-roulette'){ openRoulette(); return; }
   if(act==='open-stay'){ openStay(); return; }
-  if(act==='rou-mode'){ ROU.mode = el.getAttribute('data-v')==='pin' ? 'pin' : (el.getAttribute('data-v')==='dart' ? 'dart' : 'slot'); renderRoulette(); return; }
+  if(act==='rou-mode'){ ROU.mode = el.getAttribute('data-v')==='marble' ? 'marble' : (el.getAttribute('data-v')==='dart' ? 'dart' : 'slot'); renderRoulette(); return; }
   if(act==='rou-intensity'){ var ri = el.getAttribute('data-v'); if(ROU_MISSION[ri]) ROU.intensity = ri; renderRouControls(); return; }
   if(act==='rou-lock'){
     if(ROU.spinning) return;
@@ -4222,29 +3522,6 @@ document.addEventListener('click', function(ev){
   if(act==='rou-random-area'){ rouRandomArea(); return; }
   if(act==='rou-area-apply'){ rouApplyArea(); return; }
   if(act==='rou-geo'){ rouGeo(); return; }
-  if(act==='pin-bet'){
-    var bv = el.getAttribute('data-v');
-    for(var bi=0;bi<PIN_BETS.length;bi++){ if(PIN_BETS[bi].id===bv){ PIN.bet = {id:PIN_BETS[bi].id, emoji:PIN_BETS[bi].emoji, label:PIN_BETS[bi].label}; break; } }
-    if(!PIN.running){ PIN.result = null; renderPinUI(); }
-    return;
-  }
-  if(act==='pin-bet-custom'){ pinApplyCustomBet(); return; }
-  if(act==='pin-add'){ pinAddName(); return; }
-  if(act==='pin-rm'){
-    if(PIN.running) return;
-    if(PIN.names.length <= 2){ toast('최소 2명은 있어야 해요'); return; }
-    var rmi = +el.getAttribute('data-i');
-    if(rmi >= 0 && rmi < PIN.names.length){ PIN.names.splice(rmi, 1); PIN.result = null; renderPinUI(); }
-    return;
-  }
-  if(act==='pin-reset'){ PIN.names = PIN_DEFAULT.slice(); PIN.result = null; renderPinUI(); return; }
-  if(act==='pin-rule'){
-    PIN.rule = el.getAttribute('data-v')==='first' ? 'first' : 'last';
-    if(!PIN.running){ PIN.result = null; if(PIN.board) PIN.board.winner = null; pinDraw(); }
-    renderPinUI(); return;
-  }
-  if(act==='pin-start'){ pinStart(); return; }
-  if(act==='pin-copy'){ copyText(pinCopyText(), '마블 룰렛 결과를 복사했어요'); return; }
   if(act==='stay-tier'){ var stv = el.getAttribute('data-v'); if(stv === 'budget' || stv === 'mid' || stv === 'premium'){ STAY.tier = stv; renderStay(); loadStay(); } return; }
   if(act==='stay-area-apply'){ stayApplyArea(); return; }
   if(act==='stay-random-area'){ stayRandomArea(); return; }
@@ -4413,14 +3690,6 @@ document.addEventListener('keydown', function(ev){
     if(ev.isComposing || ev.keyCode === 229) return;
     ev.preventDefault(); stayApplyArea(); return;
   }
-  if(ev.target && ev.target.id==='pinNameInput' && ev.key === 'Enter'){
-    if(ev.isComposing || ev.keyCode === 229) return;
-    ev.preventDefault(); pinAddName(); return;
-  }
-  if(ev.target && ev.target.id==='pinBetInput' && ev.key === 'Enter'){
-    if(ev.isComposing || ev.keyCode === 229) return;
-    ev.preventDefault(); pinApplyCustomBet(); return;
-  }
   if(ev.target && ev.target.id==='aiInput' && ev.key === 'Enter'){
     if(ev.isComposing || ev.keyCode === 229) return;
     ev.preventDefault();
@@ -4461,10 +3730,6 @@ document.addEventListener('error', function(ev){
     box.removeChild(t);
   }
 }, true);
-
-window.addEventListener('resize', function(){
-  if(state.screen === 'roulette' && ROU.mode === 'pin' && !PIN.running){ pinEnsure(); }
-});
 
 /* ---------- 시작 ---------- */
 (function init(){
