@@ -51,6 +51,78 @@
   .savedbtn{display:flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--paper2); border-radius:999px;
     padding:7px 12px; font-family:var(--mono); font-size:12px; letter-spacing:.04em}
   .savedbtn svg{color:var(--mark)}
+  .topactions{display:flex; align-items:center; gap:6px; flex:none}
+  .aibtn{display:inline-flex; align-items:center; gap:4px; border:1px solid var(--sign); background:var(--sign); color:var(--sign-ink);
+    border-radius:999px; padding:7px 10px; font-size:11.5px; font-weight:700; letter-spacing:-.01em; white-space:nowrap}
+  .aibtn:active{transform:translateY(1px)}
+
+  /* ---------- ai ask ---------- */
+  .aibanner{display:flex; align-items:center; gap:11px; width:100%; margin:14px 0 0; padding:12px 14px; border-radius:16px;
+    background:var(--sign); color:var(--sign-ink); border:1px solid var(--sign); box-shadow:var(--shadow); text-align:left}
+  .aibanner .abi{display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:rgba(0,0,0,.12); font-size:19px; flex:none}
+  .aibanner .abitxt{min-width:0; flex:1}
+  .aibanner b{display:block; font-family:var(--display); font-size:16.5px; font-weight:400; letter-spacing:-.01em; line-height:1.2}
+  .aibanner .abitxt span{display:block; margin-top:2px; font-size:11.5px; opacity:.86; line-height:1.45}
+  .aibanner .abgo{flex:none; font-size:15px; opacity:.9}
+  .aiwrap{display:flex; flex-direction:column}
+  .aihead{display:flex; align-items:center; gap:10px; padding:6px 0 10px; border-bottom:1px solid var(--line)}
+  .aihead .back{margin:0; flex:none}
+  .aiheadtxt{min-width:0; flex:1}
+  .aiheadtxt .aititle{font-family:var(--display); font-size:19px; letter-spacing:-.01em; line-height:1.15}
+  .aiheadtxt .aiwhere{font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:.02em; margin-top:3px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .aihead .aitools{display:flex; gap:5px; flex:none}
+  .aiclear{font-family:var(--mono); font-size:10.5px; padding:5px 9px; border-radius:999px; border:1px solid var(--line);
+    background:var(--paper2); color:var(--muted); white-space:nowrap}
+  .aichips{display:flex; gap:6px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .aichips::-webkit-scrollbar{display:none}
+  .aichip{flex:none; padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:var(--paper2);
+    font-size:12px; color:var(--ink); white-space:nowrap}
+  .aichip:active{transform:scale(.97)}
+  .aichat{display:flex; flex-direction:column; gap:10px; padding:12px 0 14px}
+  .aimsg{font-size:13.5px; line-height:1.62; word-break:break-word}
+  .aimsg.user{align-self:flex-end; max-width:86%; padding:10px 13px; border-radius:16px; border-bottom-right-radius:5px;
+    background:var(--ink); color:var(--paper); white-space:pre-wrap}
+  .aimsg.bot{align-self:stretch; padding:12px 13px; border-radius:16px; border-bottom-left-radius:5px;
+    border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow)}
+  .aimsg.bot.error{border-color:rgba(172,53,39,.35); background:rgba(172,53,39,.06)}
+  .aibubbletext{white-space:pre-wrap}
+  .aimeta{display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap}
+  .aiengine{display:inline-block; font-family:var(--mono); font-size:9.5px; letter-spacing:.05em; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:2px 7px; background:var(--paper2)}
+  .aiplaces{display:flex; flex-direction:column; gap:7px; margin-top:10px}
+  .aip{border:1px solid var(--line); border-radius:13px; background:var(--paper2); padding:10px 11px 9px}
+  .aip .aip-top{display:flex; align-items:flex-start; gap:8px}
+  .aip .aip-num{display:inline-flex; align-items:center; justify-content:center; width:19px; height:19px; border-radius:50%;
+    background:var(--mark); color:#fff8f2; font-family:var(--mono); font-size:10px; flex:none; margin-top:2px}
+  .aip .aip-main{min-width:0; flex:1}
+  .aip .aip-kick{display:flex; align-items:center; gap:5px; font-family:var(--mono); font-size:9.5px;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .aip .aip-kick i{width:6px; height:6px; border-radius:50%; display:inline-block; font-style:normal; flex:none}
+  .aip h4{margin:2px 0 0; font-family:var(--display); font-size:15.5px; font-weight:400; letter-spacing:-.01em; line-height:1.25}
+  .aip .aip-sub{font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .aip .aip-reason{margin:6px 0 0; font-size:12px; line-height:1.55; color:var(--ink)}
+  .aip .links{margin-top:7px}
+  .aip .fav{width:28px; height:28px}
+  .ai-loading{align-self:flex-start; display:flex; align-items:center; gap:9px; padding:11px 13px; border:1px dashed var(--line);
+    border-radius:16px; background:var(--card); font-size:12.5px; color:var(--muted)}
+  .ai-loading .rtspinner{width:18px; height:18px; margin:0; border-width:2px}
+  .ai-welcome{align-self:stretch; padding:13px 14px; border-radius:16px; border:1px dashed var(--sign); background:var(--paper2);
+    font-size:12.5px; line-height:1.65; color:var(--muted)}
+  .ai-welcome b{display:block; font-family:var(--display); font-size:15.5px; font-weight:400; color:var(--ink); margin-bottom:3px}
+  .ai-retry{margin-top:9px; display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border-radius:9px;
+    border:1px solid var(--line); background:var(--card); font-size:11.5px; font-weight:600; color:var(--ink)}
+  .ai-inputbar{position:sticky; bottom:0; z-index:20; display:flex; gap:7px; align-items:center; margin:6px -16px 0;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:linear-gradient(to top,var(--paper) 72%,transparent)}
+  .ai-inputbox{flex:1; display:flex; align-items:center; gap:8px; padding:10px 13px; border:1.5px solid var(--line);
+    border-radius:14px; background:var(--card); box-shadow:var(--shadow)}
+  .ai-inputbox:focus-within{border-color:var(--sign)}
+  .ai-inputbox input{flex:1; min-width:0; border:0; outline:0; background:none; font:inherit; font-size:15px; color:var(--ink)}
+  .ai-inputbox input::placeholder{color:var(--muted); opacity:.85}
+  .ai-send{flex:none; width:45px; height:45px; border-radius:14px; background:var(--mark); color:#fff8f2; display:grid; place-items:center;
+    box-shadow:0 10px 18px -12px rgba(201,79,40,.8)}
+  .ai-send:disabled{opacity:.5; cursor:wait}
+  .ai-send:active{transform:translateY(1px)}
 
   /* ---------- category tabs ---------- */
   .tabs{display:flex; gap:6px; overflow-x:auto; padding:10px 16px 9px; margin:8px -16px 0;
@@ -393,6 +465,7 @@
     .side{position:sticky; top:96px}
     .actionbar{margin:22px 0 0; padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
     .actionbar .ab-primary{max-width:320px}
+    .ai-inputbar{margin:6px 0 0; padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
 </style>
@@ -411,16 +484,20 @@
         <span>전국 가이드</span>
       </div>
     </div>
-    <button type="button" class="savedbtn" data-act="saved" aria-label="찜과 일정 보관함">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.4-9C1.1 8.4 3 5 6.3 5c2 0 3.3 1.1 4 2.1.4.5 1 .5 1.4 0 .7-1 2-2.1 4-2.1 3.3 0 5.2 3.4 3.7 7-1.8 4.3-9.4 9-9.4 9z"/></svg>
-      <span id="savedCount">0</span>
-    </button>
+    <div class="topactions">
+      <button type="button" class="aibtn" data-act="open-ai" aria-label="AI에게 질문하기">✨ AI 질문</button>
+      <button type="button" class="savedbtn" data-act="saved" aria-label="찜과 일정 보관함">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.4-9C1.1 8.4 3 5 6.3 5c2 0 3.3 1.1 4 2.1.4.5 1 .5 1.4 0 .7-1 2-2.1 4-2.1 3.3 0 5.2 3.4 3.7 7-1.8 4.3-9.4 9-9.4 9z"/></svg>
+        <span id="savedCount">0</span>
+      </button>
+    </div>
   </header>
 
   <nav class="tabs" id="tabs" aria-label="카테고리" hidden></nav>
 
   <main>
     <section id="s-setup"></section>
+    <section id="s-ai" hidden></section>
     <section id="s-result" hidden></section>
     <section id="s-saved" hidden></section>
   </main>
@@ -511,9 +588,17 @@ var RT_LOADING = null;  /* {name} 실시간 검색 중 화면 */
 var RT_SEQ = 0;
 var GEO = { loading:false, lat:null, lng:null, label:'', err:'' };
 var RT_RADIUS = 2000;
+var AI = { msgs: [], loading: false, seq: 0, area: null, _anchorKey: null };
+var AI_PLACES = {};
+var AI_CHIPS = [
+  '연남동 비 오는 날 실내 데이트 코스 짜줘',
+  '홍대 4명이서 방탈출이랑 맛집 추천',
+  '철원 동송읍 조용한 카페 찾아줘',
+  '지금 근처 이색 놀거리 추천해줘'
+];
 
 /* ---------- 유틸 ---------- */
-function byId(id){ for(var i=0;i<SPOTS.length;i++){ if(SPOTS[i].id===id) return SPOTS[i]; } return null; }
+function byId(id){ for(var i=0;i<SPOTS.length;i++){ if(SPOTS[i].id===id) return SPOTS[i]; } return AI_PLACES[id] || null; }
 function regionById(id){ for(var i=0;i<REGIONS.length;i++){ if(REGIONS[i].id===id) return REGIONS[i]; } return null; }
 function anchorById(id){ for(var i=0;i<ANCHORS.length;i++){ if(ANCHORS[i].id===id) return ANCHORS[i]; } return null; }
 function pad2(n){ return (n<10?'0':'')+n; }
@@ -1511,6 +1596,12 @@ function setupHTML(){
     '<h1 class="hero">어디로 <em>갈까요?</em></h1>'+
     '<p class="lede">지역을 고르고 시간과 지도를 정하면, 갈 곳을 바로 골라 드려요.</p>'+
 
+    '<button type="button" class="aibanner" data-act="open-ai">'+
+      '<span class="abi" aria-hidden="true">✨</span>'+
+      '<span class="abitxt"><b>AI에게 바로 물어보기</b><span>“연남동 비 오는 날 실내 데이트 코스 짜줘”처럼 편하게 물어보세요</span></span>'+
+      '<span class="abgo" aria-hidden="true">→</span>'+
+    '</button>'+
+
     '<section class="step">'+
       '<div class="stephead"><span class="stepnum">1</span><b>어디 갈까요?</b></div>'+
       '<div class="searchrow">'+
@@ -1811,17 +1902,232 @@ function renderSaved(){
     '<div class="sec"><div class="sech"><b>담아 둔 일정</b><span>PLANS</span></div>'+tHTML+'</div>';
 }
 
+/* ---------- AI 질문 ---------- */
+function aiAreaLabel(){
+  if(AI.area && AI.area.name){
+    var extra = (AI.area.addr && AI.area.addr !== AI.area.name) ? ' · ' + AI.area.addr : '';
+    return '📍 ' + AI.area.name + extra;
+  }
+  if(GEO.lat !== null && GEO.lng !== null && !state.custom) return '📍 현위치' + (GEO.label && GEO.label !== '현위치' ? ' · ' + GEO.label : '');
+  if(RT && RT.center) return '📍 ' + (RT.query || '현재 지역') + (RT.center.addr ? ' · ' + RT.center.addr : '');
+  if(state.custom) return '📍 ' + state.custom;
+  var a = currentAnchor(), r = regionById(a.region);
+  return '📍 ' + a.name + (r ? ' · ' + r.name : '');
+}
+function aiContext(){
+  var ctx = {
+    party: state.party,
+    radius: RT_RADIUS || 2000,
+    timeStr: state.now.time || (pad2(new Date().getHours()) + ':' + pad2(new Date().getMinutes()))
+  };
+  if(AI.area && isFinite(+AI.area.lat) && isFinite(+AI.area.lng)){
+    ctx.lat = +AI.area.lat; ctx.lng = +AI.area.lng; ctx.regionName = AI.area.name || AI.area.addr || '';
+    return ctx;
+  }
+  if(GEO.lat !== null && GEO.lng !== null && !state.custom){
+    ctx.lat = GEO.lat; ctx.lng = GEO.lng;
+    ctx.regionName = (GEO.label && GEO.label.indexOf('현위치') === 0) ? '' : (GEO.label || '');
+    return ctx;
+  }
+  if(RT && RT.center && isFinite(+RT.center.lat) && isFinite(+RT.center.lng)){
+    ctx.lat = +RT.center.lat; ctx.lng = +RT.center.lng; ctx.regionName = RT.query || '';
+    return ctx;
+  }
+  if(state.custom){ ctx.regionName = state.custom; return ctx; }
+  var a = currentAnchor();
+  ctx.lat = a.lat; ctx.lng = a.lng; ctx.regionName = a.name;
+  return ctx;
+}
+function aiSpotOf(p){
+  if(!p || !p.id) return null;
+  var ex = AI_PLACES[p.id];
+  if(!ex){
+    ex = { id:p.id, name:p.name, sub:p.area || p.sub || '', addr:p.addr || '', cat:p.cat || 'see',
+           lat:+p.lat, lng:+p.lng, place_url:p.place_url || p.url || '', distM:p.distM, reason:p.reason || '' };
+    AI_PLACES[p.id] = ex;
+  } else {
+    if(!ex.place_url && (p.place_url || p.url)) ex.place_url = p.place_url || p.url;
+    if(!ex.addr && p.addr) ex.addr = p.addr;
+  }
+  return ex;
+}
+function aiShellHTML(){
+  var chips = AI_CHIPS.map(function(q){
+    return '<button type="button" class="aichip" data-act="ai-ask" data-q="'+esc(q)+'">'+esc(q)+'</button>';
+  }).join('');
+  return '<div class="aiwrap">'+
+    '<div class="aihead">'+
+      '<button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>돌아가기</button>'+
+      '<div class="aiheadtxt"><div class="aititle">✨ AI에게 물어보기</div><div class="aiwhere" id="aiWhere"></div></div>'+
+      '<div class="aitools" id="aiTools"></div>'+
+    '</div>'+
+    '<div class="aichips" id="aiChips" aria-label="예시 질문">'+chips+'</div>'+
+    '<div class="aichat" id="aiChat"></div>'+
+    '<div class="ai-inputbar">'+
+      '<div class="ai-inputbox">'+
+        '<input id="aiInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="예: 연남동 비 오는 날 실내 데이트 코스 짜줘" aria-label="AI에게 질문 입력">'+
+      '</div>'+
+      '<button type="button" class="ai-send" id="aiSend" data-act="ai-send" aria-label="질문 보내기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>'+
+    '</div>'+
+  '</div>';
+}
+function aiPlaceCardHTML(p, i){
+  var s = aiSpotOf(p);
+  if(!s) return '';
+  var label = p.label || CATLABEL[p.cat] || '장소';
+  var kick = label + (p.distTxt ? ' · ' + p.distTxt : '');
+  var subs = [];
+  [p.area || p.sub || '', p.addr || ''].forEach(function(v){ if(v && subs.indexOf(v) < 0) subs.push(v); });
+  return '<div class="aip">'+
+    '<div class="aip-top">'+
+      '<span class="aip-num">'+(i+1)+'</span>'+
+      '<div class="aip-main">'+
+        '<div class="aip-kick"><i style="background:'+catColor(p.cat)+'"></i>'+esc(kick)+'</div>'+
+        '<h4>'+esc(p.name)+'</h4>'+
+        '<div class="aip-sub">'+esc(subs.join(' · '))+'</div>'+
+        (p.reason ? '<p class="aip-reason">'+esc(p.reason)+'</p>' : '')+
+      '</div>'+
+    '</div>'+
+    linksHTML(s)+
+  '</div>';
+}
+function aiChatHTML(){
+  if(!AI.msgs.length && !AI.loading){
+    return '<div class="ai-welcome"><b>무엇이든 물어보세요</b>동네 이름과 원하는 분위기를 함께 말해 주시면 좋아요. 실시간 카카오 지도 검색으로 실제 장소를 찾아 코스로 추천해 드려요.<br>예: “연남동 비 오는 날 실내 데이트 코스 짜줘”, “철원 동송읍 조용한 카페 찾아줘”</div>';
+  }
+  var out = AI.msgs.map(function(m){
+    if(m.role === 'user'){
+      return '<div class="aimsg user">'+esc(m.content)+'</div>';
+    }
+    var places = Array.isArray(m.places) ? m.places : [];
+    var cards = places.length ? '<div class="aiplaces">'+places.map(function(p, i){ return aiPlaceCardHTML(p, i); }).join('')+'</div>' : '';
+    var engineTxt = m.engine === 'llm' ? '✨ AI 답변' : (m.engine === 'smart-local' ? '실시간 카카오 검색 기반' : '');
+    var meta = m.error
+      ? '<div class="aimeta"><span class="aiengine">다시 시도해 주세요</span>'+(m.retryQ ? '<button type="button" class="ai-retry" data-act="ai-ask" data-q="'+esc(m.retryQ)+'">다시 질문하기</button>' : '')+'</div>'
+      : (engineTxt ? '<div class="aimeta"><span class="aiengine">'+esc(engineTxt)+'</span></div>' : '');
+    return '<div class="aimsg bot'+(m.error ? ' error' : '')+'"><div class="aibubbletext">'+esc(m.content)+'</div>'+cards+meta+'</div>';
+  }).join('');
+  if(AI.loading){
+    out += '<div class="ai-loading"><span class="rtspinner" aria-hidden="true"></span><span>실시간으로 실제 장소를 찾고 있어요…</span></div>';
+  }
+  return out;
+}
+function renderAI(){
+  var el = document.getElementById('s-ai');
+  if(!el) return;
+  if(!el.getAttribute('data-built') || !document.getElementById('aiChat')){
+    el.innerHTML = aiShellHTML();
+    el.setAttribute('data-built', '1');
+  }
+  var wh = document.getElementById('aiWhere');
+  if(wh) wh.textContent = aiAreaLabel();
+  var tools = document.getElementById('aiTools');
+  if(tools) tools.innerHTML = AI.msgs.length ? '<button type="button" class="aiclear" data-act="ai-clear">새 대화</button>' : '';
+  var chat = document.getElementById('aiChat');
+  if(chat) chat.innerHTML = aiChatHTML();
+  var send = document.getElementById('aiSend');
+  if(send) send.disabled = !!AI.loading;
+  var inp = document.getElementById('aiInput');
+  if(inp){
+    inp.disabled = !!AI.loading;
+    inp.placeholder = AI.loading ? '답변을 준비하고 있어요…' : '예: 연남동 비 오는 날 실내 데이트 코스 짜줘';
+  }
+  if(state.screen !== 'ai' || !chat) return;
+  var lastMsg = AI.msgs.length ? AI.msgs[AI.msgs.length - 1] : null;
+  if(lastMsg && AI._anchorKey !== lastMsg){
+    AI._anchorKey = lastMsg;
+    if(lastMsg.role === 'assistant' && !lastMsg.error){
+      var bots = chat.querySelectorAll('.aimsg.bot');
+      var lb = bots[bots.length - 1];
+      if(lb){
+        var y = lb.getBoundingClientRect().top + window.pageYOffset - 64;
+        window.scrollTo(0, Math.max(0, y));
+      }
+    } else {
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+  } else if(!AI._anchorKey && AI.msgs.length){
+    window.scrollTo(0, document.body.scrollHeight);
+  } else if(!AI.msgs.length && !AI.loading){
+    window.scrollTo(0, 0);
+  }
+}
+function aiErrorCopy(reason, d){
+  if(reason === 'no_area' && d && d.message) return d.message;
+  if(reason === 'no_api_key') return 'AI 질문 서버에 카카오 키가 아직 연결되지 않았어요. 잠시 뒤 다시 시도해 주세요.';
+  if(reason === 'invalid_api_key') return '카카오 API 키가 올바르지 않아 지금은 장소를 찾을 수 없어요.';
+  if(reason === 'network') return '서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 물어봐 주세요.';
+  return '지금 답변을 가져오지 못했어요. 잠시 뒤 다시 물어봐 주세요.';
+}
+function askAI(q){
+  q = String(q || '').trim();
+  if(!q || AI.loading) return;
+  AI.msgs.push({ role: 'user', content: q });
+  AI.loading = true;
+  var seq = ++AI.seq;
+  var hist = AI.msgs.slice(0, -1).slice(-6).map(function(m){ return { role: m.role, content: m.content }; });
+  renderAI();
+  var payload = { question: q, context: aiContext(), history: hist };
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = setTimeout(function(){ if(ctrl){ try { ctrl.abort(); } catch(e){} } }, 16000);
+  var req;
+  try {
+    req = fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(j){ return { status: res.status, ok: res.ok, data: j }; });
+    }, function(){ return { status: 0, ok: false, data: null }; });
+  } catch(e) {
+    req = Promise.resolve({ status: 0, ok: false, data: null });
+  }
+  req.then(function(r){
+    clearTimeout(timer);
+    if(seq !== AI.seq) return;
+    AI.loading = false;
+    var d = r.data;
+    if(r.ok && d && d.ok === true){
+      if(d.area && isFinite(+d.area.lat) && isFinite(+d.area.lng)){
+        AI.area = { name: d.area.name || '', addr: d.area.addr || '', lat: +d.area.lat, lng: +d.area.lng };
+      }
+      var places = Array.isArray(d.places) ? d.places : [];
+      places.forEach(function(p){ aiSpotOf(p); });
+      AI.msgs.push({ role: 'assistant', content: d.answer || '', places: places, engine: d.engine || 'smart-local' });
+    } else {
+      var reason = d && d.reason;
+      AI.msgs.push({ role: 'assistant', content: aiErrorCopy(reason, d), error: true, retryQ: q });
+    }
+    renderAI();
+  }).catch(function(){
+    clearTimeout(timer);
+    if(seq !== AI.seq) return;
+    AI.loading = false;
+    AI.msgs.push({ role: 'assistant', content: aiErrorCopy('network', null), error: true, retryQ: q });
+    renderAI();
+  });
+}
+function openAI(){
+  if(state.screen === 'ai') return;
+  state.prev = state.screen;
+  show('ai');
+  if(AI.msgs.length) window.scrollTo(0, document.body.scrollHeight);
+  else window.scrollTo(0, 0);
+}
+
 /* ---------- 화면 전환 ---------- */
 function show(screen, fromPop){
   var prev = state.screen;
   state.screen = screen;
-  ['setup','result','saved'].forEach(function(s){
+  ['setup','ai','result','saved'].forEach(function(s){
     var el = document.getElementById('s-'+s);
     if(el) el.hidden = (s!==screen);
   });
+  if(screen === 'ai') renderAI();
   renderTabs();
   updateBadge();
-  if(screen!=='saved') window.scrollTo(0,0);
+  if(screen!=='saved' && screen!=='ai') window.scrollTo(0,0);
   if(!fromPop && window.history && history.pushState){
     if(screen !== 'setup' && location.hash !== '#' + screen){
       try { history.pushState({screen: screen}, '', '#' + screen); } catch(e){}
@@ -1908,6 +2214,14 @@ document.addEventListener('click', function(ev){
   if(!el) return;
   var act = el.getAttribute('data-act');
   if(act==='group'){ state.group = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
+  if(act==='open-ai'){ openAI(); return; }
+  if(act==='ai-ask'){ askAI(el.getAttribute('data-q')); return; }
+  if(act==='ai-send'){
+    var aiInp = document.getElementById('aiInput');
+    if(aiInp){ var qv = aiInp.value.trim(); if(qv && !AI.loading){ aiInp.value = ''; askAI(qv); } }
+    return;
+  }
+  if(act==='ai-clear'){ AI.seq++; AI.msgs = []; AI.loading = false; AI.area = null; AI._anchorKey = null; renderAI(); return; }
   if(act==='when'){ state.when = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='party'){ state.party = el.getAttribute('data-v'); renderSetup(); show('setup'); return; }
   if(act==='map'){ setMapPref(el.getAttribute('data-v')); renderSetup(); show('setup'); return; }
@@ -2074,6 +2388,13 @@ document.addEventListener('change', function(ev){
   }
 });
 document.addEventListener('keydown', function(ev){
+  if(ev.target && ev.target.id==='aiInput' && ev.key === 'Enter'){
+    if(ev.isComposing || ev.keyCode === 229) return;
+    ev.preventDefault();
+    var qa = ev.target.value.trim();
+    if(qa && !AI.loading){ ev.target.value = ''; askAI(qa); }
+    return;
+  }
   if(ev.target && ev.target.id==='regionSearch' && ev.key === 'Enter'){
     ev.preventDefault();
     var q = ev.target.value.trim(); if(!q) return;

@@ -3,6 +3,9 @@
   "functions": {
     "api/places.js": {
       "maxDuration": 10
+    },
+    "api/ask.js": {
+      "maxDuration": 10
     }
   },
   "headers": [
