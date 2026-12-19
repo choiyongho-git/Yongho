@@ -823,8 +823,8 @@ function buildReason(c, situation) {
   } else {
     bits.push(kind + ' 추천');
   }
-  if (c.distM <= 1000) bits.push('도보 약 ' + Math.max(2, Math.round(c.distM / 72)) + '분');
-  else bits.push((c.distTxt || fmtDist(c.distM)) + ' · 차 ' + Math.max(6, Math.round(c.distM / 430) + 4) + '분');
+  /* 이동 시간은 계산하지 않고 거리만 표시(길찾기는 지도에서 확인) */
+  bits.push(c.distTxt || fmtDist(c.distM));
   if (typeof c.blogCount === 'number' && c.blogCount >= 10) {
     bits.push('블로그 후기 ' + fmtCount(c.blogCount) + '건');
   }
