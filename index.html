@@ -1234,22 +1234,27 @@ function photoEndpoint(){
 }
 function applyPhotoToImg(img, data){
   if(!img || !data || !(data.imageUrl || data.url)) return;
-  var fb = img.getAttribute('data-fallback') || img.getAttribute('src') || '';
   var primary = data.imageUrl || data.url;
   /* 지도 정적 이미지·로고처럼 장소 사진이 아닌 결과는 쓰지 않는다 */
   if(/(staticmap|static\.map|map\.naver\.com\/static|map\.kakao\.com.*static|maps\.googleapis\.com\/maps\/staticmap)/i.test(primary)) return;
-  var secondary = (data.url && data.url !== primary) ? data.url : '';
-  img.onerror = function(){
-    if(secondary && img.src !== secondary){ img.src = secondary; return; }
-    img.onerror = null;
-    if(fb && img.src !== fb) img.src = fb;
-  };
-  img.src = primary;
-  var wrap = img.parentNode;
-  if(wrap){
-    var tag = wrap.querySelector('.phototag');
-    if(tag) tag.textContent = data.source ? (data.source + ' · 실제 사진') : '실제 검색 사진';
+  var cands = [primary];
+  if(data.url && data.url !== primary) cands.push(data.url);
+  var i = 0;
+  function tryNext(){
+    if(i >= cands.length) return;           /* 둘 다 못 불러오면 로컬 대표 이미지를 그대로 둔다 */
+    var url = cands[i++];
+    var probe = new Image();
+    probe.onload = function(){
+      if(!img.parentNode) return;
+      img.src = url;
+      var wrap = img.parentNode;
+      var tag = wrap.querySelector('.phototag');
+      if(tag) tag.textContent = data.source ? (data.source + ' · 실제 사진') : '실제 검색 사진';
+    };
+    probe.onerror = tryNext;
+    probe.src = url;
   }
+  tryNext();
 }
 function hydrateRealPhotos(){
   if(typeof fetch !== 'function') return;
