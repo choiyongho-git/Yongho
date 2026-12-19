@@ -839,7 +839,7 @@ function buildSmartAnswer(o) {
     });
     lines.push('');
     if (o.widened) lines.push('가까운 곳에서 못 찾아 반경 ' + Math.round(o.radius / 1000) + 'km까지 넓혀서 찾았어요.');
-    lines.push('카카오 지도 실시간 검색 기준이에요. 영업시간은 지도에 없으니 방문 전에 한 번 더 확인해 주세요.');
+    lines.push('카카오 지도 실시간 검색 기준이에요. 별점·영업시간은 카카오맵 기준이며 변동될 수 있으니 방문 전에 한 번 더 확인해 주세요.');
     lines.push('마음에 드는 곳은 카드의 ♡를 눌러 보관함에 담아 둘 수 있어요.');
   } else {
     lines.push(area + ' 주변 ' + Math.max(1, Math.round(o.radius / 1000)) + 'km 안에서는 "' + what + '"에 맞는 곳을 찾지 못했어요.');
