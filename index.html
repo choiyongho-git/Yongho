@@ -1213,7 +1213,8 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
         var rv = ratingValue(s);
         if(rv !== null && rv >= 3.8){
           var rc = reviewCountOf(s) || 0;
-          score -= Math.min(2.2, (rv - 3.5) * 1.6) + Math.min(0.8, Math.log(rc + 1) / Math.LN10 * 0.4);
+          var conf = Math.min(1, rc / 5);
+          score -= Math.min(2.2, (rv - 3.5) * 1.6) * conf + Math.min(0.8, Math.log(rc + 1) / Math.LN10 * 0.4);
         }
       }
       /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
