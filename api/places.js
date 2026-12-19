@@ -58,6 +58,8 @@ function stayKindOf(p) {
 function isBoutiqueStay(p) {
   return /부티크|감성숙소|디자인호텔/.test(stayTextOf(p));
 }
+/* 4·5성급·특급호텔·럭셔리 브랜드는 '적당히' 이하에서 제외하고 프리미엄으로만 */
+var STAY_LUXURY_RE = /롯데호텔|그랜드롯데|신라호텔|호텔신라|조선호텔|포시즌스|포시즌|메리어트|웨스틴|쉐라톤|힐튼|하얏트|인터컨티넨탈|콘래드|소피텔|노보텔|르메르디앙|르네상스|시그니엘|반얀트리|아난티|워커힐|더플라자|임피리얼팰리스|오크우드|켄싱턴|코트야드|알로프트|목시|앰배서더 서울|드림타워/;
 function stayGradeOf(p) {
   var g = p && p.hotelGrade;
   if (g === null || g === undefined || g === '') return NaN;
@@ -69,31 +71,35 @@ function stayPremiumLikely(p) {
   if (kind === 'hotel') return true;
   return /풀빌라|리조트|콘도|특급/.test(stayTextOf(p));
 }
+/* 가격대 3등급은 서로 배제된다(어느 숙소든 딱 하나의 등급).
+   · premium : 3·4·5성급 또는 리조트·풀빌라·특급/럭셔리 브랜드
+   · budget  : 모텔·여관·게스트하우스·호스텔·민박·쉐어하우스·1~2성급 (부티크·감성숙소 제외)
+   · mid     : 그 밖의 일반/부티크/비즈니스 호텔·펜션·감성숙소·레지던스 */
+var STAY_BUDGET_TEXT_RE = /모텔|여관|여인숙|게스트 ?하우스|게스트하우스|호스텔|유스호스텔|민박|쉐어하우스|고시원/;
+var STAY_BOUTIQUE_RE = /부티크|감성숙소|디자인호텔/;
+var STAY_PREMIUM_TEXT_RE = /풀빌라|리조트|콘도|특급/;
+function stayTierOf(p) {
+  if (!p) return 'mid';
+  var txt = stayTextOf(p);
+  var cn = String(p.category_name || '');
+  var nm = String(p.name || '');
+  var grade = stayGradeOf(p);
+  /* 프리미엄: 3성급 이상 또는 리조트·풀빌라·특급/럭셔리 브랜드 */
+  if (isFinite(grade) && grade >= 3) return 'premium';
+  if (STAY_LUXURY_RE.test(txt) || STAY_PREMIUM_TEXT_RE.test(txt)) return 'premium';
+  /* 1~2성급은 가성비 */
+  if (isFinite(grade) && grade >= 1 && grade <= 2) return 'budget';
+  /* 부티크·감성숙소는 적당히 (모텔 건물을 고친 부티크 호텔 포함) */
+  if (STAY_BOUTIQUE_RE.test(txt)) return 'mid';
+  /* 모텔·여관·게하·호스텔·민박은 가성비 */
+  if (STAY_BUDGET_TEXT_RE.test(cn) || STAY_BUDGET_TEXT_RE.test(nm)) return 'budget';
+  /* 일반 호텔·펜션·레지던스·기타 숙박은 적당히 */
+  return 'mid';
+}
 function stayMatchesTier(p, tier) {
   if (!p) return false;
   if (tier === 'all') return true;
-  if (tier === 'premium') return isPremiumStay(p);
-  var kind = p.stayKind || stayKindOf(p);
-  var txt = stayTextOf(p);
-  var grade = stayGradeOf(p);
-  var boutique = isBoutiqueStay(p);
-  if (tier === 'budget') {
-    if (/풀빌라|리조트|콘도|특급/.test(txt)) return false;
-    if (boutique) return false;
-    if (isFinite(grade) && grade >= 3) return false;
-    if (kind === 'motel' || kind === 'pension') return true;
-    if (kind === 'hotel' && isFinite(grade) && grade <= 2) return true;
-    return false;
-  }
-  if (tier === 'mid') {
-    if (kind === 'pension' && !/풀빌라|리조트/.test(txt)) return true;
-    if (boutique) return true;
-    if (/비즈니스호텔|비즈니스 호텔|감성숙소/.test(txt)) return true;
-    if (isFinite(grade) && grade === 3) return true;
-    if (kind === 'hotel' && !(isFinite(grade) && grade >= 4)) return true;
-    return false;
-  }
-  return false;
+  return stayTierOf(p) === tier;
 }
 
 var CORS = {
@@ -1746,7 +1752,7 @@ module.exports = async function handler(req, res) {
     });
 
     /* 숙소 가격대·종류 필터: panel3 호텔등급까지 반영해 최종 분류한다.
-       all=전체(모텔·호텔·펜션 다) / budget=가성비 / mid=적당히 / premium=3성급+ 호텔·리조트·풀빌라 */
+       all=전체(모텔·호텔·펜션 다) / budget·mid·premium = stayTierOf 로 100% 상호 배제 */
     var premiumEmpty = false;
     if (cat === 'stay') {
       out.forEach(function(p) { p.stayKind = stayKindOf(p); });
