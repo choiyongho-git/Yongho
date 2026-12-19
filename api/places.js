@@ -848,7 +848,7 @@ async function kakaoMapRating(placeId, ms) {
 
 /* 숙소는 종류별(호텔·모텔·펜션)로 돌아가며 상위 45곳을 골라 평점·사진·시설·등급을 고르게 붙인다 */
 function pickStayRatingTargets(out, cap, tier) {
-  cap = cap || 45;
+  cap = cap || 60;
   function distOf(p) { return (p.distance === null || p.distance === undefined || !isFinite(p.distance)) ? 1e9 : p.distance; }
   var sorted = out.slice().sort(function(a, b) {
     if (tier === 'premium') {
@@ -1678,7 +1678,7 @@ module.exports = async function handler(req, res) {
     /* 실제 평점·영업시간 조회: 상위 20~24곳(숙소는 45곳)을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다 */
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
-    var ratingCap = (cat === 'stay') ? 45 : 24;
+    var ratingCap = (cat === 'stay') ? 60 : 24;
     var ratingTargets = pickRatingTargets(out, cat, ratingCap, tier).filter(function(p) { return String(p.id).indexOf('web_ev_') !== 0; });
     var ratedCount = 0;
     var hoursCount = 0;

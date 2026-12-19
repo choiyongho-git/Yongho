@@ -1953,17 +1953,28 @@ function hydrateRealPhotos(){
   var imgs = document.querySelectorAll(sel);
   if(!imgs || !imgs.length) return;
   var ep = photoEndpoint();
+  var vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 0;
+  /* 카드가 100장까지 늘어나므로 화면 근처 카드만 먼저 불러오고, 스크롤하면 이어서 불러온다 */
+  if(vh && typeof window.addEventListener === 'function' && !window.__photoScrollBound){
+    window.__photoScrollBound = 1;
+    var __pt = null;
+    window.addEventListener('scroll', function(){ if(__pt) return; __pt = setTimeout(function(){ __pt = null; hydrateRealPhotos(); }, 250); }, {passive:true});
+  }
   Array.prototype.forEach.call(imgs, function(img){
     /* 카카오맵 panel3 공식 업체 사진(photoUrl)이 있으면 /api/photo 없이 바로 사용 */
     var official = img.getAttribute('data-photo-official');
     if(official){
       if(img.getAttribute('data-photo-used') === 'official') return;
+      if(vh && img.getBoundingClientRect){ var ro = img.getBoundingClientRect(); if(ro.top > vh * 2.2) return; }
       img.setAttribute('data-photo-used', 'official');
       applyOfficialPhotoToImg(img, official);
       return;
     }
     var q = img.getAttribute('data-photo-q');
     if(!q) return;
+    if(img.getAttribute('data-photo-req') === '1') return;
+    if(vh && img.getBoundingClientRect){ var rv = img.getBoundingClientRect(); if(rv.top > vh * 2.2) return; }
+    img.setAttribute('data-photo-req', '1');
     var wrap0 = img.parentNode;
     var cat = (wrap0 && wrap0.getAttribute) ? (wrap0.getAttribute('data-cat') || '') : '';
     var ck = q + '|' + cat;
