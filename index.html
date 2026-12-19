@@ -759,6 +759,19 @@
   .staybanner .abgo{color:var(--cyan)}
   .step{padding:13px 13px 14px}
   .rouctl,.pinbox{padding:12px 12px}
+  /* 모바일 가독성·줄바꿈 정돈 */
+  .lede,.abitxt span,.staybanner .abitxt span,.roubanner .abitxt span,.aibanner .abitxt span,.stephead b,.micro,.fineprint,.rounote,.roupl-k,.roupl-name,.rousum-big{word-break:keep-all}
+  .aibanner,.roubanner,.staybanner{padding:10px 12px; gap:10px}
+  .aibanner .abi,.roubanner .abi,.staybanner .abi{width:34px; height:34px; font-size:17px; border-radius:10px}
+  .aibanner b,.roubanner b,.staybanner b{font-size:15px}
+  .aibanner .abitxt span,.roubanner .abitxt span,.staybanner .abitxt span{font-size:11px; margin-top:1px}
+  @media (max-width:430px){
+    .aibanner b,.roubanner b,.staybanner b{font-size:14px}
+    .aibanner .abitxt span,.roubanner .abitxt span,.staybanner .abitxt span{font-size:10.5px}
+    .lede{font-size:12.5px}
+    .step{padding:12px}
+    .rouval{font-size:20px}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
 </style>
 </head>
@@ -1974,13 +1987,13 @@ function setupHTML(){
 
     '<button type="button" class="aibanner" data-act="open-ai">'+
       '<span class="abi" aria-hidden="true">✨</span>'+
-      '<span class="abitxt"><b>AI에게 바로 물어보기</b><span>“연남동 비 오는 날 실내 데이트 코스 짜줘”처럼 편하게 물어보세요</span></span>'+
+      '<span class="abitxt"><b>AI에게 바로 물어보기</b><span>“연남동 비 오는 날 실내 데이트 코스 짜줘”</span></span>'+
       '<span class="abgo" aria-hidden="true">→</span>'+
     '</button>'+
 
     '<button type="button" class="roubanner" data-act="open-roulette">'+
       '<span class="abi" aria-hidden="true">🔥</span>'+
-      '<span class="abitxt"><b>🔥 극한 룰렛 · 🔮 마블 룰렛 · 전국 다트</b><span>2칸 슬롯으로 “실제 장소 + 무슨 미션”을 뽑고, 친구들 마블 룰렛과 전국 다트까지 한 번에</span></span>'+
+      '<span class="abitxt"><b>🔥 극한 룰렛 · 🔮 마블 룰렛 · 전국 다트</b><span>2칸 슬롯으로 실제 장소 + 미션 뽑기 · 마블 룰렛 · 전국 다트</span></span>'+
       '<span class="abgo" aria-hidden="true">→</span>'+
     '</button>'+
 
@@ -2020,7 +2033,7 @@ function setupHTML(){
 function stayEntryHTML(){
   return '<button type="button" class="staybanner" data-act="open-stay">'+
     '<span class="abi" aria-hidden="true">🧳</span>'+
-    '<span class="abitxt"><b>🧳 만약 여행이라면? · 가격별 숙소 &amp; 식당 추천</b><span>가성비부터 프리미엄까지 실제 숙소 3곳과 주변 식당 3곳을 한 번에</span></span>'+
+    '<span class="abitxt"><b>🧳 만약 여행이라면? · 숙소 &amp; 식당 추천</b><span>가격대별 실제 숙소 3곳 + 주변 식당 3곳</span></span>'+
     '<span class="abgo" aria-hidden="true">→</span></button>';
 }
 
