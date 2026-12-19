@@ -201,10 +201,12 @@ function catOf(doc, hint) {
   var pn = String(doc.place_name || '');
 
   if (hint === 'stay') {
-    /* 숙박(AD5) 또는 숙소 키워드 매칭만 소개한다. 부동산·예약대행·관리업체는 제외 */
+    /* 실제 숙박 카테고리만 소개한다. 부동산·예약대행·관리업체·주차장·노인정·식당·골프장 등은 제외 */
     var stayTxt = cn + ' ' + pn;
     if (/부동산|중개|예약센터|숙박예약|예약대행|상담|분양|숙박시설관리|관리,운영|여행사|컨설팅/.test(stayTxt)) return null;
-    if (code === 'AD5' || STAY_RE.test(stayTxt)) return 'stay';
+    if (isYouthDrop(cn, pn)) return null;
+    if (code !== 'AD5' && !/숙박/.test(cn)) return null;
+    if (code === 'AD5' || STAY_RE.test(stayTxt) || /호텔|리조트|펜션|풀빌라|숙소|스테이|모텔|게스트|호스텔/.test(stayTxt)) return 'stay';
     return null;
   }
   if (SKIP_RE.test(cn + ' ' + pn)) return null;

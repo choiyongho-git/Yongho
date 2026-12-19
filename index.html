@@ -1691,6 +1691,7 @@ function ratingPlain(s){
 /* 실제 영업시간·지금 영업중 여부: 카카오맵에서 확인된 값만 표시하고, 확인 안 되면 '확인 필요' */
 function openHoursHTML(s){
   if(!s) return '';
+  if(s.cat === 'stay') return ''; /* 숙소는 체크인 영업시간으로 '영업종료'가 뜨지 않게 생략 */
   if(s.cat === 'event' && (s.from || s.hoursNote) && !s.hoursText && !s.openStatusText) return hoursLine(s);
   if(s.hoursText || s.openStatusText){
     var st = s.openStatusText || '';
