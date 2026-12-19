@@ -3069,7 +3069,7 @@ function pinBuildBoard(w, h){
     for(var x = W + 14 + off; x <= w - W - 12; x += 36){
       var near = false;
       for(var j=0;j<b.bars.length;j++){
-        if(pinDistSeg(x, y, b.bars[j].x1, b.bars[j].y1, b.bars[j].x2, b.bars[j].y2).d < 15){ near = true; break; }
+        if(pinDistSeg(x, y, b.bars[j].x1, b.bars[j].y1, b.bars[j].x2, b.bars[j].y2).d < 36){ near = true; break; }
       }
       if(near) continue;
       b.pegs.push({ x:x, y:y, r:2.6, hue:(row % 4 === 1 && (b.pegs.length % 3 === 0)) ? 1 : 0 });
@@ -3085,10 +3085,6 @@ function pinBuildBoard(w, h){
     { hx:w*0.64, hy:1090, len:Math.min(82, w*0.24), arms:3, thick:5.5, ang:1.10, omega:-0.042, dir:-1, color:'#FF6B35' },
     { hx:w*0.50, hy:1310, len:Math.min(88, w*0.26), arms:3, thick:6.0, ang:2.05, omega: 0.046, dir: 1, color:'#FF4D6D' }
   ];
-  for(var y2 = 745; y2 < 1400; y2 += 80){
-    b.pegs.push({ x: W + 15, y:y2, r:2.6, hue:1 });
-    b.pegs.push({ x: w - W - 15, y:y2, r:2.6, hue:1 });
-  }
   /* 구간 3: 깔때기 병목 & 탄성 범퍼 */
   var neckL = cx - w*0.115, neckR = cx + w*0.115;
   pinAddBar(b, W, 1446, neckL, 1680, 4, 'funnel');
