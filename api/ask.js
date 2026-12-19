@@ -283,8 +283,12 @@ async function reverseArea(lat, lng, key) {
     var rd = (b && Array.isArray(b.documents)) ? b.documents : [];
     if (!rd.length) return null;
     var reg = rd.filter(function(x) { return x.region_type === 'H'; })[0] || rd[0];
+    var d3 = String(reg.region_3depth_name || '');
+    var d2 = String(reg.region_2depth_name || '');
+    /* '종로1.2.3.4가동' 처럼 법정동 표기가 길고 지저분하면 구 이름으로 */
+    if (!d3 || /[.0-9]/.test(d3) || d3.length > 7) d3 = d2 || d3;
     return {
-      short: reg.region_3depth_name || reg.region_2depth_name || '',
+      short: d3 || d2 || '',
       addr: reg.address_name || ''
     };
   } catch (e) { return null; }
@@ -512,7 +516,6 @@ function normalize(doc, cat, distM, label) {
 function planJobs(intent, kws, center, radius, prefix) {
   var jobs = [];
   var x = center.lng, y = center.lat;
-  var areaPrefix = prefix ? (prefix + ' ') : '';
 
   function addCatJob(code, group, cat, size) {
     jobs.push({
@@ -523,7 +526,7 @@ function planJobs(intent, kws, center, radius, prefix) {
   function addKwJob(q, group, cat, label, size) {
     jobs.push({
       endpoint: 'keyword', group: group, hint: cat, cat: cat, label: label || q,
-      params: { query: (areaPrefix + q).trim(), x: x, y: y, radius: radius, size: size || 6, page: 1, sort: 'distance' }
+      params: { query: q, x: x, y: y, radius: radius, size: size || 6, page: 1, sort: 'distance' }
     });
   }
 
@@ -1002,8 +1005,10 @@ module.exports = async function handler(req, res) {
       var rev = await reverseArea(lat, lng, key);
       if (rev) {
         center.addr = rev.addr || '';
-        areaName = rev.short || ctxRegion || '현재 위치';
       }
+      var broadRegion = /^(서울|부산|대구|인천|광주|대전|울산|세종|제주|경기|강원|충북|충남|전북|전남|경북|경남)(특별시|광역시|특별자치시|특별자치도|도|시|도)?$/.test(ctxRegion);
+      if (ctxRegion && !broadRegion) areaName = ctxRegion;
+      else if (rev && rev.short) areaName = rev.short;
       if (!areaName) areaName = ctxRegion || '현재 위치';
       if (ctxRegion && center.addr) areaAddr = center.addr;
     }
