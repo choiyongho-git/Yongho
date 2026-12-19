@@ -291,9 +291,13 @@ function cinemaKindOf(doc) {
   if (CINEMA_DROP_RE.test(hay)) return null;
   /* 연극·공연 소극장은 영화관이 아니다 */
   if (/연극|소극장|공연장|아트홀/.test(hay) && !/영화관|시네마|CGV|롯데시네마|메가박스/i.test(hay)) return null;
-  var isCat = CINEMA_CAT_RE.test(cn);
-  var isBrand = CINEMA_BRAND_RE.test(pn);
-  if (!isCat && !isBrand) return null;
+  /* 카카오 카테고리가 실제 영화관이면 통과 */
+  if (CINEMA_CAT_RE.test(cn)) return 'cinema';
+  /* 카테고리가 영화관이 아니어도, 상호 자체가 영화관 브랜드·명칭인 경우만 통과.
+     '빽다방 강남역CGV점'·'오렌즈 강남CGV점' 같은 지점 상호는 제외한다. */
+  var brandStart = /^(CGV|씨지브이|롯데시네마|LOTTE ?CINEMA|메가박스|MEGABOX|씨네큐|CINEQ|드라이브 ?인|자동차극장)/i.test(pn);
+  var nameSelf = /영화관|자동차극장|드라이브인|작은영화관|독립영화관|시네마테크|커뮤니티시네마/.test(pn) && !/(점|지점)\s*$/.test(pn);
+  if (!brandStart && !nameSelf) return null;
   return 'cinema';
 }
 function cinemaBrandOf(name) {
@@ -310,19 +314,19 @@ function cinemaBrandOf(name) {
 /* ---------- 산책 스팟 분류 ----------
    산책로·공원·둘레길·하천길·호수공원·전망대·숲길·궁궐·성곽길·유원지 등 걷기 좋은 곳만 남긴다.
    아파트 어린이놀이터·주차장·행정시설·운동장 등은 제외한다. */
-var WALK_DROP_RE = /아파트|어린이|놀이터|키즈|주차|단지|행정|주민센터|체육|운동장|축구|야구|테니스|골프|수영장|배드민턴|게이트볼|물놀이|유아|학교|병원|약국|상가|마트|음식|카페|숙박|호텔|모텔|펜션|상담|분양|부동산|사무소|복지|회관|주유|충전소|은행|학원|교회|성당|묘지|공동|정수장|하수|발전|송전|철탑|공업|산업|농장|축사|창고|공장|터미널|주유소|지하철|전철역|정류장/;
-var WALK_NAME_RE = /산책로|산책길|둘레길|숲길|하천|천변|호수|수변|전망대|생태|습지|폭포|계곡|저수지|성곽|궁궐|유원지|공원|정원|광장|명소|관광지|유적|한옥마을|숲|산책|트레킹|강변|해안|해변|올레길|물길|수목원|박물관|미술관|기념관|전시관|문화재|사적지|마을/;
-var WALK_CAT_RE = /공원|산책|관광,?\s*명소|궁궐|하천|호수|전망대|유원지|관광지|문화재|유적|해변|자연|숲|수목원|정원/;
+var WALK_DROP_RE = /아파트|어린이|놀이터|키즈|주차|단지|행정|주민센터|체육|운동장|축구|야구|테니스|골프|수영장|배드민턴|게이트볼|물놀이|유아|학교|병원|약국|상가|마트|음식|카페|숙박|호텔|모텔|펜션|상담|분양|부동산|사무소|복지|회관|주유|충전소|은행|학원|교회|성당|묘지|공동|정수장|하수|발전|송전|철탑|공업|산업|농장|축사|창고|공장|터미널|주유소|지하철|전철역|정류장|복권|판매|소매|입출구|출입구|족구|농구|배구|풋살|운동시설|공연장|문화센터|학습시설|도서관|서점|책방|분수|무대|화장실|매표소|안내소|먹자골목|맛집거리|주식회사/;
+var WALK_NAME_RE = /산책로|산책길|둘레길|숲길|하천|천변|호수|수변|전망대|생태|습지|폭포|계곡|저수지|성곽|궁궐|유원지|공원|정원|광장|명소|관광지|유적|한옥마을|숲|산책|트레킹|강변|해안|해변|올레길|물길|수목원|문화재|사적지|테마거리|도보여행|마을/;
+/* 카테고리가 산책·관광·자연 계열일 때만 산책 스팟으로 인정한다(복권방·출입구·운동시설 등 배제) */
+var WALK_CAT_OK_RE = /공원|관광|명소|하천|호수|전망대|유원지|문화재|유적|해변|해수욕장|자연|숲|수목원|정원|\b산\b|테마거리|도보여행|폭포|계곡|저수지|성곽|궁궐|광장|휴양|생태/;
 function walkKindOf(doc) {
   var cn = String(doc.category_name || '');
   var pn = String(doc.place_name || '');
   var hay = cn + ' ' + pn;
   if (WALK_DROP_RE.test(hay)) return null;
-  var isCat = WALK_CAT_RE.test(cn);
-  var isName = WALK_NAME_RE.test(pn);
-  if (!isCat && !isName) return null;
-  /* 식당·카페·매장 업종은 이름에 '공원'이 들어가도 산책 스팟이 아니다 */
-  if (/음식점|카페|제과|베이커리|주점|호프|편의점|의류|판매|소매|부동산/.test(cn)) return null;
+  /* 지점 상호(예: '연남숲길점')는 산책 스팟이 아니다 */
+  if (/(점|지점)\s*$/.test(pn)) return null;
+  if (!WALK_CAT_OK_RE.test(cn)) return null;
+  if (/음식점|카페|제과|베이커리|주점|호프|편의점|의류|판매|소매|부동산|스포츠|교육|문화시설|교통/.test(cn)) return null;
   return 'walk';
 }
 /* 대표 산책 스팟 가산: 산책로·둘레길·호수·하천·궁궐·성곽·전망대 같은 '걷는 목적' 이름을 우선 */
@@ -577,15 +581,18 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   if (cat === 'cinema') {
     /* 영화관: 체인 브랜드 + 일반 영화관 + 자동차극장 + 독립·작은영화관. 모두 반경 내만 조회한다. */
     ['영화관', 'CGV', '롯데시네마', '메가박스', '자동차극장', '독립영화관', '작은영화관', '시네큐'].forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'cinema', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 10, page: 1, sort: 'distance' } });
+      var isBrandKw = /^(CGV|롯데시네마|메가박스|시네큐)$/.test(kw);
+      jobs.push({ endpoint: 'keyword', hint: 'cinema', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: isBrandKw ? 'accuracy' : 'distance' } });
     });
     return jobs;
   }
   if (cat === 'walk') {
     /* 산책 스팟: 반경 내 산책로·공원·둘레길·하천·호수공원·전망대·숲길·궁궐·유원지 등을 조회 */
-    ['산책로', '공원', '둘레길', '하천', '호수공원', '전망대', '숲길', '야경', '수변공원', '생태공원', '궁궐', '유원지', '폭포', '해변 산책', '가볼만한곳'].forEach(function(kw) {
+    ['산책로', '공원', '둘레길', '하천', '호수공원', '전망대', '숲길', '야경', '수변공원', '생태공원', '궁궐', '궁', '유원지', '폭포', '해변 산책', '가볼만한곳'].forEach(function(kw) {
       jobs.push({ endpoint: 'keyword', hint: 'walk', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
     });
+    /* 카카오 관광명소(AT4) 카테고리도 함께 조회해 궁궐·명소·산책길을 빠짐없이 */
+    jobs.push({ endpoint: 'category', hint: 'walk', params: { category_group_code: 'AT4', x: center.lng, y: center.lat, radius: radius, size: 20, page: 1, sort: 'distance' } });
     /* 코스 2·3코스용: 같은 반경 안의 실제 카페·식당을 함께 조회 (walkCompanion) */
     jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'CE7', x: center.lng, y: center.lat, radius: radius, size: 12, page: 1, sort: 'distance' } });
     jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'FD6', x: center.lng, y: center.lat, radius: radius, size: 6, page: 1, sort: 'distance' } });
