@@ -2949,52 +2949,54 @@ function pinStep(b, f){
       if(ball.finale){
         /* 마지막 단계: 남은 공은 장애물을 뚫고 아래로 내려가 순위를 정한다 */
         ball.vy = Math.max(ball.vy, 3.4);
-      } else {
+      }
+      if(!ball.finale){
         for(var i=0;i<b.pegs.length;i++){
-        var p = b.pegs[i];
-        var dx = ball.x - p.x, dy = ball.y - p.y;
-        var rr = ball.r + p.r;
-        if(dy > rr || dy < -rr || dx > rr || dx < -rr) continue;
-        var d2 = dx*dx + dy*dy;
-        if(d2 < rr*rr){
-          var d = Math.sqrt(d2) || 0.001;
-          var nx = dx/d, ny = dy/d;
-          ball.x = p.x + nx*rr; ball.y = p.y + ny*rr;
-          var vn = ball.vx*nx + ball.vy*ny;
-          if(vn < 0){ ball.vx -= 1.62*vn*nx; ball.vy -= 1.62*vn*ny; }
-          var kick = (Math.random()*2 - 1) * 0.9;
-          ball.vx += -ny*kick; ball.vy += nx*kick*0.35;
-          if(p.glow){ ball.vx *= 1.08; ball.vy *= 1.08; }
+          var p = b.pegs[i];
+          var dx = ball.x - p.x, dy = ball.y - p.y;
+          var rr = ball.r + p.r;
+          if(dy > rr || dy < -rr || dx > rr || dx < -rr) continue;
+          var d2 = dx*dx + dy*dy;
+          if(d2 < rr*rr){
+            var d = Math.sqrt(d2) || 0.001;
+            var nx = dx/d, ny = dy/d;
+            ball.x = p.x + nx*rr; ball.y = p.y + ny*rr;
+            var vn = ball.vx*nx + ball.vy*ny;
+            if(vn < 0){ ball.vx -= 1.62*vn*nx; ball.vy -= 1.62*vn*ny; }
+            var kick = (Math.random()*2 - 1) * 0.9;
+            ball.vx += -ny*kick; ball.vy += nx*kick*0.35;
+            if(p.glow){ ball.vx *= 1.08; ball.vy *= 1.08; }
+          }
         }
-      }
-      for(var j=0;j<b.bars.length;j++){
-        var bar = b.bars[j];
-        var ds = distToSeg(ball.x, ball.y, bar.x1, bar.y1, bar.x2, bar.y2);
-        var brr = ball.r + bar.r;
-        if(ds.d < brr){
-          var nx2, ny2;
-          if(ds.d < 0.001){ nx2 = 0; ny2 = -1; } else { nx2 = (ball.x - ds.cx)/ds.d; ny2 = (ball.y - ds.cy)/ds.d; }
-          ball.x = ds.cx + nx2*brr; ball.y = ds.cy + ny2*brr;
-          var vn2 = ball.vx*nx2 + ball.vy*ny2;
-          if(vn2 < 0){ ball.vx -= 1.7*vn2*nx2; ball.vy -= 1.7*vn2*ny2; }
-          var k2 = (Math.random()*2 - 1) * 0.5;
-          ball.vx += -ny2*k2;
+        for(var j=0;j<b.bars.length;j++){
+          var bar = b.bars[j];
+          var ds = distToSeg(ball.x, ball.y, bar.x1, bar.y1, bar.x2, bar.y2);
+          var brr = ball.r + bar.r;
+          if(ds.d < brr){
+            var nx2, ny2;
+            if(ds.d < 0.001){ nx2 = 0; ny2 = -1; } else { nx2 = (ball.x - ds.cx)/ds.d; ny2 = (ball.y - ds.cy)/ds.d; }
+            ball.x = ds.cx + nx2*brr; ball.y = ds.cy + ny2*brr;
+            var vn2 = ball.vx*nx2 + ball.vy*ny2;
+            if(vn2 < 0){ ball.vx -= 1.7*vn2*nx2; ball.vy -= 1.7*vn2*ny2; }
+            var k2 = (Math.random()*2 - 1) * 0.5;
+            ball.vx += -ny2*k2;
+          }
         }
-      }
-      for(var k=0;k<b.balls.length;k++){
-        var o = b.balls[k]; if(o === ball || o.finished) continue;
-        var ddx = ball.x - o.x, ddy = ball.y - o.y, rsum = ball.r + o.r;
-        var dd2 = ddx*ddx + ddy*ddy;
-        if(dd2 < rsum*rsum && dd2 > 0.0001){
-          var dd = Math.sqrt(dd2), nnx = ddx/dd, nny = ddy/dd;
-          var overlap = (rsum - dd) / 2;
-          ball.x += nnx*overlap; ball.y += nny*overlap;
-          o.x -= nnx*overlap; o.y -= nny*overlap;
-          var relN = (ball.vx - o.vx)*nnx + (ball.vy - o.vy)*nny;
-          if(relN < 0){
-            var imp = -(1.45) * relN / 2;
-            ball.vx += imp*nnx; ball.vy += imp*nny;
-            o.vx -= imp*nnx; o.vy -= imp*nny;
+        for(var k=0;k<b.balls.length;k++){
+          var o = b.balls[k]; if(o === ball || o.finished) continue;
+          var ddx = ball.x - o.x, ddy = ball.y - o.y, rsum = ball.r + o.r;
+          var dd2 = ddx*ddx + ddy*ddy;
+          if(dd2 < rsum*rsum && dd2 > 0.0001){
+            var dd = Math.sqrt(dd2), nnx = ddx/dd, nny = ddy/dd;
+            var overlap = (rsum - dd) / 2;
+            ball.x += nnx*overlap; ball.y += nny*overlap;
+            o.x -= nnx*overlap; o.y -= nny*overlap;
+            var relN = (ball.vx - o.vx)*nnx + (ball.vy - o.vy)*nny;
+            if(relN < 0){
+              var imp = -(1.45) * relN / 2;
+              ball.vx += imp*nnx; ball.vy += imp*nny;
+              o.vx -= imp*nnx; o.vy -= imp*nny;
+            }
           }
         }
       }
