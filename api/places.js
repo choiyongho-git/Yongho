@@ -15,8 +15,9 @@ var VALID_CATS = ['all', 'cafe', 'food', 'play', 'see', 'event', 'stay'];
 var STAY = { food: 60, cafe: 45, play: 50, see: 40, event: 60, stay: 120 };
 var CAT_ORDER = { stay: 0, food: 1, cafe: 2, play: 3, see: 4, event: 5 };
 var STAY_TIERS = {
-  budget: { label: '가성비', words: ['게스트하우스', '모텔', '호스텔'] },
-  mid: { label: '적당히', words: ['펜션', '비즈니스호텔', '부티크 호텔', '감성숙소'] },
+  all: { label: '전체', words: ['호텔', '모텔', '펜션', '게스트하우스', '리조트'] },
+  budget: { label: '가성비', words: ['게스트하우스', '모텔', '호스텔', '여관'] },
+  mid: { label: '적당히', words: ['펜션', '부티크 호텔', '비즈니스호텔', '감성숙소', '호텔'] },
   premium: { label: '프리미엄', words: ['호텔', '리조트', '풀빌라', '특급호텔', '4성급 호텔', '5성급 호텔'] }
 };
 /* 프리미엄: 3성급 이상(3·4·5성급·특급호텔·리조트·풀빌라). 모텔·여관·게스트하우스·호스텔·민박·1~2성급 제외 */
@@ -32,6 +33,68 @@ function isPremiumStay(p) {
   return false;
 }
 var STAY_RE = /숙박|호텔|모텔|펜션|리조트|게스트하우스|게스트 ?하우스|호스텔|풀빌라|민박|콘도|글램핑|캠핑장|스테이|풀리조트/;
+
+/* ---------- 숙소 종류·가격대 분류 ----------
+   kind: hotel(호텔·리조트) / motel(모텔·부티크) / pension(펜션·게하)
+   tier: all(전체) / budget(가성비) / mid(적당히) / premium(3성급+ 호텔·리조트·풀빌라) */
+function stayTextOf(p) {
+  return String((p && p.name) || '') + ' ' + String((p && p.category_name) || '') + ' ' +
+    (Array.isArray(p && p.stayTags) ? p.stayTags.join(' ') : '');
+}
+function stayKindOf(p) {
+  var cn = String((p && p.category_name) || '');
+  var nm = String((p && p.name) || '');
+  var tags = Array.isArray(p && p.stayTags) ? p.stayTags.join(' ') : '';
+  if (/여관|모텔/.test(cn)) return 'motel';
+  if (/호텔|리조트|콘도/.test(cn)) return 'hotel';
+  if (/펜션|게스트|호스텔|민박/.test(cn)) return 'pension';
+  if (/펜션|게스트 ?하우스|게스트하우스|호스텔|민박|풀빌라|글램핑|독채|스테이|캠핑/.test(nm)) return 'pension';
+  if (/모텔|여관|여인숙/.test(nm)) return 'motel';
+  if (/호텔|리조트|콘도/.test(nm)) return 'hotel';
+  if (/펜션|게스트|호스텔|민박|풀빌라|글램핑|스테이|감성숙소/.test(tags)) return 'pension';
+  if (/모텔|여관/.test(tags)) return 'motel';
+  return 'motel';
+}
+function isBoutiqueStay(p) {
+  return /부티크|감성숙소|디자인호텔/.test(stayTextOf(p));
+}
+function stayGradeOf(p) {
+  var g = p && p.hotelGrade;
+  if (g === null || g === undefined || g === '') return NaN;
+  return Number(g);
+}
+function stayPremiumLikely(p) {
+  if (!p) return false;
+  var kind = p.stayKind || stayKindOf(p);
+  if (kind === 'hotel') return true;
+  return /풀빌라|리조트|콘도|특급/.test(stayTextOf(p));
+}
+function stayMatchesTier(p, tier) {
+  if (!p) return false;
+  if (tier === 'all') return true;
+  if (tier === 'premium') return isPremiumStay(p);
+  var kind = p.stayKind || stayKindOf(p);
+  var txt = stayTextOf(p);
+  var grade = stayGradeOf(p);
+  var boutique = isBoutiqueStay(p);
+  if (tier === 'budget') {
+    if (/풀빌라|리조트|콘도|특급/.test(txt)) return false;
+    if (boutique) return false;
+    if (isFinite(grade) && grade >= 3) return false;
+    if (kind === 'motel' || kind === 'pension') return true;
+    if (kind === 'hotel' && isFinite(grade) && grade <= 2) return true;
+    return false;
+  }
+  if (tier === 'mid') {
+    if (kind === 'pension' && !/풀빌라|리조트/.test(txt)) return true;
+    if (boutique) return true;
+    if (/비즈니스호텔|비즈니스 호텔|감성숙소/.test(txt)) return true;
+    if (isFinite(grade) && grade === 3) return true;
+    if (kind === 'hotel' && !(isFinite(grade) && grade >= 4)) return true;
+    return false;
+  }
+  return false;
+}
 
 var CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -377,6 +440,8 @@ function normalize(doc, cat, dist) {
     hotelGrade: null,
     hotelGradeText: null,
     stayTags: null,
+    stayFacilities: null,
+    stayKind: null,
     hoursText: null,
     breakText: null,
     isOpenNow: null,
@@ -428,12 +493,20 @@ function buildJobs(cat, q, center, radius, tier, admin) {
   var c = { x: center.lng, y: center.lat, radius: radius, size: 15 };
 
   if (cat === 'stay') {
-    var t = STAY_TIERS[tier] || STAY_TIERS.mid;
+    /* 숙박(AD5) 카테고리를 45개씩 2페이지까지 + 호텔·모텔·펜션·게하·리조트 키워드를 넓게 조회해
+       20~45곳 이상을 모은다. 가격대·종류 필터는 수집 후 분류(stayKindOf/stayMatchesTier)로 건다. */
     var stayPrefix = q ? (q + ' ') : '';
-    t.words.forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'stay', params: { query: stayPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+    jobs.push({ endpoint: 'category', hint: 'stay', params: { category_group_code: 'AD5', x: center.lng, y: center.lat, radius: radius, size: 45, page: 1, sort: 'distance' } });
+    jobs.push({ endpoint: 'category', hint: 'stay', params: { category_group_code: 'AD5', x: center.lng, y: center.lat, radius: radius, size: 45, page: 2, sort: 'distance' } });
+    var stayKws = (tier === 'premium')
+      ? ['호텔', '리조트', '풀빌라', '특급 호텔', '부티크 호텔']
+      : ['호텔', '모텔', '펜션', '게스트하우스', '리조트', '여관', '풀빌라'];
+    stayKws.forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: 'stay', params: { query: stayPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
+      if (kw === '호텔' || kw === '모텔') {
+        jobs.push({ endpoint: 'keyword', hint: 'stay', params: { query: stayPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 2, sort: 'distance' } });
+      }
     });
-    jobs.push({ endpoint: 'category', hint: 'stay', params: { category_group_code: 'AD5', x: center.lng, y: center.lat, radius: radius, size: 10, page: 1, sort: 'distance' } });
     return jobs;
   }
   var wantFood = (cat === 'all' || cat === 'food' || cat === 'cafe'); /* 맛집·한잔(술집) 포함 */
@@ -648,6 +721,34 @@ function pickPanelPhoto(body) {
   return '';
 }
 /* panel3 의 한국관광협회중앙회 호텔등급(gov_certifications) + 추가 태그 */
+/* panel3 의 시설 정보: store_facility_icons(무료주차·휠체어사용 등) + 편의시설 아이콘 + 태그 */
+function parseStayFacilities(body) {
+  var out = [], seen = {};
+  function add(t) {
+    t = String(t || '').replace(/\s+/g, ' ').trim();
+    if (!t || t.length > 16) return;
+    if (/불가|없음|없습니다|금연|흡연실/.test(t)) return;
+    var k = t.replace(/\s+/g, '');
+    if (seen[k]) return;
+    seen[k] = 1; out.push(t);
+  }
+  var pai = (body && body.place_add_info) || {};
+  var icons = Array.isArray(pai.store_facility_icons) ? pai.store_facility_icons : [];
+  icons.forEach(function(x) { if (x && x.text) add(x.text); });
+  var fdi = Array.isArray(pai.full_detail_infos) ? pai.full_detail_infos : [];
+  fdi.forEach(function(sec) {
+    var title = String((sec && sec.title) || '');
+    if (!/편의|시설|주차|부대|서비스/.test(title)) return;
+    (Array.isArray(sec.items) ? sec.items : []).forEach(function(it) {
+      var ic = (it && it.icon) || {};
+      if (ic.text) add(ic.text);
+      ((it && it.contents) || []).forEach(function(c) { if (c && c.label) add(c.label); });
+    });
+  });
+  var tags = Array.isArray(pai.tags) ? pai.tags : [];
+  tags.forEach(function(t) { add(t); });
+  return out.slice(0, 14);
+}
 function parseHotelGrade(body) {
   var list = (body && (body.gov_certifications || body.certification_infos)) || [];
   var grade = null, gradeText = '';
@@ -664,7 +765,7 @@ function parseHotelGrade(body) {
     });
   }
   var tags = (body && body.place_add_info && Array.isArray(body.place_add_info.tags)) ? body.place_add_info.tags.map(String) : [];
-  return { hotelGrade: grade, hotelGradeText: gradeText || (grade ? grade + '성급' : null), stayTags: tags };
+  return { hotelGrade: grade, hotelGradeText: gradeText || (grade ? grade + '성급' : null), stayTags: tags, stayFacilities: parseStayFacilities(body) };
 }
 function withCurrentStatus(v) {
   if (!v) return v;
@@ -721,6 +822,7 @@ async function kakaoMapRating(placeId, ms) {
           hotelGrade: hg.hotelGrade,
           hotelGradeText: hg.hotelGradeText,
           stayTags: hg.stayTags,
+          stayFacilities: hg.stayFacilities,
           govCerts: gc,
           hoursText: oh ? oh.hoursText : null,
           breakText: oh ? oh.breakText : null,
@@ -744,9 +846,40 @@ async function kakaoMapRating(placeId, ms) {
   return { v: withCurrentStatus(v), diag: diag };
 }
 
+/* 숙소는 종류별(호텔·모텔·펜션)로 돌아가며 상위 45곳을 골라 평점·사진·시설·등급을 고르게 붙인다 */
+function pickStayRatingTargets(out, cap, tier) {
+  cap = cap || 45;
+  function distOf(p) { return (p.distance === null || p.distance === undefined || !isFinite(p.distance)) ? 1e9 : p.distance; }
+  var sorted = out.slice().sort(function(a, b) {
+    if (tier === 'premium') {
+      var pa = stayPremiumLikely(a) ? 0 : 1, pb = stayPremiumLikely(b) ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+    }
+    var da = distOf(a), db = distOf(b);
+    if (da !== db) return da - db;
+    return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+  });
+  if (tier === 'premium') return sorted.slice(0, cap);
+  var buckets = { hotel: [], motel: [], pension: [] };
+  sorted.forEach(function(p) {
+    var k = p.stayKind || stayKindOf(p);
+    (buckets[k] || buckets.motel).push(p);
+  });
+  var picked = [], i = 0;
+  while (picked.length < cap) {
+    var added = false;
+    ['hotel', 'motel', 'pension'].forEach(function(k) {
+      if (picked.length < cap && buckets[k][i]) { picked.push(buckets[k][i]); added = true; }
+    });
+    if (!added) break;
+    i++;
+  }
+  return picked;
+}
 /* 상위 20~24곳을 골라 조회: 식당·카페 후보를 넓게 잡아 코스에 뽑히는 곳에 평점·영업시간이 빠지지 않게 한다 */
-function pickRatingTargets(out, cat, cap) {
+function pickRatingTargets(out, cat, cap, tier) {
   cap = cap || 24;
+  if (cat === 'stay') return pickStayRatingTargets(out, cap, tier);
   var byCat = {};
   out.forEach(function(p) { (byCat[p.cat] || (byCat[p.cat] = [])).push(p); });
   function order(list) {
@@ -762,7 +895,7 @@ function pickRatingTargets(out, cat, cap) {
     });
   }
   var quotas;
-  if (cat === 'stay') quotas = { stay: 6, food: 18 };
+  if (cat === 'stay') quotas = { stay: cap };
   else if (cat === 'all') quotas = { food: 10, cafe: 6, play: 5, see: 2 };
   else if (cat === 'food') quotas = { food: 24 };
   else if (cat === 'cafe') quotas = { cafe: 20 };
@@ -1098,8 +1231,8 @@ module.exports = async function handler(req, res) {
 
   var cat = String(qp.cat || 'all').trim().toLowerCase();
   if (VALID_CATS.indexOf(cat) < 0) cat = 'all';
-  var tier = String(qp.tier || 'mid').trim().toLowerCase();
-  if (!STAY_TIERS[tier]) tier = 'mid';
+  var tier = String(qp.tier || 'all').trim().toLowerCase();
+  if (!STAY_TIERS[tier]) tier = 'all';
   var mode = String(qp.mode || '').trim();
   if (mode !== 'now' && mode !== 'trip') mode = '';
 
@@ -1233,13 +1366,6 @@ module.exports = async function handler(req, res) {
         var dc = catOf(doc, item.job.hint);
         if (!dc) return;
         if (cat !== 'all' && dc !== cat) return;
-        if (cat === 'stay') {
-          /* 이름·분류에 티어 키워드가 맞는 곳만 남긴다(AD5 전체도 키워드 매칭 시만) */
-          var tName = String(doc.place_name || '') + ' ' + String(doc.category_name || '');
-          var tKeys = STAY_TIERS[forcedTier].words;
-          var hit = item.job.hint !== 'stay' ? false : (item.job.params && item.job.params.query ? tKeys.some(function(k) { return tName.indexOf(k) >= 0 || String(item.job.params.query).indexOf(k) >= 0; }) : false);
-          if (!hit) return;
-        }
         var dLat = parseFloat(doc.y), dLng = parseFloat(doc.x);
         if (!isFinite(dLat) || !isFinite(dLng)) return;
         var dist = (doc.distance !== undefined && doc.distance !== null && doc.distance !== '')
@@ -1251,6 +1377,9 @@ module.exports = async function handler(req, res) {
         outById[place.id] = { place: place, model: (tag === 'model'), gov: (tag === 'gov'), review: false, score: 0 };
       });
     });
+
+    /* 숙소 종류 분류(호텔·리조트 / 모텔·부티크 / 펜션·게하) — 수집 직후 붙여 rating 대상 고를 때 쓴다 */
+    if (cat === 'stay') out.forEach(function(p) { p.stayKind = stayKindOf(p); });
 
     /* 실시간 웹·블로그에서 찾은 행사 보강 (중복 제거) */
     if (eventWebPromise) {
@@ -1322,11 +1451,11 @@ module.exports = async function handler(req, res) {
       out.forEach(function(p) { var meta = outById[p.id]; if (meta) p._refScore = (meta.model ? 2 : 0) + (meta.gov ? 2 : 0); });
     }
 
-    /* 실제 평점·영업시간 조회: 상위 20~24곳을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다 */
+    /* 실제 평점·영업시간 조회: 상위 20~24곳(숙소는 45곳)을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다 */
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
-    var ratingCap = (cat === 'stay' && tier === 'premium') ? 34 : 24;
-    var ratingTargets = pickRatingTargets(out, cat, ratingCap).filter(function(p) { return String(p.id).indexOf('web_ev_') !== 0; });
+    var ratingCap = (cat === 'stay') ? 45 : 24;
+    var ratingTargets = pickRatingTargets(out, cat, ratingCap, tier).filter(function(p) { return String(p.id).indexOf('web_ev_') !== 0; });
     var ratedCount = 0;
     var hoursCount = 0;
     function applyRatingValue(p, outv) {
@@ -1340,6 +1469,7 @@ module.exports = async function handler(req, res) {
       if (v.photoUrl) p.photoUrl = v.photoUrl;
       if (v.hotelGrade !== null && v.hotelGrade !== undefined) { p.hotelGrade = v.hotelGrade; p.hotelGradeText = v.hotelGradeText || null; }
       if (Array.isArray(v.stayTags) && v.stayTags.length) p.stayTags = v.stayTags;
+      if (Array.isArray(v.stayFacilities) && v.stayFacilities.length) p.stayFacilities = v.stayFacilities;
       if (Array.isArray(v.govCerts) && v.govCerts.length) p.govCerts = v.govCerts;
       if (v.hoursText || v.openStatusText) {
         p.hoursText = v.hoursText || null;
@@ -1391,11 +1521,17 @@ module.exports = async function handler(req, res) {
       p._certScore = cscore;
     });
 
-    /* 프리미엄 숙소: panel3 호텔등급(3성급 이상)·리조트·풀빌라만 남긴다. 없으면 억지로 채우지 않고 빈 배열로 안내 */
+    /* 숙소 가격대·종류 필터: panel3 호텔등급까지 반영해 최종 분류한다.
+       all=전체(모텔·호텔·펜션 다) / budget=가성비 / mid=적당히 / premium=3성급+ 호텔·리조트·풀빌라 */
     var premiumEmpty = false;
-    if (cat === 'stay' && tier === 'premium') {
-      out = out.filter(function(p) { return isPremiumStay(p); });
-      if (!out.length) premiumEmpty = true;
+    if (cat === 'stay') {
+      out.forEach(function(p) { p.stayKind = stayKindOf(p); });
+      if (tier !== 'all') out = out.filter(function(p) { return stayMatchesTier(p, tier); });
+      if (tier === 'premium' && !out.length) premiumEmpty = true;
+      var wantKind = String(qp.kind || '').trim().toLowerCase();
+      if (wantKind === 'hotel' || wantKind === 'motel' || wantKind === 'pension') {
+        out = out.filter(function(p) { return p.stayKind === wantKind; });
+      }
     }
 
     out.sort(function(a, b) {

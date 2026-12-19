@@ -778,6 +778,11 @@
   .extbtn.agoda{background:linear-gradient(135deg,#FF4D6D,#FF6B35); color:#16050A; border-color:transparent; box-shadow:0 0 14px -5px rgba(255,77,109,.8)}
   .extbtn.trip{background:linear-gradient(135deg,#22D3EE,#6EA8FF); color:#03130C; border-color:transparent; box-shadow:0 0 14px -5px rgba(34,211,238,.8)}
   .extbtn.naverhotel{background:#03C75A; color:#03130C; border-color:transparent; box-shadow:0 0 14px -5px rgba(3,199,90,.8)}
+  .extbtn.yanolja{background:linear-gradient(135deg,#FF6B9D,#FFB347); color:#1A0B12; border-color:transparent; box-shadow:0 0 14px -5px rgba(255,107,157,.75)}
+  .stayfacilities{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+  .stayfacilities .fac{font-family:var(--mono); font-size:9.5px; letter-spacing:.01em; padding:2px 6px; border-radius:6px; border:1px solid rgba(244,114,182,.38); background:rgba(244,114,182,.10); color:#F9A8D4; white-space:nowrap}
+  .staywrap .rounow b{color:var(--ink)}
+  .staykind-empty .mapbtn{margin-top:8px}
 
   .recentrow{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:9px}
   .recentlbl{font-size:10.5px; font-weight:700; color:var(--muted); flex:none; letter-spacing:-.01em}
@@ -2565,7 +2570,7 @@ function setupHTML(){
 function stayEntryHTML(){
   return '<button type="button" class="staybanner" data-act="open-stay">'+
     '<span class="abi" aria-hidden="true">🏨</span>'+
-    '<span class="abitxt"><b>🏨 숙소</b><span>가격대별 실제 숙소 추천</span></span>'+
+    '<span class="abitxt"><b>🏨 숙소</b><span>모텔·호텔·펜션 20곳+ 실제 숙소 추천</span></span>'+
     '<span class="abgo" aria-hidden="true">→</span></button>';
 }
 
@@ -3618,16 +3623,44 @@ function openRoulette(mode){
   show('roulette');
 }
 
-/* ---------- 🏨 숙소 (가격대별 실제 숙소 추천) ---------- */
+/* ---------- 🏨 숙소 (가격대별·종류별 실제 숙소 추천) ---------- */
 var STAY_TIERS = [
-  {id:'budget', emoji:'💸', label:'가성비', sub:'게하·모텔·저가'},
-  {id:'mid', emoji:'✨', label:'적당히', sub:'펜션·비즈니스·감성숙소'},
-  {id:'premium', emoji:'💎', label:'프리미엄', sub:'3성급 이상·리조트·풀빌라'}
+  {id:'all', emoji:'🏨', label:'전체', sub:'모텔·호텔·펜션 다'},
+  {id:'budget', emoji:'💸', label:'가성비', sub:'모텔·게하·저가'},
+  {id:'mid', emoji:'✨', label:'적당히', sub:'3성·부티크·펜션'},
+  {id:'premium', emoji:'💎', label:'프리미엄', sub:'3성급+ 호텔·리조트·풀빌라'}
 ];
-var STAY = { tier:'mid', area:null, geoLoading:false, seq:0, state:'', note:'', lodgings:[], label:'', center:null, move:null, premiumEmpty:false };
+var STAY_KINDS = [
+  {id:'all', emoji:'🏨', label:'전체'},
+  {id:'hotel', emoji:'🏨', label:'호텔·리조트'},
+  {id:'motel', emoji:'🛏️', label:'모텔·부티크'},
+  {id:'pension', emoji:'🏡', label:'펜션·게하'}
+];
+var STAY = { tier:'all', kind:'all', area:null, geoLoading:false, seq:0, state:'', note:'', lodgings:[], label:'', center:null, move:null, premiumEmpty:false };
 function stayTierInfo(){
   for(var i=0;i<STAY_TIERS.length;i++){ if(STAY_TIERS[i].id === STAY.tier) return STAY_TIERS[i]; }
-  return STAY_TIERS[1];
+  return STAY_TIERS[0];
+}
+function stayKindInfo(id){
+  for(var i=0;i<STAY_KINDS.length;i++){ if(STAY_KINDS[i].id === id) return STAY_KINDS[i]; }
+  return STAY_KINDS[0];
+}
+function stayKindOf(p){
+  var k = p && p.stayKind;
+  return (k === 'hotel' || k === 'motel' || k === 'pension') ? k : 'motel';
+}
+function stayKindCounts(list){
+  var c = { all:0, hotel:0, motel:0, pension:0 };
+  (list || []).forEach(function(p){ c.all++; var k = stayKindOf(p); if(c[k] !== undefined) c[k]++; });
+  return c;
+}
+function stayKindChipsHTML(){
+  var c = stayKindCounts(STAY.lodgings);
+  return STAY_KINDS.map(function(k){
+    var n = (k.id === 'all') ? c.all : (c[k.id] || 0);
+    var lbl = (k.id === 'all' ? '' : k.emoji + ' ') + esc(k.label) + ' ' + n;
+    return '<button type="button" class="rouchip" data-act="stay-kind" data-v="'+k.id+'" aria-pressed="'+(STAY.kind===k.id)+'">'+lbl+'</button>';
+  }).join('');
 }
 function stayAreaInfo(){
   if(STAY.area) return STAY.area;
@@ -3652,16 +3685,18 @@ function staySearchText(p){
 function naverHotelURL(p){ return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(staySearchText(p) + ' 예약'); }
 function agodaURL(p){ return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(staySearchText(p) + ' 아고다'); }
 function tripcomURL(p){ return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(staySearchText(p) + ' 트립닷컴'); }
+function yanoljaURL(p){ return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(staySearchText(p) + ' 야놀자 여기어때'); }
 function stayShellHTML(){
   var tierChips = STAY_TIERS.map(function(t){
     return '<button type="button" class="rouchip" data-act="stay-tier" data-v="'+t.id+'" aria-pressed="'+(STAY.tier===t.id)+'">'+t.emoji+' '+t.label+' <span class="stier-sub">('+esc(t.sub)+')</span></button>';
   }).join('');
   return '<div class="rouwrap staywrap">'+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>첫 화면으로</button>'+
-      '<h1 class="rtitle">🏨 숙소</h1><p class="rsub">가격대별 실제 숙소 추천</p></div>'+
+      '<h1 class="rtitle">🏨 숙소</h1><p class="rsub">모텔·호텔·펜션 실제 숙소 추천</p></div>'+
     '<div class="roupanel">'+
       '<div class="rouctl">'+
         '<div class="rourow"><span class="rlbl">가격대</span><div class="rouchips">'+tierChips+'</div></div>'+
+        '<div class="rourow" style="margin-top:9px"><span class="rlbl">종류</span><div class="rouchips" id="stayKindChips">'+stayKindChipsHTML()+'</div></div>'+
         '<div class="rourow" style="margin-top:9px"><span class="rlbl">지역</span><div class="rouarea">'+
           '<div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'+
           '<input id="stayAreaInput" type="search" autocomplete="off" placeholder="동네 입력 (예: 연희동)" aria-label="여행 지역 검색"></div>'+
@@ -3673,7 +3708,7 @@ function stayShellHTML(){
         '<div id="stayAreaSelectWrap"></div>'+
         '<div class="rounow" id="stayNow"></div>'+
       '</div>'+
-      '<div class="staynote">💡 카카오 로컬 실시간 검색 기준 <b>숙소 유형·등급 추천</b>이에요. 실시간 객실 요금은 <b>아고다·트립닷컴·지도</b>에서 확인해 주세요.</div>'+
+      '<div class="staynote">💡 카카오 로컬 실시간 검색 기준 <b>호텔·모텔·펜션·게스트하우스·리조트</b>를 모두 모은 추천이에요. 실시간 객실 요금은 <b>네이버 호텔·야놀자·여기어때·아고다·트립닷컴</b>에서 확인해 주세요.</div>'+
       '<div id="stayResults"></div>'+
     '</div>'+
   '</div>';
@@ -3685,6 +3720,8 @@ function renderStay(){
     el.setAttribute('data-built', '1');
   }
   el.querySelectorAll('[data-act="stay-tier"]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === STAY.tier)); });
+  var kc = document.getElementById('stayKindChips');
+  if(kc) kc.innerHTML = stayKindChipsHTML();
   var ai = stayAreaInfo();
   var selWrap = document.getElementById('stayAreaSelectWrap');
   if(selWrap && !selWrap.getAttribute('data-built')){
@@ -3700,7 +3737,8 @@ function renderStay(){
   var now = document.getElementById('stayNow');
   if(now){
     var t = stayTierInfo();
-    now.innerHTML = '지금 기준 <b>'+esc(ai.label)+'</b> · 가격대 <b>'+t.emoji+' '+t.label+'</b> ('+esc(t.sub)+')';
+    var k = (STAY.kind === 'all') ? '전체' : stayKindInfo(STAY.kind).label;
+    now.innerHTML = '지금 기준 <b>'+esc(ai.label)+'</b> · 가격대 <b>'+esc(t.emoji+' '+t.label)+'</b> · 종류 <b>'+esc(k)+'</b>';
   }
   var gb = document.getElementById('stayGeoBtn');
   if(gb) gb.textContent = STAY.geoLoading ? '찾는 중…' : '📍 현위치';
@@ -3712,23 +3750,29 @@ function stayCardHTML(p, i, isLodging){
   var pq = photoQueryOf(p);
   var img = p.img || './assets/see_nature.jpg';
   var dist = (p.distance !== null && p.distance !== undefined) ? ' · ' + rouDistTxt(+p.distance) : '';
+  var kindLbl = isLodging ? stayKindInfo(stayKindOf(p)).label : '';
+  var kick = isLodging ? ('숙소 · ' + kindLbl + (p.hotelGradeText ? ' · ' + p.hotelGradeText : '')) : catTabLabel(p.cat);
+  var facs = (p.stayFacilities && p.stayFacilities.length ? p.stayFacilities : (p.stayTags || [])).slice(0, 10);
+  var facHTML = facs.length ? '<div class="stayfacilities">' + facs.map(function(f){ return '<span class="fac">'+esc(f)+'</span>'; }).join('') + '</div>' : '';
   var extra = '';
   if(isLodging){
     extra = '<div class="staybtns">'+
       '<a class="extbtn naverhotel" href="'+esc(naverHotelURL(p))+'" target="_blank" rel="noopener">🏨 네이버 호텔·최저가</a>'+
       '<a class="extbtn agoda" href="'+esc(agodaURL(p))+'" target="_blank" rel="noopener">아고다 페이지</a>'+
       '<a class="extbtn trip" href="'+esc(tripcomURL(p))+'" target="_blank" rel="noopener">트립닷컴 페이지</a>'+
+      '<a class="extbtn yanolja" href="'+esc(yanoljaURL(p))+'" target="_blank" rel="noopener">🛏️ 야놀자·여기어때 검색</a>'+
     '</div>';
   }
   return '<div class="spot staycard">'+
     '<div class="cwrap">'+
       '<div class="cthumb" data-cat="'+esc(p.cat||'see')+'"><img class="thumbimg" src="'+esc(img)+'" data-fallback="'+esc(img)+'"'+(p.photoUrl ? ' data-photo-official="'+esc(p.photoUrl)+'"' : '')+' data-photo-q="'+esc(pq)+'" alt="'+esc(p.name)+' 사진" loading="lazy"></div>'+
       '<div class="ctext">'+
-        '<div class="kicker"><i style="background:'+catColor(p.cat)+'"></i>'+esc(isLodging ? ('숙소'+(bootyTierLabel())+(p.hotelGradeText ? ' · '+p.hotelGradeText : '')) : catTabLabel(p.cat))+esc(dist)+'</div>'+
+        '<div class="kicker"><i style="background:'+catColor(p.cat)+'"></i>'+esc(kick)+esc(dist)+'</div>'+
         '<div class="namerow"><h3>'+esc(p.name)+'</h3>'+ratingHTML(p,false)+'</div>'+
         openHoursHTML(p)+
         '<div class="sub">'+esc(p.sub || p.addr || '')+'</div>'+ 
         userLocLine(p)+
+        facHTML+
         '<div class="badges">'+badgesHTML(p)+'</div>'+
         (p.note ? '<div class="note">'+esc(p.note)+'</div>' : '')+
         linksHTML(p) + extra +
@@ -3740,7 +3784,7 @@ function bootyTierLabel(){ var t = stayTierInfo(); return t ? ' · ' + t.emoji +
 function renderStayResults(){
   var box = document.getElementById('stayResults'); if(!box) return;
   if(STAY.state === 'loading'){
-    box.innerHTML = '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(STAY.label || stayAreaInfo().label)+' 숙소를 찾고 있어요</b><span>실시간 카카오 로컬 검색으로 가격대에 맞는 실제 숙소를 불러옵니다</span></div>';
+    box.innerHTML = '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(STAY.label || stayAreaInfo().label)+' 숙소를 찾고 있어요</b><span>실시간 카카오 로컬 검색으로 호텔·모텔·펜션을 넓게 불러옵니다</span></div>';
     return;
   }
   if(STAY.state === 'error'){
@@ -3749,13 +3793,21 @@ function renderStayResults(){
   }
   if(STAY.state !== 'ok'){ box.innerHTML = ''; return; }
   var t = stayTierInfo();
+  var all = STAY.lodgings || [];
+  var list = (STAY.kind === 'all') ? all : all.filter(function(p){ return stayKindOf(p) === STAY.kind; });
+  var kindLbl = (STAY.kind === 'all') ? '전체' : stayKindInfo(STAY.kind).label;
   var html = '';
-  html += '<div class="rouplaces-h"><b>🏨 숙소 추천</b><span>'+esc(STAY.label)+' · '+esc(t.emoji+' '+t.label)+'</span></div>';
-  var lodgingEmptyHTML = STAY.premiumEmpty
-    ? '<div class="roumsg"><div><b>이 지역에는 3성급 이상 프리미엄 숙소가 없어요</b>억지로 다른 숙소를 채우지 않았어요. 다른 등급을 눌러 보세요.<div style="margin-top:8px"><button type="button" class="mapbtn naver primary" data-act="stay-tier" data-v="mid">✨ 적당히 등급 보기</button></div></div></div>'
-    : '<div class="roumsg"><div><b>이 동네에서 숙소를 찾지 못했어요</b>다른 가격대나 동네로 바꿔 보세요.</div></div>';
-  html += STAY.lodgings.length ? STAY.lodgings.map(function(p,i){ return stayCardHTML(p, i, true); }).join('') : lodgingEmptyHTML;
-  html += '<p class="fineprint">숙소는 유형·등급 기준 추천이며 실시간 요금은 예약처에서 확인해 주세요. 실제 객실 요금과 등급은 네이버 호텔·아고다·트립닷컴에서 한 번 더 확인해 주세요.</p>';
+  html += '<div class="rouplaces-h"><b>🏨 숙소 추천</b><span>'+esc(STAY.label)+' · '+esc(t.emoji+' '+t.label)+' · '+esc(kindLbl)+' · 총 '+list.length+'곳</span></div>';
+  var lodgingEmptyHTML;
+  if(STAY.premiumEmpty){
+    lodgingEmptyHTML = '<div class="roumsg"><div><b>이 지역에는 3성급 이상 프리미엄 숙소가 없어요</b>억지로 다른 숙소를 채우지 않았어요. 다른 등급을 눌러 보세요.<div style="margin-top:8px"><button type="button" class="mapbtn naver primary" data-act="stay-tier" data-v="all">🏨 전체 숙소 보기</button></div></div></div>';
+  } else if(!all.length){
+    lodgingEmptyHTML = '<div class="roumsg"><div><b>이 동네에서 숙소를 찾지 못했어요</b>다른 가격대나 동네로 바꿔 보세요.</div></div>';
+  } else {
+    lodgingEmptyHTML = '<div class="roumsg staykind-empty"><div><b>이 종류의 숙소가 없어요</b>다른 종류나 가격대로 바꿔 보세요.<div style="margin-top:8px"><button type="button" class="mapbtn naver primary" data-act="stay-kind" data-v="all">🏨 전체 숙소 보기</button></div></div></div>';
+  }
+  html += list.length ? list.map(function(p,i){ return stayCardHTML(p, i, true); }).join('') : lodgingEmptyHTML;
+  html += '<p class="fineprint">숙소는 유형·등급·시설 기준 추천이며 실시간 요금은 예약처에서 확인해 주세요. 실제 객실 요금과 등급은 네이버 호텔·야놀자·여기어때·아고다·트립닷컴에서 한 번 더 확인해 주세요.</p>';
   box.innerHTML = html;
   hydrateRealPhotos();
 }
@@ -3776,7 +3828,7 @@ function loadStay(){
   var tier = STAY.tier;
   STAY.state = 'loading'; STAY.note = ''; STAY.label = area.label; STAY.center = null; STAY.premiumEmpty = false;
   renderStay();
-  var pStay = stayFetch(area, { cat:'stay', tier:tier, radius:8000, limit:30 }, 10500);
+  var pStay = stayFetch(area, { cat:'stay', tier:tier, radius:8000, limit:100 }, 10500);
   pStay.then(function(ds){
     if(seq !== STAY.seq) return;
     var lodg = (ds && ds.ok && Array.isArray(ds.places)) ? ds.places : [];
@@ -3792,7 +3844,7 @@ function loadStay(){
       return out;
     }
     var uniqL = uniq(lodg);
-    STAY.lodgings = uniqL.slice(0, 5);
+    STAY.lodgings = uniqL.slice(0, 100);
     STAY.premiumEmpty = !!(tier === 'premium' && ds.premiumEmpty);
     STAY.state = 'ok';
     renderStay();
@@ -4162,7 +4214,8 @@ document.addEventListener('click', function(ev){
   if(act==='rou-random-area'){ rouRandomArea(); return; }
   if(act==='rou-area-apply'){ rouApplyArea(); return; }
   if(act==='rou-geo'){ rouGeo(); return; }
-  if(act==='stay-tier'){ var stv = el.getAttribute('data-v'); if(stv === 'budget' || stv === 'mid' || stv === 'premium'){ STAY.tier = stv; renderStay(); loadStay(); } return; }
+  if(act==='stay-tier'){ var stv = el.getAttribute('data-v'); if(stv === 'all' || stv === 'budget' || stv === 'mid' || stv === 'premium'){ STAY.tier = stv; renderStay(); loadStay(); } return; }
+  if(act==='stay-kind'){ var skv = el.getAttribute('data-v'); if(skv === 'all' || skv === 'hotel' || skv === 'motel' || skv === 'pension'){ STAY.kind = skv; renderStay(); } return; }
   if(act==='stay-area-apply'){ stayApplyArea(); return; }
   if(act==='stay-random-area'){ stayRandomArea(); return; }
   if(act==='stay-geo'){ stayGeo(); return; }
