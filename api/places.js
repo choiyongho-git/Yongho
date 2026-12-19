@@ -554,7 +554,7 @@ function ratingScoreOf(p) {
   var cnt = Math.max(0, Number(p.reviewCount || 0) || 0);
   var wr = (r * cnt + 4.0 * 5) / (cnt + 5);
   var s = (wr - 3.3) + Math.min(1.6, Math.log(cnt + 1) / Math.LN10) * 0.45;
-  if (r < 3.5) s -= 0.6;
+  if (r < 3.5) s -= 1.2;   /* 저평점은 미조회(0)보다 뒤로 */
   if (CHAIN_RE.test((p.name || '') + ' ' + (p.category_name || ''))) s -= 1.0;
   return s;
 }
