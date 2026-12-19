@@ -611,7 +611,7 @@ module.exports = async function handler(req, res) {
           p.govRef = !!meta.gov;
           p.modelRef = !!(meta.model || meta.review);
           p.badges = refBadges.concat((p.badges || []).filter(function(b) { return b !== '실시간'; }));
-          p.refNote = '🏛️·🏅 지자체 회계·모범음식점·리뷰 언급을 참고한 곳이에요. 방문 전 영업시간을 확인해 주세요.';
+          p.refNote = refBadges.join(' ') + ' 기준으로 추린 곳이에요. 방문 전 영업시간을 확인해 주세요.';
           p.note = p.refNote;
         }
         p._refScore = (meta.gov ? 2 : 0) + (meta.model ? 2 : 0) + (meta.review ? 1 : 0);
