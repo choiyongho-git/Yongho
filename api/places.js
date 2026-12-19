@@ -174,10 +174,24 @@ var SHOP_RE = /소품 ?샵|소품 ?가게|편집숍|편집샵|빈티지|구제|�
 var SKIP_RE = /부동산|중개|병원|의원|약국|주차|주유|충전소|은행|ATM|학교|대학교|학원|어린이집|유치원|편의점|마트|백화점|숙박|호텔|모텔|펜션|리조트|공공기관|주민센터|우체국|경찰|소방|세탁|미용|이발|네일|사진관|통신|휴대폰|보험|증권|정비|카센터|세차|택배|우편/;
 
 /* 20~30대 타겟: 관공서·복지·문화원·종교·유적·주거·주차·홍보관 같은 '노잼' 공공시설은 추천에서 완전히 제외 */
-var YOUTH_DROP_RE = /문화원|소통관|홍보관|지원센터|주민센터|행정복지센터|자치센터|커뮤니티센터|복지관|복지센터|노인|경로당|경로식당|어린이|유아|키즈|유치원|초등|중학교|고등학교|교육원|연수원|기념관|사적|유적|비석|전적비|동상|향교|서원|종교|교회|성당|사찰|주차장|아파트|오피스텔|부동산|정책관|안보관|교육관|문화관|체험관|역사관|관광안내소|안내소|약수터|구내식당|민원|세무서|보건소|소방서|경찰서|법원|검찰|우체국/;
+var YOUTH_DROP_RE = /문화원|소통관|홍보관|지원센터|주민센터|행정복지센터|자치센터|커뮤니티센터|청소년센터|청소년수련관|청소년문화의집|청소년회관|청소년상담|어린이회관|어린이도서관|유아|키즈카페|키즈|복지관|사회복지|복지센터|노인|경로당|경로식당|평생학습|여성회관|시민회관|구민회관|군민회관|보훈회관|장애인|수련원|연수원|어린이|유치원|초등|중학교|고등학교|교육원|기념관|사적|유적|비석|전적비|동상|향교|서원|종교|교회|성당|사찰|주차장|아파트|오피스텔|부동산|정책관|안보관|교육관|문화관|체험관|역사관|관광안내소|안내소|약수터|구내식당|민원|세무서|보건소|소방서|경찰서|법원|검찰|우체국/;
 var GOV_OFFICE_RE = /시청|구청|군청|도청|읍사무소|면사무소/;
 var GOV_BRANCH_RE = /(시청|구청|군청|도청|읍사무소|면사무소)(역점|후문점|정문점|앞점|옆점|건너편점|점|역|앞|인근|근처|옆|후문|정문)/g;
-var YOUTH_HALL_RE = /(노인|주민|마을|복지|문화|체육|시민|여성|자원|봉사|새마을|향우|동우|구민|군민|학생|청소년)회관/;
+var YOUTH_HALL_RE = /(노인|주민|마을|복지|문화|체육|시민|여성|자원|봉사|새마을|향우|동우|구민|군민|학생|청소년|보훈)회관/;
+/* 20~30대 찐 놀거리(방탈출·보드게임·사격·양궁·VR·클라이밍·공방 등) 최상단 우선순위 */
+var FUN_PLAY_RE = /방탈출|보드게임|보드카페|사격|양궁|VR|브이알|클라이밍|볼더링|공방|향수|조향|반지|터프팅|도자기|도예|원데이|클래스|오락실|아케이드|코인노래방|노래방|PC방|피씨방|피시방|만화카페|만화방|동물카페|고양이카페|강아지카페|루프탑|포토부스|포토 ?스튜디오|사진관|소품|편집숍|편집샵|LP|레코드|볼링|당구|포켓볼|스크린야구|스크린골프|스케이트|카트|탁구|이색|체험|레저|서바이벌|짚라인|룸카페|다트/;
+var BORING_RE = /공원|산책|둘레길|트레킹|전시|박물관|미술관|기념관|과학관|갤러리|도서관|수목원|정원|유적|사찰|성당|교회|서원|향교|광장|숲|호수|저수지|전망대|비석|동상/;
+function funScoreOf(p) {
+  if (!p) return 0;
+  var txt = (p.name || '') + ' ' + (p.category_name || '') + ' ' + (p.note || '');
+  if (p.cat === 'play') {
+    if (FUN_PLAY_RE.test(txt)) return 3;
+    if (BORING_RE.test(txt)) return -3;
+    return 0;
+  }
+  if (p.cat === 'see') return BORING_RE.test(txt) ? -2 : 0;
+  return 0;
+}
 function isYouthDrop(cn, pn) {
   var name = String(pn || '');
   var cat = String(cn || '');
@@ -440,7 +454,7 @@ function buildJobs(cat, q, center, radius, tier, admin) {
   }
   if (wantPlay) {
     var actPrefix = q ? (q + ' ') : '';
-    ['이색체험', '원데이클래스 공방', '향수 도자기', '만화카페', 'PC방', '코인노래방 오락실', '사격 양궁 VR', '방탈출 보드게임', '볼링장 당구장', '클라이밍 공방', '소품샵'].forEach(function(kw) {
+    ['방탈출카페', '보드게임카페', '사격 양궁 VR', '클라이밍 공방', '오락실 코인노래방', '만화카페 PC방', '이색체험 원데이클래스', '향수 도자기 반지공방 터프팅', '포토부스 소품샵 루프탑', '볼링장 당구장'].forEach(function(kw) {
       jobs.push({ endpoint: 'keyword', hint: 'play', params: { query: actPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 6, page: 1, sort: 'distance' } });
     });
   }
@@ -726,6 +740,8 @@ function pickRatingTargets(out, cat, cap) {
   out.forEach(function(p) { (byCat[p.cat] || (byCat[p.cat] = [])).push(p); });
   function order(list) {
     return list.slice().sort(function(a, b) {
+      var fa = funScoreOf(a), fb = funScoreOf(b);
+      if (fa !== fb) return fb - fa;
       var ra = a._refScore || 0, rb = b._refScore || 0;
       if (ra !== rb) return rb - ra;
       var da = a.distance === null ? 1e9 : a.distance;
@@ -736,10 +752,10 @@ function pickRatingTargets(out, cat, cap) {
   }
   var quotas;
   if (cat === 'stay') quotas = { stay: 6, food: 18 };
-  else if (cat === 'all') quotas = { food: 12, cafe: 8, play: 2, see: 2 };
+  else if (cat === 'all') quotas = { food: 11, cafe: 7, play: 4, see: 2 };
   else if (cat === 'food') quotas = { food: 24 };
   else if (cat === 'cafe') quotas = { cafe: 20 };
-  else if (cat === 'play') quotas = { play: 12 };
+  else if (cat === 'play') quotas = { play: 14 };
   else if (cat === 'see') quotas = { see: 10 };
   else if (cat === 'event') quotas = { event: 6 };
   else { quotas = {}; quotas[cat] = cap; }
@@ -1042,6 +1058,11 @@ module.exports = async function handler(req, res) {
       if (isEat) {
         var qa = ratingScoreOf(a), qb = ratingScoreOf(b);
         if (qa !== qb) return qb - qa;
+      }
+      /* 놀거리(play)는 방탈출·보드게임·사격·양궁·VR·클라이밍·공방을 최상단으로, 지루한 곳은 뒤로 */
+      if (!isEat) {
+        var fa = funScoreOf(a), fb = funScoreOf(b);
+        if (fa !== fb) return fb - fa;
       }
       var ra = a._refScore || 0, rb = b._refScore || 0;
       if (ra !== rb) return rb - ra;
