@@ -2946,7 +2946,11 @@ function pinStep(b, f){
       ball.y += ball.vy * sf;
       if(ball.x < ball.r){ ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.6; }
       if(ball.x > b.w - ball.r){ ball.x = b.w - ball.r; ball.vx = -Math.abs(ball.vx) * 0.6; }
-      for(var i=0;i<b.pegs.length;i++){
+      if(ball.finale){
+        /* 마지막 단계: 남은 공은 장애물을 뚫고 아래로 내려가 순위를 정한다 */
+        ball.vy = Math.max(ball.vy, 3.4);
+      } else {
+        for(var i=0;i<b.pegs.length;i++){
         var p = b.pegs[i];
         var dx = ball.x - p.x, dy = ball.y - p.y;
         var rr = ball.r + p.r;
@@ -3011,20 +3015,25 @@ function pinStep(b, f){
   }
   /* 보드 흔들기: 못·바·벽 사이에 끼어 내려오지 못하는 공을 주기적으로 튕겨 낸다 */
   b.bumpT = (b.bumpT || 0) + f;
-  if(b.bumpT >= 60 && b.time > 100){
+  if(b.bumpT >= 45 && b.time > 90){
     b.bumpT = 0;
-    var late = b.time > 540;
+    var late = b.time > 450;
     b.balls.forEach(function(ball){
       if(ball.finished) return;
       var prev = (ball.checkY === undefined) ? ball.y : ball.checkY;
       if(ball.y - prev < (late ? 10 : 16)){
         var dir = (ball.x < b.w / 2) ? 1 : -1;
         if(Math.random() < 0.3) dir = -dir;
-        ball.vx = dir * (1.6 + Math.random() * 2.0);
-        ball.vy = (late ? 2.4 : 1.4) + Math.random() * 1.2;
+        ball.x += dir * 3;
+        ball.vx = dir * (2.2 + Math.random() * 2.4);
+        ball.vy = (late ? 2.8 : 1.6) + Math.random() * 1.4;
       }
       ball.checkY = ball.y;
     });
+  }
+  /* 마지막 단계: 일정 시간이 지나면 남은 공을 결승선까지 내려 순위를 확정한다 */
+  if(b.time > 620){
+    b.balls.forEach(function(ball){ if(!ball.finished){ ball.finale = true; ball.vy = Math.max(ball.vy, 3.4); } });
   }
   var allDone = b.balls.length > 0 && b.balls.every(function(x){ return x.finished; });
   if(allDone && PIN.running){ PIN.running = false; pinFinish(b); }
