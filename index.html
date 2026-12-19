@@ -180,8 +180,8 @@
   .ditem.custom{background:var(--paper2)}
   .ditem.custom b{color:var(--sign)}
 
-  .grouprow{display:flex; gap:5px; margin:12px 0 8px; overflow-x:auto; scrollbar-width:none; padding-bottom:1px}
-  .grouprow::-webkit-scrollbar{display:none}
+  .grouprow{display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 8px}
+  .grouprow .pill{padding:5px 9px}
   .pill{flex:none; padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:var(--paper);
     font-size:12px; color:var(--muted); white-space:nowrap}
   .pill[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper)}
@@ -813,23 +813,23 @@ var CATS = [
 var CATLABEL = {cafe:'카페', food:'맛집', play:'놀거리', see:'볼거리', event:'행사'};
 
 var GROUPS = [
-  {id:'all', label:'전체'},
-  {id:'capital', label:'수도권'},
-  {id:'gangwon', label:'강원'},
-  {id:'chungcheong', label:'충청'},
-  {id:'jeolla', label:'전라'},
-  {id:'gyeongsang', label:'경상'},
-  {id:'jeju', label:'제주'}
+  {id:'seoul',       label:'서울',     provs:['seoul']},
+  {id:'gyeonggi',    label:'경기·인천', provs:['gg','incheon']},
+  {id:'gangwon',     label:'강원',     provs:['gw']},
+  {id:'chungcheong', label:'충청',     provs:['dj','sj','cb','cn']},
+  {id:'jeolla',      label:'전라',     provs:['gj','jb','jn']},
+  {id:'gyeongsang',  label:'경상',     provs:['busan','dg','us','gb','gn']},
+  {id:'jeju',        label:'제주',     provs:['jeju']}
 ];
 
 var REGIONS = [
-  {id:'seoul',    name:'서울', short:'서울', county:'서울특별시', group:'capital', q:'서울'},
-  {id:'cheorwon', name:'강원 · 철원', short:'철원', county:'강원특별자치도 철원군', group:'gangwon', q:'철원군'},
-  {id:'gangneung',name:'강원 · 강릉', short:'강릉', county:'강원특별자치도 강릉시', group:'gangwon', q:'강릉시'},
-  {id:'gyeongju', name:'경북 · 경주', short:'경주', county:'경상북도 경주시', group:'gyeongsang', q:'경주시'},
-  {id:'busan',    name:'부산', short:'부산', county:'부산광역시', group:'gyeongsang', q:'부산'},
-  {id:'jeonju',   name:'전북 · 전주', short:'전주', county:'전북특별자치도 전주시', group:'jeolla', q:'전주시'},
-  {id:'jeju',     name:'제주', short:'제주', county:'제주특별자치도', group:'jeju', q:'제주'}
+  {id:'seoul',    name:'서울', short:'서울', county:'서울특별시', group:'capital', prov:'seoul', whole:true, q:'서울'},
+  {id:'cheorwon', name:'강원 · 철원', short:'철원', county:'강원특별자치도 철원군', group:'gangwon', prov:'gw', q:'철원군'},
+  {id:'gangneung',name:'강원 · 강릉', short:'강릉', county:'강원특별자치도 강릉시', group:'gangwon', prov:'gw', q:'강릉시'},
+  {id:'gyeongju', name:'경북 · 경주', short:'경주', county:'경상북도 경주시', group:'gyeongsang', prov:'gb', q:'경주시'},
+  {id:'busan',    name:'부산', short:'부산', county:'부산광역시', group:'gyeongsang', prov:'busan', whole:true, q:'부산'},
+  {id:'jeonju',   name:'전북 · 전주', short:'전주', county:'전북특별자치도 전주시', group:'jeolla', prov:'jb', q:'전주시'},
+  {id:'jeju',     name:'제주', short:'제주', county:'제주특별자치도', group:'jeju', prov:'jeju', whole:true, q:'제주'}
 ];
 
 /* 전국 모든 시·군·구 (권역별 빠짐없이) */
@@ -868,13 +868,15 @@ var ALL_AREA_ROWS = [
       /* 기존 대표 지역(철원·강릉·경주·전주·제주·서귀포)은 중복 생성하지 않는다 */
       var dupCurated = REGIONS.some(function(r){
         if(!r.county) return false;
+        if(r.id.indexOf('_') >= 0) return false; /* 이미 만든 시·군·구와는 비교하지 않는다 (남양주시↔양주시 등) */
+        if(r.id === 'jeju') return false;        /* 제주는 제주시·서귀포시로 나눠 보여 준다 */
         var sameCounty = (r.county === county) || (r.county.indexOf(nm) >= 0) || (r.county.indexOf(county) >= 0);
         if(!sameCounty) return false;
         return r.name === nm || r.name.indexOf(nm) >= 0 || r.short === nm || r.short === nm.replace(/[시군구]$/, '') || (r.q && (r.q === q || r.q === nm));
       });
       if (dupCurated) return;
       have[id] = 1;
-      REGIONS.push({ id:id, name:disp, short:nm, county:county, group:group, q:q });
+      REGIONS.push({ id:id, name:disp, short:nm, county:county, group:group, prov:prefix.replace(/_$/, ''), q:q });
     });
   });
 })();
@@ -917,7 +919,7 @@ var state = {
   now:{ anchor:'a_seoul', minutes:120, time:'', move:'walk' },
   trip:{ regions:['cheorwon'], nights:1, start:'', move:'car' },
   custom:null,
-  group:'all', cat:'all',
+  group:'seoul', cat:'all',
   course:null, plan:null, customPlan:null, variant:0
 };
 var _mapPref = 'naver';
@@ -938,6 +940,17 @@ var AI_CHIPS = [
 /* ---------- 유틸 ---------- */
 function byId(id){ for(var i=0;i<SPOTS.length;i++){ if(SPOTS[i].id===id) return SPOTS[i]; } return AI_PLACES[id] || null; }
 function regionById(id){ for(var i=0;i<REGIONS.length;i++){ if(REGIONS[i].id===id) return REGIONS[i]; } return null; }
+function groupRegions(gid){
+  var g = GROUPS.filter(function(x){ return x.id === gid; })[0];
+  if(!g) return [];
+  return REGIONS.filter(function(r){
+    if(r.rt || r.whole) return false;
+    return r.prov ? g.provs.indexOf(r.prov) >= 0 : g.provs.indexOf(r.group) >= 0;
+  }).sort(function(a, b){
+    var pa = a.prov ? g.provs.indexOf(a.prov) : 0, pb = b.prov ? g.provs.indexOf(b.prov) : 0;
+    return pa - pb;
+  });
+}
 function anchorById(id){ for(var i=0;i<ANCHORS.length;i++){ if(ANCHORS[i].id===id) return ANCHORS[i]; } return null; }
 function pad2(n){ return (n<10?'0':'')+n; }
 function fmtClock(m){
@@ -1886,7 +1899,7 @@ function isRegionSelected(r){
   return currentRegion().id === r.id;
 }
 function regionsHTML(){
-  var all = REGIONS.filter(function(r){ return !r.rt && (state.group==='all' || r.group===state.group); });
+  var all = groupRegions(state.group);
   var open = !!state.regionOpen;
   var list = open ? all : all.slice(0, 12);
   var html = list.map(function(r){
@@ -1960,7 +1973,8 @@ function setupHTML(){
   }).join('');
   var geoOn = (GEO.lat !== null && GEO.lng !== null && !state.custom);
   var curGroup = GROUPS.filter(function(g){ return g.id === state.group; })[0];
-  var groupCount = REGIONS.filter(function(r){ return !r.rt && (state.group==='all' || r.group===state.group); }).length;
+  if(!curGroup){ curGroup = GROUPS[0]; state.group = curGroup.id; }
+  var groupCount = groupRegions(state.group).length;
   return ''+
     '<p class="eyebrow">전국 놀거리 가이드</p>'+
     '<h1 class="hero">어디로 <em>갈까요?</em></h1>'+
@@ -1991,7 +2005,7 @@ function setupHTML(){
       recentHTML()+
       '<div id="searchDrop" class="drop" hidden></div>'+
       '<div class="grouprow">'+groupsHTML+'</div>'+
-      '<div class="subhead" style="margin:2px 0 6px">'+(curGroup?curGroup.label:'전체')+' 시·군·구 <b>'+groupCount+'곳</b> · 누르면 바로 실시간 코스를 뽑아요</div>'+
+      '<div class="subhead" style="margin:2px 0 6px">'+esc(curGroup.label)+' <b>'+groupCount+'곳</b> · 누르면 바로 실시간 코스를 뽑아요</div>'+
       '<div class="region-grid'+(state.regionOpen?' open':'')+'">'+regionsHTML()+'</div>'+
       picked+
     '</section>'+
@@ -2592,11 +2606,10 @@ function rouAreaParams(area, extra){
 function rouAreaSelectHTML(selId, labelNow){
   var html = '<div class="rourow"><span class="rlbl">시·군</span><div class="rouarea"><select id="'+selId+'" class="rouselect" aria-label="시·군 선택">'+
     '<option value="">— 시·군 고르기 (현재: '+esc(labelNow||'')+') —</option>';
-  ['capital','gangwon','chungcheong','jeolla','gyeongsang','jeju'].forEach(function(gid){
-    var g = GROUPS.filter(function(x){ return x.id === gid; })[0];
-    var list = REGIONS.filter(function(r){ return !r.rt && r.group === gid; });
+  GROUPS.forEach(function(g){
+    var list = groupRegions(g.id);
     if(!list.length) return;
-    html += '<optgroup label="'+esc(g ? g.label : gid)+'">';
+    html += '<optgroup label="'+esc(g.label)+'">';
     list.forEach(function(r){
       html += '<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>';
     });
