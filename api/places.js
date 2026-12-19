@@ -429,6 +429,8 @@ function catOf(doc, hint) {
   if (hint === 'walk') return walkKindOf(doc) ? 'walk' : null;
   if (hint === 'book') return bookKindOf(doc) ? 'see' : null;
   if (hint === 'event') {
+    /* 상호에 '축제·행사'가 들어간 노래방·식당·인테리어·기획사 같은 업체는 행사가 아니다 */
+    if (/노래방|노래연습장|음식점|카페|제과|베이커리|주점|호프|부동산|인테리어|건설|건축|학원|교습|서비스,산업|판매|대행|광고|결혼|예식|웨딩|스튜디오/.test(cn)) return null;
     return EVENT_RE.test(cn + ' ' + pn) ? 'event' : null;
   }
   if (SHOP_RE.test(cn + ' ' + pn)) return 'play';
