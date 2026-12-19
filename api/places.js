@@ -560,7 +560,7 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
       ? ['팝업스토어', '축제 행사', '전시회', '축제', '행사']
       : ['팝업스토어', '축제 행사', '전시회'];
     evKw.forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: evPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: (cat === 'event' ? 15 : 6), page: 1, sort: 'distance' } });
+      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: evPrefix + kw, x: center.lng, y: center.lat, radius: Math.max(radius, 8000), size: (cat === 'event' ? 15 : 6), page: 1, sort: 'distance' } });
     });
   }
   /* 맛집 조회에는 해당 구·군의 모범음식점·현지인/공무원 언급 식당을 보조 풀로 병렬 조회한다 */
@@ -1029,6 +1029,15 @@ var KR_REGION_GROUPS = {
 var KR_PROVINCE_BASES = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
 /* 다른 지역 행사 글에서 자주 보이는 핫플 동네 이름 */
 var KR_HOT_DONGS = ['성수동', '연남동', '연희동', '망원동', '합정동', '상수동', '익선동', '삼청동', '한남동', '이태원동', '압구정동', '청담동', '신사동', '논현동', '역삼동', '삼성동', '대치동', '잠실동', '문정동', '가산동', '영등포동', '여의도동', '신촌동', '혜화동', '동숭동', '이화동', '창천동', '서교동', '동교동', '화양동', '전포동', '광안동', '부전동', '정자동', '행신동', '화정동'];
+/* '춘천시'가 아니라 '춘천'으로만 쓰는 경우에도 잡히도록, 일반 단어와 겹치지 않는 지명 축약형만 추가 */
+var KR_SAFE_BASES = ['서울', '부산', '대구', '인천', '대전', '울산', '광주', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주',
+  '춘천', '원주', '강릉', '삼척', '속초', '태백', '철원', '화천', '양구', '홍천', '횡성', '영월', '평창', '양양',
+  '시흥', '하남', '과천', '광명', '군포', '의정부', '남양주', '부천', '안산', '안양', '파주', '김포', '평택', '용인', '성남', '동두천', '포천', '가평', '양평', '연천',
+  '충주', '제천', '옥천', '영동', '증평', '진천', '괴산', '단양', '천안', '보령', '아산', '서산', '당진', '홍성', '태안', '논산', '계룡', '금산', '서천',
+  '군산', '익산', '정읍', '남원', '김제', '진안', '무주', '임실', '순창', '고창', '부안', '목포', '순천', '나주', '광양', '담양', '곡성', '구례', '고흥', '보성', '화순', '장흥', '강진', '해남', '영암', '함평', '완도', '신안', '여수',
+  '포항', '김천', '안동', '영주', '영천', '문경', '경산', '청송', '영덕', '청도', '성주', '칠곡', '예천', '봉화', '울진', '울릉',
+  '창원', '통영', '사천', '김해', '밀양', '거제', '의령', '함안', '창녕', '하동', '산청', '합천', '서귀포',
+  '종로', '용산', '성동', '광진', '동대문', '중랑', '성북', '강북', '도봉', '노원', '은평', '서대문', '마포', '양천', '강서', '구로', '금천', '영등포', '관악', '서초', '강남', '송파', '강동'];
 var KR_SCAN_NAMES = (function() {
   var out = [], seen = {};
   Object.keys(KR_REGION_GROUPS).forEach(function(p) {
@@ -1038,6 +1047,7 @@ var KR_SCAN_NAMES = (function() {
       seen[n] = 1; out.push(n);
     });
   });
+  KR_SAFE_BASES.forEach(function(n) { if (n && n.length >= 2 && !seen[n]) { seen[n] = 1; out.push(n); } });
   return out;
 })();
 function stripAdminSuffix(s) {
@@ -1140,7 +1150,6 @@ function localEventInRegion(doc, ctx) {
 function otherRegionIn(text, ctx) {
   var t = String(text || '');
   if (!t || !ctx) return '';
-  if (/전국/.test(t)) return '전국';
   for (var i = 0; i < KR_SCAN_NAMES.length; i++) {
     var nm = KR_SCAN_NAMES[i];
     if (t.indexOf(nm) >= 0 && !ctx.compat[nm]) return nm;
@@ -1178,7 +1187,8 @@ function buildWebEvents(docs, center, regionLabel, query, rctx) {
     if (!EVENT_RE.test(title) && !(EVENT_RE.test(desc) && desc.length >= 40)) return;
     /* 현재 연·월(예: 2026년 12월)과 무관한 지난 행사·기사는 거른다 */
     var textAll = title + ' ' + desc;
-    /* 기준 지역 일치: 제목·스니펫에 기준 지역명이 실제로 있어야 하고, 다른 지역/전국 모음글은 탈락 */
+    /* 전국 모음글 제외 + 기준 지역 일치: 제목·스니펫에 기준 지역명이 실제로 있어야 하고, 다른 지역이 있으면 탈락 */
+    if (rctx && /전국/.test(title)) return;
     if (rctx && !eventTextInRegion(textAll, rctx)) return;
     var nowK = kstNowDate(), curY = nowK.getFullYear(), curM = nowK.getMonth() + 1;
     function p2(n) { n = String(n); return n.length < 2 ? ('0' + n) : n; }
@@ -1522,7 +1532,8 @@ module.exports = async function handler(req, res) {
     var out = [];
     settled.forEach(function(item) {
       var docs = docList(item.r);
-      var limitDist = item.job.tag ? Math.max(radius, 3000) + 300 : radius + 300;
+      var jobRadius = (item.job.params && item.job.params.radius) ? Number(item.job.params.radius) : radius;
+      var limitDist = item.job.tag ? Math.max(radius, 3000) + 300 : Math.max(radius, jobRadius || 0) + 300;
       docs.forEach(function(doc) {
         if (!doc || !doc.id) return;
         rawCount++;
