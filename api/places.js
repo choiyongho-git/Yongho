@@ -281,7 +281,7 @@ function isYouthDrop(cn, pn) {
 /* ---------- 영화관 분류 ----------
    실제 영화 상영관(영화관·CGV·롯데시네마·메가박스·자동차극장·독립/작은영화관)만 남기고
    DVD방·멀티방·성인극장·노래방·만화카페 등은 제외한다. */
-var CINEMA_DROP_RE = /DVD|디비디|멀티방|성인|성인용품|노래방|만화|비디오|오락|PC방|피씨방|피시방|룸카페|숙박|모텔|호텔|여관|펜션|키즈|유아|왁싱|마사지|스튜디오|제작사|촬영장|방송|본사|사옥|지사|기업|판매점|대리점|공간대여|전문대행|대여업|음식점|술집|호프|요리주점|카페|식당|주점|편의점/;
+var CINEMA_DROP_RE = /DVD|디비디|멀티방|성인|성인용품|노래방|만화|비디오|오락|PC방|피씨방|피시방|룸카페|숙박|모텔|호텔|여관|펜션|키즈|유아|왁싱|마사지|스튜디오|제작사|촬영장|방송|본사|사옥|지사|기업|판매점|대리점|공간대여|전문대행|대여업|음식점|술집|호프|요리주점|카페|식당|주점|편의점|화장실|주차장/;
 var CINEMA_CAT_RE = /영화관|영화 ?상영|상영관|시네마|영화,?\s*예술/;
 var CINEMA_BRAND_RE = /CGV|씨지브이|롯데시네마|LOTTE ?CINEMA|메가박스|MEGABOX|씨네큐|CINEQ|자동차극장|드라이브인|드라이브 ?인|작은영화관|독립영화관|시네마테크|영화의전당/i;
 function cinemaKindOf(doc) {
@@ -324,6 +324,7 @@ function theaterKindOf(doc) {
   var pn = String((doc && doc.place_name) || '');
   var hay = cn + ' ' + pn;
   if (THEATER_DROP_RE.test(hay)) return null;
+  if (/^영화,영상/.test(cn)) return null; /* 영화 제작·배급사·영상관은 공연장이 아니다 */
   if (THEATER_CAT_RE.test(cn)) return 'theater';
   if (/^문화,예술/.test(cn) && THEATER_NAME_RE.test(pn)) return 'theater';
   return null;
@@ -823,14 +824,14 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
       }
     });
     /* 대학로 같은 극장 밀집 지역의 연극장·소극장·공연장을 촘촘히 수집 */
-    ['연극장', '소극장', '연극', '공연장', '아트홀', '뮤지컬', '대학로 극장', '씨어터', '예술극장'].forEach(function(kw) {
+    ['연극장', '소극장', '연극', '공연장', '공연', '아트홀', '뮤지컬', '대학로 극장', '대학로 연극', '씨어터', '예술극장'].forEach(function(kw) {
       jobs.push({ endpoint: 'keyword', hint: 'cinema', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
-      if (kw === '연극장' || kw === '소극장' || kw === '연극') {
+      if (kw === '연극장' || kw === '소극장' || kw === '연극' || kw === '공연') {
         jobs.push({ endpoint: 'keyword', hint: 'cinema', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 2, sort: 'distance' } });
       }
     });
     /* 카카오 문화시설(CT1) 카테고리에서도 공연장을 넓게 추수해 필터로 골라낸다 */
-    [1, 2].forEach(function(pg) {
+    [1, 2, 3, 4].forEach(function(pg) {
       jobs.push({ endpoint: 'category', hint: 'cinema', params: { category_group_code: 'CT1', x: center.lng, y: center.lat, radius: radius, size: 45, page: pg, sort: 'distance' } });
     });
     return jobs;
@@ -1509,7 +1510,7 @@ function kstYearMonth() {
   return k.getFullYear() + '년 ' + (k.getMonth() + 1) + '월';
 }
 function stripHtmlText(s) {
-  return String(s || '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+  return String(s || '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, function(m, n) { var c = parseInt(n, 10); return (c > 0 && c < 1114112) ? String.fromCharCode(c) : ' '; }).replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
 var EVENT_SPAM_RE = /(광고|제휴|쿠폰|대출|카지노|바카라|토토|먹튀|성인|도박|비아그라|유흥|룸싸롱|대리운전|보험료|렌탈|수익|부업|재테크|주식리딩|코인|비트코인|무료상담|출장|안마|휴대폰|요금제|인터넷가입|다이어트보조|한의원|치과|임플란트)/;
 function hashKey(s) {
@@ -1909,7 +1910,8 @@ function buildWebEvents(docs, center, regionLabel, query, rctx) {
    · 기준 지역명이 실제로 들어 있고 다른 지역명이 없으며
    · parseEventPeriod() 날짜 필터를 통과한(종료된 전시 제외, 진행 기간 확인) 것만 카드로 만든다. */
 var EXHIBIT_WEB_RE = /전시회|전시|미술관|갤러리|기획전|특별전|미디어아트|사진전|아트페어|팝업 ?전시|전시관/;
-var EXHIBIT_WEB_DROP_RE = /화방|액자|인테리어|미술용품|기출문제|답안지|인강|강의|환불|수강|모집|채용|구인|알바|판매|중고|당근|쿠팡|특가|할인쿠폰|상세페이지|리뷰 ?이벤트/;
+var EXHIBIT_WEB_DROP_RE = /화방|액자|인테리어|미술용품|기출문제|답안지|인강|강의|환불|수강|모집|채용|구인|알바|판매|중고|당근|쿠팡|특가|할인쿠폰|상세페이지|리뷰 ?이벤트|맛집|다이닝코드|망고플레이트|BEST\s*\d|TOP\s*\d|총정리|한눈에|모음|추천\s*\d|\d+\s*선/;
+var EXHIBIT_WEB_BLOCK_DOMAIN_RE = /diningcode\.com|mangoplate\.com|siksinhot|yogiyo|baemin|tripadvisor|booking\.com|agoda|hotels\.com|yanolja|airbnb/i;
 function buildWebExhibits(docs, center, regionLabel, query, rctx) {
   var out = [], seen = {};
   (docs || []).forEach(function(d, i) {
@@ -1921,6 +1923,7 @@ function buildWebExhibits(docs, center, regionLabel, query, rctx) {
     var textAll = title + ' ' + desc;
     if (EVENT_SPAM_RE.test(textAll) || EXHIBIT_WEB_DROP_RE.test(title)) return;
     if (/namu\.wiki|dcinside\.com|fmkorea|todayhumor|ppomppu|instiz|theqoo|dogdrip|82cook|mlbpark|humoruniv|slrclub/.test(url.toLowerCase())) return;
+    if (EXHIBIT_WEB_BLOCK_DOMAIN_RE.test(url)) return;
     if (!EXHIBIT_WEB_RE.test(textAll)) return;
     if (rctx && /전국/.test(title)) return;
     if (rctx && !eventTextInRegion(textAll, rctx)) return;
