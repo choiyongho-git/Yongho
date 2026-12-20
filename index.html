@@ -9,18 +9,18 @@
 <meta name="description" content="가는중인곳 - 지역만 고르면 2030 핫플, 느좋 카페, 블루리본·지자체 검증 맛집, 빠방 인기 방탈출, 숙소, 밥 계산 핀볼 룰렛까지 한 번에 추천해 주는 전국 가이드">
 <meta name="keywords" content="가는중인곳, 전국 놀거리, 놀거리 코스, 추천 코스, 핫플, 느좋 카페, 블루리본, 맛집 추천, 방탈출, 빠방, 숙소, 룰렛, 밥 계산 핀볼, 여행 코스">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://ganeunjung-yh.vercel.app/">
+<link rel="canonical" href="https://ganeunjung-cyh.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="가는중인곳">
 <meta property="og:title" content="가는중인곳 · 전국 놀거리 가이드">
 <meta property="og:description" content="지역만 고르면 2030 핫플, 느좋 카페, 블루리본·지자체 검증 맛집, 빠방 인기 방탈출, 숙소, 밥 계산 핀볼 룰렛까지 한 번에 추천해 주는 전국 가이드">
-<meta property="og:url" content="https://ganeunjung-yh.vercel.app/">
+<meta property="og:url" content="https://ganeunjung-cyh.vercel.app/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="가는중인곳 · 전국 놀거리 가이드">
 <meta name="twitter:description" content="지역만 고르면 2030 핫플, 느좋 카페, 블루리본·지자체 검증 맛집, 빠방 인기 방탈출, 숙소, 밥 계산 핀볼 룰렛까지 한 번에 추천해 주는 전국 가이드">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"가는중인곳","alternateName":"가는중인곳 · 전국 놀거리 가이드","url":"https://ganeunjung-yh.vercel.app/","description":"가는중인곳 - 지역만 고르면 2030 핫플, 느좋 카페, 블루리본·지자체 검증 맛집, 빠방 인기 방탈출, 숙소, 밥 계산 핀볼 룰렛까지 한 번에 추천해 주는 전국 가이드","inLanguage":"ko-KR"}
+{"@context":"https://schema.org","@type":"WebSite","name":"가는중인곳","alternateName":"가는중인곳 · 전국 놀거리 가이드","url":"https://ganeunjung-cyh.vercel.app/","description":"가는중인곳 - 지역만 고르면 2030 핫플, 느좋 카페, 블루리본·지자체 검증 맛집, 빠방 인기 방탈출, 숙소, 밥 계산 핀볼 룰렛까지 한 번에 추천해 주는 전국 가이드","inLanguage":"ko-KR"}
 </script>
 <style>
   /* ---------- 🌗 테마 토큰: 기본 = 화이트(Toss) · [data-theme="dark"] = 차분한 다크 ---------- */
@@ -1152,6 +1152,29 @@
   .themebtn{flex:none; width:34px; height:34px; border-radius:999px; border:1px solid var(--line); background:var(--paper2); color:var(--ink); font-size:15px; display:grid; place-items:center; line-height:1}
   .themebtn:active{transform:scale(.95)}
   @media (max-width:430px){ .themebtn{width:30px; height:30px; font-size:13px} }
+
+  /* ---------- 주변 핫플 동네 추천 ---------- */
+  .nearby{margin:12px 0 0; padding:15px 14px 13px; border:1px solid var(--line); border-radius:22px; background:var(--card); box-shadow:var(--shadow)}
+  .nearby .nb-title{margin:0; font-size:17px; font-weight:800; letter-spacing:-.03em; line-height:1.32; color:var(--ink); word-break:keep-all}
+  .nearby .nb-sub{margin:5px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5; word-break:keep-all}
+  .nb-list{margin-top:11px; display:flex; flex-direction:column; gap:7px}
+  .nb-row{display:flex; align-items:stretch; gap:6px}
+  .nb-main{flex:1; min-width:0; display:block; text-align:left; padding:11px 12px 11px; border-radius:16px; background:var(--card2); border:1px solid transparent; cursor:pointer}
+  .nb-main:active{transform:scale(.99)}
+  .nb-topl{display:flex; align-items:center; gap:6px}
+  .nb-name{font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1.2; color:var(--ink)}
+  .nb-dist{font-family:var(--mono); font-size:10.5px; letter-spacing:.02em; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:2px 7px}
+  .nb-go{margin-left:auto; font-size:13px; color:var(--sign); font-weight:800}
+  .nb-meta{display:block; margin-top:2px; font-size:11px; color:var(--muted); line-height:1.45; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .nb-times{display:flex; flex-wrap:wrap; gap:4px; margin-top:7px}
+  .nb-time{display:inline-flex; align-items:center; gap:2px; padding:3px 7px; border-radius:8px; font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; border:1px solid transparent}
+  .nb-time.walk{color:var(--green); background:var(--green-soft)}
+  .nb-time.bus{color:var(--sign); background:var(--blue-soft)}
+  .nb-time.car{color:var(--cafe); background:var(--cafe-soft)}
+  .nb-dir{flex:none; display:grid; place-items:center; width:52px; border-radius:16px; background:var(--card2); border:1px solid var(--line); color:var(--ink); font-size:11px; font-weight:800; text-decoration:none; letter-spacing:-.02em; white-space:nowrap}
+  .nb-dir:active{transform:scale(.97)}
+  .nb-note{margin:9px 2px 0; font-size:10.5px; color:var(--muted); line-height:1.5; word-break:keep-all}
+  .nb-note b{color:var(--ink); font-weight:700}
 
 </style>
 </head>
@@ -2784,6 +2807,96 @@ var HOTPLACES = [
   {name:'제주 성산', q:'서귀포시 성산읍', city:'제주 서귀포시', desc:'일출봉·바다·카페', aliases:['성산','성산일출봉','성산읍']}
 ];
 
+/* 인접 핫플 동네 추천 좌표 (HOTPLACES 83곳 · 카카오 지오코딩 확인값) */
+var HOT_XY = {
+  '성수동':[37.54173, 127.04335],
+  '연남동':[37.56448, 126.92202],
+  '홍대입구':[37.55687, 126.92378],
+  '합정':[37.55166, 126.91176],
+  '망원동':[37.5556, 126.9056],
+  '상수':[37.54563, 126.92478],
+  '한남동':[37.53463, 127.00055],
+  '이태원':[37.54027, 126.99153],
+  '경리단길':[37.53976, 126.99172],
+  '익선동':[37.57433, 126.98969],
+  '북촌':[37.58177, 126.98481],
+  '서촌':[37.57873, 126.97311],
+  '광화문':[37.57596, 126.97685],
+  '인사동':[37.5717, 126.98605],
+  '동대문':[37.57442, 127.03975],
+  '명동':[37.56289, 126.98523],
+  '강남역':[37.49809, 127.028],
+  '신사 가로수길':[37.52093, 127.02289],
+  '압구정 로데오':[37.52676, 127.03915],
+  '청담동':[37.52503, 127.04923],
+  '코엑스':[37.51182, 127.05916],
+  '잠실 송리단길':[37.50932, 127.11042],
+  '건대입구':[37.54041, 127.0692],
+  '성신여대':[37.59297, 127.01713],
+  '대학로':[37.57418, 127.00128],
+  '노원':[37.65634, 127.06345],
+  '사당':[37.47656, 126.98156],
+  '신림':[37.48427, 126.92975],
+  '목동':[37.53031, 126.87136],
+  '여의도':[37.52678, 126.93017],
+  '영등포':[37.52636, 126.89627],
+  '노량진':[37.51321, 126.94657],
+  '왕십리':[37.56788, 127.02553],
+  '천호동':[37.54222, 127.12867],
+  '신촌':[37.56516, 126.93928],
+  '연희동':[37.57391, 126.93523],
+  '공덕':[37.55017, 126.96003],
+  '서울숲':[37.54432, 127.03762],
+  '송도':[37.39107, 126.65209],
+  '부평':[37.50704, 126.72186],
+  '차이나타운':[37.4756, 126.61794],
+  '판교':[37.38987, 127.09878],
+  '분당 서현':[37.38502, 127.12343],
+  '일산 라페스타':[37.66119, 126.76892],
+  '수원 행궁동':[37.28409, 127.01267],
+  '춘천 닭갈비골목':[37.87917, 127.72749],
+  '속초':[38.20689, 128.59194],
+  '양양':[38.07551, 128.61908],
+  '강릉 안목':[37.77226, 128.94828],
+  '강릉 경포':[37.78374, 128.88065],
+  '철원 동송':[38.2072, 127.2082],
+  '신철원':[38.1238, 127.3419],
+  '문혜리':[38.1933, 127.357],
+  '내대리':[38.2015, 127.2982],
+  '와수리':[38.2392, 127.4378],
+  '김화':[38.2414, 127.405],
+  '대전 유성':[36.36229, 127.35626],
+  '청주 성안길':[36.63585, 127.48901],
+  '천안':[36.81507, 127.11391],
+  '전주 한옥마을':[35.81478, 127.15256],
+  '전주 객리단길':[35.81995, 127.14443],
+  '군산':[35.96747, 126.73684],
+  '경주 황리단길':[35.83741, 129.20995],
+  '경주 보문':[35.83433, 129.25578],
+  '포항 영일대':[36.05507, 129.37819],
+  '대구 동성로':[35.86736, 128.59907],
+  '대구 서문시장':[35.86891, 128.58077],
+  '부산 서면':[35.15794, 129.0593],
+  '부산 전포':[35.15726, 129.07123],
+  '해운대':[35.16307, 129.1636],
+  '광안리':[35.15319, 129.11898],
+  '남포동':[35.09896, 129.02975],
+  '부산대 앞':[35.23279, 129.0829],
+  '통영':[34.85444, 128.43315],
+  '거제':[34.88054, 128.62113],
+  '창원':[35.22794, 128.68183],
+  '여수':[34.7604, 127.66233],
+  '순천':[34.9507, 127.48837],
+  '목포':[34.81183, 126.39224],
+  '제주 제주시':[33.49953, 126.53117],
+  '제주 애월':[33.46219, 126.32897],
+  '제주 서귀포':[33.25406, 126.55956],
+  '제주 성산':[33.44223, 126.91101]
+};
+/* 핫플·놀거리 풍부도 3(핫플 허브) / 1(조용·소규모) / 나머지 2 */
+var HOT_TIER3 = {'성수동':1, '홍대입구':1, '이태원':1, '익선동':1, '동대문':1, '명동':1, '강남역':1, '건대입구':1, '대학로':1, '신촌':1, '잠실 송리단길':1, '한남동':1, '연남동':1, '압구정 로데오':1, '신사 가로수길':1, '코엑스':1, '망원동':1, '합정':1, '북촌':1, '여의도':1, '서울숲':1, '부산 서면':1, '해운대':1, '광안리':1, '부산 전포':1, '남포동':1, '대구 동성로':1, '대전 유성':1, '전주 한옥마을':1, '경주 황리단길':1, '제주 제주시':1, '제주 서귀포':1, '강릉 안목':1, '속초':1, '여수':1, '춘천 닭갈비골목':1, '수원 행궁동':1, '송도':1, '판교':1, '일산 라페스타':1, '양양':1, '순천':1, '통영':1, '거제':1, '창원':1, '군산':1, '목포':1, '포항 영일대':1, '청주 성안길':1, '천안':1, '부산대 앞':1, '분당 서현':1, '제주 애월':1, '제주 성산':1, '경주 보문':1, '강릉 경포':1, '대구 서문시장':1, '부평':1, '차이나타운':1};
+var HOT_TIER1 = {'상수':1, '서촌':1, '사당':1, '노량진':1, '공덕':1, '문혜리':1, '내대리':1, '와수리':1, '김화':1, '신철원':1};
+
 /* 자연어/분위기 → 카테고리·태그 가중치 (TF-IDF 스타일 룰 기반 시맨틱 태그) */
 var SEM_TAGS = [
   {id:'indoor', label:'실내·비오는날', cat:'all', re:/비\s*오|비가|비오는|우천|실내|장마|눈\s*오|추워|추운|한파|폭염|더워/},
@@ -3887,6 +4000,109 @@ function soloCourseHTML(c){
     '<div class="wc-notes">혼자 편하게 머물기 좋은 곳 위주로 골랐어요. 영업시간·좌석은 방문 전에 확인해 주세요.</div>' +
   '</div>';
 }
+/* ---------- 🧭 주변 핫플 동네 추천 (놀거리가 적은 동네 → 가까운 핫플 + 이동 예상 시간) ---------- */
+function hotTierOf(name){
+  if(HOT_TIER3[name]) return 3;
+  if(HOT_TIER1[name]) return 1;
+  return 2;
+}
+/* 직선거리 → 도보(4km/h)·대중교통·자차 예상 시간. 도로 보정 1.3배, 대중교통·자차는 정차·대기 여유를 더한다 */
+function nearbyTravelOf(dM){
+  var km = dM / 1000;
+  var roadKm = km * 1.3;
+  return {
+    km: km,
+    roadKm: roadKm,
+    walk: Math.max(4, Math.round(roadKm / 4 * 60)),
+    transit: Math.max(10, Math.round(roadKm / 15 * 60) + 8),
+    car: Math.max(5, Math.round(roadKm / 24 * 60) + 3)
+  };
+}
+/* 현재 중심 좌표에서 1~25km(외곽은 50km까지) 안의 핫플 동네를 가까운 순·풍부한 순으로 2~3곳 선정 */
+function nearbyRecsFor(center, query){
+  if(!center || !isFinite(+center.lat) || !isFinite(+center.lng)) return [];
+  var qn = normQuery(query || '');
+  var all = [];
+  for(var i=0;i<HOTPLACES.length;i++){
+    var h = HOTPLACES[i];
+    var xy = HOT_XY[h.name];
+    if(!xy) continue;
+    var d = distM(center, {lat:xy[0], lng:xy[1]});
+    if(!isFinite(d) || d < 900) continue; /* 지금 보고 있는 동네 자체는 제외 */
+    if(qn && (normQuery(h.name) === qn || normQuery(h.q) === qn)) continue;
+    all.push({h:h, lat:xy[0], lng:xy[1], d:d, score: d/1000 - hotTierOf(h.name) * 1.5});
+  }
+  all.sort(function(a,b){ return a.score - b.score || a.d - b.d; });
+  function collect(maxKm, out){
+    for(var j=0;j<all.length && out.length<3;j++){
+      var c = all[j];
+      if(c.d > maxKm) continue;
+      var dup = false;
+      for(var k=0;k<out.length;k++){ if(distM(out[k], c) < 1000){ dup = true; break; } }
+      if(dup) continue;
+      out.push(c);
+    }
+    return out;
+  }
+  var out = collect(25000, []);
+  if(out.length < 2) collect(50000, out);
+  return out.slice(0, 3);
+}
+/* 지금 동네에 놀거리(play)가 적은지: 풀 40곳 미만이거나 play 4곳 이하·비중 5% 미만, 또는 play가 적은데 코스에도 2곳 미만일 때 */
+function nearbyLacking(steps){
+  if(!RT || !RT.center) return false;
+  if((RT.loadedCat || 'all') !== 'all') return false;
+  var zone = RT.regionId;
+  var total = 0, play = 0;
+  for(var i=0;i<SPOTS.length;i++){
+    var s = SPOTS[i];
+    if(s.zone !== zone) continue;
+    total++;
+    if(s.cat === 'play') play++;
+  }
+  if(!total) return false;
+  var coursePlay = 0;
+  (steps || []).forEach(function(st){ if(st && st.spot && st.spot.cat === 'play') coursePlay++; });
+  if(total < 40) return true;
+  if(play <= 4) return true;
+  if(play / total < 0.05) return true;
+  if(coursePlay < 2 && play < 8) return true;
+  return false;
+}
+function nearbyCardHTML(steps){
+  if(!nearbyLacking(steps)) return '';
+  var center = {lat:+RT.center.lat, lng:+RT.center.lng};
+  var recs = nearbyRecsFor(center, RT.query || '');
+  if(!recs.length) return '';
+  var curName = String(RT.query || '').replace(/^현위치 · /, '');
+  var estTip = ' (거리 기준 예상 · 네이버지도 확인)';
+  var rows = recs.map(function(r){
+    var t = nearbyTravelOf(r.d);
+    var distTxt = t.km >= 1 ? (Math.round(t.km * 10) / 10).toFixed(1) + 'km' : Math.round(r.d) + 'm';
+    var times = '';
+    if(r.d <= 2500){
+      times += '<span class="nb-time walk" title="도보 약 ' + t.walk + '분' + esc(estTip) + '">🚶 도보 약 ' + t.walk + '분</span>';
+    }
+    times += '<span class="nb-time bus" title="대중교통 약 ' + t.transit + '분' + esc(estTip) + '">🚌 대중교통 약 ' + t.transit + '분</span>';
+    times += '<span class="nb-time car" title="차 약 ' + t.car + '분' + esc(estTip) + '">🚗 차 약 ' + t.car + '분</span>';
+    var dirHref = naverDirToPlaceURL({name:r.h.name, lat:r.lat, lng:r.lng}, r.d <= 1500 ? 'walk' : 'transit');
+    return '<div class="nb-row">' +
+      '<button type="button" class="nb-main" data-act="nearby-go" data-q="' + esc(r.h.q) + '" data-label="' + esc(r.h.name) + '" data-lat="' + r.lat + '" data-lng="' + r.lng + '">' +
+        '<span class="nb-topl"><b class="nb-name">' + esc(r.h.name) + '</b><span class="nb-dist">' + esc(distTxt) + '</span><span class="nb-go" aria-hidden="true">→</span></span>' +
+        '<span class="nb-meta">' + esc((r.h.city || '') + ' · ' + (r.h.desc || '')) + '</span>' +
+        '<span class="nb-times">' + times + '</span>' +
+      '</button>' +
+      '<a class="nb-dir" href="' + esc(dirHref) + '" target="_blank" rel="noopener" aria-label="' + esc(r.h.name) + ' 길찾기 (네이버지도)">길찾기</a>' +
+    '</div>';
+  }).join('');
+  return '<section class="nearby" aria-label="가까운 핫플 동네 추천">' +
+    '<h2 class="nb-title">🧭 이 동네 놀거리가 조금 아쉬워요 · 가까운 핫플 동네 추천</h2>' +
+    '<p class="nb-sub">' + (curName ? esc(curName) + '에서 ' : '') + '가까운 놀거리 많은 동네예요. 누르면 바로 그 동네 실시간 추천으로 이동해요.</p>' +
+    '<div class="nb-list">' + rows + '</div>' +
+    '<p class="nb-note">🕒 위 <b>약 N분</b>은 직선거리에 도로 보정(1.3배)을 적용한 <b>거리 기준 예상</b> 시간이에요 · 실제 소요 시간은 <b>네이버지도 확인</b></p>' +
+  '</section>';
+}
+
 function nowResultHTML(c){
   var a = c.anchor;
   var isRt = !!a.rt;
@@ -3923,6 +4139,7 @@ function nowResultHTML(c){
     courseMapHTML(a, c.steps, c.move)+
     pinBannerHTML()+
     '<p class="resultmeta">'+esc(meta.join(' · '))+'</p>'+
+    nearbyCardHTML(c.steps) +
     body +
     (c.steps.length
       ? '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-now">이 코스 담기</button>'+
@@ -4009,6 +4226,8 @@ function tripResultHTML(p){
       '<div class="daybody">'+(d.steps.length? stepsHTML(d.steps,true) : '<div class="empty">이 날은 후보가 부족해 비워 두었습니다.</div>')+'</div>'+
       skipped+sum+dayMapHTML(origin, d.steps, p.move)+'</section>';
   }).join('');
+  var tripSteps = [];
+  p.plan.forEach(function(d){ tripSteps = tripSteps.concat(d.steps || []); });
   var firstOrigin = p.plan.length ? (anchorById(p.plan[0].cluster) || anchorsOf(p.plan[0].zone)[0]) : null;
   var startBox = '';
   if(firstOrigin){
@@ -4022,7 +4241,7 @@ function tripResultHTML(p){
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
     '<h1 class="rtitle">'+esc(title)+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
-    startBox + (p.cat === 'all' ? '<p class="resultmeta">추천 후보 중 하나의 일정이에요 · 마음에 안 들면 아래 ‘다시 짜기’를 누르거나 위 탭에서 직접 골라 보세요</p>' : '') + pinBannerHTML() + daysHTML +
+    startBox + (p.cat === 'all' ? '<p class="resultmeta">추천 후보 중 하나의 일정이에요 · 마음에 안 들면 아래 ‘다시 짜기’를 누르거나 위 탭에서 직접 골라 보세요</p>' : '') + pinBannerHTML() + nearbyCardHTML(tripSteps) + daysHTML +
     '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-trip">이 일정 담기</button>'+
     '<button type="button" class="ab-ghost" data-act="reroll">다시 짜기</button></div>'+
     (isRt
@@ -6010,6 +6229,16 @@ document.addEventListener('click', function(ev){
   if(act==='nav-setup'){ state.screen = 'setup'; render(); return; }
   if(act==='region-fold'){ state.regionFold = !state.regionFold; renderSetupKeepScroll(); return; }
   if(act==='pick-hot'){ selectCustomPick(el.getAttribute('data-q') || ''); return; }
+  if(act==='nearby-go'){
+    var nbq = el.getAttribute('data-q') || '';
+    var nbl = el.getAttribute('data-label') || nbq;
+    var nblat = parseFloat(el.getAttribute('data-lat')), nblng = parseFloat(el.getAttribute('data-lng'));
+    if(nbq){
+      goRealtime(nbq, null, nbl, (isFinite(nblat) && isFinite(nblng)) ? {lat:nblat, lng:nblng} : null);
+      toast('실시간으로 불러오는 중이에요');
+    }
+    return;
+  }
   if(act==='pick-semantic'){ runSemanticSearch(el.getAttribute('data-q') || ''); return; }
   if(act==='rev-toggle'){
     var rvid = el.getAttribute('data-id');

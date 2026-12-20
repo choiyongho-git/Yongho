@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ganeunjung-yh.vercel.app/sitemap.xml
+Sitemap: https://ganeunjung-cyh.vercel.app/sitemap.xml
