@@ -405,7 +405,7 @@ function nameScore(candName, placeName) {
   var last = toks.length ? toks[toks.length - 1] : '';
   if (last && last.length >= 4 && (p.indexOf(last) >= 0 || last.indexOf(p) >= 0)) return 2;
   var pBase = p.replace(/(본점|지점|직영점|점)$/, '');
-  if (pBase.length >= 4 && (c.indexOf(pBase) >= 0 || pBase.indexOf(c) >= 0)) return 1;
+  if (pBase.length >= 4 && c.length >= 4 && (c.indexOf(pBase) >= 0 || pBase.indexOf(c) >= 0)) return 1;
   return 0;
 }
 
@@ -615,6 +615,13 @@ module.exports = async function handler(req, res) {
 
     /* 3) 설명란을 읽을 영상 고르기: 식당 방문 영상 제목을 우선(상품 리뷰·출시 영상은 뒤로)
           검색 결과 상위 4편 + 채널 최신 방문 영상 2편까지 6편을 병렬로 읽는다 */
+    function recencyBonus(pub) {
+      var mm = String(pub || '').match(/(\d+)\s*(분|시간|일|주|개월|년)\s*전/);
+      if (!mm) return 0;
+      var n = parseInt(mm[1], 10) || 0;
+      var days = (mm[2] === '분' || mm[2] === '시간') ? 0 : (mm[2] === '일' ? n : (mm[2] === '주' ? n * 7 : (mm[2] === '개월' ? n * 30 : n * 365)));
+      return Math.max(0, 2 - days / 90);
+    }
     function rankV(v) {
       var t = String(v.title || '');
       var sc = 0;
@@ -622,6 +629,7 @@ module.exports = async function handler(req, res) {
       if (PRODUCT_TITLE_RE.test(t)) sc -= 4;
       if (/(브이로그|vlog|투어|정리|추천)/i.test(t)) sc += 1;
       if (v._ch) sc += 0.5;
+      sc += recencyBonus(v.published);
       return sc;
     }
     var byRank = function(a, b) { return rankV(b) - rankV(a); };
