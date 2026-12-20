@@ -622,25 +622,29 @@ module.exports = async function handler(req, res) {
       var days = (mm[2] === '분' || mm[2] === '시간') ? 0 : (mm[2] === '일' ? n : (mm[2] === '주' ? n * 7 : (mm[2] === '개월' ? n * 30 : n * 365)));
       return Math.max(0, 2 - days / 90);
     }
-    function rankV(v) {
+    function rankVisit(v) {
+      /* 설명란을 읽을 영상 고르기: 제목이 식당 방문 영상인지 (최신 여부는 보지 않는다) */
       var t = String(v.title || '');
       var sc = 0;
       if (VISIT_TITLE_RE.test(t)) sc += 3;
       if (PRODUCT_TITLE_RE.test(t)) sc -= 4;
-      if (/(브이로그|vlog|투어|정리|추천)/i.test(t)) sc += 1;
-      if (v._ch) sc += 0.5;
-      sc += recencyBonus(v.published);
+      if (/(브이로그|vlog|투어|추천)/i.test(t)) sc += 0.5;
       return sc;
     }
-    var byRank = function(a, b) { return rankV(b) - rankV(a); };
-    var searchRanked = videos.filter(function(v) { return v._search && rankV(v) > 0; }).sort(byRank);
-    var channelRanked = videos.filter(function(v) { return v._ch && !v._search && rankV(v) > 0; }).sort(byRank);
+    function rankList(v) {
+      /* 화면에 보여 줄 영상 목록: 방문 영상 + 최신 영상 + 채널 영상 우선 */
+      return rankVisit(v) + recencyBonus(v.published) + (v._ch ? 0.5 : 0);
+    }
+    var byVisit = function(a, b) { return rankVisit(b) - rankVisit(a); };
+    var byList = function(a, b) { return rankList(b) - rankList(a); };
+    var searchRanked = videos.filter(function(v) { return v._search && rankVisit(v) > 0; }).sort(byVisit);
+    var channelRanked = videos.filter(function(v) { return v._ch && !v._search && rankVisit(v) > 0; }).sort(byVisit);
     var descTargets = [];
     var picked = {};
-    searchRanked.slice(0, 4).concat(channelRanked.slice(0, 2)).forEach(function(v) {
-      if (picked[v.id]) return; picked[v.id] = 1; descTargets.push(v);
+    searchRanked.slice(0, 5).concat(channelRanked.slice(0, 3)).forEach(function(v) {
+      if (picked[v.id]) return; picked[v.id] = 1; if (descTargets.length < 8) descTargets.push(v);
     });
-    var rankedAll = videos.slice().sort(byRank);
+    var rankedAll = videos.slice().sort(byList);
     if (descTargets.length < 3) {
       rankedAll.slice(0, 5).forEach(function(v) { if (!picked[v.id] && descTargets.length < 6) { picked[v.id] = 1; descTargets.push(v); } });
     }
