@@ -2370,11 +2370,18 @@ module.exports = async function handler(req, res) {
     }
 
     out.sort(function(a, b) {
-      /* 키워드 검색 결과: 평점·교차검증 점수 → 거리순 */
+      /* 개별 탭·키워드 검색은 "근처 가게"가 우선이 되도록 거리 감점을 섞는다 (전체 코스·숙소는 기존 그대로) */
+      var isTab = (cat !== 'all' && cat !== 'stay');
+      function dPen(p, w) {
+        var dd = (p.distance === null || p.distance === undefined) ? 0 : (+p.distance / 1000);
+        if (!isFinite(dd) || dd < 0) dd = 0;
+        return Math.min(20, dd) * w;
+      }
+      /* 키워드 검색 결과: 평점·교차검증 점수(거리 감점 반영) → 가까운 순 */
       if (isKw) {
-        var kqa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0);
-        var kqb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0);
-        if (kqa !== kqb) return kqb - kqa;
+        var kqa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) - dPen(a, 0.45);
+        var kqb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) - dPen(b, 0.45);
+        if (Math.abs(kqa - kqb) > 1e-9) return kqb - kqa;
         var kda = a.distance === null ? 1e9 : a.distance, kdb = b.distance === null ? 1e9 : b.distance;
         if (kda !== kdb) return kda - kdb;
         return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
@@ -2408,8 +2415,8 @@ module.exports = async function handler(req, res) {
       /* 식당·카페·숙소: 카카오맵 평점 + 교차검증·인증 가산점으로 정렬(별점 있는 숙소를 미조회 숙소보다 위로)
          카페 탭은 프랜차이즈·무인/스터디/보드게임/PC·테이크아웃 매장을 일반 추천 뒤로 내린다 */
       if (isEat) {
-        var qa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a) : 0);
-        var qb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b) : 0);
+        var qa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a) : 0) - (isTab ? dPen(a, 0.4) : 0);
+        var qb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b) : 0) - (isTab ? dPen(b, 0.4) : 0);
         if (qa !== qb) return qb - qa;
       }
       /* 놀거리(play)는 방탈출·보드게임·사격·양궁·VR·클라이밍·공방을 최상단으로, 지루한 곳은 뒤로 */
@@ -2417,11 +2424,11 @@ module.exports = async function handler(req, res) {
         var fa = funScoreOf(a), fb = funScoreOf(b);
         if (fa !== fb) return fb - fa;
       }
-      var ra = (a._refScore || 0) + (a._verifyScore || 0) + (a._certScore || 0), rb = (b._refScore || 0) + (b._verifyScore || 0) + (b._certScore || 0);
+      var ra = (a._refScore || 0) + (a._verifyScore || 0) + (a._certScore || 0) - (isTab ? dPen(a, 0.4) : 0), rb = (b._refScore || 0) + (b._verifyScore || 0) + (b._certScore || 0) - (isTab ? dPen(b, 0.4) : 0);
       if (ra !== rb) return rb - ra;
       if (!isEat) {
-        var qa2 = ratingScoreOf(a), qb2 = ratingScoreOf(b);
-        if (qa2 !== qb2) return qb2 - qa2;
+        var qa2 = ratingScoreOf(a) - (isTab ? dPen(a, 0.4) : 0), qb2 = ratingScoreOf(b) - (isTab ? dPen(b, 0.4) : 0);
+        if (Math.abs(qa2 - qb2) > 1e-9) return qb2 - qa2;
       }
       var da = a.distance === null ? 1e9 : a.distance;
       var db = b.distance === null ? 1e9 : b.distance;
