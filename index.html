@@ -1879,8 +1879,19 @@ function isFunPlay(s){
   if(BORING_RE.test(txt)) return false;
   return FUN_PLAY_RE.test(txt);
 }
-function buildCourse(cands, base, wd, minutes, mode, variant, origin){
+/* 전체(cat === 'all') 추천 코스 균형: 카페 1 · 놀거리 2 · 맛집 2 · 전시·볼거리·영화·공연·산책·행사 2 상한 */
+var COURSE_SEE_GROUP = {see:1, cinema:1, walk:1, event:1};
+var COURSE_CAP = {cafe:1, play:2, food:2, seeG:2, other:2};
+var COURSE_PEN = {cafe:25, play:16, food:12, seeG:12, other:8};
+function courseGroup(cat){
+  if(COURSE_SEE_GROUP[cat]) return 'seeG';
+  if(cat === 'cafe' || cat === 'food' || cat === 'play') return cat;
+  return 'other';
+}
+function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
   var t = snap30(base), last = null, out = [], used = {}, cats = {};
+  var allMix = (cat === 'all' || cat === undefined || cat === null);
+  var gcats = {}, cafeOver = 0;
   if(variant === 0) REROLL_SEEN = {};
   if(variant > 0 && state.course && state.course.steps){
     state.course.steps.forEach(function(st){ if(st && st.spot) REROLL_SEEN[st.spot.id] = 1; });
@@ -1892,75 +1903,121 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
   /* 매 코스마다 방탈출·보드게임 같은 찐 놀거리(play) 최소 2곳 우선 편성 */
   var playAvail = cands.filter(function(s){ return s.cat === 'play'; }).length;
   var wantPlay = Math.min(2, playAvail, need);
+  /* 전체 코스: 카페는 코스당 최대 1곳(다른 카테고리 후보가 모자랄 때만 예외),
+     놀거리 2곳 · 맛집 1~2곳 · 전시·볼거리·영화·공연·산책·행사 1~2곳을 고르게 채운다. */
+  var balWant = null;
+  if(allMix){
+    var availG = {cafe:0, play:0, food:0, seeG:0};
+    for(var ai=0; ai<cands.length; ai++){ var ag = courseGroup(cands[ai].cat); if(availG[ag] !== undefined) availG[ag]++; }
+    balWant = {
+      cafe: Math.min(1, availG.cafe),
+      play: Math.min(2, availG.play),
+      food: Math.min(1, availG.food),
+      seeG: Math.min(1, availG.seeG)
+    };
+    /* 놀거리 후보가 부족한 동네(읍·면·리)는 볼거리·행사 쪽을 2곳까지 채워 균형 유지 */
+    var shortPlay = 2 - balWant.play;
+    if(shortPlay > 0) balWant.seeG = Math.min(2, availG.seeG, balWant.seeG + shortPlay);
+  }
   while(out.length < need){
     var dayTime = (((t % 1440) + 1440) % 1440) < 1020; /* 17:00 이전 */
+    var remaining = need - out.length;
+    var mustFill = false, defs = {}, nonCafeLeft = 0;
+    if(allMix){
+      var deficitSum = 0;
+      for(var gk in balWant){
+        var df = (balWant[gk] || 0) - (gcats[gk] || 0);
+        if(df < 0) df = 0;
+        defs[gk] = df; deficitSum += df;
+      }
+      mustFill = (remaining <= deficitSum);
+      for(var ni=0; ni<cands.length; ni++){ if(!used[cands[ni].id] && cands[ni].cat !== 'cafe') nonCafeLeft++; }
+    }
     var ranked = [];
-    for(var i=0;i<cands.length;i++){
-      var s = cands[i];
-      if(used[s.id]) continue;
-      var ref = last || origin;
-      var d = ref ? distM(ref, s) / 1000 : 0;
-      var score = d;
-      if(variant > 0 && REROLL_SEEN[s.id]) score += 40;
-      /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 (읍·면·리 소규모 지역은 감점 없음, 도심은 완만하게) */
-      if(isChainSpot(s)) score += isSmallAreaCtx() ? 0 : 1.0;
-      /* 실제 평점이 높고 리뷰가 많은 식당·카페를 우선 추천 */
-      if(s.cat === 'food' || s.cat === 'cafe'){
-        var rv = ratingValue(s);
-        if(rv !== null && rv >= 3.8){
-          var rc = reviewCountOf(s) || 0;
-          var conf = Math.min(1, rc / 5);
-          score -= Math.min(2.2, (rv - 3.5) * 1.6) * conf + Math.min(0.8, Math.log(rc + 1) / Math.LN10 * 0.4);
+    for(var pass=0; pass<2; pass++){
+      ranked = [];
+      for(var i=0;i<cands.length;i++){
+        var s = cands[i];
+        if(used[s.id]) continue;
+        var sg = allMix ? courseGroup(s.cat) : null;
+        if(allMix){
+          /* 카페 중복 제한: 이미 카페를 뽑았고 다른 카테고리 후보가 남아 있으면 카페를 아예 제외 */
+          if(sg === 'cafe' && (gcats.cafe || 0) >= 1 && nonCafeLeft >= remaining) continue;
+          /* 마지막 칸들이 최소 편성(카페1·놀거리2·맛집1·볼거리1)에 꼭 필요한 카테고리만 남았다면 그쪽에서 고른다 */
+          if(mustFill && !(defs[sg] > 0)) continue;
         }
+        var ref = last || origin;
+        var d = ref ? distM(ref, s) / 1000 : 0;
+        var score = d;
+        if(variant > 0 && REROLL_SEEN[s.id]) score += 40;
+        /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 (읍·면·리 소규모 지역은 감점 없음, 도심은 완만하게) */
+        if(isChainSpot(s)) score += isSmallAreaCtx() ? 0 : 1.0;
+        /* 실제 평점이 높고 리뷰가 많은 식당·카페를 우선 추천 */
+        if(s.cat === 'food' || s.cat === 'cafe'){
+          var rv = ratingValue(s);
+          if(rv !== null && rv >= 3.8){
+            var rc = reviewCountOf(s) || 0;
+            var conf = Math.min(1, rc / 5);
+            score -= Math.min(2.2, (rv - 3.5) * 1.6) * conf + Math.min(0.8, Math.log(rc + 1) / Math.LN10 * 0.4);
+          }
+        }
+        /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
+        if(dayTime && isNightOnly(s)) score += 30;
+        /* 한 코스 안에서 카테고리가 다양하게 나오도록 가중치 */
+        if(allMix){
+          if((gcats[sg] || 0) >= COURSE_CAP[sg]) score += COURSE_PEN[sg];
+        } else if(cats[s.cat]){
+          score += (s.cat === 'food' ? 4.5 : 2.0);
+        }
+        if(s.cat === 'solo' && cats['sk:' + (s.realCat||'')]) score += 4.0;
+        if(last && last.cat === s.cat) score += 1.8;
+        if(s.cat === 'event') score -= 0.2;
+        /* 20~30대 찐 놀거리(방탈출·보드게임·사격·양궁·VR·클라이밍·공방·오락실·코인노래방·LP바·루프탑·포토부스·소품샵) 대폭 가산 */
+        if(s.cat === 'play'){
+          if(isFunPlay(s)) score -= 5.5;
+          else score += 1.5;
+        }
+        /* 혼자 놀기: 혼밥·카공·서점·만화카페·전시·연극장·영화관·산책 같은 혼놀 스팟을 먼저 */
+        if(s.cat === 'solo'){
+          var sn = (s.name||'') + ' ' + (s.soloTag||'') + ' ' + (s.category_name||'');
+          if(/조용|카공|스터디|독서|혼밥|혼자|1인|라멘|돈까스|국밥|백반|카레|우동|덮밥|만화카페|코인노래방|오락실|서점|책방|북카페|전시|미술관|갤러리|연극|소극장|극장|뮤지컬|영화관|산책|공원/.test(sn)) score -= 3.5;
+          if(s.bookStore) score += 1.0;
+        }
+        /* 산책 코스: 대표 걷기 스팟(산책로·둘레길·호수·하천·궁궐·성곽·전망대)을 먼저 */
+        if(s.cat === 'walk'){
+          var wn = (s.name||'') + ' ' + (s.category_name||'');
+          if(/산책로|둘레길|숲길|호수|수변|전망대|하천|천변|생태|성곽|궁궐|폭포|계곡|물길|올레길/.test(wn)) score -= 4.0;
+          else if(/공원|유원지|수목원|정원/.test(wn)) score -= 2.5;
+          var wrv = ratingValue(s);
+          if(wrv !== null && wrv >= 4.3) score -= 1.0;
+        }
+        /* 교차 검증·공공 인증 배지(빠방 인기·방탈출 추천·블루리본·지자체·인스타 핫플·느좋 카페) 장소를 우선 */
+        var sb = (s.badges || []).join(' ');
+        if(/빠방 인기|방탈출 추천/.test(sb)) score -= 3.0;
+        if(/느좋 카페/.test(sb)) score -= 2.5;
+        if(/블루리본|지자체·업무추진비|지자체|인스타 핫플|네이버·구글/.test(sb)) score -= 1.5;
+        /* 지루한 공원·산책로·전시관·박물관은 뒤로 — 단 실제 전시 공간(exhibition)은 앞으로 */
+        var boringTxt = (s.name||'') + ' ' + (s.category_name||'') + ' ' + (s.note||'');
+        if(s.cat === 'see') score += 3.0;
+        if(s.exhibition) score -= 3.0;
+        if(s.cat !== 'walk' && s.cat !== 'solo' && !s.exhibition && BORING_RE.test(boringTxt)) score += 5.0;
+        if(s.cat === 'cinema' && s.venueKind === 'theater') score -= 1.0;
+        score += partyScore(s, state.party);
+        score += (variant > 0 ? (hashStr(s.id + ':' + variant) % 100) / 35 : (hashStr(s.id) % 100) / 260);
+        ranked.push({s:s, score:score});
       }
-      /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
-      if(dayTime && isNightOnly(s)) score += 30;
-      /* 한 코스 안에서 카테고리가 다양하게 나오도록 가중치 */
-      if(cats[s.cat]) score += (s.cat === 'food' ? 4.5 : 2.0);
-      if(s.cat === 'solo' && cats['sk:' + (s.realCat||'')]) score += 4.0;
-      if(last && last.cat === s.cat) score += 1.8;
-      if(s.cat === 'event') score -= 0.2;
-      /* 20~30대 찐 놀거리(방탈출·보드게임·사격·양궁·VR·클라이밍·공방·오락실·코인노래방·LP바·루프탑·포토부스·소품샵) 대폭 가산 */
-      if(s.cat === 'play'){
-        if(isFunPlay(s)) score -= 5.5;
-        else score += 1.5;
-      }
-      /* 혼자 놀기: 혼밥·카공·서점·만화카페·전시·연극장·영화관·산책 같은 혼놀 스팟을 먼저 */
-      if(s.cat === 'solo'){
-        var sn = (s.name||'') + ' ' + (s.soloTag||'') + ' ' + (s.category_name||'');
-        if(/조용|카공|스터디|독서|혼밥|혼자|1인|라멘|돈까스|국밥|백반|카레|우동|덮밥|만화카페|코인노래방|오락실|서점|책방|북카페|전시|미술관|갤러리|연극|소극장|극장|뮤지컬|영화관|산책|공원/.test(sn)) score -= 3.5;
-        if(s.bookStore) score += 1.0;
-      }
-      /* 산책 코스: 대표 걷기 스팟(산책로·둘레길·호수·하천·궁궐·성곽·전망대)을 먼저 */
-      if(s.cat === 'walk'){
-        var wn = (s.name||'') + ' ' + (s.category_name||'');
-        if(/산책로|둘레길|숲길|호수|수변|전망대|하천|천변|생태|성곽|궁궐|폭포|계곡|물길|올레길/.test(wn)) score -= 4.0;
-        else if(/공원|유원지|수목원|정원/.test(wn)) score -= 2.5;
-        var wrv = ratingValue(s);
-        if(wrv !== null && wrv >= 4.3) score -= 1.0;
-      }
-      /* 교차 검증·공공 인증 배지(빠방 인기·방탈출 추천·블루리본·지자체·인스타 핫플·느좋 카페) 장소를 우선 */
-      var sb = (s.badges || []).join(' ');
-      if(/빠방 인기|방탈출 추천/.test(sb)) score -= 3.0;
-      if(/느좋 카페/.test(sb)) score -= 2.5;
-      if(/블루리본|지자체·업무추진비|지자체|인스타 핫플|네이버·구글/.test(sb)) score -= 1.5;
-      /* 지루한 공원·산책로·전시관·박물관은 뒤로 — 단 실제 전시 공간(exhibition)은 앞으로 */
-      var boringTxt = (s.name||'') + ' ' + (s.category_name||'') + ' ' + (s.note||'');
-      if(s.cat === 'see') score += 3.0;
-      if(s.exhibition) score -= 3.0;
-      if(s.cat !== 'walk' && s.cat !== 'solo' && !s.exhibition && BORING_RE.test(boringTxt)) score += 5.0;
-      if(s.cat === 'cinema' && s.venueKind === 'theater') score -= 1.0;
-      score += partyScore(s, state.party);
-      score += (variant > 0 ? (hashStr(s.id + ':' + variant) % 100) / 35 : (hashStr(s.id) % 100) / 260);
-      ranked.push({s:s, score:score});
+      if(ranked.length) break;
+      mustFill = false; /* 최소 편성 제한에 걸려 후보가 없으면 제한을 풀고 다시 찾는다 */
     }
     if(!ranked.length) break;
     ranked.sort(function(a,b){ return a.score - b.score; });
     var pickEntry = null;
-    var playPicked = cats['play'] || 0;
-    if(playPicked < wantPlay && (need - out.length) <= (wantPlay - playPicked)){
-      var playRanked = ranked.filter(function(r){ return r.s.cat === 'play'; });
-      if(playRanked.length) pickEntry = playRanked[0];
+    if(!allMix){
+      var playPicked = cats['play'] || 0;
+      if(playPicked < wantPlay && (need - out.length) <= (wantPlay - playPicked)){
+        var playRanked = ranked.filter(function(r){ return r.s.cat === 'play'; });
+        if(playRanked.length) pickEntry = playRanked[0];
+      }
     }
     if(!pickEntry) pickEntry = ranked[0];
     var sp = pickEntry.s;
@@ -1969,13 +2026,15 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
     var stay = snapStay30(sp.stay || 30);
     var picked = {spot:sp, arrive:arrive, stay:stay, leg:leg};
     used[picked.spot.id] = 1;
+    if(allMix && sp.cat === 'cafe' && (gcats.cafe || 0) >= 1) cafeOver++;
     cats[picked.spot.cat] = (cats[picked.spot.cat]||0) + 1;
+    if(allMix){ var pg = courseGroup(picked.spot.cat); gcats[pg] = (gcats[pg]||0) + 1; }
     if(sp.cat === 'solo') cats['sk:' + (sp.realCat||'')] = (cats['sk:' + (sp.realCat||'')]||0) + 1;
     out.push(picked);
     t = picked.arrive + picked.stay;
     last = picked.spot;
   }
-  return {steps:out, skipped:skipped, end:t};
+  return {steps:out, skipped:skipped, end:t, cafeOver:cafeOver};
 }
 
 function planNow(opts){
@@ -1999,9 +2058,11 @@ function planNow(opts){
   var res = null, usedR = 1000;
   for(i=0;i<loads.length;i++){
     var near = pool.filter(function(s){ return distM(anchor,s) <= loads[i]; });
-    var attempt = buildCourse(near, base, wd, opts.minutes, opts.move, opts.variant||0, anchor);
-    if(attempt.steps.length >= 6){ res = attempt; usedR = loads[i]; break; }
-    if(!res || attempt.steps.length > res.steps.length){ res = attempt; usedR = loads[i]; }
+    var attempt = buildCourse(near, base, wd, opts.minutes, opts.move, opts.variant||0, anchor, cat);
+    /* 6곳을 채우면서 카페 예외(2곳 이상)까지 필요했던 반경은 건너뛰고, 넓은 반경에서
+       카페 1곳으로 균형 있게 채울 수 있으면 그 반경을 쓴다 */
+    if(attempt.steps.length >= 6 && !attempt.cafeOver){ res = attempt; usedR = loads[i]; break; }
+    if(!res || attempt.steps.length > res.steps.length || (attempt.steps.length === res.steps.length && res.cafeOver && !attempt.cafeOver)){ res = attempt; usedR = loads[i]; }
   }
   if(!res || res.steps.length === 0){
     var tomorrow = addDays(at,1);
@@ -2009,7 +2070,7 @@ function planNow(opts){
     var pool2 = poolFor(anchor.region, cat, iso2);
     for(i=0;i<loads.length;i++){
       var near2 = pool2.filter(function(s){ return distM(anchor,s) <= loads[i]; });
-      var a2 = buildCourse(near2, base2, wd2, opts.minutes, opts.move, opts.variant||0, anchor);
+      var a2 = buildCourse(near2, base2, wd2, opts.minutes, opts.move, opts.variant||0, anchor, cat);
       if(a2.steps.length >= 1){
         res = a2; usedR = loads[i]; base = base2; wd = wd2; pool = pool2;
         counts = loads.map(function(r){
