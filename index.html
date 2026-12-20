@@ -349,6 +349,10 @@
     text-decoration:none; line-height:1.4; word-break:keep-all}
   .loctag span{color:var(--cyan); font-weight:800}
   .loctag:active{transform:scale(.98)}
+  /* 모든 카드에 선명하게 표시하는 거리 칩(내 위치 또는 선택 지역 중심 기준) */
+  .distchip{display:inline-flex; align-items:center; gap:2px; padding:2px 8px; border-radius:999px;
+    border:1px solid rgba(34,211,238,.55); background:rgba(34,211,238,.16); color:#E6FBFF;
+    font-family:var(--sans); font-size:11.5px; font-weight:800; letter-spacing:-.01em; line-height:1.35; white-space:nowrap; vertical-align:middle}
   .locmini{display:inline-flex; align-items:center; gap:4px; margin-top:6px; padding:3px 8px; border-radius:999px;
     border:1px dashed rgba(34,211,238,.5); background:var(--paper2); color:var(--cyan); font-size:11px; font-weight:700; line-height:1.4}
   .locmini:active{transform:scale(.98)}
@@ -2341,16 +2345,43 @@ function distPart(s){
   var d = +s.distance;
   return ' · ' + (d >= 1000 ? (d/1000).toFixed(1) + 'km' : Math.round(d) + 'm');
 }
+/* 카드 거리 칩: GPS가 있으면 내 위치 기준, 없으면 선택한 지역 중심(실시간 distance 또는 현재 기준점)에서의 거리 */
+function distOfSpot(s, noAnchorFallback){
+  if(!s || s.lat === null || s.lat === undefined || s.lng === null || s.lng === undefined) return null;
+  var la = +s.lat, ln = +s.lng;
+  if(!isFinite(la) || !isFinite(ln)) return null;
+  if(userLocReady()){
+    var dm = distM({lat:+state.userLoc.lat, lng:+state.userLoc.lng}, {lat:la, lng:ln});
+    if(isFinite(dm)) return { m: dm, from: 'me' };
+  }
+  if(s.distance !== null && s.distance !== undefined && isFinite(+s.distance)) return { m: +s.distance, from: 'center' };
+  if(noAnchorFallback) return null;
+  var a = (typeof currentAnchor === 'function') ? currentAnchor() : null;
+  if(a && isFinite(+a.lat) && isFinite(+a.lng)){
+    var dc = distM({lat:+a.lat, lng:+a.lng}, {lat:la, lng:ln});
+    if(isFinite(dc)) return { m: dc, from: 'center' };
+  }
+  return null;
+}
+function distChipHTML(s, noAnchorFallback){
+  var d = distOfSpot(s, noAnchorFallback);
+  if(!d) return '';
+  if(d.m >= 1000) var txt = (Math.round(d.m / 100) / 10).toFixed(1) + 'km';
+  else txt = (Math.round(d.m / 10) * 10) + 'm';
+  var prefix = (d.from === 'me') ? '📍 내 위치 ' : '📍 ';
+  var title = (d.from === 'me') ? ('내 위치에서 약 ' + txt) : ('선택한 지역 중심에서 약 ' + txt);
+  return '<span class="distchip" title="' + esc(title) + '">' + prefix + esc(txt) + '</span>';
+}
 function cardHTML(step, idx, compact){
   var s = step.spot;
   var pq = photoQueryOf(s);
-  var locHTML = userLocLine(s);
+  var locHTML = userLocReady() ? '' : userLocLine(s);
   if(compact){
     return '<div class="spot compact"><div class="body">'+
       '<div class="cwrap"><div class="cthumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" data-fallback="'+esc(s.img||'')+'"'+(s.photoUrl ? ' data-photo-official="'+esc(s.photoUrl)+'"' : '')+' data-photo-q="'+esc(pq)+'" alt="'+esc(s.name)+'" loading="lazy"></div>'+
       '<div class="ctext">'+ 
         '<div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+esc(distPart(s))+'</div>'+
-        '<div class="namerow"><h3>'+esc(s.name)+'</h3>'+ratingHTML(s,false)+'</div>'+
+        '<div class="namerow"><h3>'+esc(s.name)+'</h3>'+distChipHTML(s, true)+ratingHTML(s,false)+'</div>'+
         openHoursHTML(s)+
         '<div class="sub">'+esc(s.sub||'')+'</div>'+
         locHTML+
@@ -2363,8 +2394,8 @@ function cardHTML(step, idx, compact){
   }
   return '<div class="spot">'+
     '<div class="thumb" data-cat="'+s.cat+'"><img class="thumbimg" src="'+esc(s.img||'')+'" data-fallback="'+esc(s.img||'')+'"'+(s.photoUrl ? ' data-photo-official="'+esc(s.photoUrl)+'"' : '')+' data-photo-q="'+esc(pq)+'" alt="'+esc(s.name)+' 사진" loading="lazy"><span class="phototag">대표 이미지</span></div>'+
-    '<div class="body"><div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+' · '+esc(s.sub||'')+esc(distPart(s))+'</div>'+
-    '<div class="namerow"><h3>'+esc(s.name)+'</h3>'+ratingHTML(s,false)+'</div>'+
+    '<div class="body"><div class="kicker"><i style="background:'+catColor(s.cat)+'"></i>'+catTabLabel(s.cat)+' · '+esc(s.sub||'')+'</div>'+
+    '<div class="namerow"><h3>'+esc(s.name)+'</h3>'+distChipHTML(s)+ratingHTML(s,false)+'</div>'+
     openHoursHTML(s)+
     locHTML+
     menuHTML(s)+
@@ -2814,19 +2845,21 @@ function rtFetchJson(url, timeoutMs){
   }
   return Promise.race([req, timeout]).then(function(data){ if(timer) clearTimeout(timer); return data; });
 }
-/* 반경 선택 UI 없이 내부적으로 2km→5km→10km 자동 확장해 6곳 이상을 채운다 */
+/* 반경 선택 UI 없이 내부적으로 2km→5km→10km→20km 자동 확장해 결과를 채운다 */
 function rtRadiiFrom(start){
-  var base = [2000, 5000, 10000];
+  var base = [2000, 5000, 10000, 20000];
   var st = Math.max(1000, Math.round(start || 2000));
   var out = base.filter(function(r){ return r >= st; });
   if(!out.length) out = [st];
   return out;
 }
-function rtFetchPlacesWithExpand(makeUrl, radii, seq, onDone){
+/* 개별 탭(카페·맛집·놀거리 등)에서 50~100곳을 채우기 위한 최소 수량 기준 */
+var RT_TAB_MIN = { cafe: 20, food: 20, play: 15, see: 15, event: 10, cinema: 8, walk: 8, solo: 12, all: 6 };
+function rtFetchPlacesWithExpand(makeUrl, radii, seq, onDone, minNeedArg){
   var idx = 0;
   function step(){
     var rad = radii[idx];
-    rtFetchJson(makeUrl(rad) + '&limit=100', 9000).then(function(data){
+    rtFetchJson(makeUrl(rad) + '&limit=120', 9000).then(function(data){
       if(seq !== RT_SEQ) return;
       if(Array.isArray(data)) data = {ok:true, places:data};
       var failed = (!data || data._fail || data.ok !== true);
@@ -2841,7 +2874,7 @@ function rtFetchPlacesWithExpand(makeUrl, radii, seq, onDone){
       /* 영화관·산책은 동반 카페·식당을 빼고 해당 카테고리 장소 수로 반경 확장을 판단한다 */
       var wantCat = data.cat || 'all';
       var primary = (wantCat === 'all') ? places : places.filter(function(p){ return p.cat === wantCat; });
-      var minNeed = (wantCat === 'walk' || wantCat === 'cinema') ? 8 : 6;
+      var minNeed = minNeedArg || ((wantCat === 'walk' || wantCat === 'cinema') ? 8 : 6);
       if(primary.length < minNeed && idx < radii.length - 1){ idx++; step(); return; }
       onDone({fail: false, data: data, places: places, radius: rad});
     });
@@ -2941,39 +2974,49 @@ function goRealtime(name, radius, recentLabel){
     if(state.when === 'now') runNow(); else runTrip();
   });
 }
-/* 영화관·산책 탭처럼 cat=all 응답에 없는 카테고리는 같은 중심 좌표로 다시 조회한다 */
-function rtWantedCat(c){ return (c==='cinema' || c==='walk' || c==='solo') ? c : 'all'; }
+/* 개별 탭은 같은 중심 좌표로 카테고리 전용 조회를 다시 해서 근처 가게를 최대한 많이 가져온다 */
+function rtWantedCat(c){ return c || 'all'; }
 function rtRefetchCat(newCat){
   if(!RT || !RT.center) return;
+  newCat = newCat || 'all';
   var center = RT.center, name = RT.query || '현위치';
   var radii = rtRadiiFrom(RT_RADIUS || 2000);
   state.kw = '';
   syncResultSearch();
-  RT_LOADING = {name:name};
+  RT_LOADING = {name:name + (newCat === 'all' ? '' : (' · ' + catTabLabel(newCat)))};
   state.custom = name; state.customPlan = null;
   state.course = null; state.plan = null;
   state.screen = 'result';
   render();
   var seq = ++RT_SEQ;
   if(typeof fetch !== 'function'){ RT_LOADING = null; rtFail(name, 'network'); return; }
+  var minNeed = (RT_TAB_MIN[newCat] !== undefined) ? RT_TAB_MIN[newCat] : 12;
   rtFetchPlacesWithExpand(function(rad){
     return apiEndpoint() + '?lat=' + encodeURIComponent(center.lat) + '&lng=' + encodeURIComponent(center.lng) + '&cat=' + encodeURIComponent(newCat) + '&mode=' + encodeURIComponent(state.when) + '&radius=' + rad;
   }, radii, seq, function(res){
     RT_LOADING = null;
     if(res.fail){ rtFail(name, res.reason); return; }
     var places = res.places, data = res.data;
-    if(!places.length){ rtFail(name, 'empty'); return; }
     var c2 = (data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng)) ? data.center : center;
     rtApply(name, c2, places);
-    if(RT){ RT.loadedCat = data.cat || newCat; RT.loadedRadius = res.radius || RT_RADIUS; }
+    if(RT){
+      RT.loadedCat = newCat;
+      RT.loadedRadius = res.radius || RT_RADIUS;
+      RT.tabPlaces = places;
+      RT.tabCat = newCat;
+      RT.tabRadius = res.radius || RT_RADIUS;
+      RT.tabTotal = (data && typeof data.count === 'number') ? data.count : places.length;
+    }
     if(state.when === 'now') runNow(); else runTrip();
-  });
+  }, minNeed);
 }
-/* 결과 화면 키워드 검색: 현재 지역 좌표 반경 안에서 카카오 로컬 키워드 검색(kw=) */
+/* 결과 화면 키워드 검색: 현재 지역 좌표 반경 안에서 카카오 로컬 키워드 검색(kw=).
+   서버가 동의어·연관어를 함께 조회하고 2→5→10→20km로 반경을 자동 확장해 usedRadius를 돌려준다 */
 function rtKeywordSearch(term){
   term = String(term || '').trim();
   if(!term || !RT || !RT.center) return;
   var center = RT.center, name = RT.query || '현위치';
+  var prevCat = state.cat || 'all';
   state.kw = term;
   state.course = null; state.plan = null; state.customPlan = null;
   state.screen = 'result';
@@ -2981,8 +3024,8 @@ function rtKeywordSearch(term){
   render();
   var seq = ++RT_SEQ;
   var rad = Math.max(1000, RT.loadedRadius || RT_RADIUS || 2000);
-  var url = apiEndpoint() + '?lat=' + encodeURIComponent(center.lat) + '&lng=' + encodeURIComponent(center.lng) + '&kw=' + encodeURIComponent(term) + '&radius=' + rad + '&limit=60';
-  rtFetchJson(url, 9500).then(function(data){
+  var url = apiEndpoint() + '?lat=' + encodeURIComponent(center.lat) + '&lng=' + encodeURIComponent(center.lng) + '&kw=' + encodeURIComponent(term) + '&radius=' + rad + '&limit=120';
+  rtFetchJson(url, 10500).then(function(data){
     if(seq !== RT_SEQ) return;
     RT_LOADING = null;
     if(Array.isArray(data)) data = {ok:true, places:data};
@@ -2990,7 +3033,16 @@ function rtKeywordSearch(term){
     list = list.filter(function(p){ return p && p.name && isFinite(+p.lat) && isFinite(+p.lng) && p.cat; });
     var c2 = (data && data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng)) ? data.center : center;
     rtApply(name, c2, list);
-    if(RT){ RT.loadedCat='kw'; RT.kw=term; RT.kwPlaces=list; RT.loadedRadius=rad; RT.count=list.length; }
+    if(RT){
+      RT.loadedCat='kw'; RT.kw=term; RT.kwPlaces=list;
+      var usedRad = (data && isFinite(+data.usedRadius) && +data.usedRadius > 0) ? +data.usedRadius : rad;
+      RT.loadedRadius = usedRad;
+      RT.kwUsedRadius = usedRad;
+      RT.kwReqRadius = rad;
+      RT.kwTerms = (data && Array.isArray(data.kwTerms)) ? data.kwTerms : null;
+      RT.count = list.length;
+      RT.prevCat = prevCat;
+    }
     state.cat = 'all';
     render();
   });
@@ -3000,11 +3052,13 @@ function rtClearKeyword(){
   syncResultSearch();
   if(!RT || !RT.center) { render(); return; }
   if(RT.loadedCat === 'kw' || RT.kw){
+    var backCat = RT.prevCat || 'all';
+    state.cat = backCat;
     RT.kw = null; RT.kwPlaces = null;
-    rtRefetchCat(rtWantedCat(state.cat));
+    rtRefetchCat(backCat);
     return;
   }
-  var want = rtWantedCat(state.cat);
+  var want = (state.cat || 'all');
   if((RT.loadedCat || 'all') !== want){ rtRefetchCat(want); return; }
   runNow();
 }
@@ -3033,15 +3087,16 @@ function renderTabs(){
   el.hidden = false;
   var zone = currentAnchor().region;
   var todayIso = isoOf(new Date());
+  var isRtZone = !!(RT && RT.center);
   var html = CATS.map(function(c){
-    var n = SPOTS.filter(function(s){
+    var n = isRtZone ? 0 : SPOTS.filter(function(s){
       if(s.zone!==zone) return false;
       if(s.cat==='event' && !ongoing(s, todayIso)) return false;
       if(c.id!=='all' && s.cat!==c.id) return false;
       return true;
     }).length;
     return '<button type="button" class="tab" data-act="cat" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'+
-      (c.id==='all'?'':'<span class="dotc" style="background:'+c.color+'"></span>')+c.label+'<small>'+n+'</small></button>';
+      (c.id==='all'?'':'<span class="dotc" style="background:'+c.color+'"></span>')+c.label+(isRtZone ? '' : '<small>'+n+'</small>')+'</button>';
   }).join('');
   el.innerHTML = html;
 }
@@ -3311,19 +3366,64 @@ function kwResultHTML(){
   var list = (RT && RT.kwPlaces) || [];
   var kw = (RT && RT.kw) || state.kw || '';
   var rad = (RT && RT.loadedRadius) ? RT.loadedRadius : 2000;
+  var radTxt = (rad>=1000?(rad/1000)+'km':rad+'m');
+  var terms = (RT && Array.isArray(RT.kwTerms)) ? RT.kwTerms : null;
+  var expanded = !!(RT && RT.kwReqRadius && rad > RT.kwReqRadius);
   var head = '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">‘'+esc(kw)+'’ 검색 결과<span class="rtbadge">실시간</span></h1><p class="rsub">'+esc(a.name)+' 주변 · '+(rad>=1000?(rad/1000)+'km':rad+'m')+' 반경</p></div>'+
+    '<h1 class="rtitle">‘'+esc(kw)+'’ 검색 결과<span class="rtbadge">실시간</span></h1><p class="rsub">'+esc(a.name)+' 주변 · '+radTxt+' 반경'+(expanded?' (결과가 적어 자동 확장)':'')+'</p></div>'+
     '<div class="maplinks"><div class="maplinks-t">지도에서 ‘'+esc(kw)+'’ 바로 찾기</div><div class="maplinks-b">'+searchMapLinks(a.name + ' ' + kw)+'</div></div>'+
     pinBannerHTML();
   if(!list.length){
-    return head + '<div class="empty"><b>'+esc(a.name)+'</b> 주변에서 ‘'+esc(kw)+'’에 맞는 곳을 찾지 못했어요.<br>다른 검색어를 넣거나 × 를 눌러 원래 결과로 돌아가 보세요.</div>' +
+    return head + '<div class="empty"><b>'+esc(a.name)+'</b> 주변 '+esc(radTxt)+' 안에서 ‘'+esc(kw)+'’에 맞는 곳을 찾지 못했어요.<br>다른 검색어를 넣거나 × 를 눌러 원래 결과로 돌아가 보세요.</div>' +
       '<div class="actionbar"><button type="button" class="ab-ghost" data-act="kw-clear">× 검색 지우고 원래 결과</button></div>';
   }
-  var meta = '<p class="resultmeta">'+esc(a.name+' 반경 안에서 ‘'+kw+'’ 실제 검색 결과 '+list.length+'곳 · ★ 평점·리뷰·영업시간은 카카오맵 실제 정보가 확인된 곳만 표시해요')+'</p>';
+  var metaTxt = a.name + ' ' + radTxt + ' 반경 안에서 ‘' + kw + '’ 실제 검색 결과 ' + list.length + '곳';
+  if(terms && terms.length > 1) metaTxt += ' · 함께 찾은 말: ' + terms.join('·');
+  if(expanded) metaTxt += ' · ' + (RT.kwReqRadius>=1000?(RT.kwReqRadius/1000)+'km':RT.kwReqRadius+'m') + ' 안에 결과가 적어 ' + radTxt + '까지 넓혔어요';
+  metaTxt += ' · ★ 평점·영업시간은 카카오맵 실제 정보가 확인된 곳만 표시';
+  var meta = '<p class="resultmeta">'+esc(metaTxt)+'</p>';
   var cards = list.map(function(p){ return cardHTML({spot:p}, 0, false); }).join('');
   return head + meta + '<div class="timeline">'+cards+'</div>' +
     '<div class="actionbar"><button type="button" class="ab-ghost" data-act="kw-clear">× 검색 지우고 원래 결과</button></div>' +
-    '<p class="fineprint">‘'+esc(kw)+'’ 키워드로 이 지역 반경 안을 실제 검색한 결과예요. 방문 전에 영업시간을 확인해 주세요.</p>';
+    '<p class="fineprint">‘'+esc(kw)+'’ 키워드로 이 지역 반경 안을 실제 검색한 결과예요. 카드의 📍 거리 표시를 보고 바로 고르세요. 방문 전에 영업시간을 확인해 주세요.</p>';
+}
+/* 개별 탭(카페·맛집·놀거리·볼거리·행사·영화관·산책·혼놀) 전체 목록: 6곳 코스로 자르지 않고 근처 가게를 모두 보여 준다 */
+var RT_LIST_CATKW = { cafe:'카페', food:'맛집', play:'놀거리', see:'가볼만한곳', event:'축제 행사', cinema:'영화관', walk:'산책로', solo:'혼자 놀거리' };
+function rtCatList(cat){
+  if(!RT) return [];
+  var zone = currentAnchor().region;
+  var list;
+  if(RT.loadedCat === cat && Array.isArray(RT.tabPlaces)) list = RT.tabPlaces.slice();
+  else list = SPOTS.filter(function(s){ return s.zone === zone && s.cat === cat; });
+  if(cat === 'walk'){
+    var w = list.filter(function(p){ return p.cat === 'walk'; });
+    var comp = list.filter(function(p){ return p.cat !== 'walk'; });
+    if(w.length) return w.concat(comp);
+  }
+  return list;
+}
+function rtListResultHTML(c){
+  var a = c.anchor;
+  var cat = c.cat;
+  var list = rtCatList(cat);
+  var rad = (RT && (RT.tabRadius || RT.loadedRadius)) || RT_RADIUS || 2000;
+  var radTxt = rad >= 1000 ? (rad/1000) + 'km' : rad + 'm';
+  var label = catTabLabel(cat);
+  var catKw = RT_LIST_CATKW[cat] || label;
+  var head = '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
+    '<h1 class="rtitle">'+esc(a.name + ' ' + label)+'<span class="rtbadge">실시간</span></h1><p class="rsub">'+esc(a.name)+' 주변 · '+esc(radTxt)+' 반경 · '+list.length+'곳</p></div>'+
+    '<div class="maplinks"><div class="maplinks-t">지도에서 '+esc(a.name + ' ' + catKw)+' 바로 찾기</div><div class="maplinks-b">'+searchMapLinks(a.name + ' ' + catKw)+'</div></div>'+
+    pinBannerHTML();
+  if(!list.length){
+    return head + '<div class="empty"><b>'+esc(a.name)+'</b> 주변 '+esc(radTxt)+' 안에서 「'+esc(label)+'」에 맞는 곳을 찾지 못했어요.<br>다른 탭을 누르거나, 위 검색창에 키워드를 넣어 찾아보세요.</div>' +
+      '<div class="actionbar"><button type="button" class="ab-ghost" data-act="back">조건 바꾸기</button></div>';
+  }
+  var metaTxt = a.name + ' ' + radTxt + ' 반경 안 「' + label + '」 ' + list.length + '곳 · 카드의 📍 거리와 ★ 평점을 보고 바로 고르세요 · 평점·영업상태는 카카오맵 실제 정보가 확인된 곳만 표시';
+  if(cat === 'cafe') metaTxt += ' · ✨ 느좋은 평점 4.0+(또는 리뷰 10+ & 3.8+)와 블로그·특화 확인을 모두 통과한 곳만';
+  var meta = '<p class="resultmeta">'+esc(metaTxt)+'</p>';
+  var cards = list.map(function(p){ return cardHTML({spot:p}, 0, false); }).join('');
+  return head + meta + '<div class="timeline">'+cards+'</div>' +
+    '<p class="fineprint">'+esc(a.name)+' 반경 '+esc(radTxt)+' 안에서 찾은 「'+esc(label)+'」 가게를 한 번에 모두 보여 드려요. 방문 전 영업시간을 확인해 주세요.</p>';
 }
 function courseMapHTML(anchor, steps, mode){
   var pref = getMapPref();
@@ -3470,6 +3570,8 @@ function soloCourseHTML(c){
 function nowResultHTML(c){
   var a = c.anchor;
   var isRt = !!a.rt;
+  /* 개별 탭(전체 제외)은 6곳 코스로 자르지 않고 근처 가게를 최대한 모두 보여 준다 */
+  if(isRt && c.cat !== 'all' && !(state.custom && state.customPlan)) return rtListResultHTML(c);
   var catTxt = (c.cat==='all'?'전체':catTabLabel(c.cat));
   var sub = catTxt + (isRt?' · 실시간 교차 검증':'');
   var body;
@@ -5318,13 +5420,18 @@ document.addEventListener('click', function(ev){
     if(state.screen==='result'){
       if(RT_LOADING) return;
       if(state.custom && state.customPlan) return;
-      if(state.kw){ state.kw = ''; syncResultSearch(); }
-      /* 영화관·산책·혼자 놀기는 전용 조회가 필요하고, 거기서 빠져나올 때도 cat=all로 다시 채운다 */
+      /* 실시간 결과: 개별 탭은 그 카테고리 전용 조회로 근처 가게를 최대한 다시 모아 보여 준다 */
       if(RT && RT.center && state.when==='now'){
         var loaded = (RT.kw ? 'kw' : (RT.loadedCat || 'all'));
-        var want = rtWantedCat(ncat);
-        if(loaded !== want){ RT.kw = null; RT.kwPlaces = null; rtRefetchCat(want); return; }
+        if(loaded !== ncat){
+          state.kw = ''; syncResultSearch();
+          state.variant = 0;
+          rtRefetchCat(ncat);
+          return;
+        }
+        if(RT.kw){ state.kw = ''; syncResultSearch(); RT.kw = null; RT.kwPlaces = null; }
       }
+      if(state.kw){ state.kw = ''; syncResultSearch(); }
       if(state.when==='now') runNow(); else runTrip();
     } else { renderTabs(); }
     return;

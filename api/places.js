@@ -238,7 +238,7 @@ var BAR_RE = /술집|호프|맥주|와인바|와인 ?바|칵테일|이자카야|
 var CAFE_RE = /카페|커피|베이커리|제과|디저트|빙수|아이스크림|찻집|전통차|다방|케이크/;
 var FOOD_RE = /음식점|한식|중식|일식|양식|분식|국밥|설렁탕|곰탕|해물|해산물|횟집|고기|구이|치킨|피자|파스타|레스토랑|뷔페|죽|떡볶이|돈까스|초밥|라멘|국수|냉면|족발|보쌈|감자탕|찌개|백반/;
 var SEE_RE = /문화시설|박물관|미술관|전시|갤러리|도서관|공연장|극장|과학관|관광|명소|공원|해변|해수욕장|유적|사찰|전망대|폭포|생태|수목원|정원/;
-var PLAY_RE = /테마파크|유원지|놀이공원|이색|체험|공방|원데이|클래스|향수|도자기|터프팅|베이킹|레저|스포츠|캠핑|수상|스키|골프|랜드|방탈출|보드게임|보드카페|방탈출카페|애견카페|독서카페|클라이밍|볼더링|볼링|당구|포켓볼|사격|양궁|스크린야구|스크린골프|오락실|아케이드|PC방|피씨방|VR|만화카페|만화방|동물카페|고양이카페|강아지카페|노래방|코인노래방|스케이트|카트|탁구|낚시|스파|찜질|LP바|재즈바|시장|마켓/;
+var PLAY_RE = /테마파크|유원지|놀이공원|이색|체험|공방|원데이|원데이클래스|향수|도자기|터프팅|베이킹|레저|스포츠|캠핑|수상|스키|골프|랜드|방탈출|보드게임|보드카페|방탈출카페|애견카페|독서카페|클라이밍|볼더링|볼링|당구|포켓볼|사격|양궁|스크린야구|스크린골프|오락실|아케이드|PC방|피씨방|VR|만화카페|만화방|동물카페|고양이카페|강아지카페|노래방|코인노래방|스케이트|카트|탁구|낚시|스파|찜질|LP바|재즈바|시장|마켓/;
 var SHOP_RE = /소품 ?샵|소품 ?가게|편집숍|편집샵|빈티지|구제|레코드 ?샵|레코드 ?숍|LP ?샵|음반|문구|팬시|플리 ?마켓|아트 ?샵|디자인 ?숍/;
 var SKIP_RE = /부동산|중개|병원|의원|약국|주차|주유|충전소|은행|ATM|학교|대학교|학원|어린이집|유치원|편의점|마트|백화점|숙박|호텔|모텔|펜션|리조트|공공기관|주민센터|우체국|경찰|소방|세탁|미용|이발|네일|사진관|통신|휴대폰|보험|증권|정비|카센터|세차|택배|우편/;
 
@@ -511,9 +511,14 @@ function pickImg(cat, text) {
     return './assets/food_korean.jpg';
   }
   if (cat === 'play') {
+    if (/노래방|노래연습장|코인노래|노래빠/.test(t)) return './assets/play_karaoke.jpg';
+    if (/PC방|PC ?카페|피씨방|피시방|인터넷카페/.test(t)) return './assets/play_pc.jpg';
+    if (/볼링/.test(t)) return './assets/play_bowling.jpg';
+    if (/방탈출|보드게임|보드카페|이스케이프/.test(t)) return './assets/play_escape.jpg';
+    if (/오락실|아케이드|VR|브이알|게임장|만화카페|만화방|룸카페/.test(t)) return './assets/play_arcade.jpg';
     if (/시장|마켓/.test(t)) return './assets/play_market.jpg';
-    if (/체험|공방|클래스|원데이|방탈출|실내/.test(t)) return './assets/play_experience.jpg';
-    if (/산책|둘레길|트레킹|길/.test(t)) return './assets/play_walk.jpg';
+    if (/산책|둘레길|트레킹/.test(t)) return './assets/play_walk.jpg';
+    if (/체험|공방|클래스|원데이|이색|실내/.test(t)) return './assets/play_experience.jpg';
     return './assets/play_leisure.jpg';
   }
   if (cat === 'event') return './assets/event_festival.jpg';
@@ -647,13 +652,69 @@ function flattenDoc(d) {
 }
 
 /* ---------- 3) 검색 작업 목록 ---------- */
+/* 키워드 검색 동의어·연관어: 흔한 일상 검색어를 병렬 조회해 빠지는 가게가 없게 한다 */
+var KW_GROUPS = [
+  { re: /^(노래방|코인노래방|노래연습장|노래타운|노래빠)$/, terms: ['노래방', '코인노래방', '노래연습장'] },
+  { re: /^(pc방|pc|피시방|피씨방|컴퓨터방)$/i, terms: ['PC방', '피씨방', '피시방'] },
+  { re: /^(카페|커피)$/, terms: ['카페', '디저트카페'] },
+  { re: /^(술집|한잔|호프|이자카야|포차)$/, terms: ['술집', '호프', '이자카야', '포차'] },
+  { re: /^(맛집|식당|음식점)$/, terms: ['맛집', '식당'] },
+  { re: /^(당구장|당구|포켓볼)$/, terms: ['당구장', '포켓볼'] },
+  { re: /^(영화관|영화|극장)$/, terms: ['영화관', 'CGV', '롯데시네마', '메가박스'] },
+  { re: /^(서점|책방)$/, terms: ['서점', '책방', '독립서점'] },
+  { re: /^(베이커리|빵집|제과점|빵)$/, terms: ['베이커리', '빵집', '제과점'] },
+  { re: /^(고기|고깃집|삼겹살|구이)$/, terms: ['고기', '숯불구이', '삼겹살'] },
+  { re: /^(치킨|치킨집)$/, terms: ['치킨', '치킨집'] },
+  { re: /^(라멘|라면집)$/, terms: ['라멘', '라면'] },
+  { re: /^(방탈출|방탈출카페)$/, terms: ['방탈출', '방탈출카페'] },
+  { re: /^(볼링|볼링장)$/, terms: ['볼링장', '볼링'] },
+  { re: /^(오락실|게임장)$/, terms: ['오락실', '게임장'] },
+  { re: /^(만화카페|만화방)$/, terms: ['만화카페', '만화방'] },
+  { re: /^(목욕탕|사우나|찜질방)$/, terms: ['목욕탕', '사우나', '찜질방'] },
+  { re: /^(미용실|헤어샵|헤어)$/, terms: ['미용실', '헤어샵'] },
+  { re: /^(꽃집|플라워)$/, terms: ['꽃집', '플라워'] },
+  { re: /^(파티룸|공간대여)$/, terms: ['파티룸', '공간대여'] },
+  { re: /^(호텔|숙소)$/, terms: ['호텔', '모텔', '펜션'] },
+  { re: /^(편의점)$/, terms: ['편의점'] }
+];
+function kwTermsOf(kw) {
+  var raw = String(kw || '').trim();
+  var key = raw.replace(/\s+/g, '').toLowerCase();
+  var i, j;
+  for (i = 0; i < KW_GROUPS.length; i++) {
+    if (KW_GROUPS[i].re.test(key)) {
+      var out = KW_GROUPS[i].terms.slice();
+      if (out.indexOf(raw) < 0) out.unshift(raw);
+      return out;
+    }
+  }
+  /* '천호동 노래방'처럼 지역명이 붙은 검색어도 동의어까지 확장 */
+  for (i = 0; i < KW_GROUPS.length; i++) {
+    var terms = KW_GROUPS[i].terms;
+    for (j = 0; j < terms.length; j++) {
+      var tt = terms[j].toLowerCase();
+      if (key.indexOf(tt) >= 0 && key.length <= tt.length + 8) {
+        var merged = [raw];
+        terms.forEach(function(t) { if (raw.replace(/\s+/g, '').toLowerCase() !== t.toLowerCase() && merged.indexOf(t) < 0) merged.push(t); });
+        return merged;
+      }
+    }
+  }
+  return [raw];
+}
+/* 20km까지 한 번에 넓게 조회(거리순)한 뒤, 결과 밀도에 따라 실제 사용 반경(usedRadius: 2→5→10→20km)을 고른다 */
+var KW_RADIUS_STEPS = [2000, 5000, 10000, 20000];
 function buildKwJobs(kw, center, radius) {
-  return [
-    { endpoint: 'keyword', hint: 'kw', timeout: 6000, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } },
-    { endpoint: 'keyword', hint: 'kw', timeout: 6000, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 2, sort: 'distance' } },
-    { endpoint: 'keyword', hint: 'kw', timeout: 6000, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 3, sort: 'distance' } },
-    { endpoint: 'keyword', hint: 'kw', timeout: 6000, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'accuracy' } }
-  ];
+  var terms = kwTermsOf(kw);
+  var jobs = [];
+  var qr = 20000; /* Kakao Local 최대 반경 */
+  terms.slice(0, 4).forEach(function(t) {
+    for (var page = 1; page <= 3; page++) {
+      jobs.push({ endpoint: 'keyword', hint: 'kw', timeout: 6000,
+        params: { query: t, x: center.lng, y: center.lat, radius: qr, size: 15, page: page, sort: 'distance' } });
+    }
+  });
+  return jobs;
 }
 function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   var jobs = [];
@@ -669,7 +730,13 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
       ['영화관', 'cinema'], ['산책로', 'walk'], ['공원', 'walk']
     ];
     soloKws.forEach(function(pair) {
-      jobs.push({ endpoint: 'keyword', hint: pair[1], params: { query: pair[0], x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+      jobs.push({ endpoint: 'keyword', hint: pair[1], params: { query: pair[0], x: center.lng, y: center.lat, radius: radius, size: 12, page: 1, sort: 'distance' } });
+    });
+    /* 혼자 가기 좋은 동네 카페·식당을 카테고리로도 넉넉히 모은다 */
+    ['CE7', 'FD6'].forEach(function(code) {
+      [1, 2].forEach(function(pg) {
+        jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: code, x: center.lng, y: center.lat, radius: radius, size: 15, page: pg, sort: 'distance' } });
+      });
     });
     return jobs;
   }
@@ -678,13 +745,16 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
     ['영화관', 'CGV', '롯데시네마', '메가박스', '자동차극장', '독립영화관', '작은영화관', '시네큐'].forEach(function(kw) {
       var isBrandKw = /^(CGV|롯데시네마|메가박스|시네큐)$/.test(kw);
       jobs.push({ endpoint: 'keyword', hint: 'cinema', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: isBrandKw ? 'accuracy' : 'distance' } });
+      if (kw === '영화관') {
+        jobs.push({ endpoint: 'keyword', hint: 'cinema', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 2, sort: 'distance' } });
+      }
     });
     return jobs;
   }
   if (cat === 'walk') {
     /* 산책 스팟: 반경 내 산책로·공원·둘레길·하천·호수공원·전망대·숲길·궁궐·유원지 등을 조회 */
     ['산책로', '공원', '둘레길', '하천', '호수공원', '전망대', '숲길', '야경', '수변공원', '생태공원', '궁궐', '궁', '고궁', '유원지', '폭포', '해변 산책', '도보여행', '성곽길', '가볼만한곳'].forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'walk', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+      jobs.push({ endpoint: 'keyword', hint: 'walk', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
     });
     /* 카카오 관광명소(AT4) 카테고리도 90곳까지 조회해 궁궐·명소·산책길을 빠짐없이 */
     jobs.push({ endpoint: 'category', hint: 'walk', params: { category_group_code: 'AT4', x: center.lng, y: center.lat, radius: radius, size: 45, page: 1, sort: 'distance' } });
@@ -719,34 +789,69 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   var wantEvent = (cat === 'event' || cat === 'all');
 
   var hotPrefix = q ? (q + ' ') : '';
+  /* 카테고리 기본 조회: 개별 탭은 페이지를 더 넘겨 근처 가게를 최대한 모은다 */
   if (wantFood) {
-    jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'FD6', page: 1, sort: 'distance' }, c) });
+    var fdPages = (cat === 'food') ? [1, 2, 3] : (cat === 'cafe' ? [1, 2] : [1]);
+    fdPages.forEach(function(pg) {
+      jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'FD6', page: pg, sort: 'distance' }, c) });
+    });
   }
   if (wantCafe) {
-    jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'CE7', page: 1, sort: 'distance' }, c) });
+    var cePages = (cat === 'cafe') ? [1, 2, 3] : [1];
+    cePages.forEach(function(pg) {
+      jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'CE7', page: pg, sort: 'distance' }, c) });
+    });
   }
   if (wantSee) {
-    jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'AT4', page: 1, sort: 'distance' }, c) });
+    var atPages = (cat === 'see') ? [1, 2, 3] : [1];
+    atPages.forEach(function(pg) {
+      jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'AT4', page: pg, sort: 'distance' }, c) });
+    });
   }
   if (wantSee && cat !== 'play') {
-    jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'CT1', x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+    var ctPages = (cat === 'see') ? [1, 2] : [1];
+    ctPages.forEach(function(pg) {
+      jobs.push({ endpoint: 'category', hint: null, params: { category_group_code: 'CT1', x: center.lng, y: center.lat, radius: radius, size: (cat === 'see' ? 15 : 8), page: pg, sort: 'distance' } });
+    });
   }
   /* 서점·책방 보강 (볼거리/문화 탭): 독립서점·북카페·교보/영풍/알라딘 중고서점 */
   if (cat === 'see') {
     ['서점', '독립서점', '책방', '북카페', '교보문고', '영풍문고', '알라딘 중고서점'].forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'book', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+      jobs.push({ endpoint: 'keyword', hint: 'book', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
+    });
+    ['가볼만한곳', '명소', '공원', '미술관', '박물관', '전시', '전망대', '사찰', '궁궐', '유적', '체험관', '도서관', '야경'].forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: null, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
     });
   }
   if (wantPlay) {
-    var actPrefix = q ? (q + ' ') : '';
-    ['방탈출카페', '보드게임카페', '사격 양궁 VR', '클라이밍 공방', '오락실 코인노래방', '만화카페 PC방', '이색체험 원데이클래스', '향수 도자기 반지공방 터프팅', '포토부스 소품샵 루프탑', '볼링장 당구장'].forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'play', params: { query: actPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 6, page: 1, sort: 'distance' } });
-    });
+    if (cat === 'play') {
+      /* 이색 놀거리 탭: 업종별 키워드를 넉넉히 병렬 조회 (지역명 접두어 없이 좌표·반경으로 제한) */
+      ['방탈출카페', '방탈출', '보드게임카페', '보드게임', 'VR', '오락실', '코인노래방', '노래방', 'PC방', '만화카페', '볼링장', '당구장', '클라이밍', '공방', '원데이클래스', '이색체험', '포토부스', '소품샵', '편집숍', '스크린골프', '스크린야구', '동물카페', 'LP바', '탁구장', '사격장', '양궁장'].forEach(function(kw) {
+        jobs.push({ endpoint: 'keyword', hint: 'play', params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
+      });
+    } else {
+      var actPrefix = q ? (q + ' ') : '';
+      ['방탈출카페', '보드게임카페', '사격 양궁 VR', '클라이밍 공방', '오락실 코인노래방', '만화카페 PC방', '이색체험 원데이클래스', '향수 도자기 반지공방 터프팅', '포토부스 소품샵 루프탑', '볼링장 당구장'].forEach(function(kw) {
+        jobs.push({ endpoint: 'keyword', hint: 'play', params: { query: actPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'distance' } });
+      });
+    }
   }
   /* 20~30대가 실제 찾는 핫플 키워드 우선 조회 (감성카페·와인바·이자카야·핫플 거리·맛집) */
   if (wantCafe && (cat === 'cafe' || cat === 'all')) {
     ['감성카페', '와인바 이자카야'].forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: null, params: { query: hotPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 8, page: 1, sort: 'accuracy' } });
+      jobs.push({ endpoint: 'keyword', hint: null, params: { query: hotPrefix + kw, x: center.lng, y: center.lat, radius: radius, size: 12, page: 1, sort: 'accuracy' } });
+    });
+  }
+  /* 카페·한잔 탭: 카테고리 페이지(45곳) 밖의 카페·한잔까지 키워드로 넓게 수집 */
+  if (cat === 'cafe') {
+    ['디저트카페', '베이커리', '브런치', '로스터리', '한옥카페', '루프탑카페', '감성카페', '와인바', '이자카야', '호프', '칵테일바', '북카페'].forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: null, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
+    });
+  }
+  /* 검증 맛집 탭: 카테고리 페이지(45곳) 밖의 식당까지 업종 키워드로 넓게 수집 */
+  if (cat === 'food') {
+    ['맛집', '식당', '한식', '고기', '국밥', '라멘', '초밥', '돈까스', '파스타', '치킨', '분식', '냉면', '해물', '피자', '백반', '족발'].forEach(function(kw) {
+      jobs.push({ endpoint: 'keyword', hint: null, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
     });
   }
   if (wantFood && (cat === 'food' || cat === 'all')) {
@@ -764,9 +869,11 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
      · 반경이 겹쳐도 다른 시·구·군 행사가 끼지 않도록 수집 후 주소 지역 일치 필터를 건다 */
   if (wantEvent) {
     var evPrefix = (regionCtx && regionCtx.queryRegion) ? (regionCtx.queryRegion + ' ') : (q ? (q + ' ') : (admin ? (admin + ' ') : ''));
-    var evKw = ['팝업스토어', '축제 행사', '전시회', '축제', '행사'];
+    var evKw = (cat === 'event')
+      ? ['팝업스토어', '축제', '전시회', '행사', '플리마켓', '공연', '페스티벌', '전시', '마켓', '문화행사']
+      : ['팝업스토어', '축제 행사', '전시회', '축제', '행사'];
     evKw.forEach(function(kw) {
-      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: evPrefix + kw, x: center.lng, y: center.lat, radius: Math.max(radius, 8000), size: (cat === 'event' ? 15 : 12), page: 1, sort: 'distance' } });
+      jobs.push({ endpoint: 'keyword', hint: 'event', params: { query: evPrefix + kw, x: center.lng, y: center.lat, radius: Math.max(radius, 8000), size: 15, page: 1, sort: 'distance' } });
     });
   }
   /* 맛집 조회에는 해당 구·군의 모범음식점·현지인/공무원 언급 식당을 보조 풀로 병렬 조회한다 */
@@ -792,7 +899,57 @@ var RATING_TTL = 30 * 60 * 1000;
 var RATING_NEG_TTL = 60 * 1000; /* 조회 실패·리뷰 0곳은 1분만 기억해 바로 재시도 */
 var RATING_CACHE = {};
 var RATING_MAX = 400;
-var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소/;
+var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|투썸|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소|커피베이|커피에반하다|달콤커피|카페베네|카페봄봄|커피명가|우지커피|텐퍼센트커피|스탠브루|아리스타커피|테라로사|홍콩다방|카페마마스|요거프레소|요거트월드|쥬씨|미스터빈|커피마마퀸|카페스톤/;
+
+/* ---------- 카페 프랜차이즈·무인/스터디/보드게임/테이크아웃 판별 (느좋 카페 제외 기준) ----------
+   · 명시적 프랜차이즈 브랜드 + 카카오 카테고리 말단이 브랜드명인 경우('카페 > 커피전문점 > 스타벅스')
+   · 무인카페·스터디카페·보드게임카페·PC카페·만화카페·단순 테이크아웃 매장 */
+var CAFE_FRANCHISE_RE = /스타벅스|투썸플레이스|투썸|이디야|할리스|메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|커피빈|폴바셋|파스쿠찌|탐앤탐스|엔제리너스|커피베이|커피에반하다|달콤커피|카페베네|카페봄봄|커피명가|우지커피|텐퍼센트커피|스탠브루|아리스타커피|테라로사|홍콩다방|카페마마스|공차|요거프레소|요거트월드|쥬씨|미스터빈|커피마마퀸|카페스톤|커피할매/;
+var CAFE_GENERIC_LEAF_RE = /^(카페|커피전문점|커피 ?전문점|디저트카페|테마카페|갤러리카페|라이브카페|북카페|독서카페|애견카페|동물카페|보드게임카페|만화카페|룸카페|키즈카페|인터넷카페|PC카페|스터디카페|무인카페|브런치카페|한옥카페|루프탑카페|베이커리|제과|제과점|빵집|다방|찻집|전통차|와플|도넛|아이스크림|빙수|케이크|마카롱|타르트|츄러스|호프|요리주점|일본식주점|이자카야|포차|주점|술집|펍|와인바|칵테일바|바|디저트|음료|스무디|버블티)$/;
+var CAFE_NO_SEAT_RE = /무인|스터디\s?카페|스터디\s?룸|보드게임|PC\s?방|피씨방|피시방|만화\s?카페|만화방|키즈\s?카페|룸\s?카페|셀프\s?카페|테이크\s?아웃|테이크아웃|포장\s?전문|픽업\s?전문|드라이브\s?스루|자판기|24시간?\s?무인/;
+function isFranchiseCafe(p) {
+  if (!p) return false;
+  var nm = String(p.name || p.place_name || '');
+  var cn = String(p.category_name || '');
+  var hay = nm + ' ' + cn;
+  if (CHAIN_RE.test(hay) || CAFE_FRANCHISE_RE.test(hay)) return true;
+  var parts = cn.split('>').map(function(s) { return s.trim(); }).filter(Boolean);
+  if (parts.length >= 3 && /카페|커피/.test(parts[1] || '')) {
+    var leaf = parts[parts.length - 1];
+    if (leaf && !CAFE_GENERIC_LEAF_RE.test(leaf)) {
+      /* 카테고리 말단 브랜드명이 상호에도 들어 있을 때만 프랜차이즈로 본다 */
+      var lb = leaf.replace(/\s+/g, '').toLowerCase();
+      if (lb && nm.replace(/\s+/g, '').toLowerCase().indexOf(lb) >= 0) return true;
+    }
+  }
+  return false;
+}
+function isNoSeatCafe(p) {
+  if (!p) return false;
+  return CAFE_NO_SEAT_RE.test(String(p.name || '') + ' ' + String(p.category_name || ''));
+}
+/* 카페 탭 정렬용 감점: 프랜차이즈·무인/스터디/보드게임/PC/테이크아웃은 일반 추천 뒤로 */
+function cafeDemoteScore(p) {
+  if (!p || p.cat !== 'cafe') return 0;
+  if (isNoSeatCafe(p)) return -6;
+  if (isFranchiseCafe(p)) return -4.5;
+  return 0;
+}
+/* 스페셜티·로스터리·베이커리·한옥·루프탑·브런치·디저트·뷰 특화 라벨 */
+function cafeSpecialtyOf(p) {
+  if (!p) return '';
+  var nm = String(p.name || '');
+  var cn = String(p.category_name || '');
+  var txt = nm + ' ' + cn + ' ' + String(p.menu || '');
+  if (/로스터리|로스팅|핸드드립|스페셜티|싱글\s?오리진|원두\s?직접/.test(txt)) return '로스터리';
+  if (/한옥/.test(txt)) return '한옥';
+  if (/루프탑|옥상|테라스/.test(txt)) return '루프탑';
+  if (/베이커리|제과점|빵집/.test(cn) || /베이커리|빵집|제과/.test(nm)) return '베이커리';
+  if (/브런치/.test(txt)) return '브런치';
+  if (/디저트카페/.test(cn) || /디저트|케이크|마카롱|타르트|푸딩|빙수|도넛|와플/.test(nm)) return '디저트';
+  if (/뷰|전망|오션|한강|바다|호수|정원/.test(nm)) return '뷰';
+  return '';
+}
 
 /* ---------- 카카오맵 panel3 open_hours 실제 영업시간 파싱 ----------
    가짜 영업시간은 만들지 않는다. panel3 응답에 open_hours 가 있을 때만 표시한다.
@@ -1159,6 +1316,12 @@ function pickRatingTargets(out, cat, cap, tier) {
         var sa = soloRankScore(a), sb = soloRankScore(b);
         if (sa !== sb) return sb - sa;
       }
+      if (cat === 'cafe') {
+        /* 카페 탭: 블로그·감성 매칭 또는 특화(로스터리·베이커리·한옥·디저트 등) 후보를 먼저 평점 조회 */
+        var ca = (a._nicafeHit ? 1 : 0) + (cafeSpecialtyOf(a) ? 1 : 0);
+        var cb = (b._nicafeHit ? 1 : 0) + (cafeSpecialtyOf(b) ? 1 : 0);
+        if (ca !== cb) return cb - ca;
+      }
       var fa = funScoreOf(a), fb = funScoreOf(b);
       if (fa !== fb) return fb - fa;
       var ra = a._refScore || 0, rb = b._refScore || 0;
@@ -1172,13 +1335,13 @@ function pickRatingTargets(out, cat, cap, tier) {
   var quotas;
   if (cat === 'stay') quotas = { stay: cap };
   else if (cat === 'all') quotas = { food: 10, cafe: 6, play: 5, see: 2 };
-  else if (cat === 'food') quotas = { food: 24 };
-  else if (cat === 'cafe') quotas = { cafe: 20 };
-  else if (cat === 'play') quotas = { play: 14 };
-  else if (cat === 'see') quotas = { see: 10 };
-  else if (cat === 'event') quotas = { event: 6 };
+  else if (cat === 'food') quotas = { food: 40 };
+  else if (cat === 'cafe') quotas = { cafe: 40 };
+  else if (cat === 'play') quotas = { play: 30 };
+  else if (cat === 'see') quotas = { see: 26 };
+  else if (cat === 'event') quotas = { event: 24 };
   else if (cat === 'cinema') quotas = { cinema: cap };
-  else if (cat === 'walk') quotas = { walk: 16, cafe: 6, food: 2 };
+  else if (cat === 'walk') quotas = { walk: 30, cafe: 6, food: 2 };
   else if (cat === 'solo') quotas = { solo: cap };
   else { quotas = {}; quotas[cat] = cap; }
   var picked = [], seen = {};
@@ -1694,9 +1857,11 @@ async function collectVerifyDocs(admin, q, key) {
     { kind: 'bbabang', text: 'site:web.bbabang.net ' + area, src: 'web' },
     { kind: 'bbabang', text: area + ' 빠방 방탈출 추천 인기', src: 'both' },
     { kind: 'bbabang', text: area + ' 방탈출 추천', src: 'blog' },
-    /* 느좋 카페: 블로그 후기 기반 감성 카페 */
+    /* 느좋 카페: 블로그·웹에서 실제로 언급된 감성·인스타 카페 (평점 기준과 함께 통과한 곳만 배지) */
     { kind: 'nicafe', text: area + ' 느좋 카페', src: 'both' },
-    { kind: 'nicafe', text: area + ' 감성 분위기 좋은 카페 추천', src: 'both' }
+    { kind: 'nicafe', text: area + ' 감성 카페', src: 'both' },
+    { kind: 'nicafe', text: area + ' 분위기 좋은 카페', src: 'both' },
+    { kind: 'nicafe', text: area + ' 인스타 카페', src: 'both' }
   ];
   var tasks = [];
   queries.forEach(function(qq) {
@@ -1736,7 +1901,9 @@ function applyVerifyToPlaces(out, docGroups) {
     if (hayByKind.insta.indexOf(nk) >= 0) badges.push('📸 인스타 핫플');
     if (hayByKind.map.indexOf(nk) >= 0) badges.push('🗺️ 네이버·구글 언급');
     if (p.cat === 'play' && hayByKind.bbabang.indexOf(nk) >= 0) badges.push('🔐 빠방 인기');
-    if (p.cat === 'cafe' && hayByKind.nicafe.indexOf(nk) >= 0 && !CHAIN_RE.test(p.name || '')) badges.push('☕ 느좋 카페');
+    /* 느좋 카페는 여기서 배지를 확정하지 않는다. 평점 조회 후 applyCafeFeelGood 에서
+       평점 기준 + (블로그·웹 매칭 또는 특화) 를 모두 통과한 곳에만 붙인다. */
+    if (p.cat === 'cafe') p._nicafeHit = (hayByKind.nicafe.indexOf(nk) >= 0);
     if (!badges.length) return;
     p.verifyBadges = badges;
     var clean = (p.badges || []).filter(function(b) { return !/^실시간$/.test(b) && badges.indexOf(b) < 0; });
@@ -1745,8 +1912,38 @@ function applyVerifyToPlaces(out, docGroups) {
       (badges.indexOf('🏛️ 지자체·업무추진비') >= 0 ? 3 : 0) +
       (badges.indexOf('📸 인스타 핫플') >= 0 ? 2.5 : 0) +
       (badges.indexOf('🗺️ 네이버·구글 언급') >= 0 ? 1.2 : 0) +
-      (badges.indexOf('🔐 빠방 인기') >= 0 ? 4 : 0) +
-      (badges.indexOf('☕ 느좋 카페') >= 0 ? 3 : 0);
+      (badges.indexOf('🔐 빠방 인기') >= 0 ? 4 : 0);
+  });
+}
+/* ---------- ✨ 느좋 카페 선발 (명확한 기준) ----------
+   · 제외: 프랜차이즈, 무인·스터디·보드게임·PC·만화카페, 단순 테이크아웃(포장) 매장, 술집(한잔)
+   · ① 카카오맵 실제 평점 4.0 이상 (또는 리뷰 10개 이상이면서 3.8 이상)
+   · ② 블로그·웹 교차 검색(느좋/감성/분위기 좋은/인스타 카페)에 실제 매칭됐거나
+     ③ 로스터리·베이커리·한옥·루프탑·브런치·디저트·뷰 특화가 확인된 곳
+   · 최종 정렬은 _verifyScore 가산으로 최상단 */
+function applyCafeFeelGood(out) {
+  out.forEach(function(p) {
+    if (!p || p.cat !== 'cafe') return;
+    var cn = String(p.category_name || '');
+    /* 한잔(술집·호프·이자카야·포차·와인바)은 느좋 카페 대상이 아니다 */
+    if (/(술집|호프|요리주점|일본식주점|이자카야|포차|주점|와인바|칵테일|펍)/.test(cn) && !/카페|커피|디저트|베이커리|제과/.test(cn)) return;
+    if (isFranchiseCafe(p) || isNoSeatCafe(p)) return;
+    var r = Number(p.rating);
+    var cnt = Number(p.reviewCount || 0) || 0;
+    if (!isFinite(r) || r <= 0) return;
+    var ratingOk = (r >= 4.0) || (cnt >= 10 && r >= 3.8);
+    if (!ratingOk) return;
+    var spec = cafeSpecialtyOf(p);
+    var blogHit = !!p._nicafeHit;
+    if (!spec && !blogHit) return;
+    var reason = spec ? spec : '블로그 감성 후기';
+    var badge = '✨ 느좋 · ' + reason + (spec ? ('·★' + (Math.round(r * 10) / 10)) : '');
+    var rest = (p.badges || []).filter(function(b) { return !/느좋/.test(b); });
+    p.badges = [badge].concat(rest);
+    p.verifyBadges = [badge].concat((p.verifyBadges || []).filter(function(b) { return !/느좋/.test(b); }));
+    p.feelGood = true;
+    p.feelGoodReason = reason;
+    p._verifyScore = (p._verifyScore || 0) + 4.5;
   });
 }
 /* 방탈출 추천: 빠방 매칭이 아니어도 빠방·코방에서 자주 언급되는 대표 브랜드 + 높은 평점이면 추천 상위로 */
@@ -1885,7 +2082,7 @@ module.exports = async function handler(req, res) {
     /* 실시간 행사 보강: 현재 연·월(KST) + 기준 지역(시·구·군·동) 웹·블로그 검색 (로컬 검색과 병렬 실행) */
     var eventRegion = (regionCtx && regionCtx.queryRegion) ? regionCtx.queryRegion : String(q || center.matched || center.addr || admin || '').trim();
     var eventWebPromise = null;
-    if (cat === 'event' || cat === 'all') {
+    if (!isKw && (cat === 'event' || cat === 'all')) {
       var evQuery = kstYearMonth() + ' ' + eventRegion + ' 팝업스토어 축제 전시 행사';
       var evTasks = [
         kakaoWebSearch('web', { query: evQuery, size: 20, sort: 'accuracy' }, key, 2500),
@@ -1945,6 +2142,12 @@ module.exports = async function handler(req, res) {
           return;
         }
         seen[doc.id] = 1;
+        /* 키워드 검색(kw): 유흥주점·나이트클럽·공간대여 같은 무관한 업종은 검색어가 그 계열이 아닐 때 제외 */
+        if (isKw) {
+          var kwHay = String(doc.category_name || '') + ' ' + String(doc.place_name || '');
+          if (/유흥시설|유흥주점|나이트|클럽|룸살롱|룸싸롱/.test(kwHay) && !/유흥|나이트|클럽|룸살롱|주점|룸싸롱/.test(kw)) return;
+          if (/공간대여|전문대행/.test(kwHay) && !/파티룸|공간|대여|연습실|스튜디오/.test(kw)) return;
+        }
         var dc = isKw ? catOfLoose(doc) : catOf(doc, item.job.hint);
         if (!dc) return;
         /* 산책 코스용 동반 카페·식당(walkCompanion)은 cat=walk에서만 함께 허용한다 */
@@ -1989,6 +2192,24 @@ module.exports = async function handler(req, res) {
 
     /* 숙소 종류 분류(호텔·리조트 / 모텔·부티크 / 펜션·게하) — 수집 직후 붙여 rating 대상 고를 때 쓴다 */
     if (cat === 'stay') out.forEach(function(p) { p.stayKind = stayKindOf(p); });
+
+    /* 키워드 검색 반경 자동 확장: 2km→5km→10km→20km 중 결과가 15곳 이상인 최소 반경을 사용한다 */
+    var usedRadius = radius;
+    if (isKw) {
+      var minReq = Math.max(1000, Math.min(20000, radius));
+      var kwSteps = KW_RADIUS_STEPS.filter(function(r) { return r >= minReq; });
+      if (!kwSteps.length) kwSteps = [minReq];
+      usedRadius = kwSteps[kwSteps.length - 1];
+      for (var ksi = 0; ksi < kwSteps.length; ksi++) {
+        var cntWithin = 0;
+        for (var koi = 0; koi < out.length; koi++) {
+          var dR = out[koi].distance;
+          if (dR === null || dR === undefined || dR <= kwSteps[ksi]) cntWithin++;
+        }
+        if (cntWithin >= 15) { usedRadius = kwSteps[ksi]; break; }
+      }
+      out = out.filter(function(p) { return p.distance === null || p.distance === undefined || p.distance <= usedRadius + 30; });
+    }
 
     /* 실시간 웹·블로그에서 찾은 행사 보강 (중복 제거) */
     if (eventWebPromise) {
@@ -2060,12 +2281,12 @@ module.exports = async function handler(req, res) {
       out.forEach(function(p) { var meta = outById[p.id]; if (meta) p._refScore = (meta.model ? 2 : 0) + (meta.gov ? 2 : 0); });
     }
 
-    /* 실제 평점·영업시간 조회: 상위 20~24곳(숙소는 45곳)을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다 */
+    /* 실제 평점·영업시간 조회: 상위 20~40곳(숙소는 60곳)을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다 */
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
-    var ratingCap = (cat === 'stay') ? 60 : 24;
+    var ratingCap = (cat === 'stay') ? 60 : (cat === 'all' ? 24 : 40);
     var ratingTargets = isKw
-      ? out.slice().sort(function(a, b) { return (a.distance === null ? 1e9 : a.distance) - (b.distance === null ? 1e9 : b.distance); }).slice(0, 24)
+      ? out.slice().sort(function(a, b) { return (a.distance === null ? 1e9 : a.distance) - (b.distance === null ? 1e9 : b.distance); }).slice(0, 36)
       : pickRatingTargets(out, cat, ratingCap, tier).filter(function(p) { return String(p.id).indexOf('web_ev_') !== 0; });
     var ratedCount = 0;
     var hoursCount = 0;
@@ -2113,6 +2334,9 @@ module.exports = async function handler(req, res) {
 
     /* 방탈출(빠방 인기·대표 브랜드) 추천 가산점 */
     applyPlayRecommend(out);
+
+    /* ✨ 느좋 카페: 평점 조회가 끝난 뒤 명확한 기준으로 선발·배지 부여 */
+    applyCafeFeelGood(out);
 
     /* 지자체 공공 인증(gov_certifications) 배지·가산점: 모범음식점·안심식당·백년가게·착한가격업소·위생등급 등 */
     out.forEach(function(p) {
@@ -2181,10 +2405,11 @@ module.exports = async function handler(req, res) {
         var wsa = walkRankScore(a), wsb = walkRankScore(b);
         if (wsa !== wsb) return wsb - wsa;
       }
-      /* 식당·카페·숙소: 카카오맵 평점 + 교차검증·인증 가산점으로 정렬(별점 있는 숙소를 미조회 숙소보다 위로) */
+      /* 식당·카페·숙소: 카카오맵 평점 + 교차검증·인증 가산점으로 정렬(별점 있는 숙소를 미조회 숙소보다 위로)
+         카페 탭은 프랜차이즈·무인/스터디/보드게임/PC·테이크아웃 매장을 일반 추천 뒤로 내린다 */
       if (isEat) {
-        var qa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + (a._refScore || 0);
-        var qb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) + (b._refScore || 0);
+        var qa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a) : 0);
+        var qb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b) : 0);
         if (qa !== qb) return qb - qa;
       }
       /* 놀거리(play)는 방탈출·보드게임·사격·양궁·VR·클라이밍·공방을 최상단으로, 지루한 곳은 뒤로 */
@@ -2221,7 +2446,7 @@ module.exports = async function handler(req, res) {
         out = out.slice(0, limit);
       }
     }
-    out.forEach(function(s, i) { delete s._refScore; delete s._verifyScore; delete s._certScore; delete s._sourceUrl; delete s._sourceHost; delete s._query; s.rank = i + 1; });
+    out.forEach(function(s, i) { delete s._refScore; delete s._verifyScore; delete s._certScore; delete s._nicafeHit; delete s._sourceUrl; delete s._sourceHost; delete s._query; s.rank = i + 1; });
 
     send(res, 200, {
       ok: true,
@@ -2233,6 +2458,8 @@ module.exports = async function handler(req, res) {
       mode: mode || null,
       center: { lat: center.lat, lng: center.lng, addr: center.addr || '', name: center.matched || q || '' },
       radius: radius,
+      usedRadius: isKw ? usedRadius : undefined,
+      kwTerms: isKw ? kwTermsOf(kw) : undefined,
       count: out.length,
       rawCount: rawCount,
       admin: admin || null,
