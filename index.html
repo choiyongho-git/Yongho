@@ -882,6 +882,9 @@
     .mainnav{gap:4px}
     .mainnavbtn{font-size:11px; padding:9px 1px}
   }
+  @media (max-width:340px){
+    .mainnavbtn{font-size:10.5px; letter-spacing:-.03em}
+  }
   .mainnavbtn[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper)}
   .mainnavbtn:active{transform:translateY(1px)}
 
@@ -5056,6 +5059,18 @@ function ytFormatDist(m){
   if(m >= 1000) return (Math.round(m/100)/10).toFixed(1) + 'km';
   return Math.max(10, Math.round(m/10)*10) + 'm';
 }
+/* 메뉴란에 영상 제목이 대신 들어간 항목은 '대표 메뉴'로 보여 주지 않는다 */
+function ytMenuText(s){
+  if(!s || !s.menu) return '';
+  var m = String(s.menu).trim();
+  if(!m) return '';
+  var vt = String(s.videoTitle || '').trim();
+  var norm = function(x){ return String(x).replace(/^\[sub\]\s*/,'').replace(/\s+/g, ' ').trim(); };
+  if(vt && (m === vt || norm(m) === norm(vt))) return '';
+  if(/^\[sub\]/.test(m)) return '';
+  if(/성시경의 먹을텐데\s*[l|]/.test(m)) return '';
+  return m;
+}
 function ytVideoButtonLabel(s){
   var ts = s && s.timestampSec;
   if(ts !== null && ts !== undefined && isFinite(+ts) && s.timestampLabel){
@@ -5162,8 +5177,10 @@ function ytCardHTML(s, d, ref){
   if(s.cuisine && s.cuisine !== '카페') areaBits.push(s.cuisine);
   else if(s.category && s.category !== '식당' && s.category !== '카페') areaBits.push(s.category);
   var area = areaBits.length ? '<span class="ytarea">'+esc(areaBits.join(' · '))+'</span>' : '';
-  var menu = s.menu ? '<div class="menu"><span>대표 메뉴</span>'+esc(s.menu)+'</div>' : '';
-  var hours = s.hoursText ? '<div class="yt-hours">🕒 '+esc(s.hoursText)+'</div>' : '<div class="yt-hours na">🕒 영업시간 미등록 · 방문 전 확인</div>';
+  var menuTxt = ytMenuText(s);
+  var menu = menuTxt ? '<div class="menu"><span>대표 메뉴</span>'+esc(menuTxt)+'</div>' : '';
+  var isOffDay = s.hoursText && !/\d/.test(String(s.hoursText));
+  var hours = s.hoursText ? (isOffDay ? '<div class="yt-hours na">🕒 '+esc(s.hoursText)+' (카카오맵 기준 · 방문 전 확인)</div>' : '<div class="yt-hours">🕒 '+esc(s.hoursText)+'</div>') : '<div class="yt-hours na">🕒 영업시간 미등록 · 방문 전 확인</div>';
   var addr = s.address ? '<div class="ytaddr">'+esc(s.address)+(s.phone ? ' · ☎ '+esc(s.phone) : '')+'</div>' : '';
   var note = s.note ? '<div class="note">'+esc(s.note)+'</div>' : '';
   var ts = s.timestampSec;
