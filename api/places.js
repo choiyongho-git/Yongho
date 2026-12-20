@@ -627,10 +627,8 @@ function leafOf(cn) {
 
 function pickImg(cat, text) {
   var t = String(text || '');
-  if (cat === 'stay') {
-    if (/풀빌라|리조트|호텔/.test(t)) return './assets/see_night.jpg';
-    return './assets/see_nature.jpg';
-  }
+  /* 숙소는 대표 풍경/폴백 이미지를 쓰지 않는다 — 카카오맵 panel3 공식 사진만 사용 (없으면 프론트에서 '등록된 사진 없음') */
+  if (cat === 'stay') return null;
   if (cat === 'cafe') {
     if (BAR_RE.test(t) || /와인|칵테일/.test(t)) return './assets/cafe_wine.jpg';
     if (/베이커리|빵|제과|디저트|케이크|도넛/.test(t)) return './assets/cafe_bakery.jpg';

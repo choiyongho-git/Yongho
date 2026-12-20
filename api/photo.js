@@ -100,6 +100,11 @@ module.exports = async function handler(req, res) {
     return;
   }
   var cat = String(qp.cat || '').trim().toLowerCase();
+  /* 숙소는 카카오맵 공식(panel3) 사진만 사용 — 무관한 웹 풍경 사진이 붙지 않도록 이미지 검색을 거부한다 */
+  if (cat === 'stay') {
+    send(res, 200, { ok: false, reason: 'stay_official_only' }, 'public, max-age=0, s-maxage=600');
+    return;
+  }
   var CTX = { food: '음식점 외관', cafe: '카페 외관', stay: '호텔 숙소 외관', play: '가게 외관', see: '입구 풍경', event: '축제 현장' };
   var queries = [];
   if (CTX[cat]) queries.push(q + ' ' + CTX[cat]);
