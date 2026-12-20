@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yongho-zeta.vercel.app/sitemap.xml
+Sitemap: https://ganeunjung-yh.vercel.app/sitemap.xml
