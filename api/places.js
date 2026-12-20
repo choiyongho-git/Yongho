@@ -249,12 +249,23 @@ async function keywordCenterOf(q, key) {
         return {
           lat: y2, lng: x2,
           addr: pick.road_address_name || pick.address_name || q,
-          matched: pick.place_name || q
+          matched: pick.place_name || q,
+          category_name: pick.category_name || '',
+          place_name: pick.place_name || ''
         };
       }
     }
   } catch (e) { /* no center */ }
   return null;
+}
+/* 키워드 추천 중심이 동네·역 같은 지명이 아니라 가게 상호인지 (예: '김화' → 김화칼국수 대전점) */
+function isShopLikeCenter(c) {
+  if (!c) return false;
+  var cn = String(c.category_name || '');
+  var nm = String(c.place_name || c.matched || '');
+  if (/(음식점|카페|주점|술집|소매|숙박|호텔|모텔|미용|약국|의원|병원|부동산|학원|편의점|마트|주차장|세탁|제과)/.test(cn)) return true;
+  if (/(식당|칼국수|막국수|국밥|고기|치킨|카페|커피|호프|포차|분식|빵집|베이커리|마트|약국|의원|학원|부동산|미용실|노래방|PC방)/.test(nm) && !/(역|터미널|시장|거리|공원|광장|마을)$/.test(nm)) return true;
+  return false;
 }
 async function resolveCenter(q, key) {
   var qs = String(q || '').trim();
@@ -297,7 +308,8 @@ async function resolveCenter(q, key) {
       var kwC = await keywordCenterOf(qs, key);
       if (kwC && kwC.error === 'invalid_api_key') return kwC;
       var pool = variantCands.slice(0, 4).slice();
-      if (kwC) pool.push(kwC);
+      /* 키워드 결과가 가게 상호(예: 김화칼국수)면 행정지명 후보를 우선한다 */
+      if (kwC && !isShopLikeCenter(kwC)) pool.push(kwC);
       var picked2 = await pickLivingAreaCandidate(pool, key);
       if (picked2) { delete picked2._rkey; return picked2; }
     }
