@@ -312,6 +312,7 @@ function parseIntent(question) {
     night: /야경|야간|노을|일몰|라이트|빛축제|밤바다|야시장|저녁\s*산책/.test(q),
     walk: /산책|걷기|걷고|걸어|공원|둘레길|트레킹|한강|자전거|피크닉|나들이/.test(q),
     culture: /전시|박물관|미술관|갤러리|볼거리|구경|공연|극장|영화|도서관|문화|역사|유적|체험관/.test(q),
+    theater: /연극|연극장|소극장|뮤지컬|공연장|극장|아트홀|대학로|씨어터/.test(q),
     course: /코스|일정|동선|루트|플랜|짜줘|짜 \s*줘|계획|순서/.test(q)
   };
 }
@@ -553,7 +554,7 @@ function planJobs(intent, kws, center, radius, prefix) {
   want.food = !!(intent.food || kws.foods.length || intent.date || intent.family);
   want.drink = !!(intent.drink || kws.drinks.length);
   want.cafe = !!(intent.cafe || kws.cafes.length || intent.date || intent.quiet || intent.sens || intent.solo || intent.indoor || intent.family);
-  want.see = !!(intent.night || intent.walk || intent.culture || intent.family);
+  want.see = !!(intent.night || intent.walk || intent.culture || intent.theater || intent.family);
   if (!want.play && !want.food && !want.drink && !want.cafe && !want.see) {
     want.play = want.food = want.cafe = true;
   }
@@ -585,7 +586,15 @@ function planJobs(intent, kws, center, radius, prefix) {
     addCatJob('AT4', 'see', 'see', 8);
     if (intent.night) addKwJob('야경', 'see', 'see', '야경', 6);
     else if (intent.walk) addKwJob('산책 공원', 'see', 'see', '산책', 6);
-    else if (intent.culture) addKwJob('전시 미술관', 'see', 'see', '전시·미술관', 6);
+    else if (intent.theater) {
+      addKwJob('연극장', 'see', 'see', '연극·공연', 8);
+      addKwJob('소극장', 'see', 'see', '소극장', 6);
+      addKwJob('공연장', 'see', 'see', '공연장', 6);
+    }
+    else if (intent.culture) {
+      addKwJob('전시 미술관', 'see', 'see', '전시·미술관', 8);
+      addKwJob('갤러리 전시회', 'see', 'see', '갤러리·전시회', 6);
+    }
   }
 
   if (jobs.length > 8) jobs = jobs.slice(0, 8);
@@ -878,7 +887,8 @@ function buildRequestLabel(intent, kws) {
   if (!kws.cafes.length && intent.cafe) add('카페');
   if (intent.night) add('야경');
   if (intent.walk) add('산책');
-  if (intent.culture) add('볼거리');
+  if (intent.theater) add('연극·공연');
+  if (intent.culture) add('전시·볼거리');
 
   var subject;
   if (subs.length) subject = subs.slice(0, 3).join('·');

@@ -318,7 +318,7 @@ function cinemaBrandOf(name) {
    · 노래방·연습실·연기학원·기획사·무대대여·구민회관/다목적 강당·영화관·식당/카페 등은 제외 */
 var THEATER_CAT_RE = /공연장|연극극장|연극|뮤지컬|예술극장|공연,?\s*연극/;
 var THEATER_NAME_RE = /연극장|소극장|극장|씨어터|시어터|아트홀|아트 ?홀|아트센터|예술극장|뮤지컬|theater|theatre|playhouse/i;
-var THEATER_DROP_RE = /노래방|노래연습장|연습실|연습장|연기학원|학원|아카데미|기획사|제작사|프로덕션|엔터테인먼트|매니지먼트|캐스팅|오디션|무대대여|대관|대여|렌탈|음향|조명|장비|강당|다목적|체육관|구민회관|군민회관|시민회관|주민센터|행정복지|복지관|문화원|문화의집|청소년|키즈|유아|영화관|영상관|상영관|시네마|CGV|롯데시네마|메가박스|씨네큐|DVD|성인|모텔|호텔|숙박|여관|부동산|병원|약국|카페|커피|음식점|주점|호프|식당|사진관|교회|성당|사찰|결혼|예식|연회|컨벤션|판매|대리점|본사|사옥|지사|운영실|지원센터|협회|공연기획|전시관|미술관|갤러리|화랑|박물관/;
+var THEATER_DROP_RE = /노래방|노래연습장|연습실|연습장|연기학원|학원|아카데미|기획사|제작사|프로덕션|엔터테인먼트|매니지먼트|캐스팅|오디션|무대대여|대관|대여|렌탈|음향|조명|장비|강당|다목적|체육관|구민회관|군민회관|시민회관|주민센터|행정복지|복지관|문화원|문화의집|청소년|키즈|유아|영화관|영상관|상영관|시네마|CGV|롯데시네마|메가박스|씨네큐|DVD|성인|모텔|호텔|숙박|여관|부동산|병원|약국|카페|커피|음식점|주점|호프|식당|사진관|교회|성당|사찰|결혼|예식|연회|컨벤션|판매|대리점|본사|사옥|지사|운영실|지원센터|협회|공연기획|전시관|미술관|갤러리|화랑|박물관|소품|공연용품|무대장치|무대제작|무대설치|라운지/;
 function theaterKindOf(doc) {
   var cn = String((doc && doc.category_name) || '');
   var pn = String((doc && doc.place_name) || '');
@@ -2605,10 +2605,18 @@ module.exports = async function handler(req, res) {
         if (!isFinite(dd) || dd < 0) dd = 0;
         return Math.min(20, dd) * w;
       }
-      /* 키워드 검색 결과: 평점·교차검증 점수(거리 감점 반영) → 가까운 순 */
+      /* 키워드 검색 결과: 평점·교차검증 점수(거리 감점 반영) → 가까운 순
+         연극·공연·전시 계열 검색어면 해당 유형(연극장·전시 공간)을 위로, 무관한 곳은 아래로 */
       if (isKw) {
-        var kqa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) - dPen(a, 0.45);
-        var kqb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) - dPen(b, 0.45);
+        var kwT = /연극|연극장|소극장|뮤지컬|공연|극장|아트홀|대학로|씨어터/.test(kw);
+        var kwE = /전시|미술관|갤러리|전시관|미디어아트|사진전|기획전|특별전/.test(kw);
+        function kwRel(p) {
+          if (kwT) return (p.cat === 'cinema') ? 3 : -2;
+          if (kwE) return p.exhibition ? 3 : -2.5;
+          return 0;
+        }
+        var kqa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + kwRel(a) - dPen(a, 0.45);
+        var kqb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) + kwRel(b) - dPen(b, 0.45);
         if (Math.abs(kqa - kqb) > 1e-9) return kqb - kqa;
         var kda = a.distance === null ? 1e9 : a.distance, kdb = b.distance === null ? 1e9 : b.distance;
         if (kda !== kdb) return kda - kdb;
