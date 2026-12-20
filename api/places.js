@@ -188,28 +188,53 @@ function docList(r) {
   return r.body.documents;
 }
 
-/* ---------- 1) 지역명 → 중심 좌표 ---------- */
-async function resolveCenter(q, key) {
-  /* 1-a) 주소 검색: '연희동', '정자동', '속초' 같은 행정구역명에 정확 */
+/* ---------- 1) 지역명 → 중심 좌표 ----------
+   원칙: 가게 상호보다 행정지명(읍·면·리·동)을 우선하고,
+   같은 이름의 행정구역이 여러 도에 있으면 실제 생활권(주변 음식점·카페가 많은 곳)을 고른다. */
+var RESOLVE_ADMIN_SUFFIX_RE = /(동|읍|면|리|가|시|군|구)$/;
+function addrCenterFromDoc(doc) {
+  if (!doc) return null;
+  var x = parseFloat(doc.x), y = parseFloat(doc.y);
+  if (!isFinite(x) || !isFinite(y)) return null;
+  var addr = doc.address_name || doc.road_address_name || '';
+  var a = doc.address || {};
+  var regKey = [a.region_1depth_name, a.region_2depth_name, a.region_3depth_name, a.region_4depth_name].filter(Boolean).join(' ');
+  return {
+    lat: y, lng: x,
+    addr: addr,
+    matched: addr,
+    region1: a.region_1depth_name || '',
+    region2: a.region_2depth_name || '',
+    region3: a.region_3depth_name || a.region_4depth_name || '',
+    _rkey: regKey || addr || (y.toFixed(3) + ',' + x.toFixed(3))
+  };
+}
+/* 동명 지역 후보 중 실제 생활권(주변 음식점·카페 밀도가 높은 곳)을 고른다.
+   예: '내대리'는 충남 부여군과 강원 철원군에 둘 다 있어 밀도로 판별한다. */
+async function pickLivingAreaCandidate(cands, key) {
+  if (!cands.length) return null;
+  if (cands.length === 1) return cands[0];
+  var scored = await Promise.all(cands.map(function(c) {
+    return Promise.all([
+      kakao('category', { category_group_code: 'FD6', x: c.lng, y: c.lat, radius: 2500, size: 1 }, key, 3000),
+      kakao('category', { category_group_code: 'CE7', x: c.lng, y: c.lat, radius: 2500, size: 1 }, key, 3000)
+    ]).then(function(rs) {
+      var total = 0, ok = false;
+      rs.forEach(function(r) {
+        if (r && r.ok && r.body && r.body.meta && isFinite(+r.body.meta.total_count)) { total += +r.body.meta.total_count; ok = true; }
+      });
+      return { c: c, n: ok ? total : -1 };
+    }, function() { return { c: c, n: -1 }; });
+  }));
+  var best = scored[0];
+  for (var i = 1; i < scored.length; i++) {
+    if (scored[i].n > best.n) best = scored[i];
+  }
+  return best.c;
+}
+async function keywordCenterOf(q, key) {
   try {
-    var a = await kakao('address', { query: q, size: 1 }, key);
-    if (a.status === 401 || a.status === 403) return { error: 'invalid_api_key', status: a.status };
-    var ad = docList(a);
-    if (ad.length) {
-      var x = parseFloat(ad[0].x), y = parseFloat(ad[0].y);
-      if (isFinite(x) && isFinite(y)) {
-        return {
-          lat: y, lng: x,
-          addr: ad[0].address_name || ad[0].road_address_name || q,
-          matched: ad[0].address_name || q
-        };
-      }
-    }
-  } catch (e) { /* fall through to keyword */ }
-
-  /* 1-b) 키워드 검색 폴백: '홍대', '성수' 처럼 행정동명이 아닌 동네 이름 */
-  try {
-    var k = await kakao('keyword', { query: q, size: 5 }, key);
+    var k = await kakao('keyword', { query: q, size: 10 }, key);
     if (k.status === 401 || k.status === 403) return { error: 'invalid_api_key', status: k.status };
     var kd = docList(k);
     if (kd.length) {
@@ -229,8 +254,57 @@ async function resolveCenter(q, key) {
       }
     }
   } catch (e) { /* no center */ }
-
   return null;
+}
+async function resolveCenter(q, key) {
+  var qs = String(q || '').trim();
+  if (!qs) return null;
+  var sq = qs.replace(/\s+/g, '');
+  var variants = [qs];
+  /* '내대'처럼 행정 접미사가 없는 짧은 이름은 '리·읍·면·동'을 붙여 행정지명으로 먼저 찾아본다
+     (가게 이름 '내대막국수'보다 행정리 '내대리'를 우선하기 위함) */
+  if (!RESOLVE_ADMIN_SUFFIX_RE.test(sq) && /^[가-힣]{2,4}$/.test(sq)) {
+    ['리', '읍', '면', '동'].forEach(function(suf) {
+      if (variants.indexOf(sq + suf) < 0) variants.push(sq + suf);
+    });
+  }
+  /* 1-a) 주소 검색: '연희동', '정자동', '속초' 같은 행정구역명에 정확 */
+  try {
+    var addrResults = await Promise.all(variants.map(function(v) {
+      return kakao('address', { query: v, size: 15 }, key, 4000).then(function(r) { return { v: v, r: r }; }, function() { return { v: v, r: null }; });
+    }));
+    var authErr = null;
+    var exactCands = [], variantCands = [], candSeen = {};
+    addrResults.forEach(function(x) {
+      var r = x.r;
+      if (r && (r.status === 401 || r.status === 403)) { authErr = r.status; return; }
+      docList(r).forEach(function(d) {
+        var c = addrCenterFromDoc(d);
+        if (!c) return;
+        if (candSeen[c._rkey]) return;
+        candSeen[c._rkey] = 1;
+        if (x.v === qs) exactCands.push(c); else variantCands.push(c);
+      });
+    });
+    if (authErr && !exactCands.length && !variantCands.length) return { error: 'invalid_api_key', status: authErr };
+    if (exactCands.length) {
+      var picked = await pickLivingAreaCandidate(exactCands.slice(0, 5), key);
+      if (picked) { delete picked._rkey; return picked; }
+    }
+    if (variantCands.length) {
+      /* 접미사를 붙여 찾은 행정지명 후보와 키워드 검색 결과(동네 이름·역·가게)를
+         생활권 밀도로 비교한다. '신촌'(서울)이 '신촌리'(시골)로 튀지 않게 하기 위함. */
+      var kwC = await keywordCenterOf(qs, key);
+      if (kwC && kwC.error === 'invalid_api_key') return kwC;
+      var pool = variantCands.slice(0, 4).slice();
+      if (kwC) pool.push(kwC);
+      var picked2 = await pickLivingAreaCandidate(pool, key);
+      if (picked2) { delete picked2._rkey; return picked2; }
+    }
+  } catch (e) { /* fall through to keyword */ }
+
+  /* 1-b) 키워드 검색 폴백: '홍대', '성수' 처럼 행정동명이 아닌 동네 이름 */
+  return await keywordCenterOf(qs, key);
 }
 
 /* ---------- 2) 업종 분류 · 정규화 ---------- */
@@ -874,15 +948,16 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   var wantEvent = (cat === 'event' || cat === 'all');
 
   var hotPrefix = q ? (q + ' ') : '';
-  /* 카테고리 기본 조회: 개별 탭은 페이지를 더 넘겨 근처 가게를 최대한 모은다 */
+  /* 카테고리 기본 조회: 개별 탭·전체는 페이지를 더 넘겨 근처 가게를 최대한 모은다
+     (읍·면·리에서 반경을 넓혔을 때 음식점이 20곳 이상 채워지도록 FD6·CE7을 45곳씩 수집) */
   if (wantFood) {
-    var fdPages = (cat === 'food') ? [1, 2, 3] : (cat === 'cafe' ? [1, 2] : [1]);
+    var fdPages = (cat === 'food' || cat === 'all') ? [1, 2, 3] : (cat === 'cafe' ? [1, 2] : [1]);
     fdPages.forEach(function(pg) {
       jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'FD6', page: pg, sort: 'distance' }, c) });
     });
   }
   if (wantCafe) {
-    var cePages = (cat === 'cafe') ? [1, 2, 3] : [1];
+    var cePages = (cat === 'cafe') ? [1, 2, 3] : (cat === 'all' ? [1, 2] : [1]);
     cePages.forEach(function(pg) {
       jobs.push({ endpoint: 'category', hint: null, params: Object.assign({ category_group_code: 'CE7', page: pg, sort: 'distance' }, c) });
     });
@@ -1035,11 +1110,13 @@ function isNoSeatCafe(p) {
   if (!p) return false;
   return CAFE_NO_SEAT_RE.test(String(p.name || '') + ' ' + String(p.category_name || ''));
 }
-/* 카페 탭 정렬용 감점: 프랜차이즈·무인/스터디/보드게임/PC/테이크아웃은 일반 추천 뒤로 */
-function cafeDemoteScore(p) {
+/* 카페 탭 정렬용 감점: 프랜차이즈는 도심에서도 완만하게(-1점)만 뒤로 밀고,
+   읍·면·리 소규모 지역에서는 감점하지 않아 거리·평점순으로 자연스럽게 뜨게 한다.
+   ✨ 느좋 배지에서는 강제로 제외된다(applyCafeFeelGood). */
+function cafeDemoteScore(p, smallTown) {
   if (!p || p.cat !== 'cafe') return 0;
-  if (isNoSeatCafe(p)) return -6;
-  if (isFranchiseCafe(p)) return -4.5;
+  if (isNoSeatCafe(p)) return smallTown ? -1.5 : -4;
+  if (isFranchiseCafe(p)) return smallTown ? 0 : -1.0;
   return 0;
 }
 /* 스페셜티·로스터리·베이커리·한옥·루프탑·브런치·디저트·뷰 특화 라벨 */
@@ -1472,7 +1549,7 @@ function pickRatingTargets(out, cat, cap, tier) {
 /* 정렬용: 실제 평점이 높고 리뷰가 많을수록 높은 점수
    - 리뷰가 너무 적은 5.0 은 4.0 쪽으로 수렴(베이지안 보정)시켜 소수 리뷰 후기가 1등을 차지하지 않게 한다
    - 평점 3.5 미만은 음수로 내려 미조회 식당보다 뒤로 보낸다 */
-function ratingScoreOf(p) {
+function ratingScoreOf(p, smallTown) {
   if (p.rating === null || p.rating === undefined) return 0;
   var r = Number(p.rating);
   if (!isFinite(r) || r <= 0) return 0;
@@ -1480,7 +1557,8 @@ function ratingScoreOf(p) {
   var wr = (r * cnt + 4.0 * 15) / (cnt + 15);   /* 리뷰 15개 분량의 4.0점 사전분포로 보정 */
   var s = (wr - 3.3) + Math.min(1.6, Math.log(cnt + 1) / Math.LN10) * 0.45;
   if (r < 3.5) s -= 1.2;   /* 저평점은 미조회(0)보다 뒤로 */
-  if (CHAIN_RE.test((p.name || '') + ' ' + (p.category_name || ''))) s -= 1.0;
+  /* 프랜차이즈는 도심에서도 완만하게(-1점)만 감점, 읍·면·리 소규모 지역에서는 감점 없음 */
+  if (!smallTown && CHAIN_RE.test((p.name || '') + ' ' + (p.category_name || ''))) s -= 1.0;
   return s;
 }
 
@@ -2149,6 +2227,49 @@ function applyPlayRecommend(out) {
   });
 }
 
+/* ---------- 3-d) 반경 자동 확장 · 소규모(읍·면·리) 판별 ----------
+   어느 작은 읍·면·리·외딴 현위치를 찍어도 주변 실제 음식점이 20곳 이상 나오도록,
+   2km 결과가 부족하면 5→10→15→20km로 반경을 넓혀 재조회한다. */
+var EXPAND_STEPS = [2000, 5000, 10000, 15000, 20000];
+var EXPAND_MIN = {
+  all: { food: 20 },
+  food: { food: 20 },
+  cafe: { cafe: 20 },
+  play: { play: 15 },
+  see: { see: 15 },
+  event: { event: 10 },
+  cinema: { cinema: 12 },
+  walk: { walk: 8 },
+  solo: { solo: 12 }
+};
+function meetsExpandNeed(list, cat, rad) {
+  var spec = EXPAND_MIN[cat];
+  if (!spec) return true;
+  var within = list.filter(function(p) {
+    return p.distance === null || p.distance === undefined || p.distance <= rad + 30;
+  });
+  for (var k in spec) {
+    if (!Object.prototype.hasOwnProperty.call(spec, k)) continue;
+    var n = 0;
+    for (var i = 0; i < within.length; i++) { if (within[i].cat === k) n++; }
+    if (n < spec[k]) return false;
+  }
+  return true;
+}
+/* 주소가 읍·면·리 단위인 소규모 지역인지 (예: 강원특별자치도 철원군 갈말읍 신철원리) */
+function isSmallTownArea(center, q) {
+  var txt = String((center && center.addr) || '');
+  var toks = txt.split(/\s+/).filter(Boolean);
+  for (var i = 0; i < toks.length; i++) {
+    var t = toks[i];
+    if (/(읍|면)$/.test(t)) return true;
+    if (/리$/.test(t) && !/(로|길|고등학교|대학교)$/.test(t)) return true;
+  }
+  var qs = String(q || '').trim();
+  if (qs && /(읍|면|리)$/.test(qs)) return true;
+  return false;
+}
+
 /* ---------- 4) 핸들러 ---------- */
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') {
@@ -2303,7 +2424,15 @@ module.exports = async function handler(req, res) {
     /* 교차 검증: 블루리본·지자체 업무추진비·네이버/구글·인스타 핫플 (로컬 검색과 병렬 실행) */
     var verifyPromise = (!isKw && !isSolo && cat !== 'stay' && cat !== 'event' && cat !== 'cinema' && cat !== 'walk') ? collectVerifyDocs(admin, q, key) : Promise.resolve([]);
 
-    var jobs = isKw ? buildKwJobs(kw, center, radius) : buildJobs(cat, q, center, radius, tier, admin, regionCtx);
+    var seen = {};
+    var outById = {};
+    var forcedTier = (cat === 'stay') ? tier : null;
+    var rawCount = 0;
+    var out = [];
+
+    /* 라운드(반경 rd) 하나를 카카오에 병렬 조회해 out 에 합친다. 반경 자동 확장 재조회에도 같은 함수를 쓴다 */
+    async function collectRound(rd) {
+    var jobs = isKw ? buildKwJobs(kw, center, rd) : buildJobs(cat, q, center, rd, tier, admin, regionCtx);
     var settled = await Promise.all(jobs.map(function(job) {
       return kakao(job.endpoint, job.params, key, job.timeout || 4000).then(function(r) {
         return { job: job, r: r };
@@ -2314,25 +2443,11 @@ module.exports = async function handler(req, res) {
 
     var authFailed = settled.some(function(x) { return x.r && (x.r.status === 401 || x.r.status === 403); });
     var anyOk = settled.some(function(x) { return x.r && x.r.ok; });
-    if (authFailed && !anyOk) {
-      send(res, 502, { ok: false, reason: 'invalid_api_key', message: '카카오 REST API 키가 올바르지 않아요.' });
-      return;
-    }
-    if (!anyOk) {
-      var dbgMsg = String(qp.dbg || '') === '1' ? (' ' + settled.map(function(x) { return (x.r ? x.r.status : 'err'); }).join(',')) : '';
-      send(res, 502, { ok: false, reason: 'upstream_error', message: '카카오 로컬 API 호출에 실패했어요.' + dbgMsg });
-      return;
-    }
-
-    var seen = {};
-    var outById = {};
-    var forcedTier = (cat === 'stay') ? tier : null;
-    var rawCount = 0;
-    var out = [];
+    if (!anyOk) return { ok: false, authFailed: authFailed, settled: settled };
     settled.forEach(function(item) {
       var docs = docList(item.r);
-      var jobRadius = (item.job.params && item.job.params.radius) ? Number(item.job.params.radius) : radius;
-      var limitDist = item.job.tag ? Math.max(radius, 3000) + 300 : Math.max(radius, jobRadius || 0) + 300;
+      var jobRadius = (item.job.params && item.job.params.radius) ? Number(item.job.params.radius) : rd;
+      var limitDist = item.job.tag ? Math.max(rd, 3000) + 300 : Math.max(rd, jobRadius || 0) + 300;
       docs.forEach(function(doc) {
         if (!doc || !doc.id) return;
         rawCount++;
@@ -2392,6 +2507,19 @@ module.exports = async function handler(req, res) {
         outById[place.id] = { place: place, model: (tag === 'model'), gov: (tag === 'gov'), review: false, score: 0 };
       });
     });
+    return { ok: true, authFailed: false };
+    }
+
+    var round0 = await collectRound(radius);
+    if (!round0.ok) {
+      if (round0.authFailed) {
+        send(res, 502, { ok: false, reason: 'invalid_api_key', message: '카카오 REST API 키가 올바르지 않아요.' });
+        return;
+      }
+      var dbgMsg = String(qp.dbg || '') === '1' ? (' ' + round0.settled.map(function(x) { return (x.r ? x.r.status : 'err'); }).join(',')) : '';
+      send(res, 502, { ok: false, reason: 'upstream_error', message: '카카오 로컬 API 호출에 실패했어요.' + dbgMsg });
+      return;
+    }
 
     /* 숙소 종류 분류(호텔·리조트 / 모텔·부티크 / 펜션·게하) — 수집 직후 붙여 rating 대상 고를 때 쓴다 */
     if (cat === 'stay') out.forEach(function(p) { p.stayKind = stayKindOf(p); });
@@ -2410,6 +2538,22 @@ module.exports = async function handler(req, res) {
           if (dR === null || dR === undefined || dR <= kwSteps[ksi]) cntWithin++;
         }
         if (cntWithin >= 15) { usedRadius = kwSteps[ksi]; break; }
+      }
+      out = out.filter(function(p) { return p.distance === null || p.distance === undefined || p.distance <= usedRadius + 30; });
+    } else if (EXPAND_MIN[cat]) {
+      /* 읍·면·리·외딴 현위치 범용 반경 자동 확장:
+         요청 반경 결과가 기준(음식점 20곳 등)에 못 미치면 5→10→15→20km로 넓혀 다시 조회한다 */
+      var expSteps = EXPAND_STEPS.filter(function(r) { return r >= radius; });
+      if (!expSteps.length) expSteps = [radius];
+      for (var exi = 0; exi < expSteps.length; exi++) {
+        var stR = expSteps[exi];
+        if (stR > radius) {
+          if (Date.now() - tStart > 5200) break; /* 서버리스 10초 제한 안에서 확장 */
+          var rr = await collectRound(stR);
+          if (!rr.ok) break;
+        }
+        usedRadius = stR;
+        if (meetsExpandNeed(out, cat, stR)) break;
       }
       out = out.filter(function(p) { return p.distance === null || p.distance === undefined || p.distance <= usedRadius + 30; });
     }
@@ -2597,6 +2741,18 @@ module.exports = async function handler(req, res) {
       }
     }
 
+    /* 소규모 지역(읍·면·리 또는 2km 안에 음식점·카페가 드문 곳): 프랜차이즈 감점을 적용하지 않는다.
+       대도시 핫플 도심에서는 프랜차이즈를 완만하게(-1점 내외)만 뒤로 보낸다. */
+    var smallTown = isSmallTownArea(center, q);
+    if (!smallTown && (cat === 'all' || cat === 'food' || cat === 'cafe')) {
+      var nearCount = 0;
+      for (var nci = 0; nci < out.length; nci++) {
+        var np = out[nci];
+        if ((np.cat === 'food' || np.cat === 'cafe') && np.distance !== null && np.distance !== undefined && np.distance <= 2000) nearCount++;
+      }
+      if (nearCount < 12) smallTown = true;
+    }
+
     out.sort(function(a, b) {
       /* 개별 탭·키워드 검색은 "근처 가게"가 우선이 되도록 거리 감점을 섞는다 (전체 코스·숙소는 기존 그대로) */
       var isTab = (cat !== 'all' && cat !== 'stay');
@@ -2615,8 +2771,8 @@ module.exports = async function handler(req, res) {
           if (kwE) return p.exhibition ? 3 : -2.5;
           return 0;
         }
-        var kqa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + kwRel(a) - dPen(a, 0.45);
-        var kqb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) + kwRel(b) - dPen(b, 0.45);
+        var kqa = ratingScoreOf(a, smallTown) + (a._verifyScore || 0) + (a._certScore || 0) + kwRel(a) - dPen(a, 0.45);
+        var kqb = ratingScoreOf(b, smallTown) + (b._verifyScore || 0) + (b._certScore || 0) + kwRel(b) - dPen(b, 0.45);
         if (Math.abs(kqa - kqb) > 1e-9) return kqb - kqa;
         var kda = a.distance === null ? 1e9 : a.distance, kdb = b.distance === null ? 1e9 : b.distance;
         if (kda !== kdb) return kda - kdb;
@@ -2638,8 +2794,8 @@ module.exports = async function handler(req, res) {
         }
         var vkr = seeRank(a) - seeRank(b);
         if (vkr !== 0) return vkr;
-        var vqa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) - dPen(a, 0.4);
-        var vqb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) - dPen(b, 0.4);
+        var vqa = ratingScoreOf(a, smallTown) + (a._verifyScore || 0) + (a._certScore || 0) - dPen(a, 0.4);
+        var vqb = ratingScoreOf(b, smallTown) + (b._verifyScore || 0) + (b._certScore || 0) - dPen(b, 0.4);
         if (Math.abs(vqa - vqb) > 1e-9) return vqb - vqa;
         var vda = a.distance === null ? 1e9 : a.distance, vdb = b.distance === null ? 1e9 : b.distance;
         if (vda !== vdb) return vda - vdb;
@@ -2670,8 +2826,8 @@ module.exports = async function handler(req, res) {
       /* 식당·카페·숙소: 카카오맵 평점 + 교차검증·인증 가산점으로 정렬(별점 있는 숙소를 미조회 숙소보다 위로)
          카페 탭은 프랜차이즈·무인/스터디/보드게임/PC·테이크아웃 매장을 일반 추천 뒤로 내린다 */
       if (isEat) {
-        var qa = ratingScoreOf(a) + (cat === 'cafe' ? cafeSortVerify(a) : (a._verifyScore || 0)) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a) : 0) - (isTab ? dPen(a, 0.4) : 0);
-        var qb = ratingScoreOf(b) + (cat === 'cafe' ? cafeSortVerify(b) : (b._verifyScore || 0)) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b) : 0) - (isTab ? dPen(b, 0.4) : 0);
+        var qa = ratingScoreOf(a, smallTown) + (cat === 'cafe' ? cafeSortVerify(a) : (a._verifyScore || 0)) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a, smallTown) : 0) - (isTab ? dPen(a, 0.4) : 0);
+        var qb = ratingScoreOf(b, smallTown) + (cat === 'cafe' ? cafeSortVerify(b) : (b._verifyScore || 0)) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b, smallTown) : 0) - (isTab ? dPen(b, 0.4) : 0);
         if (qa !== qb) return qb - qa;
       }
       /* 놀거리(play)는 방탈출·보드게임·사격·양궁·VR·클라이밍·공방을 최상단으로, 지루한 곳은 뒤로 */
@@ -2682,7 +2838,7 @@ module.exports = async function handler(req, res) {
       var ra = (a._refScore || 0) + (a._verifyScore || 0) + (a._certScore || 0) - (isTab ? dPen(a, 0.4) : 0), rb = (b._refScore || 0) + (b._verifyScore || 0) + (b._certScore || 0) - (isTab ? dPen(b, 0.4) : 0);
       if (ra !== rb) return rb - ra;
       if (!isEat) {
-        var qa2 = ratingScoreOf(a) - (isTab ? dPen(a, 0.4) : 0), qb2 = ratingScoreOf(b) - (isTab ? dPen(b, 0.4) : 0);
+        var qa2 = ratingScoreOf(a, smallTown) - (isTab ? dPen(a, 0.4) : 0), qb2 = ratingScoreOf(b, smallTown) - (isTab ? dPen(b, 0.4) : 0);
         if (Math.abs(qa2 - qb2) > 1e-9) return qb2 - qa2;
       }
       var da = a.distance === null ? 1e9 : a.distance;
@@ -2720,7 +2876,9 @@ module.exports = async function handler(req, res) {
       mode: mode || null,
       center: { lat: center.lat, lng: center.lng, addr: center.addr || '', name: center.matched || q || '' },
       radius: radius,
-      usedRadius: isKw ? usedRadius : undefined,
+      usedRadius: usedRadius,
+      expanded: (usedRadius > radius) || undefined,
+      smallTown: smallTown || undefined,
       kwTerms: isKw ? kwTermsOf(kw) : undefined,
       count: out.length,
       rawCount: rawCount,

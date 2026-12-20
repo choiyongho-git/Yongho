@@ -1239,7 +1239,7 @@ var state = {
   when:'now', party:'duo',
   now:{ anchor:'a_seoul', minutes:120, time:'', move:'transit' },
   trip:{ regions:['cheorwon'], nights:1, start:'', move:'car' },
-  custom:null,
+  custom:null, customCoord:null,
   pick:{type:'anchor', id:'a_seoul'},
   group:'seoul', cat:'all', subProv:null, regionFold:false,
   semantic:null, kw:'',
@@ -1673,6 +1673,34 @@ var REROLL_SEEN = {};
 function isChainSpot(s){
   return CHAIN_RE.test((s.name||'') + ' ' + (s.category_name||''));
 }
+/* 읍·면·리 등 소규모 지역인지: 주소가 읍·면·리 단위이거나 2km 안에 음식점·카페가 드물면 true.
+   소규모 지역에서는 프랜차이즈를 감점하지 않고 거리·평점순으로 자연스럽게 띄운다.
+   (✨ 느좋 배지 제외는 서버 applyCafeFeelGood 에서 그대로 유지) */
+function isSmallAreaCtx(){
+  var parts = [];
+  try { if(RT && RT.center && RT.center.addr) parts.push(String(RT.center.addr)); } catch(e){}
+  try { if(RT && RT.query) parts.push(String(RT.query)); } catch(e){}
+  try { if(!RT && state.custom) parts.push(String(state.custom)); } catch(e){}
+  try {
+    if(typeof currentAnchor === 'function'){
+      var an = currentAnchor();
+      if(an){ parts.push(String(an.name||'')); parts.push(String(an.sub||'')); }
+    }
+  } catch(e){}
+  var txt = parts.join(' ');
+  if(/(^|\s)\S*(읍|면)(\s|$)/.test(txt) || /(^|\s)\S*리(\s|$)/.test(txt)) return true;
+  try {
+    var zone = (RT && RT.regionId) || (currentAnchor() && currentAnchor().region);
+    var near = 0;
+    for(var j=0;j<SPOTS.length;j++){
+      var s = SPOTS[j];
+      if(s.zone !== zone || (s.cat !== 'food' && s.cat !== 'cafe')) continue;
+      if(s.distance !== null && s.distance !== undefined && isFinite(+s.distance) && +s.distance <= 2100) near++;
+    }
+    if(near > 0 && near < 12) return true;
+  } catch(e){}
+  return false;
+}
 /* 20~30대 찐 놀거리 (방탈출·보드게임·사격·양궁·VR·클라이밍·공방·오락실·코인노래방·LP바·루프탑·포토부스·소품샵 등) */
 var FUN_PLAY_RE = /방탈출|보드게임|보드카페|사격|양궁|VR|브이알|클라이밍|볼더링|공방|향수|반지|터프팅|도자기|원데이|클래스|오락실|아케이드|코인노래방|노래방|PC방|피씨방|만화카페|만화방|동물카페|고양이카페|강아지카페|루프탑|옥상|포토부스|포토 ?스튜디오|사진관|소품|편집숍|편집샵|LP|레코드|볼링|당구|포켓볼|스크린야구|스크린골프|스케이트|카트|탁구|이색|체험|레저|서바이벌|짚라인|룸카페|다트|스파|찜질|수영/;
 var BORING_RE = /공원|산책|둘레길|트레킹|전시|박물관|미술관|기념관|과학관|갤러리|도서관|수목원|정원|유적|사찰|성당|교회|서원|향교|광장|숲|호수|저수지|전망대|비석|동상/;
@@ -1707,8 +1735,8 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       var d = ref ? distM(ref, s) / 1000 : 0;
       var score = d;
       if(variant > 0 && REROLL_SEEN[s.id]) score += 40;
-      /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 */
-      if(isChainSpot(s)) score += 12;
+      /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 (읍·면·리 소규모 지역은 감점 없음, 도심은 완만하게) */
+      if(isChainSpot(s)) score += isSmallAreaCtx() ? 0 : 1.0;
       /* 실제 평점이 높고 리뷰가 많은 식당·카페를 우선 추천 */
       if(s.cat === 'food' || s.cat === 'cafe'){
         var rv = ratingValue(s);
@@ -2493,7 +2521,12 @@ var HOTPLACES = [
   {name:'양양', q:'양양', city:'강원 양양군', desc:'서핑·바다·낙산사', aliases:['양양군']},
   {name:'강릉 안목', q:'강릉 안목', city:'강원 강릉시', desc:'바다·커피거리', aliases:['안목','안목해변','안목커피거리']},
   {name:'강릉 경포', q:'강릉 경포', city:'강원 강릉시', desc:'경포호·바다·산책', aliases:['경포','경포대','경포해변']},
-  {name:'철원 동송', q:'철원 동송', city:'강원 철원군', desc:'이평리·고석정', aliases:['동송','동송읍','철원','철원군']},
+  {name:'철원 동송', q:'철원군 동송읍 이평리', city:'강원 철원군', desc:'동송읍·이평리·고석정', lat:38.2072, lng:127.2082, aliases:['동송','동송읍','동송읍 이평리','이평리','철원 동송','철원','철원군']},
+  {name:'신철원', q:'철원군 갈말읍 신철원리', city:'강원 철원군', desc:'갈말읍·신철원리 생활권', lat:38.1238, lng:127.3419, aliases:['신철원','신철원리','갈말읍 신철원리','철원 신철원']},
+  {name:'문혜리', q:'철원군 갈말읍 문혜리', city:'강원 철원군', desc:'갈말읍 문혜리', lat:38.1933, lng:127.3570, aliases:['문혜리','문혜','갈말읍 문혜리']},
+  {name:'내대리', q:'철원군 갈말읍 내대리', city:'강원 철원군', desc:'갈말읍 내대리·막국수', lat:38.2015, lng:127.2982, aliases:['내대리','내대','갈말읍 내대리']},
+  {name:'와수리', q:'철원군 서면 와수리', city:'강원 철원군', desc:'서면 와수리', lat:38.2392, lng:127.4378, aliases:['와수리','와수','서면 와수리']},
+  {name:'김화', q:'철원군 김화읍', city:'강원 철원군', desc:'김화읍', lat:38.2414, lng:127.4050, aliases:['김화','김화읍','철원 김화']},
   {name:'대전 유성', q:'대전 유성', city:'대전 유성구', desc:'카페·온천·맛집', aliases:['유성','유성온천']},
   {name:'청주 성안길', q:'청주 성안길', city:'충북 청주시', desc:'카페·맛집·쇼핑', aliases:['성안길','청주']},
   {name:'천안', q:'천안', city:'충남 천안시', desc:'맛집·카페·독립기념관', aliases:['천안시']},
@@ -2678,7 +2711,9 @@ function searchItems(q){
     var sc = entryScore(q, it);
     if(sc > 0) scored.push({it:it, s:sc});
   });
-  scored.sort(function(a,b){ return b.s - a.s || (a.it.type==='anchor'?0:1) - (b.it.type==='anchor'?0:1); });
+  /* 점수가 같으면 사용자가 고른 정확한 핫플(HOTPLACES)을 최상단으로, 그 다음 앵커 순 */
+  function curHotFirst(it){ return (it.type === 'hot' && it.hot) ? 0 : 1; }
+  scored.sort(function(a,b){ return b.s - a.s || curHotFirst(a.it) - curHotFirst(b.it) || (a.it.type==='anchor'?0:1) - (b.it.type==='anchor'?0:1); });
   var out = [], seen = {};
   scored.forEach(function(x){
     var key = x.it.type + ':' + (x.it.q || x.it.id || x.it.label);
@@ -2909,8 +2944,11 @@ function rtFetchPlacesWithExpand(makeUrl, radii, seq, onDone, minNeedArg){
       var wantCat = data.cat || 'all';
       var primary = (wantCat === 'all') ? places : places.filter(function(p){ return p.cat === wantCat; });
       var minNeed = minNeedArg || ((wantCat === 'walk' || wantCat === 'cinema') ? 8 : 6);
-      if(primary.length < minNeed && idx < radii.length - 1){ idx++; step(); return; }
-      onDone({fail: false, data: data, places: places, radius: rad});
+      /* 서버가 반경을 자동 확장(usedRadius)해 돌려주면(읍·면·리 등) 그 결과를 그대로 쓴다 */
+      var serverExpanded = !!(data && isFinite(+data.usedRadius) && +data.usedRadius > 0);
+      var usedRad = serverExpanded ? +data.usedRadius : rad;
+      if(!serverExpanded && primary.length < minNeed && idx < radii.length - 1){ idx++; step(); return; }
+      onDone({fail: false, data: data, places: places, radius: usedRad});
     });
   }
   step();
@@ -2979,7 +3017,7 @@ function requestGeo(){
   }, { enableHighAccuracy:false, timeout:8000, maximumAge:120000 });
 }
 
-function goRealtime(name, radius, recentLabel){
+function goRealtime(name, radius, recentLabel, coords){
   name = String(name || '').trim();
   if(!name) return;
   if(radius) RT_RADIUS = radius;
@@ -2994,7 +3032,11 @@ function goRealtime(name, radius, recentLabel){
   if(typeof fetch !== 'function'){
     RT_LOADING = null; if(seq === RT_SEQ) rtFail(name, 'network'); return;
   }
+  var useCoord = !!(coords && isFinite(+coords.lat) && isFinite(+coords.lng));
   rtFetchPlacesWithExpand(function(rad){
+    if(useCoord){
+      return apiEndpoint() + '?lat=' + encodeURIComponent(coords.lat) + '&lng=' + encodeURIComponent(coords.lng) + '&q=' + encodeURIComponent(name) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=' + rad;
+    }
     return apiEndpoint() + '?q=' + encodeURIComponent(name) + '&cat=all&mode=' + encodeURIComponent(state.when) + '&radius=' + rad;
   }, radii, seq, function(res){
     RT_LOADING = null;
@@ -3203,7 +3245,7 @@ function renderSetupKeepScroll(){
 function selectRegionPick(r){
   if(!r) return;
   state.pick = {type:'region', id:r.id};
-  state.custom = null; state.customPlan = null;
+  state.custom = null; state.customCoord = null; state.customPlan = null;
   GEO.lat = null; GEO.lng = null; GEO.err = '';
   focusGroupForRegion(r);
   var al = anchorsOf(r.id);
@@ -3222,7 +3264,7 @@ function selectAnchorPick(a){
   state.now.anchor = a.id;
   state.trip.regions = [a.region];
   focusGroupForRegion(regionById(a.region));
-  state.custom = null; state.customPlan = null;
+  state.custom = null; state.customCoord = null; state.customPlan = null;
   GEO.lat = null; GEO.lng = null; GEO.err = '';
   clearSearch();
   renderSetupKeepScroll();
@@ -3232,9 +3274,21 @@ function selectCustomPick(name){
   if(!name) return;
   state.pick = {type:'custom', name:name};
   state.custom = name; state.customPlan = null;
+  state.customCoord = hotPlaceCoordsOf(name);
   GEO.lat = null; GEO.lng = null; GEO.err = '';
   clearSearch();
   renderSetupKeepScroll();
+}
+/* HOTPLACES 에 좌표(lat·lng)가 들어 있으면 지오코딩 대신 그 좌표를 직접 넘긴다
+   (동명 읍·면·리로 튀지 않게) */
+function hotPlaceCoordsOf(q){
+  for(var i=0;i<HOTPLACES.length;i++){
+    var h = HOTPLACES[i];
+    if(h.q === q && h.lat !== null && h.lat !== undefined && h.lng !== null && h.lng !== undefined && isFinite(+h.lat) && isFinite(+h.lng)){
+      return {lat:+h.lat, lng:+h.lng};
+    }
+  }
+  return null;
 }
 function selectRecentPick(q, label){
   q = String(q || '').trim(); if(!q) return;
@@ -5227,7 +5281,7 @@ function go(){
     else goRealtime(HOME.q, null, homeLabelShort());
     return;
   }
-  if(p.type === 'custom'){ goRealtime(p.name); return; }
+  if(p.type === 'custom'){ goRealtime(p.name, null, null, state.customCoord || null); return; }
   if(p.type === 'region'){
     var r = regionById(p.id);
     if(r){ goRealtime(r.q || r.name, null, r.short || r.name); return; }
