@@ -547,8 +547,13 @@ function catOfLoose(doc) {
   return 'play';
 }
 
-/* 행사 분류: 팝업스토어·축제·전시·플리마켓·공연 등 실제 행사성 키워드 */
-var EVENT_RE = /팝업|페스티벌|페스타|축제|행사|전시|전시회|플리마켓|플리 ?마켓|박람회|야시장|빛초롱|초롱|불꽃|공연|콘서트|아트페어|페어|쇼케이스|무대|팝업스토어|체험전|미디어아트|카운트다운|해맞이|크리스마스 ?마켓|마켓/;
+/* 행사 분류: 팝업스토어·축제·전시·플리마켓·공연 등 실제 행사성 키워드
+   '마켓'은 단독 단어(앞뒤가 공백·구두점·문자열 끝)일 때만 인정해
+   슈퍼마켓·오아시스마켓·마켓리서치·골프존마켓 같은 일반 상호 오탐을 막는다 */
+var EVENT_RE = /팝업|페스티벌|페스타|축제|행사|전시|전시회|플리마켓|플리 ?마켓|프리마켓|박람회|야시장|빛초롱|초롱|불꽃|공연|콘서트|아트페어|페어|쇼케이스|무대|팝업스토어|체험전|미디어아트|카운트다운|해맞이|크리스마스 ?마켓|(?:^|[^가-힣A-Za-z0-9])마켓(?:$|[^가-힣A-Za-z0-9])/;
+/* 단독 '마켓'을 제외한 실제 행사성 키워드(마켓 키워드 오탐 판별용) */
+var EVENT_STRONG_RE = /팝업|페스티벌|페스타|축제|행사|전시|전시회|플리마켓|플리 ?마켓|프리마켓|박람회|야시장|빛초롱|초롱|불꽃|공연|콘서트|아트페어|페어|쇼케이스|무대|팝업스토어|체험전|미디어아트|카운트다운|해맞이|크리스마스 ?마켓/;
+var EVENT_MARKET_ONLY_RE = /(?:^|[^가-힣A-Za-z0-9])마켓(?:$|[^가-힣A-Za-z0-9])/;
 
 function catOf(doc, hint) {
   var code = String(doc.category_group_code || '');
@@ -572,9 +577,16 @@ function catOf(doc, hint) {
   if (exhibitNoiseDoc(doc)) return null;
   if (hint === 'book') return bookKindOf(doc) ? 'see' : null;
   if (hint === 'event') {
-    /* 상호에 '축제·행사'가 들어간 노래방·식당·인테리어·기획사 같은 업체는 행사가 아니다 */
-    if (/노래방|노래연습장|음식점|카페|제과|베이커리|주점|호프|부동산|인테리어|건설|건축|학원|교습|서비스,산업|판매|대행|광고|결혼|예식|웨딩|스튜디오/.test(cn)) return null;
-    return EVENT_RE.test(cn + ' ' + pn) ? 'event' : null;
+    /* 상호에 '축제·행사'가 들어간 노래방·식당·인테리어·기획사·마트 같은 업체는 행사가 아니다 */
+    if (/노래방|노래연습장|음식점|카페|제과|베이커리|주점|호프|부동산|인테리어|건설|건축|학원|교습|서비스,산업|판매|대행|광고|결혼|예식|웨딩|스튜디오|슈퍼마켓|대형마트|농협|하나로마트|코스트코|이마트|롯데마트|홈플러스|연구소|영상제작|영상,음향|격투기|골프용품|전자제품|생활용품점|액세서리|소매|도매|편의점/.test(cn)) return null;
+    var evHay = cn + ' ' + pn;
+    if (!EVENT_RE.test(evHay)) return null;
+    /* '마켓' 키워드만 걸린 결과는 이벤트성 카테고리일 때만 행사로 본다 (마켓리서치·동네 가게 오탐 방지) */
+    if (!EVENT_STRONG_RE.test(evHay)) {
+      if (!EVENT_MARKET_ONLY_RE.test(pn)) return null;
+      if (!/이슈\s*>\s*이벤트|페스티벌|축제|문화,예술|문화시설|시장/.test(cn)) return null;
+    }
+    return 'event';
   }
   if (SHOP_RE.test(cn + ' ' + pn)) return 'play';
   if (PLAY_RE.test(cn + ' ' + pn)) return 'play';
@@ -1603,6 +1615,41 @@ function stripHtmlText(s) {
 var EVENT_SPAM_RE = /(광고|제휴|쿠폰|대출|카지노|바카라|토토|먹튀|성인|도박|비아그라|유흥|룸싸롱|대리운전|보험료|렌탈|수익|부업|재테크|주식리딩|코인|비트코인|무료상담|출장|안마|휴대폰|요금제|인터넷가입|다이어트보조|한의원|치과|임플란트)/;
 /* 행사·전시 웹검색에 섞여 드는 지자체 입찰·용역 공고문(축제 입찰공고 등)은 행사가 아니므로 제외 */
 var PROCURE_NOTICE_RE = /입찰\s*공고|입찰공고|나라장터|개찰\s*일시|제안요청서|사전규격|수의계약|계약체결|낙찰|견적요청|용역\s*입찰|공사\s*입찰|구매\s*입찰|협상에\s*의한\s*계약|\d+\s*건\s*(외|입찰)/;
+/* 행사·전시 웹검색 공용 잡음 차단 —
+   · 문서/첨부파일(.pdf·.hwp 등) URL·제목, 20190228_2738... 같은 파일명 제목
+   · go.kr 등 지자체·공공기관 게시판 첨부/공고
+   · '가볼만한곳 - 인기순위' · '총정리' · 'TOP 10' · 'BEST 7' · '추천 5곳' 같은 목록/랭킹 낚시 글 */
+var DOC_EXT_RE = /\.(?:pdf|hwp|hwpx|docx?|xlsx?|pptx?|zip)(?![a-z0-9])/i;
+var DOC_FILENAME_TITLE_RE = /^\s*\d{6,8}[_\-\s]\d{3,}/;
+var ADMIN_BOARD_URL_RE = /fileUpload|atchFile|fileDown|filedown|file_download|download\.do|down\.do|bbs\/.*(?:view|down)|board\/.*(?:view|down)/i;
+var WEB_BLOCK_DOMAIN_RE = /namu\.wiki|dcinside\.com|fmkorea|todayhumor|ppomppu|instiz|theqoo|dogdrip|82cook|mlbpark|humoruniv|slrclub|soonwidot|rank\/board\.php/i;
+var WEB_LISTICLE_RE = /인기\s*순위|순위\s*(?:닷|top\b|\d)|가볼만한곳\s*[-–—:|]?\s*(?:인기|순위|추천|베스트|top|\d)|가볼만한\s*곳\s*[-–—:|]?\s*인기|BEST\s*\d+|\bTOP\s*\d+|총정리|한눈에|모아\s*보는|모음|정리\s*모음|추천\s*\d+\s*(?:곳|선)|베스트\s*\d+|\d+\s*선\s*(?:추천|정리)|\d+\s*곳(?:$|[\s,·|])/i;
+var WEB_RETAIL_NOISE_RE = /마켓\s*리서치|마켓\s*리포트|슈퍼마켓|대형마트|하나로마트|코스트코|이마트|롯데마트|홈플러스/;
+function urlHostOf(url) {
+  var u = String(url || '').trim();
+  if (!u) return '';
+  try { return (new URL(u)).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) {
+    var mm = /^[a-z][a-z0-9+.-]*:\/\/([^\/?#]+)/i.exec(u);
+    return mm ? mm[1].toLowerCase().replace(/^www\./, '') : '';
+  }
+}
+function webResultNoise(url, title, host) {
+  var u = String(url || '');
+  var tt = String(title || '').trim();
+  var h = String(host || urlHostOf(u)).toLowerCase();
+  /* 1) 문서·첨부파일 확장자/파일명 제목 */
+  if (DOC_EXT_RE.test(u) || DOC_EXT_RE.test(tt)) return true;
+  if (DOC_FILENAME_TITLE_RE.test(tt)) return true;
+  if (/(?:^|[\/_\-\s])\d{8}[_\-]\d{4,}/.test(tt)) return true;
+  /* 2) go.kr 행정 게시판·첨부 URL, 커뮤니티·랭킹 사이트 */
+  if (/(?:^|\.)go\.kr$/.test(h)) return true;
+  if (ADMIN_BOARD_URL_RE.test(u)) return true;
+  if (WEB_BLOCK_DOMAIN_RE.test(u.toLowerCase())) return true;
+  /* 3) 목록/랭킹 낚시 글·마트/마켓리서치 잡음 */
+  if (WEB_LISTICLE_RE.test(tt)) return true;
+  if (WEB_RETAIL_NOISE_RE.test(tt)) return true;
+  return false;
+}
 function hashKey(s) {
   var h = 2166136261;
   for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -1621,7 +1668,8 @@ function kstTodayIso() {
 }
 function ymdStr(y, m, d) {
   y = +y; m = +m; d = +d;
-  if (!(y >= 2020 && y <= 2099 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+  /* 2019년 같은 과거 연도 기간도 버리지 않고 그대로 파싱해 expired 판정에 쓰도록 1990년부터 허용 */
+  if (!(y >= 1990 && y <= 2099 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
   return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
 }
 function inferEventYear(m, d, nowK) {
@@ -1631,6 +1679,29 @@ function inferEventYear(m, d, nowK) {
   /* 45일 넘게 과거로 잡히면 내년 행사로 본다 (예: 12월 글의 '1.5') */
   if (t < nowT - 45 * 86400000) y += 1;
   return y;
+}
+/* 본문·제목에 올해 이전 연도만 명시돼 있으면 연도 없는 날짜·종료일은 그 해로 본다
+   (예: '2019. 2. 23. ~ 3.31.'의 종료일을 2027년으로 착각하지 않도록) */
+function pastBaseYearOf(t, nowK) {
+  var curY = nowK.getFullYear();
+  var ms = String(t || '').match(/(?:19|20)\d{2}/g) || [];
+  var maxY = 0;
+  for (var i = 0; i < ms.length; i++) {
+    var y = +ms[i];
+    if (y < 1990 || y > curY + 3) continue;
+    if (y >= curY) return 0; /* 올해·내년 연도가 함께 있으면 과거 기준 연도를 강제하지 않는다 */
+    if (y > maxY) maxY = y;
+  }
+  return maxY;
+}
+function nearestPrecedingYear(str, idx) {
+  var before = String(str || '').slice(Math.max(0, idx - 80), idx);
+  var re = /(?:19|20)\d{2}/g, mm, last = 0;
+  while ((mm = re.exec(before))) {
+    var y = +mm[0];
+    if (y >= 1990 && y <= 2099) last = y;
+  }
+  return last;
 }
 /* 행사 기간 파싱 (KST 오늘 기준)
    반환: { from, to, expired, hasDate }
@@ -1642,56 +1713,71 @@ function parseEventPeriod(text) {
   var today = kstTodayIso();
   var ivs = [];
   var m;
-  /* 1) YYYY.MM.DD ~ [YYYY.]MM.DD */
-  var reFull = /(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*(?:~|∼|-|–|—|부터|to)\s*(?:(20\d{2})\s*[.\-\/]\s*)?(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
+  var pastBase = pastBaseYearOf(t, nowK);
+  function inferFor(mo, dy) {
+    return pastBase ? pastBase : inferEventYear(mo, dy, nowK);
+  }
+  /* 1) YYYY.MM.DD ~ [YYYY.]MM.DD  (날짜 뒤 마침표 표기 '2019. 2. 23. ~ 3.31.'도 인식)
+        종료일 연도가 생략되면 시작 연도를 그대로 따르고, 월·일이 거꾸로일 때만 해를 넘긴다 */
+  var reFull = /(20\d{2})\s*(?:년\s*|[.\-\/]\s*)(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*\.?\s*(?:~|∼|-|–|—|부터|to)\s*(?:(20\d{2})\s*(?:년\s*|[.\-\/]\s*))?(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*\.?/g;
   while ((m = reFull.exec(t))) {
     var fy = +m[1], fm = +m[2], fd = +m[3], ty = m[4] ? +m[4] : +m[1], tm = +m[5], td = +m[6];
-    if (ty === fy && (tm < fm || (tm === fm && td < fd))) ty = fy + 1;
+    if (!m[4] && (tm < fm || (tm === fm && td < fd))) ty = fy + 1;
     var fa = ymdStr(fy, fm, fd), ea = ymdStr(ty, tm, td);
     if (fa && ea && fa <= ea) ivs.push({ from: fa, to: ea });
   }
+  var tNoFull = t.replace(reFull, ' ');
   /* 2) MM.DD ~ MM.DD / MM/DD ~ MM/DD (연도 없음) */
-  var reMd = /(?:^|[^\d.])(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*(?:~|∼|-|–|—|부터|to)\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?!\d)/g;
-  while ((m = reMd.exec(t))) {
+  var reMd = /(?:^|[^\d.])(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*\.?\s*(?:~|∼|-|–|—|부터|to)\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*\.?(?!\d)/g;
+  while ((m = reMd.exec(tNoFull))) {
     var fm2 = +m[1], fd2 = +m[2], tm2 = +m[3], td2 = +m[4];
     if (fm2 < 1 || fm2 > 12 || tm2 < 1 || tm2 > 12 || fd2 < 1 || fd2 > 31 || td2 < 1 || td2 > 31) continue;
-    var fy2 = inferEventYear(fm2, fd2, nowK);
-    var ty2 = (tm2 < fm2) ? (fy2 + 1) : fy2;
+    var fy2 = inferFor(fm2, fd2);
+    var ty2 = (tm2 < fm2 || (tm2 === fm2 && td2 < fd2)) ? (fy2 + 1) : fy2;
     var fb = ymdStr(fy2, fm2, fd2), eb = ymdStr(ty2, tm2, td2);
     if (fb && eb && fb <= eb) ivs.push({ from: fb, to: eb });
   }
+  var tNoMd = tNoFull.replace(reMd, ' ');
   /* 3) [YYYY년] M월 D일 ~ [M월] D일 */
   var reKo = /(?:(20\d{2})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*(?:~|∼|-|–|—|부터|to)\s*(?:(20\d{2})\s*년\s*)?(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일/g;
-  while ((m = reKo.exec(t))) {
+  while ((m = reKo.exec(tNoMd))) {
     var fm3 = +m[2], fd3 = +m[3], tm3 = m[5] ? +m[5] : +m[2], td3 = +m[6];
     if (fm3 < 1 || fm3 > 12 || tm3 < 1 || tm3 > 12) continue;
-    var fy3 = m[1] ? +m[1] : inferEventYear(fm3, fd3, nowK);
+    var fy3 = m[1] ? +m[1] : inferFor(fm3, fd3);
     var ty3 = m[4] ? +m[4] : fy3;
-    if (ty3 === fy3 && !m[4] && tm3 < fm3) ty3 = fy3 + 1;
+    if (!m[4] && (tm3 < fm3 || (tm3 === fm3 && td3 < fd3))) ty3 = fy3 + 1;
     var fc = ymdStr(fy3, fm3, fd3), ec = ymdStr(ty3, tm3, td3);
     if (fc && ec && fc <= ec) ivs.push({ from: fc, to: ec });
   }
-  /* 4) 종료일만 있는 경우: '~12/18', '12월 15일까지', '12.15 마감' */
+  var tNoKo = tNoMd.replace(reKo, ' ');
+  /* 4) 종료일만 있는 경우: '~12/18', '~2027.03.31', '12월 15일까지', '12.15 마감'
+        앞에 과거 연도가 명시돼 있으면(예: '2019 기획전 ~ 3.31.') 그 해를 따라 종료 처리한다 */
   var endCands = [];
-  var reEnd1 = /(?:~|∼)\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?!\d)/g;
-  while ((m = reEnd1.exec(t))) {
-    var em = +m[1], ed = +m[2];
-    if (em >= 1 && em <= 12 && ed >= 1 && ed <= 31) endCands.push([em, ed]);
+  var reEnd1 = /(?:~|∼)\s*(?:(20\d{2})\s*(?:년\s*|[.\-\/]\s*))?(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*\.?(?!\d)/g;
+  while ((m = reEnd1.exec(tNoKo))) {
+    var em = +m[2], ed = +m[3];
+    if (em >= 1 && em <= 12 && ed >= 1 && ed <= 31) endCands.push({ m: em, d: ed, y: m[1] ? +m[1] : 0, idx: m.index });
   }
-  var reEnd2 = /(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일\s*(?:까지|마감|종료|폐막)/g;
-  while ((m = reEnd2.exec(t))) {
-    var em2 = m[1] ? +m[1] : (nowK.getMonth() + 1), ed2 = +m[2];
-    if (em2 >= 1 && em2 <= 12 && ed2 >= 1 && ed2 <= 31) endCands.push([em2, ed2]);
+  var reEnd2 = /(?:(20\d{2})\s*년\s*)?(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일\s*\.?\s*(?:까지|마감|종료|폐막)/g;
+  while ((m = reEnd2.exec(tNoKo))) {
+    var em2 = m[2] ? +m[2] : (nowK.getMonth() + 1), ed2 = +m[3];
+    if (em2 >= 1 && em2 <= 12 && ed2 >= 1 && ed2 <= 31) endCands.push({ m: em2, d: ed2, y: m[1] ? +m[1] : 0, idx: m.index });
   }
-  var reEnd3 = /(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*(?:까지|마감|종료|폐막)/g;
-  while ((m = reEnd3.exec(t))) {
-    var em3 = +m[1], ed3 = +m[2];
-    if (em3 >= 1 && em3 <= 12 && ed3 >= 1 && ed3 <= 31) endCands.push([em3, ed3]);
+  var reEnd3 = /(?:(20\d{2})\s*(?:년\s*|[.\-\/]\s*))?(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*\.?\s*(?:까지|마감|종료|폐막)/g;
+  while ((m = reEnd3.exec(tNoKo))) {
+    var em3 = +m[2], ed3 = +m[3];
+    if (em3 >= 1 && em3 <= 12 && ed3 >= 1 && ed3 <= 31) endCands.push({ m: em3, d: ed3, y: m[1] ? +m[1] : 0, idx: m.index });
   }
   if (!ivs.length && endCands.length) {
     for (var ci = 0; ci < endCands.length; ci++) {
-      var ey = inferEventYear(endCands[ci][0], endCands[ci][1], nowK);
-      var ee = ymdStr(ey, endCands[ci][0], endCands[ci][1]);
+      var ecand = endCands[ci];
+      var ey = ecand.y || 0;
+      if (!ey) {
+        var prevY = nearestPrecedingYear(t, ecand.idx);
+        if (prevY && prevY < nowK.getFullYear()) ey = prevY; /* 과거 연도가 기준이면 그 해로 */
+      }
+      if (!ey) ey = pastBase || inferEventYear(ecand.m, ecand.d, nowK);
+      var ee = ymdStr(ey, ecand.m, ecand.d);
       if (ee) ivs.push({ from: null, to: ee });
     }
   }
@@ -1708,6 +1794,7 @@ function parseEventPeriod(text) {
   if (out.from && out.from < today && out.to && out.to < today) out.expired = true;
   return out;
 }
+
 function extractEventDates(text) {
   var p = parseEventPeriod(text);
   var out = {};
@@ -1937,9 +2024,11 @@ function buildWebEvents(docs, center, regionLabel, query, rctx) {
     var desc = stripHtmlText(d.contents || d.description || d.snippet || '');
     var url = String(d.url || d.link || '').trim();
     if (!title || title.length < 6) return;
+    var webHost = urlHostOf(url);
+    /* .pdf 등 문서·첨부파일 URL/파일명 제목, go.kr 행정 게시판, 인기순위·총정리·TOP N 랭킹 글 차단 */
+    if (webResultNoise(url, title, webHost)) return;
     if (EVENT_SPAM_RE.test(title + ' ' + desc)) return;
     if (PROCURE_NOTICE_RE.test(title + ' ' + desc)) return;
-    if (/namu\.wiki|dcinside\.com|fmkorea|todayhumor|ppomppu|instiz|theqoo|dogdrip|82cook|mlbpark|humoruniv|slrclub/.test(url.toLowerCase())) return;
     if (!EVENT_RE.test(title) && !(EVENT_RE.test(desc) && desc.length >= 40)) return;
     /* 현재 연·월(예: 2026년 12월)과 무관한 지난 행사·기사는 거른다 */
     var textAll = title + ' ' + desc;
@@ -2012,9 +2101,11 @@ function buildWebExhibits(docs, center, regionLabel, query, rctx) {
     var url = String(d.url || d.link || '').trim();
     if (!title || title.length < 6) return;
     var textAll = title + ' ' + desc;
+    var webHost = urlHostOf(url);
+    /* .pdf 등 문서·첨부파일 URL/파일명 제목, go.kr 행정 게시판, 인기순위·총정리·TOP N 랭킹 글 차단 */
+    if (webResultNoise(url, title, webHost)) return;
     if (EVENT_SPAM_RE.test(textAll) || EXHIBIT_WEB_DROP_RE.test(title)) return;
     if (PROCURE_NOTICE_RE.test(textAll)) return;
-    if (/namu\.wiki|dcinside\.com|fmkorea|todayhumor|ppomppu|instiz|theqoo|dogdrip|82cook|mlbpark|humoruniv|slrclub/.test(url.toLowerCase())) return;
     if (EXHIBIT_WEB_BLOCK_DOMAIN_RE.test(url)) return;
     if (!EXHIBIT_WEB_RE.test(textAll)) return;
     if (rctx && /전국/.test(title)) return;
