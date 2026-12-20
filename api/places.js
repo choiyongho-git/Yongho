@@ -1603,6 +1603,8 @@ function stripHtmlText(s) {
   return String(s || '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, function(m, n) { var c = parseInt(n, 10); return (c > 0 && c < 1114112) ? String.fromCharCode(c) : ' '; }).replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
 var EVENT_SPAM_RE = /(광고|제휴|쿠폰|대출|카지노|바카라|토토|먹튀|성인|도박|비아그라|유흥|룸싸롱|대리운전|보험료|렌탈|수익|부업|재테크|주식리딩|코인|비트코인|무료상담|출장|안마|휴대폰|요금제|인터넷가입|다이어트보조|한의원|치과|임플란트)/;
+/* 행사·전시 웹검색에 섞여 드는 지자체 입찰·용역 공고문(축제 입찰공고 등)은 행사가 아니므로 제외 */
+var PROCURE_NOTICE_RE = /입찰\s*공고|입찰공고|나라장터|개찰\s*일시|제안요청서|사전규격|수의계약|계약체결|낙찰|견적요청|용역\s*입찰|공사\s*입찰|구매\s*입찰|협상에\s*의한\s*계약|\d+\s*건\s*(외|입찰)/;
 function hashKey(s) {
   var h = 2166136261;
   for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -1938,6 +1940,7 @@ function buildWebEvents(docs, center, regionLabel, query, rctx) {
     var url = String(d.url || d.link || '').trim();
     if (!title || title.length < 6) return;
     if (EVENT_SPAM_RE.test(title + ' ' + desc)) return;
+    if (PROCURE_NOTICE_RE.test(title + ' ' + desc)) return;
     if (/namu\.wiki|dcinside\.com|fmkorea|todayhumor|ppomppu|instiz|theqoo|dogdrip|82cook|mlbpark|humoruniv|slrclub/.test(url.toLowerCase())) return;
     if (!EVENT_RE.test(title) && !(EVENT_RE.test(desc) && desc.length >= 40)) return;
     /* 현재 연·월(예: 2026년 12월)과 무관한 지난 행사·기사는 거른다 */
@@ -2012,6 +2015,7 @@ function buildWebExhibits(docs, center, regionLabel, query, rctx) {
     if (!title || title.length < 6) return;
     var textAll = title + ' ' + desc;
     if (EVENT_SPAM_RE.test(textAll) || EXHIBIT_WEB_DROP_RE.test(title)) return;
+    if (PROCURE_NOTICE_RE.test(textAll)) return;
     if (/namu\.wiki|dcinside\.com|fmkorea|todayhumor|ppomppu|instiz|theqoo|dogdrip|82cook|mlbpark|humoruniv|slrclub/.test(url.toLowerCase())) return;
     if (EXHIBIT_WEB_BLOCK_DOMAIN_RE.test(url)) return;
     if (!EXHIBIT_WEB_RE.test(textAll)) return;
