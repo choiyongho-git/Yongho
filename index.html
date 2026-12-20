@@ -3023,7 +3023,8 @@ function rtKeywordSearch(term){
   RT_LOADING = {name: name + ' · ‘' + term + '’'};
   render();
   var seq = ++RT_SEQ;
-  var rad = Math.max(1000, RT.loadedRadius || RT_RADIUS || 2000);
+  /* 키워드 검색은 항상 기본 2km부터 시작해 서버가 2→5→10→20km로 자동 확장(usedRadius)하게 한다 */
+  var rad = Math.max(1000, RT_RADIUS || 2000);
   var url = apiEndpoint() + '?lat=' + encodeURIComponent(center.lat) + '&lng=' + encodeURIComponent(center.lng) + '&kw=' + encodeURIComponent(term) + '&radius=' + rad + '&limit=120';
   rtFetchJson(url, 10500).then(function(data){
     if(seq !== RT_SEQ) return;

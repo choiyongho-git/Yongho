@@ -1946,6 +1946,13 @@ function applyCafeFeelGood(out) {
     p._verifyScore = (p._verifyScore || 0) + 4.5;
   });
 }
+/* 카페 탭 정렬용: ✨ 느좋은 최상단 가산을 유지하고, 그 밖의 교차검증 배지·인스타 매칭은
+   평점·거리 중심 정렬을 방해하지 않도록 가볍게만 반영한다 */
+function cafeSortVerify(p) {
+  if (!p) return 0;
+  if (p.feelGood) return (p._verifyScore || 0);
+  return (p._verifyScore || 0) * 0.3;
+}
 /* 방탈출 추천: 빠방 매칭이 아니어도 빠방·코방에서 자주 언급되는 대표 브랜드 + 높은 평점이면 추천 상위로 */
 var ESCAPE_BRAND_RE = /키이스케이프|제로월드|지구별방탈출|지구별|단편선|포인트나인|넥스트에디션|비트포비아|플레이더월드|상상락원|미스테리뮤지엄|셜록홈즈|이스케이프시티/;
 function applyPlayRecommend(out) {
@@ -2415,8 +2422,8 @@ module.exports = async function handler(req, res) {
       /* 식당·카페·숙소: 카카오맵 평점 + 교차검증·인증 가산점으로 정렬(별점 있는 숙소를 미조회 숙소보다 위로)
          카페 탭은 프랜차이즈·무인/스터디/보드게임/PC·테이크아웃 매장을 일반 추천 뒤로 내린다 */
       if (isEat) {
-        var qa = ratingScoreOf(a) + (a._verifyScore || 0) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a) : 0) - (isTab ? dPen(a, 0.4) : 0);
-        var qb = ratingScoreOf(b) + (b._verifyScore || 0) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b) : 0) - (isTab ? dPen(b, 0.4) : 0);
+        var qa = ratingScoreOf(a) + (cat === 'cafe' ? cafeSortVerify(a) : (a._verifyScore || 0)) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a) : 0) - (isTab ? dPen(a, 0.4) : 0);
+        var qb = ratingScoreOf(b) + (cat === 'cafe' ? cafeSortVerify(b) : (b._verifyScore || 0)) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b) : 0) - (isTab ? dPen(b, 0.4) : 0);
         if (qa !== qb) return qb - qa;
       }
       /* 놀거리(play)는 방탈출·보드게임·사격·양궁·VR·클라이밍·공방을 최상단으로, 지루한 곳은 뒤로 */
