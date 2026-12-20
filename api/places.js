@@ -2512,7 +2512,7 @@ module.exports = async function handler(req, res) {
     /* 실제 평점·영업시간 조회: 상위 20~40곳(숙소는 60곳)을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다 */
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
-    var ratingCap = (cat === 'stay') ? 60 : (cat === 'all' ? 24 : 40);
+    var ratingCap = (cat === 'stay') ? 60 : (cat === 'all' ? 24 : (cat === 'cinema' ? 90 : 40));
     var ratingTargets = isKw
       ? out.slice().sort(function(a, b) { return (a.distance === null ? 1e9 : a.distance) - (b.distance === null ? 1e9 : b.distance); }).slice(0, 36)
       : pickRatingTargets(out, cat, ratingCap, tier).filter(function(p) { var id = String(p.id); return id.indexOf('web_ev_') !== 0 && id.indexOf('web_ex_') !== 0; });
