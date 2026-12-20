@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090B12">
 <title>가는중인곳 · 전국 놀거리 가이드</title>
 <meta name="description" content="가는중인곳 - 지역만 고르면 2030 핫플, 느좋 카페, 블루리본·지자체 검증 맛집, 빠방 인기 방탈출, 숙소, 밥 계산 핀볼 룰렛까지 한 번에 추천해 주는 전국 가이드">
-<meta name="keywords" content="가는중인곳, 전국 놀거리, 데이트 코스, 핫플, 느좋 카페, 블루리본, 맛집 추천, 방탈출, 빠방, 숙소, 룰렛, 밥 계산 핀볼, 여행 코스">
+<meta name="keywords" content="가는중인곳, 전국 놀거리, 놀거리 코스, 추천 코스, 핫플, 느좋 카페, 블루리본, 맛집 추천, 방탈출, 빠방, 숙소, 룰렛, 밥 계산 핀볼, 여행 코스">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yongho-zeta.vercel.app/">
 <meta property="og:type" content="website">
@@ -1351,7 +1351,7 @@ var RT_RADIUS = 2000;
 var AI = { msgs: [], loading: false, seq: 0, area: null, _anchorKey: null };
 var AI_PLACES = {};
 var AI_CHIPS = [
-  '연남동 비 오는 날 실내 데이트 코스 짜줘',
+  '연남동 비 오는 날 실내 놀거리 코스 짜줘',
   '홍대 4명이서 방탈출이랑 맛집 추천',
   '철원 동송읍 조용한 카페 찾아줘',
   '지금 근처 이색 놀거리 추천해줘'
@@ -2562,7 +2562,7 @@ function stepsHTML(steps, compact){
 /* 전국 핫플·동네 인덱스: 별칭·줄임말·초성(ㄱㄴ역 등)으로도 찾는다 */
 var HOTPLACES = [
   {name:'성수동', q:'성수동', city:'서울 성동구', desc:'핫플·팝업·느좋카페', aliases:['성수','성수역','성동구 성수','성수동']},
-  {name:'연남동', q:'연남동', city:'서울 마포구', desc:'경의선숲길·카페·데이트', aliases:['연남','연트럴파크','연남동']},
+  {name:'연남동', q:'연남동', city:'서울 마포구', desc:'경의선숲길·카페·산책', aliases:['연남','연트럴파크','연남동']},
   {name:'홍대입구', q:'홍대입구', city:'서울 마포구', desc:'카페·술집·쇼핑', aliases:['홍대','홍대역','홍대입구역']},
   {name:'합정', q:'합정동', city:'서울 마포구', desc:'카페·맛집·한강', aliases:['합정역']},
   {name:'망원동', q:'망원동', city:'서울 마포구', desc:'망원시장·한강·카페', aliases:['망원','망원시장']},
@@ -2623,7 +2623,7 @@ var HOTPLACES = [
   {name:'전주 한옥마을', q:'전주 한옥마을', city:'전북 전주시', desc:'한옥·먹거리·카페', aliases:['한옥마을','전주']},
   {name:'전주 객리단길', q:'전주 객리단길', city:'전북 전주시', desc:'카페·술집·맛집', aliases:['객리단길']},
   {name:'군산', q:'군산', city:'전북 군산시', desc:'근대골목·바다·카페', aliases:['군산시']},
-  {name:'경주 황리단길', q:'경주 황리단길', city:'경북 경주시', desc:'한옥카페·데이트', aliases:['황리단길','경주']},
+  {name:'경주 황리단길', q:'경주 황리단길', city:'경북 경주시', desc:'한옥카페·산책', aliases:['황리단길','경주']},
   {name:'경주 보문', q:'경주 보문', city:'경북 경주시', desc:'보문단지·호수·리조트', aliases:['보문','보문단지']},
   {name:'포항 영일대', q:'포항 영일대', city:'경북 포항시', desc:'바다·카페·야경', aliases:['영일대','포항']},
   {name:'대구 동성로', q:'대구 동성로', city:'대구 중구', desc:'쇼핑·맛집·술집', aliases:['동성로','대구']},
@@ -2651,7 +2651,7 @@ var SEM_TAGS = [
   {id:'indoor', label:'실내·비오는날', cat:'all', re:/비\s*오|비가|비오는|우천|실내|장마|눈\s*오|추워|추운|한파|폭염|더워/},
   {id:'quiet', label:'조용한', cat:'cafe', re:/조용|한적|고요|차분|힐링|여유|느긋/},
   {id:'sens', label:'감성·느좋', cat:'cafe', re:/감성|느좋|분위기|예쁜|사진|인스타|아늑|포근|전망|레트로|빈티지/},
-  {id:'date', label:'데이트', cat:'all', re:/데이트|연인|커플|여친|남친|기념일|썸/},
+  {id:'date', label:'둘이 놀기', cat:'all', re:/데이트|연인|커플|여친|남친|기념일|썸/},
   {id:'play', label:'놀거리·체험', cat:'play', re:/방탈출|보드게임|공방|원데이|클래스|체험|오락실|노래방|볼링|당구|브이알|VR|만화카페|다트|사격|양궁|클라이밍|이색|놀거리|놀 것|놀이|향수|도자기|베이킹|터프팅|레진|캔들|키링|가죽공예|꽃꽂이|스키|눈썰매|찜질방|사우나|스파/i},
   {id:'food', label:'맛집', cat:'food', re:/맛집|맛있는|밥|식당|먹거리|먹을|고기|삼겹|갈비|구이|초밥|라멘|국밥|파스타|피자|치킨|분식|떡볶이|족발|감자탕|냉면|국수|물회|브런치|오마카세|한식|중식|양식|일식|버거|쌀국수|덮밥|마라|만두|돈까스|우동/},
   {id:'drink', label:'술 한잔', cat:'cafe', re:/술집|한잔|이자카야|호프|맥주|와인|칵테일|하이볼|포차|주점|곱창|소주|펍|위스키/},
@@ -4076,7 +4076,7 @@ function aiShellHTML(){
     '<div class="aichat" id="aiChat"></div>'+
     '<div class="ai-inputbar">'+
       '<div class="ai-inputbox">'+
-        '<input id="aiInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="예: 연남동 비 오는 날 실내 데이트 코스 짜줘" aria-label="AI에게 질문 입력">'+
+        '<input id="aiInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="예: 연남동 비 오는 날 실내 놀거리 코스 짜줘" aria-label="AI에게 질문 입력">'+
       '</div>'+
       '<button type="button" class="ai-send" id="aiSend" data-act="ai-send" aria-label="질문 보내기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>'+
     '</div>'+
@@ -4107,7 +4107,7 @@ function aiPlaceCardHTML(p, i){
 }
 function aiChatHTML(){
   if(!AI.msgs.length && !AI.loading){
-    return '<div class="ai-welcome"><b>무엇이든 물어보세요</b>동네 이름과 원하는 분위기를 함께 말해 주시면 좋아요. 블루리본·지자체·지도·인스타 교차 검증으로 실제 장소를 찾아 코스로 추천해 드려요.<br>예: “연남동 비 오는 날 실내 데이트 코스 짜줘”, “철원 동송읍 조용한 카페 찾아줘”</div>';
+    return '<div class="ai-welcome"><b>무엇이든 물어보세요</b>동네 이름과 원하는 분위기를 함께 말해 주시면 좋아요. 블루리본·지자체·지도·인스타 교차 검증으로 실제 장소를 찾아 코스로 추천해 드려요.<br>예: “연남동 비 오는 날 실내 놀거리 코스 짜줘”, “철원 동송읍 조용한 카페 찾아줘”</div>';
   }
   var out = AI.msgs.map(function(m){
     if(m.role === 'user'){
@@ -4144,7 +4144,7 @@ function renderAI(){
   var inp = document.getElementById('aiInput');
   if(inp){
     inp.disabled = !!AI.loading;
-    inp.placeholder = AI.loading ? '답변을 준비하고 있어요…' : '예: 연남동 비 오는 날 실내 데이트 코스 짜줘';
+    inp.placeholder = AI.loading ? '답변을 준비하고 있어요…' : '예: 연남동 비 오는 날 실내 놀거리 코스 짜줘';
   }
   if(state.screen !== 'ai' || !chat) return;
   var lastMsg = AI.msgs.length ? AI.msgs[AI.msgs.length - 1] : null;

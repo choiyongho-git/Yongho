@@ -224,6 +224,9 @@ var ADDR_LABEL_RE = /^[\-\*•·>\s]*(?:주소|위치|소재지|가게\s*주소|
 var NAME_LABEL_RE = /^[\-\*•·>\s]*(?:상호|가게\s*명|가게\s*이름|업체명|식당명|매장명|이름)\s*[:：]\s*(.+)$/;
 var GENERIC_RE = /(맛집|먹방|추천|브이로그|리뷰|정리|총정리|모음|특집|대방출|코스|여행|일상|챌린지|순위|비교|공개|소개|리액션|먹어|가봤|다녀|방문|인기|최고|신상|핫플|웨이팅|오픈런|할인|이벤트|광고|협찬|밀키트|구매|링크|구독|좋아요|댓글|공식|채널|인스타|문의|비즈니스|저작권|영업시간|전화번호|가격|추첨|선물|실패|없음|이대로|진짜|완벽|최강|역대급|레전드|숨겨|충격|대박|가성비|먹어본|꿀맛|솔직|후기|체험|일기|정주행|몰아보기|하이라이트|모음집|스페셜|예고|티저|라이브|쇼츠|shorts|vlog|이슈|근황|인생|월클|동네친구|함께한|떠나|다녀온|먹어봤|해봤|알려드림|공개합니다)/i;
 var NOISE_RE = /(https?:|www\.|naver\.me|smartstore|shopping\.naver|instagram|인스타|비즈니스|이메일|@|구독|좋아요|알림|댓글|이벤트|추첨|당첨|선물|광고|협찬|문의|제작|저작권|영상\s*편집|촬영|BGM|음원|라이선스|#)/i;
+/* 설명란을 읽을 영상 우선순위: 식당 방문 영상은 앞으로, 상품 리뷰·출시 영상은 뒤로 */
+var VISIT_TITLE_RE = /(맛집|식당|국밥|국수|칼국수|냉면|라면|찌개|구이|갈비|족발|보쌈|곱창|막창|순대|만두|김밥|횟집|초밥|스시|라멘|우동|돈까스|떡볶이|분식|치킨|피자|베이커리|빵집|카페|고기집|고깃집|호프|주점|이자카야|파스타|리조또|스테이크|오마카세|뷔페|백반|한정식|게장|해장국|장어|조개|해물|삼겹|숯불|한우|육회|정식|노포|로컬|현지|숨은|맛집\s*투어|먹방|탐방|방문기|먹어본|먹어봤|다녀온|가본|가봤)/;
+var PRODUCT_TITLE_RE = /(라면\s*출시|밀키트|편의점|신제품|출시|쇼핑|마트|스낵|과자|음료|원두|가전|프라이팬|티타늄|냉동|간편식|언박싱|개봉기|가격\s*비교|할인|세일|쇼츠|shorts)/i;
 
 function cleanCand(s) {
   return String(s || '')
@@ -352,11 +355,12 @@ function candidatesFromDescription(desc, youNames) {
     }
   }
 
-  /* 2) 해시태그 (#오씨칼국수 같은 식당 이름 태그) */
+  /* 2) 해시태그 — 음식 종류로 끝나는 태그만 (#오씨칼국수 o / #미슐랭·#프라이팬·#와인 x) */
+  var FOOD_TAG_RE = /(국밥|국수|칼국수|냉면|라면|탕|찌개|구이|갈비|족발|보쌈|곱창|막창|순대|만두|김밥|횟집|회|초밥|스시|라멘|우동|돈까스|떡볶이|분식|치킨|피자|베이커리|빵집|카페|고기집|고깃집|호프|주점|이자카야|파스타|리조또|스테이크|오마카세|뷔페|백반|한정식|게장|해장국|장어|조개|해물|삼겹|숯불|한우|육회|식당|노포)$/;
   var tags = text.match(/#[가-힣A-Za-z][가-힣A-Za-z0-9]{1,15}/g) || [];
   tags.forEach(function(t) {
     var c = cleanCand(t.slice(1));
-    if (!looksLikePlaceName(c)) return;
+    if (!looksLikePlaceName(c) || !FOOD_TAG_RE.test(c)) return;
     var nc = normName(c);
     for (var k = 0; k < youNames.length; k++) { if (normName(youNames[k]) === nc) return; }
     cands.push({ name: c, addrHint: null });
@@ -375,9 +379,11 @@ function candidatesFromDescription(desc, youNames) {
 
 /* ---------- 카카오 로컬 검증 ---------- */
 function isFoodDoc(d) {
+  var cat = String(d.category_name || '');
+  if (/유흥|단란|노래|클럽|룸살롱|성인|마사지|사우나|모텔|호텔|장례|의원|약국|부동산|학원/.test(cat)) return false;
   var g = String(d.category_group_code || '');
   if (g === 'FD6' || g === 'CE7') return true;
-  return /음식점|카페|제과|베이커리|주점|호프|분식|패스트푸드|일식|중식|한식|양식|뷔페|샐러드|도시락|떡|빵|아이스크림/.test(String(d.category_name || ''));
+  return /음식점|카페|제과|베이커리|주점|호프|분식|패스트푸드|일식|중식|한식|양식|뷔페|샐러드|도시락|떡|빵|아이스크림/.test(cat);
 }
 
 function shortRegion(addrHint) {
@@ -393,12 +399,13 @@ function nameScore(candName, placeName) {
   var c = normName(candName), p = normName(placeName);
   if (!c || !p) return 0;
   if (c === p) return 3;
-  if (c.indexOf(p) >= 0 || p.indexOf(c) >= 0) return 2;
+  /* 부분 일치는 글자 수가 충분할 때만 (예: '팡도르' → '라팡도르' 같은 우연 일치 방지) */
+  if ((c.length >= 4 || p.length >= 4) && Math.min(c.length, p.length) >= 4 && (c.indexOf(p) >= 0 || p.indexOf(c) >= 0)) return 2;
   var toks = String(candName).trim().split(/\s+/).map(normName).filter(function(t) { return t.length >= 2; });
   var last = toks.length ? toks[toks.length - 1] : '';
-  if (last && last.length >= 2 && (p.indexOf(last) >= 0 || last.indexOf(p) >= 0)) return 2;
+  if (last && last.length >= 4 && (p.indexOf(last) >= 0 || last.indexOf(p) >= 0)) return 2;
   var pBase = p.replace(/(본점|지점|직영점|점)$/, '');
-  if (pBase.length >= 2 && (c.indexOf(pBase) >= 0 || pBase.indexOf(c) >= 0)) return 1;
+  if (pBase.length >= 4 && (c.indexOf(pBase) >= 0 || pBase.indexOf(c) >= 0)) return 1;
   return 0;
 }
 
@@ -496,7 +503,7 @@ function panelHours(oh) {
 }
 
 async function kakaoPanel(placeId, ms) {
-  var a = aborted(ms || 1800);
+  var a = aborted(ms || 3000);
   try {
     var r = await fetch('https://place.map.kakao.com/places/panel3/' + encodeURIComponent(placeId), {
       signal: a.ctrl.signal,
@@ -587,24 +594,48 @@ module.exports = async function handler(req, res) {
     /* 2) 영상 목록 합치기 (채널 최신 영상 먼저 → 검색 결과) */
     var seen = {};
     var videos = [];
-    function pushVid(v, fromChannel) {
-      if (!v || !v.id || seen[v.id]) return;
-      seen[v.id] = 1;
-      videos.push({
+    function pushVid(v, fromChannel, fromSearch) {
+      if (!v || !v.id) return;
+      if (seen[v.id]) { if (fromSearch) seen[v.id]._search = true; return; }
+      var obj = {
         id: v.id,
         title: v.title || '',
         channel: fromChannel ? ((channel && channel.name) || '') : (v.channel || ''),
         published: v.published || '',
         url: 'https://www.youtube.com/watch?v=' + v.id,
         thumb: 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg',
-        _ch: !!fromChannel
-      });
+        _ch: !!fromChannel,
+        _search: !!fromSearch
+      };
+      seen[v.id] = obj;
+      videos.push(obj);
     }
-    cVideos.forEach(function(v) { pushVid(v, true); });
-    svids.forEach(function(v) { pushVid(v, !!(canon && v.canon === canon)); });
+    cVideos.forEach(function(v) { pushVid(v, true, false); });
+    svids.forEach(function(v) { pushVid(v, !!(canon && v.canon === canon), true); });
 
-    /* 3) 상위 영상 설명란 읽기 (채널 영상 우선, 5편 병렬) */
-    var descTargets = videos.slice(0, 5);
+    /* 3) 설명란을 읽을 영상 고르기: 식당 방문 영상 제목을 우선(상품 리뷰·출시 영상은 뒤로)
+          검색 결과 상위 4편 + 채널 최신 방문 영상 2편까지 6편을 병렬로 읽는다 */
+    function rankV(v) {
+      var t = String(v.title || '');
+      var sc = 0;
+      if (VISIT_TITLE_RE.test(t)) sc += 3;
+      if (PRODUCT_TITLE_RE.test(t)) sc -= 4;
+      if (/(브이로그|vlog|투어|정리|추천)/i.test(t)) sc += 1;
+      if (v._ch) sc += 0.5;
+      return sc;
+    }
+    var byRank = function(a, b) { return rankV(b) - rankV(a); };
+    var searchRanked = videos.filter(function(v) { return v._search && rankV(v) > 0; }).sort(byRank);
+    var channelRanked = videos.filter(function(v) { return v._ch && !v._search && rankV(v) > 0; }).sort(byRank);
+    var descTargets = [];
+    var picked = {};
+    searchRanked.slice(0, 4).concat(channelRanked.slice(0, 2)).forEach(function(v) {
+      if (picked[v.id]) return; picked[v.id] = 1; descTargets.push(v);
+    });
+    var rankedAll = videos.slice().sort(byRank);
+    if (descTargets.length < 3) {
+      rankedAll.slice(0, 5).forEach(function(v) { if (!picked[v.id] && descTargets.length < 6) { picked[v.id] = 1; descTargets.push(v); } });
+    }
     var descs = await Promise.all(descTargets.map(function(v) { return youtubeDescription(v.id); }));
 
     /* 4) 후보 뽑기 (설명란 → 제목 → 영상 목록 스니펫) */
@@ -662,7 +693,7 @@ module.exports = async function handler(req, res) {
 
     /* 6) 카카오맵 panel3 평점·영업시간 (병렬) */
     var panels = await Promise.all(verified.map(function(v) {
-      return kakaoPanel(String(v.doc.id || ''), 1800).catch(function() { return null; });
+      return kakaoPanel(String(v.doc.id || ''), 3000).catch(function() { return null; });
     }));
 
     /* 7) spots 만들기 (data/youtuber-spots.json 과 같은 스키마) */
@@ -706,7 +737,7 @@ module.exports = async function handler(req, res) {
       };
     });
 
-    var outVideos = videos.slice(0, 8).map(function(v) {
+    var outVideos = rankedAll.slice(0, 8).map(function(v) {
       return { id: v.id, title: v.title, url: v.url, channel: v.channel, published: v.published, thumb: v.thumb };
     });
 
