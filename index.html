@@ -984,6 +984,8 @@
   .wc-coursebtn a.google{color:#7CB1FF; border-color:rgba(26,115,232,.5)}
   .wc-notes{margin-top:9px; font-size:10.5px; color:var(--muted); line-height:1.5}
   .links a.cinema-tt{background:linear-gradient(135deg,#FB7185,#FF9A8B); color:#2B0810; border-color:rgba(251,113,133,.6)}
+  .links a.theater-tt{background:linear-gradient(135deg,#A78BFA,#F0ABFC); color:#1B0B2E; border-color:rgba(167,139,250,.65)}
+  .links a.exhibit-tt{background:linear-gradient(135deg,#22D3EE,#67E8F9); color:#04222B; border-color:rgba(34,211,238,.65)}
 
   /* ---------- 결과 내 키워드 검색 ---------- */
   .rsearch{padding:8px 16px 0; background:var(--bar)}
@@ -1098,13 +1100,13 @@ var CATS = [
   {id:'cafe',  label:'카페·한잔',    color:'var(--cafe)'},
   {id:'food',  label:'검증 맛집',    color:'var(--food)'},
   {id:'play',  label:'이색 놀거리',  color:'var(--play)'},
-  {id:'see',   label:'볼거리',      color:'var(--see)'},
+  {id:'see',   label:'🖼️ 전시·볼거리', color:'var(--see)'},
   {id:'event', label:'지금 행사',    color:'var(--event)'},
-  {id:'cinema',label:'🎬 영화관',    color:'var(--cinema)'},
+  {id:'cinema',label:'🎬 영화·공연',    color:'var(--cinema)'},
   {id:'walk',  label:'🌿 산책 코스', color:'var(--walk)'},
   {id:'solo',  label:'🎧 혼자 놀기', color:'var(--solo)'}
 ];
-var CATLABEL = {cafe:'카페', food:'맛집', play:'놀거리', see:'볼거리', event:'행사', cinema:'영화관', walk:'산책', solo:'혼자 놀기'};
+var CATLABEL = {cafe:'카페', food:'맛집', play:'놀거리', see:'전시·볼거리', event:'행사', cinema:'영화·공연', walk:'산책', solo:'혼자 놀기'};
 
 /* 도/권역 안에서 먼저 고를 하위 단위 (경상 → 부산 → 사상구 식 드릴다운) */
 var SUB_GROUPS = {
@@ -1659,7 +1661,7 @@ function partyScore(s, p){
     return (grpBonus ? -1.4 : 0) + (soloOnly ? 1.8 : 0);
   }
   if(p==='solo'){
-    var soloBonus = /로스터리|드립|서점|전시|미술관|박물관|산책|국수|덮밥|카페|공원/.test(txt);
+    var soloBonus = /로스터리|드립|서점|전시|미술관|갤러리|연극|소극장|극장|뮤지컬|박물관|산책|국수|덮밥|카페|공원/.test(txt);
     var grpOnly = /삼겹|전골|단체|뷔페|갈비|가족/.test(txt);
     return (soloBonus ? -1.2 : 0) + (grpOnly ? 1.6 : 0);
   }
@@ -1728,11 +1730,11 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
         if(isFunPlay(s)) score -= 5.5;
         else score += 1.5;
       }
-      /* 혼자 놀기: 혼밥·카공·서점·만화카페·전시·영화관·산책 같은 혼놀 스팟을 먼저 */
+      /* 혼자 놀기: 혼밥·카공·서점·만화카페·전시·연극장·영화관·산책 같은 혼놀 스팟을 먼저 */
       if(s.cat === 'solo'){
         var sn = (s.name||'') + ' ' + (s.soloTag||'') + ' ' + (s.category_name||'');
-        if(/조용|카공|스터디|독서|혼밥|혼자|1인|라멘|돈까스|국밥|백반|카레|우동|덮밥|만화카페|코인노래방|오락실|서점|책방|북카페|전시|미술관|영화관|산책|공원/.test(sn)) score -= 3.5;
-        if(s.bookStore) score -= 1.0;
+        if(/조용|카공|스터디|독서|혼밥|혼자|1인|라멘|돈까스|국밥|백반|카레|우동|덮밥|만화카페|코인노래방|오락실|서점|책방|북카페|전시|미술관|갤러리|연극|소극장|극장|뮤지컬|영화관|산책|공원/.test(sn)) score -= 3.5;
+        if(s.bookStore) score += 1.0;
       }
       /* 산책 코스: 대표 걷기 스팟(산책로·둘레길·호수·하천·궁궐·성곽·전망대)을 먼저 */
       if(s.cat === 'walk'){
@@ -1747,10 +1749,12 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin){
       if(/빠방 인기|방탈출 추천/.test(sb)) score -= 3.0;
       if(/느좋 카페/.test(sb)) score -= 2.5;
       if(/블루리본|지자체·업무추진비|지자체|인스타 핫플|네이버·구글/.test(sb)) score -= 1.5;
-      /* 지루한 공원·산책로·전시관·박물관은 뒤로 */
+      /* 지루한 공원·산책로·전시관·박물관은 뒤로 — 단 실제 전시 공간(exhibition)은 앞으로 */
       var boringTxt = (s.name||'') + ' ' + (s.category_name||'') + ' ' + (s.note||'');
       if(s.cat === 'see') score += 3.0;
-      if(s.cat !== 'walk' && s.cat !== 'solo' && BORING_RE.test(boringTxt)) score += 5.0;
+      if(s.exhibition) score -= 3.0;
+      if(s.cat !== 'walk' && s.cat !== 'solo' && !s.exhibition && BORING_RE.test(boringTxt)) score += 5.0;
+      if(s.cat === 'cinema' && s.venueKind === 'theater') score -= 1.0;
       score += partyScore(s, state.party);
       score += (variant > 0 ? (hashStr(s.id + ':' + variant) % 100) / 35 : (hashStr(s.id) % 100) / 260);
       ranked.push({s:s, score:score});
@@ -2034,6 +2038,7 @@ function openHoursHTML(s){
   if(!s) return '';
   if(s.cat === 'stay') return ''; /* 숙소는 체크인 영업시간으로 '영업종료'가 뜨지 않게 생략 */
   if(s.cat === 'event' && (s.from || s.hoursNote) && !s.hoursText && !s.openStatusText) return hoursLine(s);
+  if(s.exhibition && (s.from || s.to) && !s.hoursText && !s.openStatusText) return hoursLine(s);
   if(s.hoursText || s.openStatusText){
     var st = s.openStatusText || '';
     var cls = s.isOpenNow === true ? 'open' : (s.isOpenNow === false ? (/브레이크/.test(st) ? 'break' : 'closed') : 'na');
@@ -2103,7 +2108,13 @@ function bbabangSearchURL(s){
 }
 function hoursLine(s){
   var out = [];
-  if(s.cat==='event'){
+  if(s.cat==='event' || s.exhibition){
+    if(s.exhibition && (s.from || s.to)){
+      out.push('<span>🖼️ 전시 기간</span>');
+      out.push('<span>'+esc((s.from || '') ? s.from.replace(/-/g,'.') : '')+(s.from && s.to ? ' ~ ' : '')+(s.to ? ((!s.from ? '~ ' : '') + s.to.replace(/-/g,'.')) : '')+(s.to ? ' 까지' : '')+'</span>');
+      if(s.hoursNote) out.push('<span>'+esc(s.hoursNote)+'</span>');
+      return '<div class="hours">'+out.join('')+'</div>';
+    }
     out.push('<span>'+esc(s.hoursNote || '시간 확인 필요')+'</span>');
     if(s.from) out.push('<span>'+s.from.replace(/-/g,'.')+(s.to ? (' ~ '+s.to.replace(/-/g,'.')) : '')+'</span>');
     else if(s.to) out.push('<span>~ '+s.to.replace(/-/g,'.')+' 까지</span>');
@@ -2128,6 +2139,26 @@ function cinemaTimetableURL(s){
   var q = ((s && s.name) || '') + ' 상영시간표';
   return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(q);
 }
+function theaterReserveURL(s){
+  if(s && s.ticketUrl) return s.ticketUrl;
+  var q = ((s && s.name) || '') + ' 공연 예매';
+  return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(q);
+}
+function exhibitTicketURL(s){
+  if(s && s.ticketUrl) return s.ticketUrl;
+  var q = ((s && s.name) || '') + ' 전시 예매';
+  return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(q);
+}
+function ticketLinkOf(s){
+  if(!s) return null;
+  var isCine = (s.cat === 'cinema' || s.realCat === 'cinema');
+  if(isCine){
+    if(s.venueKind === 'theater') return {cls:'theater-tt', url: theaterReserveURL(s), label:'🎟️ 공연·예매'};
+    return {cls:'cinema-tt', url: cinemaTimetableURL(s), label:'🎟️ 상영시간표'};
+  }
+  if(s.exhibition || s.ticketUrl) return {cls:'exhibit-tt', url: exhibitTicketURL(s), label:'🎟️ 전시·예매'};
+  return null;
+}
 function linksHTML(s){
   var pref = getMapPref();
   var nCls = (pref==='naver'||pref==='both') ? ' class="primary"' : '';
@@ -2136,7 +2167,8 @@ function linksHTML(s){
   var google = '<a'+gCls+' href="'+esc(googlePlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'구글지도</a>';
   var kakao = '<a href="'+esc(kakaoLink(s))+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>';
   var order = (pref==='google') ? (google + naver + kakao) : (naver + google + kakao);
-  var tt = ((s.cat === 'cinema') || (s.realCat === 'cinema')) ? '<a class="cinema-tt" href="'+esc(cinemaTimetableURL(s))+'" target="_blank" rel="noopener">🎟️ 상영시간표</a>' : '';
+  var tl = ticketLinkOf(s);
+  var tt = tl ? '<a class="'+tl.cls+'" href="'+esc(tl.url)+'" target="_blank" rel="noopener">'+tl.label+'</a>' : '';
   var src = (s.cat === 'event' && s.place_url && /^https?:\/\//i.test(s.place_url)) ? '<a class="primary" href="'+esc(s.place_url)+'" target="_blank" rel="noopener">'+pinIcon()+'행사 출처</a>' : '';
   var bb = isEscapeRoomSpot(s) ? '<a class="bbabanglink" href="'+esc(bbabangSearchURL(s))+'" target="_blank" rel="noopener">🔐 빠방에서 평점·예약 보기</a>' : '';
   return '<div class="links">'+tt+src+order+
@@ -2387,7 +2419,7 @@ function cardHTML(step, idx, compact){
         locHTML+
         menuHTML(s)+
         '<div class="badges">'+badgesHTML(s)+'</div>'+
-        (s.cat==='event'&&(s.from||s.to)? '<div class="hours"><span>'+((s.from?s.from.slice(5).replace('-','.'):'')+(s.to ? ((s.from?'~':'~ ')+s.to.slice(5).replace('-','.')) : ''))+'</span></div>':'')+
+        ((s.cat==='event'||s.exhibition)&&(s.from||s.to)? '<div class="hours"><span>'+((s.from?s.from.slice(5).replace('-','.'):'')+(s.to ? ((s.from?'~':'~ ')+s.to.slice(5).replace('-','.')) : ''))+'</span></div>':'')+
         reviewToggleHTML(s) + reviewBoxHTML(s) +
       '</div></div>'+
       linksHTML(s)+'</div></div>';
@@ -2504,9 +2536,11 @@ var SEM_TAGS = [
   {id:'solo', label:'혼자·혼놀', cat:'solo', re:/혼자|혼밥|혼술|혼영|혼놀|1인|솔로|카공/i},
   {id:'walk', label:'산책로', cat:'walk', re:/산책|걷기|걷고|걸어|둘레길|공원|하천|호수공원|수변|숲길|트레킹|강변|산책로|야경/i},
   {id:'night', label:'야경', cat:'see', re:/야경|야간|노을|일몰|라이트|빛축제|밤바다|야시장/},
-  {id:'cinema', label:'영화관', cat:'cinema', re:/영화관|영화|시네마|CGV|씨지브이|메가박스|롯데시네마|씨네큐|상영시간표|영화표|팝콘|극장/i},
+  {id:'theater', label:'연극·뮤지컬·소극장', cat:'cinema', re:/연극|연극장|소극장|뮤지컬|공연|공연장|아트홀|대학로|극장|예매|티켓|레퍼토리|배우|무대|대학로 연극/i},
+  {id:'cinema', label:'영화관', cat:'cinema', re:/영화관|영화|시네마|CGV|씨지브이|메가박스|롯데시네마|씨네큐|상영시간표|영화표|팝콘/i},
+  {id:'exhibit', label:'전시·미술관·갤러리', cat:'see', re:/전시|전시회|미술관|갤러리|전시관|미디어아트|아트센터|아트스페이스|사진전|팝업전시|특별전|기획전|아트페어|작가/},
   {id:'book', label:'서점·책방', cat:'see', re:/서점|책방|북카페|독립서점|중고서점|책\s*사고|책\s*읽/},
-  {id:'culture', label:'전시·볼거리', cat:'see', re:/전시|박물관|미술관|갤러리|볼거리|공연|도서관|문화|역사|유적/},
+  {id:'culture', label:'전시·볼거리', cat:'see', re:/박물관|볼거리|도서관|문화|역사|유적/},
   {id:'hot', label:'핫플·팝업', cat:'all', re:/핫플|팝업|팝업스토어|쇼핑|시장/},
   {id:'group', label:'모임·친구', cat:'all', re:/친구|모임|단체|회식|엠티|MT/i},
   {id:'family', label:'가족', cat:'all', re:/가족|부모님|아이|어린이|키즈/}
@@ -2854,7 +2888,7 @@ function rtRadiiFrom(start){
   return out;
 }
 /* 개별 탭(카페·맛집·놀거리 등)에서 50~100곳을 채우기 위한 최소 수량 기준 */
-var RT_TAB_MIN = { cafe: 20, food: 20, play: 15, see: 15, event: 10, cinema: 8, walk: 8, solo: 12, all: 6 };
+var RT_TAB_MIN = { cafe: 20, food: 20, play: 15, see: 15, event: 10, cinema: 12, walk: 8, solo: 12, all: 6 };
 function rtFetchPlacesWithExpand(makeUrl, radii, seq, onDone, minNeedArg){
   var idx = 0;
   function step(){
@@ -3389,7 +3423,7 @@ function kwResultHTML(){
     '<p class="fineprint">‘'+esc(kw)+'’ 키워드로 이 지역 반경 안을 실제 검색한 결과예요. 카드의 📍 거리 표시를 보고 바로 고르세요. 방문 전에 영업시간을 확인해 주세요.</p>';
 }
 /* 개별 탭(카페·맛집·놀거리·볼거리·행사·영화관·산책·혼놀) 전체 목록: 6곳 코스로 자르지 않고 근처 가게를 모두 보여 준다 */
-var RT_LIST_CATKW = { cafe:'카페', food:'맛집', play:'놀거리', see:'가볼만한곳', event:'축제 행사', cinema:'영화관', walk:'산책로', solo:'혼자 놀거리' };
+var RT_LIST_CATKW = { cafe:'카페', food:'맛집', play:'놀거리', see:'전시회 미술관 갤러리', event:'축제 행사', cinema:'영화관 연극장 소극장', walk:'산책로', solo:'혼자 놀거리' };
 function rtCatList(cat){
   if(!RT) return [];
   var zone = currentAnchor().region;
@@ -3420,6 +3454,8 @@ function rtListResultHTML(c){
       '<div class="actionbar"><button type="button" class="ab-ghost" data-act="back">조건 바꾸기</button></div>';
   }
   var metaTxt = a.name + ' ' + radTxt + ' 반경 안 「' + label + '」 ' + list.length + '곳 · 카드의 📍 거리와 ★ 평점을 보고 바로 고르세요 · 평점·영업상태는 카카오맵 실제 정보가 확인된 곳만 표시';
+  if(cat === 'see') metaTxt += ' · 🖼️ 미술관·갤러리·전시회를 먼저, 이어서 연극장·명소·서점 순';
+  if(cat === 'cinema') metaTxt += ' · 🎬 영화관과 🎭 연극장·소극장을 함께 · 카드의 🎟️ 버튼으로 상영시간표·공연 예매 확인';
   if(cat === 'cafe') metaTxt += ' · ✨ 느좋은 평점 4.0+(또는 리뷰 10+ & 3.8+)와 블로그·특화 확인을 모두 통과한 곳만';
   var meta = '<p class="resultmeta">'+esc(metaTxt)+'</p>';
   var cards = list.map(function(p){ return cardHTML({spot:p}, 0, false); }).join('');
@@ -3591,7 +3627,7 @@ function nowResultHTML(c){
   } else {
     meta.push(a.name + ' 기준 지금 갈 만한 ' + c.steps.length + '곳');
     meta.push(catTxt);
-    if(c.cat === 'cinema') meta.push('🎟️ 상영시간표 버튼으로 시간 확인');
+    if(c.cat === 'cinema') meta.push('🎟️ 상영시간표·공연 예매 버튼으로 일정 확인');
     if(c.cat === 'walk') meta.push('아래 카드는 코스에 담긴 산책 스팟부터 차례로');
     if(c.cat === 'solo') meta.push('혼자 편하게 가기 좋은 곳 위주로 추렸어요');
     if(c.notice) meta.push(c.notice);
@@ -3600,7 +3636,7 @@ function nowResultHTML(c){
   }
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
-    '<h1 class="rtitle">'+esc(a.name + (c.cat==='walk' ? ' 산책 코스' : (c.cat==='cinema' ? ' 영화관' : (c.cat==='solo' ? ' 혼자 놀기' : ' 코스'))))+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
+    '<h1 class="rtitle">'+esc(a.name + (c.cat==='walk' ? ' 산책 코스' : (c.cat==='cinema' ? ' 영화·공연' : (c.cat==='solo' ? ' 혼자 놀기' : ' 코스'))))+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
     courseMapHTML(a, c.steps, c.move)+
     pinBannerHTML()+
     '<p class="resultmeta">'+esc(meta.join(' · '))+'</p>'+
@@ -3716,7 +3752,7 @@ var CUSTOM_CATS = [
   {key:'cafe', label:'카페', kw:'카페', desc:'동네 카페·로스터리·베이커리', img:'./assets/cafe_latte.jpg'},
   {key:'food', label:'맛집', kw:'맛집', desc:'현지인 식당과 대표 메뉴', img:'./assets/food_bbq.jpg'},
   {key:'play', label:'놀거리', kw:'놀거리', desc:'체험·시장·산책', img:'./assets/play_market.jpg'},
-  {key:'see',  label:'볼거리', kw:'가볼만한곳', desc:'명소·공원·전시', img:'./assets/see_nature.jpg'},
+  {key:'see',  label:'전시·볼거리', kw:'전시회 미술관', desc:'미술관·갤러리·전시회·명소', img:'./assets/see_museum.jpg'},
   {key:'event',label:'행사', kw:'축제 일정', desc:'이번 주 축제와 공연', img:'./assets/event_festival.jpg'}
 ];
 function buildCustomPlan(name, when, now, trip){
