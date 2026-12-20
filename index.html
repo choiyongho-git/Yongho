@@ -4139,8 +4139,8 @@ function nowResultHTML(c){
     courseMapHTML(a, c.steps, c.move)+
     pinBannerHTML()+
     '<p class="resultmeta">'+esc(meta.join(' · '))+'</p>'+
-    nearbyCardHTML(c.steps) +
     body +
+    nearbyCardHTML(c.steps) +
     (c.steps.length
       ? '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-now">이 코스 담기</button>'+
         '<button type="button" class="ab-ghost" data-act="reroll">다른 조합</button></div>'
@@ -4241,7 +4241,7 @@ function tripResultHTML(p){
   return ''+
     '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>조건 바꾸기</button>'+
     '<h1 class="rtitle">'+esc(title)+(isRt?'<span class="rtbadge">실시간</span>':'')+'</h1><p class="rsub">'+esc(sub)+'</p></div>'+
-    startBox + (p.cat === 'all' ? '<p class="resultmeta">추천 후보 중 하나의 일정이에요 · 마음에 안 들면 아래 ‘다시 짜기’를 누르거나 위 탭에서 직접 골라 보세요</p>' : '') + pinBannerHTML() + nearbyCardHTML(tripSteps) + daysHTML +
+    startBox + (p.cat === 'all' ? '<p class="resultmeta">추천 후보 중 하나의 일정이에요 · 마음에 안 들면 아래 ‘다시 짜기’를 누르거나 위 탭에서 직접 골라 보세요</p>' : '') + pinBannerHTML() + daysHTML + nearbyCardHTML(tripSteps) +
     '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-trip">이 일정 담기</button>'+
     '<button type="button" class="ab-ghost" data-act="reroll">다시 짜기</button></div>'+
     (isRt
