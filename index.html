@@ -1026,13 +1026,25 @@
   .ytwrap .rourow{align-items:flex-start}
   .ytwrap .rourow .rlbl{width:42px; padding-top:7px; line-height:1.3}
   .ytwrap .ytchips{display:flex; flex-wrap:wrap; gap:5px; min-width:0; flex:1}
+  .ytwrap .ytline{display:flex; align-items:center; gap:6px; margin-top:8px; min-width:0}
+  .ytwrap .ytline .rlbl{flex:none; width:38px; font-size:10.5px; color:var(--muted); font-weight:700; line-height:1.2}
+  .ytwrap .ytchips.scrollx{flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .ytwrap .ytchips.scrollx::-webkit-scrollbar{display:none}
+  .ytwrap .ytchips.scrollx .ytchip{flex:none}
+  .ytmore-btn{display:inline-flex; align-items:center; gap:4px; margin:6px 0 0 44px; padding:4px 10px; border-radius:999px; border:1px dashed var(--line); background:transparent; color:var(--muted); font-size:10.5px; font-weight:700}
+  .ytmore-btn[hidden]{display:none}
+  .ytwrap .ytmore-list{flex-wrap:wrap; margin:6px 0 0 44px; gap:5px}
+  .ytwrap .ytmore-list[hidden]{display:none}
   .ytwrap .ytchip{padding:6px 9px; border-radius:999px; border:1px solid var(--line); background:var(--card2); color:var(--ink); font-size:11.5px; font-weight:700; white-space:nowrap; line-height:1.3}
   .ytwrap .ytchip small{margin-left:3px; font-size:10px; font-weight:600; color:var(--muted)}
   .ytwrap .ytchip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper)}
   .ytwrap .ytchip[aria-pressed="true"] small{color:rgba(9,11,18,.62)}
   .ytwrap .ytchip:active{transform:translateY(1px)}
-  .ytwrap .ytnow{margin-top:9px; font-size:11px; color:var(--muted); line-height:1.55; word-break:keep-all}
+  .ytwrap .ytsummary{display:flex; align-items:center; gap:8px; margin-top:9px}
+  .ytwrap .ytnow{flex:1; min-width:0; margin-top:0; font-size:11px; color:var(--muted); line-height:1.5; word-break:keep-all}
   .ytwrap .ytnow b{color:var(--ink)}
+  .ytwrap .ytsort{flex:none; padding:5px 8px; border-radius:9px; border:1px solid var(--line); background:var(--card2); color:var(--ink); font-size:10.5px; font-weight:700}
+  .ytnote{margin-top:6px; font-size:10.5px; color:var(--muted); line-height:1.45; word-break:keep-all}
   .ytwrap .rouplaces-h{margin:12px 0 7px}
   .ytcard{margin-bottom:9px; border-radius:15px}
   .ytcard .yt-tags{display:flex; flex-wrap:wrap; align-items:center; gap:5px}
@@ -1051,10 +1063,42 @@
   .ytvideo .ytvt{min-width:0; flex:1 1 100%; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
   .ytlinks{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:9px}
   .ytlinks a{display:inline-flex; align-items:center; gap:4px; text-decoration:none; font-size:11px; font-weight:700; padding:6px 10px; border-radius:9px; border:1px solid var(--line); background:var(--card2); color:var(--ink); white-space:nowrap}
+  .ytlinks a svg{opacity:.9}
   .ytlinks a.ytvid{background:linear-gradient(135deg,#FF0033,#FF4D6D); border-color:transparent; color:#fff; font-weight:800; box-shadow:0 4px 14px -8px rgba(255,0,51,.85)}
+  .ytlinks .ytmaps{display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px}
+  /* 네이버지도 = 기본 강조(일반 추천 카드와 같은 초록 강조), 이어서 구글지도·카카오맵 */
+  .ytlinks a.naver{background:linear-gradient(135deg,#00F5A0,#22D3EE); border-color:transparent; color:#03130C; font-weight:800}
+  .ytlinks a.google{color:#7CB1FF; border-color:rgba(26,115,232,.5)}
   .ytlinks a.kakao{color:#FFD166; border-color:rgba(255,209,102,.45)}
-  .ytlinks a.dir{color:#7CB1FF; border-color:rgba(26,115,232,.5)}
+  .ytlinks a.dir{color:#A5B4FC; border-color:rgba(129,140,248,.45)}
   .ytlinks .fav{margin-left:auto; width:30px; height:30px; flex:none; align-self:center}
+  @media (max-width:430px){
+    .ytlinks .ytmaps{flex:1 1 100%; order:2}
+    .ytlinks a.ytvid{order:1}
+    .ytlinks a.dir{order:3}
+    .ytlinks .fav{order:4}
+  }
+  /* 실시간 유튜버 검색 */
+  .ytlive{margin:9px 0 3px}
+  .ytlive-btn{display:flex; align-items:center; gap:10px; width:100%; padding:11px 13px; border-radius:14px; border:1px solid rgba(0,245,160,.5); background:linear-gradient(135deg,rgba(0,245,160,.14),rgba(34,211,238,.10)); text-align:left}
+  .ytlive-btn:active{transform:translateY(1px)}
+  .ytlive-ic{flex:none; font-size:19px}
+  .ytlive-btn b{display:block; font-size:13px; font-weight:800; color:var(--ink); line-height:1.35; word-break:keep-all}
+  .ytlive-btn small{display:block; margin-top:2px; font-size:10.5px; color:var(--muted); font-weight:500; line-height:1.4}
+  .ytlive-load{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:11px 12px; border-radius:14px; border:1px dashed var(--line); background:var(--paper2); font-size:12px; color:var(--muted)}
+  .ytlive-load b{color:var(--ink)}
+  .ytlive-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; margin:2px 0 1px}
+  .ytlive-head b{font-family:var(--display); font-size:15.5px; font-weight:400; color:var(--ink)}
+  .ytlive-head span{font-size:10.5px; color:var(--muted); font-weight:600}
+  .ytlive-sub{margin:10px 0 5px; font-size:11.5px; font-weight:800; color:var(--ink)}
+  .ytvidlist{display:flex; flex-direction:column; gap:5px}
+  .ytvidrow{display:flex; gap:9px; align-items:center; padding:7px; border-radius:12px; border:1px solid var(--line); background:var(--card2); text-decoration:none}
+  .ytvidrow img{width:82px; height:46px; object-fit:cover; border-radius:8px; flex:none; background:var(--paper2)}
+  .ytvidrow-t{min-width:0; flex:1}
+  .ytvidrow-t b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:11.5px; font-weight:700; color:var(--ink); line-height:1.35}
+  .ytvidrow-t small{display:block; margin-top:2px; font-size:10px; color:var(--muted)}
+  .ytlive-links{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px}
+  .ytlive-links a{display:inline-flex; align-items:center; padding:6px 10px; border-radius:9px; border:1px solid var(--line); background:var(--card2); color:var(--ink); font-size:10.5px; font-weight:700; text-decoration:none; white-space:nowrap}
   .ytfine{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55; word-break:keep-all}
 </style>
 </head>
@@ -1368,7 +1412,7 @@ function userLocLine(spot){
   var d = distM({lat:oLat, lng:oLng}, {lat:+spot.lat, lng:+spot.lng});
   if(!isFinite(d)) return '';
   var dtxt = d >= 1000 ? (Math.round(d/100)/10).toFixed(1) + 'km' : Math.round(d) + 'm';
-  var href = fromHome ? naverDirFromOriginURL(oLat, oLng, '우리집', spot) : naverDirFromMeURL(spot);
+  var href = naverDirToPlaceURL(spot);
   var prefix = fromHome ? '🏠 우리집에서 ' : '📍 내 위치에서 ';
   return '<a class="loctag" href="'+esc(href)+'" target="_blank" rel="noopener">' + prefix + esc(dtxt) + '<span> · 길찾기</span></a>';
 }
@@ -1412,24 +1456,15 @@ function travelLeg(from, to, mode){
   if(min > 55) min = 55;
   return {min:min, m:Math.round(d/10)*10, walk:(mode==='walk' || d < 700), d:Math.round(d), mode:mode || 'walk'};
 }
-function naverDirFromOriginURL(olat, olng, oname, spot){
+/* 출발지(우리집 등)를 강제로 넣지 않는 네이버지도 길찾기 — 도착지(식당)만 지정하고 출발지는 사용자가 고른다 */
+function naverDirToPlaceURL(spot, mode){
   var hasPlace = spot && spot.lat !== null && spot.lat !== undefined && spot.lng !== null && spot.lng !== undefined && isFinite(+spot.lat) && isFinite(+spot.lng);
   if(!hasPlace) return naverPlaceURL(spot || {name:''});
   var pt = (+spot.lng).toFixed(6) + ',' + (+spot.lat).toFixed(6) + ',' + encodeURIComponent(spot.name || '도착지');
-  var me = (+olng).toFixed(6) + ',' + (+olat).toFixed(6) + ',' + encodeURIComponent(oname || '출발지');
-  return 'https://map.naver.com/p/directions/' + me + '/' + pt + '/-/' + 'transit';
+  return 'https://map.naver.com/p/directions/-/' + pt + '/-/' + (mode === 'walk' ? 'walk' : 'transit');
 }
-function naverDirFromMeURL(spot){
-  var hasPlace = spot && spot.lat !== null && spot.lat !== undefined && spot.lng !== null && spot.lng !== undefined && isFinite(+spot.lat) && isFinite(+spot.lng);
-  if(!hasPlace) return naverPlaceURL(spot || {name:''});
-  var pt = (+spot.lng).toFixed(6) + ',' + (+spot.lat).toFixed(6) + ',' + encodeURIComponent(spot.name || '도착지');
-  if(userLocReady()){
-    var me = (+state.userLoc.lng).toFixed(6) + ',' + (+state.userLoc.lat).toFixed(6) + ',' + encodeURIComponent('내위치');
-    return 'https://map.naver.com/p/directions/' + me + '/' + pt + '/-/' + 'transit';
-  }
-  if(homeHasCoords()) return naverDirFromOriginURL(HOME.lat, HOME.lng, '우리집', spot);
-  return naverPlaceURL(spot);
-}
+function naverDirFromOriginURL(olat, olng, oname, spot){ return naverDirToPlaceURL(spot); }
+function naverDirFromMeURL(spot){ return naverDirToPlaceURL(spot); }
 function pinBannerHTML(){
   return '<button type="button" class="pinbanner" data-act="open-pinball">'+
     '<span class="abi" aria-hidden="true">🎱</span>'+
@@ -1652,6 +1687,8 @@ function naverPoint(p){ return p.lng.toFixed(6)+','+p.lat.toFixed(6)+','+encodeU
 function naverCourseURL(origin, steps, mode){
   if(!steps.length) return null;
   var pts = steps.map(function(st){ return st.spot; });
+  /* 우리집이 출발지로 강제 삽입되지 않게 홈 기준 앵커는 출발지에서 뺀다(코스 첫 장소부터 시작) */
+  if(origin && (origin.home || /우리집/.test(String(origin.label || origin.name || '')))) origin = null;
   var o = origin || pts[0];
   var dest = pts[pts.length-1];
   var viaPts = origin ? pts.slice(0,-1) : pts.slice(1,-1);
@@ -1662,6 +1699,7 @@ function naverCourseURL(origin, steps, mode){
 function googleCourseURL(origin, steps, mode){
   if(!steps.length) return null;
   var pts = steps.map(function(st){ return st.spot; });
+  if(origin && (origin.home || /우리집/.test(String(origin.label || origin.name || '')))) origin = null;
   var o = origin || pts[0];
   var dest = pts[pts.length-1];
   var viaPts = origin ? pts.slice(0,-1) : pts.slice(1,-1);
@@ -2243,7 +2281,7 @@ function linksHTML(s){
   var pref = getMapPref();
   var nCls = (pref==='naver'||pref==='both') ? ' class="primary"' : '';
   var gCls = (pref==='google'||pref==='both') ? ' class="primary google"' : '';
-  var naver = '<a'+nCls+' href="'+esc(naverDirFromMeURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'네이버지도</a>';
+  var naver = '<a'+nCls+' href="'+esc(naverPlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'네이버지도</a>';
   var google = '<a'+gCls+' href="'+esc(googlePlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'구글지도</a>';
   var kakao = '<a href="'+esc(kakaoLink(s))+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>';
   var order = (pref==='google') ? (google + naver + kakao) : (naver + google + kakao);
@@ -3454,7 +3492,7 @@ function setupHTML(){
   '</div>';
   return ''+
     '<p class="eyebrow">전국 놀거리 가이드</p>'+
-    '<h1 class="hero">어디로 <em>갈까요?</em></h1>'+
+    '<h1 class="hero">동네만 찍어.<br><em>나머진 다 정해줄게</em></h1>'+
     '<p class="lede">동네·역 이름(예: <b>강동구 천호</b>, <b>성수</b>)을 치거나 “<b>조용한 느좋 카페</b>”, “<b>비 오는 날 실내 놀거리</b>”처럼 분위기를 쳐도 바로 찾아드려요.</p>'+
 
     '<section class="step simplestep">'+
@@ -5032,7 +5070,9 @@ var YT_SORTS = [
   {id:'rating',   label:'★ 평점순'},
   {id:'default',  label:'기본순'}
 ];
-var YT_STATE = { loaded:false, loading:false, error:'', meta:null, spots:[], region:'all', youtuber:'all', sort:'default', query:'' };
+var YT_STATE = { loaded:false, loading:false, error:'', meta:null, spots:[], region:'all', youtuber:'all', sort:'default', query:'', showAllYou:false, live:null };
+/* 첫 줄에 보여 줄 인기·지정 유튜버 (나머지는 '다른 유튜버 더보기' 안에 숨긴다) */
+var YT_TOP_YOU = ['이자반','떵개떵','성시경의 먹을텐데','풍자 또간집','쯔양','히밥'];
 var YT_BY_ID = {};
 /* region·address 문자열 기반 자동 권역 분류 (특정 지역명 → 해당 권역, 못 찾으면 null) */
 var YT_REGION_RE = [
@@ -5088,14 +5128,22 @@ function ytVideoHref(s){
   }
   return s.videoUrl;
 }
+/* 지도 검색어: 카카오맵 공식 등록명(없으면 표시명) + 지역(네이버) 또는 주소(구글) */
+function ytMapQuery(s, useAddr){
+  if(!s) return '';
+  var nm = String(s.kakaoName || s.name || '').trim();
+  var area = useAddr ? (s.address || s.region || '') : (s.region || s.address || '');
+  return (nm + ' ' + area).replace(/\s+/g, ' ').trim();
+}
+/* 네이버지도: 출발지(우리집 등) 없이 해당 식당만 검색해서 연다 */
+function ytNaverURL(s){ return naverSearchURL(ytMapQuery(s, false)); }
+/* 구글지도: 상호명 + 주소로 검색 */
+function ytGoogleURL(s){ return googleSearchURL(ytMapQuery(s, true)); }
+/* 길찾기: 출발지를 강제로 넣지 않고 목적지(식당)만 지정한 네이버지도 길찾기 — 출발지는 사용자가 고른다 */
 function ytDirURL(s){
   if(!s) return '';
-  if(userLocReady()) return naverDirFromMeURL(s);
-  if(homeHasCoords()) return naverDirFromOriginURL(HOME.lat, HOME.lng, '우리집', s);
-  if(s.lat !== null && s.lat !== undefined && s.lng !== null && s.lng !== undefined && isFinite(+s.lat) && isFinite(+s.lng)){
-    return 'https://map.kakao.com/link/to/' + encodeURIComponent(s.name || '도착지') + ',' + (+s.lat) + ',' + (+s.lng);
-  }
-  return s.kakaoUrl || naverPlaceURL(s);
+  if(s.lat !== null && s.lat !== undefined && s.lng !== null && s.lng !== undefined && isFinite(+s.lat) && isFinite(+s.lng)) return naverDirToPlaceURL(s, 'transit');
+  return ytNaverURL(s);
 }
 /* 거리 기준점: GPS(내 위치) → 우리집 → 선택한 지역 필터의 중심 → 추천 화면의 현재 선택 지역(anchor) */
 function ytRefPoint(){
@@ -5119,14 +5167,16 @@ function ytShellHTML(){
       '<h1 class="rtitle">📺 유튜버 맛집</h1><p class="rsub">유튜브에서 유튜버가 다녀간 실제 식당</p></div>'+
     '<div class="roupanel">'+
       '<div class="rouctl">'+
-        '<div class="yt-search"><span class="yt-search-ic" aria-hidden="true">🔍</span><input id="ytSearchInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="식당명·메뉴·동네 검색 (예: 쌍문동, 떡볶이)" aria-label="유튜버 맛집 검색"><button type="button" id="ytSearchClear" class="yt-search-x" data-act="yt-clear" aria-label="검색어 지우기" hidden>×</button></div>'+
-        '<div class="rourow" style="margin-top:10px"><span class="rlbl">지역</span><div class="ytchips" id="ytRegionChips"></div></div>'+
-        '<div class="rourow" style="margin-top:9px"><span class="rlbl">유튜버</span><div class="ytchips" id="ytYouChips"></div></div>'+
-        '<div class="rourow" style="margin-top:9px"><span class="rlbl">정렬</span><div class="ytchips" id="ytSortChips"></div></div>'+
-        '<div class="ytnow" id="ytNow"></div>'+
+        '<div class="yt-search"><span class="yt-search-ic" aria-hidden="true">🔍</span><input id="ytSearchInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="유튜버 이름·식당·메뉴·동네 검색 (예: 성시경, 쌍문동, 떡볶이)" aria-label="유튜버 이름·식당·메뉴·동네 검색"><button type="button" id="ytSearchClear" class="yt-search-x" data-act="yt-clear" aria-label="검색어 지우기" hidden>×</button></div>'+
+        '<div class="ytline"><span class="rlbl">지역</span><div class="ytchips scrollx" id="ytRegionChips"></div></div>'+
+        '<div class="ytline"><span class="rlbl">유튜버</span><div class="ytchips scrollx" id="ytYouChips"></div></div>'+
+        '<button type="button" class="ytmore-btn" id="ytYouMoreBtn" data-act="yt-you-more" aria-expanded="false" hidden></button>'+
+        '<div class="ytchips ytmore-list" id="ytYouMore" hidden></div>'+
+        '<div class="ytsummary"><div class="ytnow" id="ytNow"></div><select id="ytSortSel" class="ytsort" aria-label="정렬"></select></div>'+
+        '<div class="ytnote">💡 유튜브 영상·카카오맵 2중 확인 · 2026.12.20 기준 · 방문 전 영업시간 확인</div>'+
       '</div>'+
-      '<div class="staynote">💡 유튜브 실제 영상과 카카오맵(상호·주소·좌표)을 <b>모두 확인한 식당만</b> 수록했어요. 영상 등장 시각은 설명란·가자고 등에서 <b>확인된 곳만</b> 표시하고, 확인되지 않은 영상은 시간 없이 연결합니다. (2026.12.20 기준)</div>'+
       '<div class="rouplaces-h" id="ytResultHead"></div>'+
+      '<div id="ytLive"></div>'+
       '<div id="ytResults"></div>'+
     '</div>'+
   '</div>';
@@ -5194,7 +5244,9 @@ function ytCardHTML(s, d, ref){
   var vidHref = ytVideoHref(s);
   var vidBtn = vidHref ? '<a class="ytvid" href="'+esc(vidHref)+'" target="_blank" rel="noopener">'+esc(ytVideoButtonLabel(s))+'</a>' : '';
   var kakaoHref = s.kakaoUrl || ('https://map.kakao.com/link/search/' + encodeURIComponent(s.name + ' ' + (s.address||'')));
-  var kakao = '<a class="kakao" href="'+esc(kakaoHref)+'" target="_blank" rel="noopener">🗺️ 카카오맵</a>';
+  var naver = '<a class="naver" href="'+esc(ytNaverURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'네이버지도</a>';
+  var google = '<a class="google" href="'+esc(ytGoogleURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'구글지도</a>';
+  var kakao = '<a class="kakao" href="'+esc(kakaoHref)+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>';
   var dir = '<a class="dir" href="'+esc(ytDirURL(s))+'" target="_blank" rel="noopener">🧭 길찾기</a>';
   var wishOn = isWish(s.id);
   var fav = '<button type="button" class="fav'+(wishOn?' on':'')+'" data-act="wish" data-id="'+esc(s.id)+'" aria-pressed="'+(wishOn?'true':'false')+'" aria-label="찜">'+heartIcon()+'</button>';
@@ -5203,24 +5255,113 @@ function ytCardHTML(s, d, ref){
       '<div class="yt-tags"><span class="ytbadge">📺 '+esc(nameLbl)+(subs ? ' · '+esc(subs) : '')+'</span>'+area+'</div>'+
       '<div class="namerow"><h3>'+esc(s.name)+'</h3>'+rating+dist+'</div>'+
       menu+hours+addr+note+video+
-      '<div class="ytlinks">'+vidBtn+kakao+dir+fav+'</div>'+
+      '<div class="ytlinks">'+vidBtn+'<span class="ytmaps">'+naver+google+kakao+'</span>'+dir+fav+'</div>'+
     '</div>'+
   '</div>';
+}
+function ytLiveEndpoint(){
+  var ep = (typeof apiEndpoint === 'function') ? apiEndpoint() : '/api/places';
+  return ep.replace(/\/places(\?.*)?$/, '/youtuber');
+}
+function ytLiveHTML(){
+  var q = String(YT_STATE.query || '').trim();
+  if(!q) return '';
+  var L = YT_STATE.live;
+  if(!L || L.q !== q){
+    return '<div class="ytlive"><button type="button" class="ytlive-btn" data-act="yt-live-search"><span class="ytlive-ic" aria-hidden="true">📺</span><span><b>‘'+esc(q)+'’ 유튜브 맛집 실시간으로 찾기</b><small>목록에 없는 유튜버도 유튜브 영상·설명란에서 식당 후보를 바로 찾아요</small></span></button></div>';
+  }
+  if(L.loading){
+    return '<div class="ytlive"><div class="ytlive-load"><span class="rtspinner" aria-hidden="true"></span><b>‘'+esc(q)+'’ 유튜브 맛집을 찾고 있어요</b><span>유튜브 영상·설명란에서 식당을 찾아 카카오맵으로 확인 중</span></div></div>';
+  }
+  if(L.error){
+    return '<div class="ytlive"><div class="roumsg"><div><b>실시간 검색에 실패했어요</b>'+esc(L.error)+'<div style="margin-top:8px"><button type="button" class="rousml" data-act="yt-live-search">다시 시도</button></div></div></div></div>';
+  }
+  var d = L.data || {};
+  var ch = d.channel || null;
+  var places = (d.places || []).slice();
+  var vids = (d.videos || []).slice();
+  var ref = ytRefPoint();
+  var html = '<div class="ytlive">'+
+    '<div class="ytlive-head"><b>📺 ‘'+esc(q)+'’ 실시간 결과</b>'+
+      (ch && ch.name ? '<span>'+esc(ch.name)+(ch.subscribers ? ' · 구독자 '+esc(ch.subscribers) : '')+'</span>' : '')+
+    '</div>'+
+    '<p class="ytnote">'+esc(d.notice || 'YouTube 실시간 검색으로 찾은 후보예요 · 방문 전 영업시간을 확인해 주세요.')+'</p>';
+  if(places.length){
+    html += '<div class="ytlive-sub">🍽️ 영상에서 찾은 식당 <b>'+places.length+'곳</b></div>';
+    html += places.map(function(s){
+      var dd = null;
+      if(ref && s.lat !== null && s.lat !== undefined && s.lng !== null && s.lng !== undefined && isFinite(+s.lat) && isFinite(+s.lng)){
+        var v = distM(ref, { lat:+s.lat, lng:+s.lng });
+        if(isFinite(v)) dd = v;
+      }
+      return ytCardHTML(s, dd, ref);
+    }).join('');
+  }
+  if(vids.length){
+    html += '<div class="ytlive-sub">▶ 유튜브 영상 후보 <b>'+vids.length+'편</b></div><div class="ytvidlist">'+
+      vids.map(function(v){
+        return '<a class="ytvidrow" href="'+esc(v.url)+'" target="_blank" rel="noopener">'+
+          (v.thumb ? '<img src="'+esc(v.thumb)+'" alt="" loading="lazy">' : '')+
+          '<span class="ytvidrow-t"><b>'+esc(v.title||'')+'</b><small>'+esc(v.channel||'')+(v.published ? ' · '+esc(v.published) : '')+'</small></span></a>';
+      }).join('')+'</div>';
+  }
+  if(!places.length && !vids.length){
+    html += '<div class="roumsg"><div><b>후보를 찾지 못했어요</b>다른 이름으로 검색하거나 아래에서 유튜브·지도로 직접 확인해 보세요.</div></div>';
+  }
+  html += '<div class="ytlive-links">'+
+    '<a href="https://www.youtube.com/results?search_query='+encodeURIComponent(q+' 맛집')+'" target="_blank" rel="noopener">▶ 유튜브에서 ‘'+esc(q)+' 맛집’ 검색</a>'+
+    '<a href="'+esc(naverSearchURL(q+' 맛집'))+'" target="_blank" rel="noopener">네이버지도에서 검색</a>'+
+    '<button type="button" class="rousml" data-act="yt-live-close">접기</button>'+
+  '</div></div>';
+  return html;
+}
+function ytRunLiveSearch(){
+  var q = String(YT_STATE.query || '').trim();
+  if(!q) return;
+  YT_STATE.live = { q:q, loading:true, error:'', data:null };
+  renderYtResults();
+  fetch(ytLiveEndpoint() + '?q=' + encodeURIComponent(q), { headers:{ 'Accept':'application/json' } })
+    .then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(j){ return { ok:r.ok, status:r.status, j:j }; });
+    })
+    .then(function(resp){
+      var d = resp.j;
+      if(!resp.ok || !d || !d.ok) throw new Error((d && d.message) || ('검색 서버 오류 (' + resp.status + ')'));
+      (d.places || []).forEach(function(s){ if(s && s.id) YT_BY_ID[s.id] = s; });
+      if(YT_STATE.live && YT_STATE.live.q === q) YT_STATE.live = { q:q, loading:false, error:'', data:d };
+      if(state.screen === 'youtuber') renderYtResults();
+    })
+    .catch(function(e){
+      if(YT_STATE.live && YT_STATE.live.q === q) YT_STATE.live = { q:q, loading:false, error:(e && e.message) || '네트워크 오류가 났어요', data:null };
+      if(state.screen === 'youtuber') renderYtResults();
+    });
+}
+function ytTopYouList(ys){
+  var out = [];
+  YT_TOP_YOU.forEach(function(nm){
+    if(ys.some(function(y){ return y.name === nm; })) out.push(nm);
+  });
+  return out;
 }
 function renderYtResults(){
   var box = document.getElementById('ytResults');
   if(!box) return;
   var rchips = document.getElementById('ytRegionChips');
   var ychips = document.getElementById('ytYouChips');
-  var schips = document.getElementById('ytSortChips');
+  var moreBtn = document.getElementById('ytYouMoreBtn');
+  var moreBox = document.getElementById('ytYouMore');
+  var sortSel = document.getElementById('ytSortSel');
   var nowEl = document.getElementById('ytNow');
   var headEl = document.getElementById('ytResultHead');
+  var liveEl = document.getElementById('ytLive');
   function clearCtl(){
     if(rchips) rchips.innerHTML = '';
     if(ychips) ychips.innerHTML = '';
-    if(schips) schips.innerHTML = '';
+    if(moreBtn){ moreBtn.hidden = true; moreBtn.innerHTML = ''; }
+    if(moreBox){ moreBox.hidden = true; moreBox.innerHTML = ''; }
     if(nowEl) nowEl.innerHTML = '';
     if(headEl) headEl.innerHTML = '';
+    if(liveEl) liveEl.innerHTML = '';
   }
   if(YT_STATE.loading && !YT_STATE.loaded){
     clearCtl();
@@ -5249,21 +5390,39 @@ function renderYtResults(){
   Object.keys(yCounts).forEach(function(n){
     if(!ys.some(function(y){ return y.name === n; })) ys.push({ name:n, subscribers:'', spotCount:yCounts[n] });
   });
+  var allYouNames = ys.map(function(y){ return y.name; });
+  var topNames = ytTopYouList(ys);
+  var restNames = allYouNames.filter(function(n){ return topNames.indexOf(n) < 0; });
+  /* 선택한 유튜버가 '더보기' 안에 있으면 자동으로 펼쳐 선택 상태가 보이게 */
+  if(YT_STATE.youtuber !== 'all' && restNames.indexOf(YT_STATE.youtuber) >= 0) YT_STATE.showAllYou = true;
+  function ychip(nm, cnt){
+    return '<button type="button" class="ytchip" data-act="yt-you" data-v="'+esc(nm)+'" aria-pressed="'+(YT_STATE.youtuber===nm)+'">'+esc(ytYoutuberLabel(nm))+' <small>'+cnt+'</small></button>';
+  }
   if(ychips){
-    ychips.innerHTML = '<button type="button" class="ytchip" data-act="yt-you" data-v="all" aria-pressed="'+(YT_STATE.youtuber==='all')+'">전체 유튜버 <small>'+spots.length+'</small></button>'+
-      ys.map(function(y){
-        var nm = y.name;
-        var cnt = yCounts[nm] || y.spotCount || 0;
-        var sub = ytSubsShort(y.subscribers);
-        return '<button type="button" class="ytchip" data-act="yt-you" data-v="'+esc(nm)+'" aria-pressed="'+(YT_STATE.youtuber===nm)+'">'+esc(ytYoutuberLabel(nm))+(sub ? ' <small>'+esc(sub)+' · '+cnt+'</small>' : ' <small>'+cnt+'</small>')+'</button>';
-      }).join('');
+    ychips.innerHTML = '<button type="button" class="ytchip" data-act="yt-you" data-v="all" aria-pressed="'+(YT_STATE.youtuber==='all')+'">전체 <small>'+spots.length+'</small></button>'+
+      topNames.map(function(nm){ return ychip(nm, yCounts[nm] || 0); }).join('');
   }
-  if(schips){
-    schips.innerHTML = YT_SORTS.map(function(o){
-      return '<button type="button" class="ytchip" data-act="yt-sort" data-v="'+o.id+'" aria-pressed="'+(YT_STATE.sort===o.id)+'">'+esc(o.label)+'</button>';
-    }).join('');
+  if(moreBtn){
+    if(restNames.length){
+      moreBtn.hidden = false;
+      moreBtn.setAttribute('aria-expanded', YT_STATE.showAllYou ? 'true' : 'false');
+      moreBtn.innerHTML = YT_STATE.showAllYou ? '▴ 다른 유튜버 접기' : ('▾ 다른 유튜버 더보기 <small>(' + restNames.length + '명)</small>');
+    } else { moreBtn.hidden = true; moreBtn.innerHTML = ''; }
   }
-  var q = String(YT_STATE.query || '').trim().toLowerCase();
+  if(moreBox){
+    if(restNames.length && YT_STATE.showAllYou){
+      moreBox.hidden = false;
+      moreBox.innerHTML = restNames.map(function(nm){ return ychip(nm, yCounts[nm] || 0); }).join('');
+    } else { moreBox.hidden = true; moreBox.innerHTML = ''; }
+  }
+  if(sortSel){
+    if(!sortSel.options.length){
+      sortSel.innerHTML = YT_SORTS.map(function(o){ return '<option value="'+o.id+'">'+esc(o.label)+'</option>'; }).join('');
+    }
+    sortSel.value = YT_STATE.sort;
+  }
+  var qRaw = String(YT_STATE.query || '').trim();
+  var q = qRaw.toLowerCase();
   var qTokens = q.split(/\s+/).filter(Boolean);
   var ref = ytRefPoint();
   var items = [];
@@ -5299,22 +5458,22 @@ function renderYtResults(){
   }
   var regionLbl = ytRegionLabel(YT_STATE.region);
   var youLbl = (YT_STATE.youtuber === 'all') ? '전체' : ytYoutuberLabel(YT_STATE.youtuber);
-  var sortLbl = '기본순';
-  YT_SORTS.forEach(function(o){ if(o.id === YT_STATE.sort) sortLbl = o.label; });
   if(nowEl){
-    nowEl.innerHTML = '<b>'+items.length+'곳</b> · 지역 <b>'+esc(regionLbl)+'</b> · 유튜버 <b>'+esc(youLbl)+'</b> · 정렬 <b>'+esc(sortLbl)+'</b><br>'+
-      (ref ? ('📍 거리 기준 <b>'+esc(ref.label)+'</b>'+(userLocReady() ? '' : ' · 위치 권한을 허용하면 내 위치 기준으로 바뀌어요')) : '📍 거리 기준 없음')+
-      (q ? (' · 검색어 <b>"'+esc(q)+'"</b>') : '');
+    nowEl.innerHTML = '<b>'+items.length+'곳</b> · 지역 <b>'+esc(regionLbl)+'</b> · 유튜버 <b>'+esc(youLbl)+'</b>'+
+      (ref ? ' · 📍 <b>'+esc(ref.label)+'</b> 기준' : '')+
+      (qRaw ? ' · 검색어 <b>"'+esc(qRaw)+'"</b>' : '');
   }
   if(headEl){
     headEl.innerHTML = '<b>📺 유튜버 맛집 '+items.length+'곳</b><span>'+(meta.totalSpots ? ('전체 '+meta.totalSpots+'곳 · 유튜버 '+(meta.youtuberCount||14)+'명') : '')+'</span>';
   }
+  if(liveEl) liveEl.innerHTML = ytLiveHTML();
+  var liveHasData = !!(qRaw && YT_STATE.live && YT_STATE.live.q === qRaw && !YT_STATE.live.loading && !YT_STATE.live.error && YT_STATE.live.data);
+  var ytf = '<p class="ytfine">수록 기준: 구독자 30만+ 채널 중심 · 유튜브·카카오맵 2중 확인한 식당 · 2026.12.20 조회 기준</p>';
   if(!items.length){
-    box.innerHTML = '<div class="roumsg"><div><b>조건에 맞는 식당이 없어요</b>검색어나 지역·유튜버 필터를 바꿔 보세요.<div style="margin-top:8px"><button type="button" class="rousml" data-act="yt-reset">필터 초기화</button></div></div></div>';
+    box.innerHTML = (liveHasData ? '' : '<div class="roumsg"><div><b>조건에 맞는 식당이 없어요</b>검색어나 지역·유튜버 필터를 바꿔 보세요.<div style="margin-top:8px"><button type="button" class="rousml" data-act="yt-reset">필터 초기화</button></div></div></div>') + ytf;
     return;
   }
-  box.innerHTML = items.map(function(it){ return ytCardHTML(it.s, it.d, ref); }).join('')+
-    '<p class="ytfine">수록 기준: 구독자 30만 이상 유튜버 채널(이자반·떵개떵은 사용자 지정 포함) · 유튜브 영상과 카카오맵 2중 확인 · 등장 시각은 확인된 곳만 표기. 카카오맵 평점·영업시간은 2026.12.20 조회 기준이니 방문 전 한 번 더 확인해 주세요.</p>';
+  box.innerHTML = items.map(function(it){ return ytCardHTML(it.s, it.d, ref); }).join('') + ytf;
 }
 
 /* ---------- 🗺️ 전국 다트 ---------- */
@@ -5781,7 +5940,14 @@ document.addEventListener('click', function(ev){
   if(act==='open-stay'){ openStay(); return; }
   if(act==='open-youtuber'){ openYoutuber(); return; }
   if(act==='yt-region'){ YT_STATE.region = el.getAttribute('data-v') || 'all'; renderYtResults(); return; }
-  if(act==='yt-you'){ YT_STATE.youtuber = el.getAttribute('data-v') || 'all'; renderYtResults(); return; }
+  if(act==='yt-you'){
+    YT_STATE.youtuber = el.getAttribute('data-v') || 'all';
+    if(YT_STATE.youtuber !== 'all' && YT_TOP_YOU.indexOf(YT_STATE.youtuber) < 0) YT_STATE.showAllYou = true;
+    renderYtResults(); return;
+  }
+  if(act==='yt-you-more'){ YT_STATE.showAllYou = !YT_STATE.showAllYou; renderYtResults(); return; }
+  if(act==='yt-live-search'){ ytRunLiveSearch(); return; }
+  if(act==='yt-live-close'){ YT_STATE.live = null; renderYtResults(); return; }
   if(act==='yt-sort'){ YT_STATE.sort = el.getAttribute('data-v') || 'default'; renderYtResults(); return; }
   if(act==='yt-clear'){
     YT_STATE.query = '';
@@ -5790,7 +5956,7 @@ document.addEventListener('click', function(ev){
     renderYtResults(); return;
   }
   if(act==='yt-reset'){
-    YT_STATE.region = 'all'; YT_STATE.youtuber = 'all'; YT_STATE.sort = 'default'; YT_STATE.query = '';
+    YT_STATE.region = 'all'; YT_STATE.youtuber = 'all'; YT_STATE.sort = 'default'; YT_STATE.query = ''; YT_STATE.showAllYou = false; YT_STATE.live = null;
     var ysi2 = document.getElementById('ytSearchInput'); if(ysi2) ysi2.value = '';
     var ysc2 = document.getElementById('ytSearchClear'); if(ysc2) ysc2.hidden = true;
     renderYtResults(); return;
@@ -5993,6 +6159,7 @@ document.addEventListener('change', function(ev){
     });
     return;
   }
+  if(ev.target && ev.target.id==='ytSortSel'){ YT_STATE.sort = ev.target.value || 'default'; renderYtResults(); return; }
   if(ev.target && ev.target.id==='rouAreaSelect'){ rouSelectArea(ev.target.value); return; }
   if(ev.target && ev.target.id==='stayAreaSelect'){ staySelectArea(ev.target.value); return; }
 });

@@ -6,6 +6,9 @@
     },
     "api/ask.js": {
       "maxDuration": 10
+    },
+    "api/youtuber.js": {
+      "maxDuration": 20
     }
   },
   "headers": [
