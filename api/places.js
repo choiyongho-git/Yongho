@@ -1231,7 +1231,7 @@ var RATING_TTL = 30 * 60 * 1000;
 var RATING_NEG_TTL = 60 * 1000; /* 조회 실패·리뷰 0곳은 1분만 기억해 바로 재시도 */
 var RATING_CACHE = {};
 var RATING_MAX = 400;
-var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|투썸|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소|커피베이|커피에반하다|달콤커피|카페베네|카페봄봄|커피명가|우지커피|텐퍼센트커피|스탠브루|아리스타커피|테라로사|홍콩다방|카페마마스|요거프레소|요거트월드|쥬씨|미스터빈|커피마마퀸|카페스톤/;
+var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|투썸|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소|커피베이|커피에반하다|달콤커피|카페베네|카페봄봄|커피명가|우지커피|텐퍼센트커피|스탠브루|아리스타커피|테라로사|홍콩다방|카페마마스|요거프레소|요거트월드|쥬씨|미스터빈|커피마마퀸|카페스톤|피자스쿨|도미노피자|피자헛|파파존스|또래오래|처갓집|자담치킨|굽네|네네치킨|BBQ|BHC|교촌|슈퍼크리스피|빈스킹|땅스부대찌개|놀부|푸라닭|60계|페리카나|호식이|신전떡볶이|엽기떡볶이|삼첩분식/;
 
 /* ---------- 카페 프랜차이즈·무인/스터디/보드게임/테이크아웃 판별 (느좋 카페 제외 기준) ----------
    · 명시적 프랜차이즈 브랜드 + 카카오 카테고리 말단이 브랜드명인 경우('카페 > 커피전문점 > 스타벅스')
@@ -1711,14 +1711,14 @@ function ratingScoreOf(p, smallTown) {
   if (p.rating === null || p.rating === undefined) {
     /* 별점이 아직 없는 동네 가게(프랜차이즈·분식·회관·국밥 등)가 무조건 최하위로 밀리지 않도록
        상권 중심·반복 검색 노출·블로그 리뷰 신호를 반영한다 */
-    return 0.28 + blogScore * 0.7 + sig * (smallTown ? 0.6 : 0.35);
+    return 0.3 + blogScore * 0.7 + sig * (smallTown ? 1.05 : 0.35);
   }
   var r = Number(p.rating);
-  if (!isFinite(r) || r <= 0) return 0.28 + blogScore * 0.7 + sig * (smallTown ? 0.6 : 0.35);
+  if (!isFinite(r) || r <= 0) return 0.3 + blogScore * 0.7 + sig * (smallTown ? 1.05 : 0.35);
   var cnt = Math.max(0, Number(p.reviewCount || 0) || 0);
   var wr = (r * cnt + 4.0 * 15) / (cnt + 15);   /* 리뷰 15개 분량의 4.0점 사전분포로 보정 */
   var s = (wr - 3.3) + Math.min(1.6, Math.log(cnt + 1) / Math.LN10) * 0.45;
-  s += blogScore * 0.6 + sig * (smallTown ? 0.45 : 0.25);
+  s += blogScore * 0.6 + sig * (smallTown ? 0.8 : 0.25);
   if (r < 3.5) s -= 1.2;   /* 저평점은 미조회(0)보다 뒤로 */
   /* 프랜차이즈는 도심에서도 완만하게(-1점)만 감점, 읍·면·리 소규모 지역에서는 감점 없음 */
   if (!smallTown && CHAIN_RE.test((p.name || '') + ' ' + (p.category_name || ''))) s -= 1.0;
@@ -2594,7 +2594,7 @@ function applyVerifyToPlaces(out, docGroups) {
     p.verifyBadges = badges;
     var clean = (p.badges || []).filter(function(b) { return !/^실시간$/.test(b) && badges.indexOf(b) < 0; });
     p.badges = badges.concat(clean);
-    p._verifyScore = (badges.indexOf('📘 블루리본') >= 0 ? 3.5 : 0) +
+    p._verifyScore = (badges.indexOf('📘 블루리본') >= 0 ? 2.0 : 0) +
       (badges.indexOf('🏛️ 지자체·업무추진비') >= 0 ? 3 : 0) +
       (badges.indexOf('📸 인스타 핫플') >= 0 ? 2.5 : 0) +
       (badges.indexOf('🗺️ 네이버·구글 언급') >= 0 ? 1.2 : 0) +
@@ -2720,6 +2720,9 @@ function computeSignals(out, q, smallTown) {
     if (p.rating === null || p.rating === undefined) {
       var hasBlog = Number(p.blogReviewCount || 0) > 0;
       if (!hasBlog && p._verifyScore) p._verifyScore = p._verifyScore * 0.2;
+    } else if (Number(p.rating) < 3.5 && p._verifyScore) {
+      /* 평점이 낮은데 외부 검색 문구만 걸린 경우(흔한 상호 오탐 등)는 보조 신호로 약하게만 반영 */
+      p._verifyScore = p._verifyScore * 0.35;
     }
     var hits = Math.max(1, Number(p._hits || 1));
     var s = Math.min(0.45, (hits - 1) * 0.12);
@@ -3347,8 +3350,9 @@ module.exports = async function handler(req, res) {
       /* 식당·카페·숙소: 카카오맵 평점 + 교차검증·인증 가산점으로 정렬(별점 있는 숙소를 미조회 숙소보다 위로)
          카페 탭은 프랜차이즈·무인/스터디/보드게임/PC·테이크아웃 매장을 일반 추천 뒤로 내린다 */
       if (isEat) {
-        var qa = ratingScoreOf(a, smallTown) + (cat === 'cafe' ? cafeSortVerify(a) : (a._verifyScore || 0)) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a, smallTown) : 0) - (isTab ? dPen(a, 0.4) : 0);
-        var qb = ratingScoreOf(b, smallTown) + (cat === 'cafe' ? cafeSortVerify(b) : (b._verifyScore || 0)) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b, smallTown) : 0) - (isTab ? dPen(b, 0.4) : 0);
+        var dWeight = smallTown ? 0.18 : 0.4;
+        var qa = ratingScoreOf(a, smallTown) + (cat === 'cafe' ? cafeSortVerify(a) : (a._verifyScore || 0)) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a, smallTown) : 0) - (isTab ? dPen(a, dWeight) : 0);
+        var qb = ratingScoreOf(b, smallTown) + (cat === 'cafe' ? cafeSortVerify(b) : (b._verifyScore || 0)) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b, smallTown) : 0) - (isTab ? dPen(b, dWeight) : 0);
         if (qa !== qb) return qb - qa;
       }
       /* 놀거리(play)는 방탈출·보드게임·사격·양궁·VR·클라이밍·공방을 최상단으로, 지루한 곳은 뒤로 */

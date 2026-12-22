@@ -1858,7 +1858,7 @@ function partyScore(s, p){
   return 0;
 }
 
-var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소/;
+var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소|피자스쿨|도미노피자|피자헛|파파존스|또래오래|처갓집|자담치킨|굽네|네네치킨|BBQ|BHC|교촌|슈퍼크리스피|빈스킹|땅스부대찌개|놀부|푸라닭|60계|페리카나|호식이|위메프오|죠스떡볶이|신전떡볶이|엽기떡볶이|삼첩분식/;
 var REROLL_SEEN = {};
 function isChainSpot(s){
   return CHAIN_RE.test((s.name||'') + ' ' + (s.category_name||''));
@@ -1942,6 +1942,26 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
     var shortPlay = 2 - balWant.play;
     if(shortPlay > 0) balWant.seeG = Math.min(2, availG.seeG, balWant.seeG + shortPlay);
   }
+  /* 읍·면·리 소규모 동네: 마을 중심 700m 안에서 반복 검색 노출·블로그 신호가 가장 강한
+     '동네 핵심 가게'(회관·분식·피자·치킨 등) 한 곳을 코스에 우선 반영한다 */
+  var stapleBoosts = {};
+  if(allMix && isSmallAreaCtx()){
+    var bestSt = null, bestStScore = 0;
+    for(var sti=0; sti<cands.length; sti++){
+      var st = cands[sti];
+      if(st.cat !== 'food' && st.cat !== 'cafe') continue;
+      var stSig = Number(st.signal || 0) || 0;
+      if(stSig < 0.8) continue;
+      var std = (origin && origin.lat) ? distM(origin, st) : (st.distance || 0);
+      if(!(std <= 700)) continue;
+      var stScore = stSig + Math.max(0, 0.4 - std/2000);
+      if(ratingValue(st) === null) stScore += 0.3; /* 별점이 없어
+        목록에서 밀리기 쉬운 동네 생활밀착·프랜차이즈 가게를 우선 */
+      if(isChainSpot(st)) stScore += 0.2;
+      if(stScore > bestStScore){ bestStScore = stScore; bestSt = st; }
+    }
+    if(bestSt) stapleBoosts[bestSt.id] = 1;
+  }
   while(out.length < need){
     var dayTime = (((t % 1440) + 1440) % 1440) < 1020; /* 17:00 이전 */
     var remaining = need - out.length;
@@ -1990,6 +2010,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
           var blg = Number(s.blogReviewCount || 0) || 0;
           if(blg > 0) score -= Math.min(0.45, Math.log(blg + 1) / Math.LN10 * 0.3);
         }
+        if(stapleBoosts[s.id]) score -= 2.6;
         /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
         if(dayTime && isNightOnly(s)) score += 30;
         /* 한 코스 안에서 카테고리가 다양하게 나오도록 가중치 */
