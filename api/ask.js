@@ -12,6 +12,8 @@
    ============================================================ */
 'use strict';
 
+var llm = require('./lib/llm');
+
 var KAKAO_BASE = 'https://dapi.kakao.com/v2/local/search/';
 var CAT_LABEL = { cafe: '카페', food: '맛집', play: '놀거리', see: '볼거리', event: '행사' };
 var GROUP_ORDER = ['play', 'food', 'drink', 'cafe', 'see'];
@@ -1334,68 +1336,26 @@ function buildLLMUserText(info) {
   return lines.join('\n');
 }
 
+/* 선택적 LLM 답변: api/lib/llm.js 어댑터로 프로바이더(OpenAI·Gemini·Claude·커스텀)를 고른다.
+   키가 없거나 실패·타임아웃이면 { text:'' } 를 돌려주고 호출부가 기존 smart-local 답변으로 폴백한다. */
 async function llmAnswer(info) {
-  var gem = (process.env.GEMINI_API_KEY || '').trim();
-  var oai = (process.env.OPENAI_API_KEY || '').trim();
-  if (!gem && !oai) return null;
+  if (!llm.isConfigured()) return { text: '', provider: 'local', model: null, fallback: true };
   var userText = buildLLMUserText(info);
   var hist = Array.isArray(info.history) ? info.history.slice(-6) : [];
-
-  if (gem) {
-    try {
-      var model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
-      var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) +
-        ':generateContent?key=' + encodeURIComponent(gem);
-      var contents = [];
-      hist.forEach(function(h) {
-        var role = (h.role === 'assistant' || h.role === 'model') ? 'model' : 'user';
-        var txt = String(h.content || '').trim().slice(0, 600);
-        if (txt) contents.push({ role: role, parts: [{ text: txt }] });
-      });
-      contents.push({ role: 'user', parts: [{ text: userText }] });
-      var body = {
-        systemInstruction: { parts: [{ text: LLM_SYSTEM }] },
-        contents: contents,
-        generationConfig: { temperature: 0.7, maxOutputTokens: 900 }
-      };
-      var r = await withTimeout(fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      }), 6500);
-      if (r.ok) {
-        var j = await r.json().catch(function() { return null; });
-        var parts = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
-        var text = Array.isArray(parts) ? parts.map(function(p) { return p && p.text ? p.text : ''; }).join('').trim() : '';
-        if (text) return text;
-      }
-    } catch (e) { /* fall through to smart-local */ }
-  }
-
-  if (oai) {
-    try {
-      var model2 = (process.env.OPENAI_MODEL || 'gpt-4o-mini').trim();
-      var msgs = [{ role: 'system', content: LLM_SYSTEM }];
-      hist.forEach(function(h) {
-        var role = (h.role === 'assistant') ? 'assistant' : 'user';
-        var txt = String(h.content || '').trim().slice(0, 600);
-        if (txt) msgs.push({ role: role, content: txt });
-      });
-      msgs.push({ role: 'user', content: userText });
-      var r2 = await withTimeout(fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + oai },
-        body: JSON.stringify({ model: model2, messages: msgs, temperature: 0.7, max_tokens: 900 })
-      }), 6500);
-      if (r2.ok) {
-        var j2 = await r2.json().catch(function() { return null; });
-        var text2 = j2 && j2.choices && j2.choices[0] && j2.choices[0].message
-          ? String(j2.choices[0].message.content || '').trim() : '';
-        if (text2) return text2;
-      }
-    } catch (e) { /* fall through to smart-local */ }
-  }
-  return null;
+  var messages = [];
+  hist.forEach(function(h) {
+    var role = (h.role === 'assistant' || h.role === 'model') ? 'assistant' : 'user';
+    var txt = String(h.content || '').trim().slice(0, 600);
+    if (txt) messages.push({ role: role, content: txt });
+  });
+  messages.push({ role: 'user', content: userText });
+  var out = await llm.generate({
+    system: LLM_SYSTEM,
+    messages: messages,
+    maxTokens: 900,
+    temperature: 0.7
+  });
+  return out || { text: '', provider: 'local', model: null, fallback: true };
 }
 
 function lastUserText(history) {
@@ -1433,9 +1393,18 @@ module.exports = async function handler(req, res) {
     send(res, 400, { ok: false, reason: 'missing_question', message: 'question 을 넣어 주세요.' });
     return;
   }
-  if (question.length > 400) question = question.slice(0, 400);
+  if (question.length > 500) question = question.slice(0, 500);
   var context = (body && body.context && typeof body.context === 'object') ? body.context : {};
-  var history = Array.isArray(body && body.history) ? body.history.slice(-8) : [];
+  /* 입력 폭탄 방지: 컨텍스트의 문자열 필드는 길이를 제한한다 */
+  if (typeof context.regionName === 'string') context.regionName = context.regionName.slice(0, 80);
+  if (typeof context.timeStr === 'string') context.timeStr = context.timeStr.slice(0, 20);
+  if (typeof context.party === 'string') context.party = context.party.slice(0, 20);
+  var history = Array.isArray(body && body.history) ? body.history.slice(-8).map(function(h) {
+    if (!h || typeof h !== 'object') return null;
+    var role = h.role === 'assistant' ? 'assistant' : 'user';
+    var content = String(h.content == null ? '' : h.content).trim().slice(0, 400);
+    return content ? { role: role, content: content } : null;
+  }).filter(Boolean) : [];
 
   try {
     /* 1) 지역 정하기: 질문 속 지역명 → context 좌표 → context.regionName → 이전 대화 지역 */
@@ -1667,7 +1636,8 @@ module.exports = async function handler(req, res) {
       partyLabel: PARTY_LABEL[String(context.party || '')] || '',
       timeStr: String(context.timeStr || '')
     };
-    var llmText = await llmAnswer(info);
+    var llmRes = await llmAnswer(info);
+    var llmText = (llmRes && llmRes.text) ? llmRes.text : '';
     var engine = llmText ? 'llm' : 'smart-local';
     var answer = llmText || smartAnswer;
 
@@ -1677,6 +1647,10 @@ module.exports = async function handler(req, res) {
       answer: answer,
       area: areaOut,
       places: placesOut,
+      /* 가벼운 메타: 어느 엔진이 답했는지 (키·에러 원문은 절대 노출하지 않음) */
+      provider: llmText ? llmRes.provider : 'local',
+      model: llmText ? llmRes.model : null,
+      fallback: !llmText,
       generatedAt: new Date().toISOString()
     });
   } catch (e) {
@@ -1685,4 +1659,4 @@ module.exports = async function handler(req, res) {
 };
 
 /* LLM 키가 있으면 블로그 보강을 짧게만 하고 LLM 에 시간을 남긴다 */
-var hasBlogBudget = !((process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || '').trim());
+var hasBlogBudget = !llm.isConfigured();

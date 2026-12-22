@@ -4601,7 +4601,9 @@ function aiChatHTML(){
     }
     var places = Array.isArray(m.places) ? m.places : [];
     var cards = places.length ? '<div class="aiplaces">'+places.map(function(p, i){ return aiPlaceCardHTML(p, i); }).join('')+'</div>' : '';
-    var engineTxt = m.engine === 'llm' ? '✨ AI 답변' : (m.engine === 'smart-local' ? '블루리본·지자체·지도 교차 검증 기반' : '');
+    var provName = { openai:'OpenAI', gemini:'Gemini', anthropic:'Claude', custom:'커스텀 AI' };
+    var llmLabel = (m.provider && provName[m.provider]) ? (provName[m.provider] + (m.model ? ' · ' + m.model : '')) : '';
+    var engineTxt = m.engine === 'llm' ? ('✨ AI 답변' + (llmLabel ? ' (' + llmLabel + ')' : '')) : (m.engine === 'smart-local' ? '블루리본·지자체·지도 교차 검증 기반' : '');
     var meta = m.error
       ? '<div class="aimeta"><span class="aiengine">다시 시도해 주세요</span>'+(m.retryQ ? '<button type="button" class="ai-retry" data-act="ai-ask" data-q="'+esc(m.retryQ)+'">다시 질문하기</button>' : '')+'</div>'
       : (engineTxt ? '<div class="aimeta"><span class="aiengine">'+esc(engineTxt)+'</span></div>' : '');
@@ -4694,7 +4696,7 @@ function askAI(q){
       }
       var places = Array.isArray(d.places) ? d.places : [];
       places.forEach(function(p){ aiSpotOf(p); });
-      AI.msgs.push({ role: 'assistant', content: d.answer || '', places: places, engine: d.engine || 'smart-local' });
+      AI.msgs.push({ role: 'assistant', content: d.answer || '', places: places, engine: d.engine || 'smart-local', provider: d.provider || 'local', model: d.model || null, fallback: !!d.fallback });
     } else {
       var reason = d && d.reason;
       AI.msgs.push({ role: 'assistant', content: aiErrorCopy(reason, d), error: true, retryQ: q });
