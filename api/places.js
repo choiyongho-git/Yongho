@@ -1182,6 +1182,7 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
     var nq = [q + ' 맛집', q + ' 식당'];
     if (wantCafe) nq.push(q + ' 카페');
     if (cat === 'food') nq.push(q + ' 분식', q + ' 치킨', q + ' 피자');
+    if (cat === 'all') nq.push(q + ' 피자', q + ' 치킨', q + ' 분식', q + ' 국밥');
     nq.forEach(function(nkw) {
       jobs.push({ endpoint: 'keyword', hint: null, params: { query: nkw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'accuracy' } });
     });
@@ -2712,6 +2713,19 @@ function regionTokenOfQuery(q) {
   if (/^(전체|맛집|식당|카페|놀거리|볼거리|행사|숙소|추천)$/.test(last) && toks.length > 1) last = toks[toks.length - 2];
   return last.replace(/(리|동|읍|면)$/, '') || last;
 }
+/* 소규모 동네 상권 중심(700m 안)에서 반복 노출·블로그 신호가 강한 생활밀착 가게 가산:
+   별점이 아직 없는 프랜차이즈·분식·회관·국밥집도 동네 필수 가게로 위로 올린다 */
+function stapleBonusOf(p, smallTown) {
+  if (!smallTown || !p) return 0;
+  if (p.cat !== 'food' && p.cat !== 'cafe') return 0;
+  var sig = Number(p.signal || 0) || 0;
+  if (sig < 0.8) return 0;
+  if (p.distance !== null && p.distance !== undefined && p.distance > 700) return 0;
+  var hasRating = (p.rating !== null && p.rating !== undefined && Number(p.rating) > 0);
+  if (!hasRating) return 0.55;
+  if (Number(p.reviewCount || 0) <= 2) return 0.15;
+  return 0;
+}
 function computeSignals(out, q, smallTown) {
   var tok = regionTokenOfQuery(q);
   out.forEach(function(p) {
@@ -3276,6 +3290,7 @@ module.exports = async function handler(req, res) {
 
     /* 별점이 없어도 상권 안 존재감(반복 노출·지역명 일치·블로그 리뷰)을 공통 점수로 반영 */
     computeSignals(out, q, smallTown);
+  out.forEach(function(p) { p._stapleBonus = stapleBonusOf(p, smallTown); });
 
     out.sort(function(a, b) {
       /* 개별 탭·키워드 검색은 "근처 가게"가 우선이 되도록 거리 감점을 섞는다 (전체 코스·숙소는 기존 그대로) */
@@ -3351,8 +3366,8 @@ module.exports = async function handler(req, res) {
          카페 탭은 프랜차이즈·무인/스터디/보드게임/PC·테이크아웃 매장을 일반 추천 뒤로 내린다 */
       if (isEat) {
         var dWeight = smallTown ? 0.18 : 0.4;
-        var qa = ratingScoreOf(a, smallTown) + (cat === 'cafe' ? cafeSortVerify(a) : (a._verifyScore || 0)) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a, smallTown) : 0) - (isTab ? dPen(a, dWeight) : 0);
-        var qb = ratingScoreOf(b, smallTown) + (cat === 'cafe' ? cafeSortVerify(b) : (b._verifyScore || 0)) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b, smallTown) : 0) - (isTab ? dPen(b, dWeight) : 0);
+        var qa = ratingScoreOf(a, smallTown) + (a._stapleBonus || 0) + (cat === 'cafe' ? cafeSortVerify(a) : (a._verifyScore || 0)) + (a._certScore || 0) + (a._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(a, smallTown) : 0) - (isTab ? dPen(a, dWeight) : 0);
+        var qb = ratingScoreOf(b, smallTown) + (b._stapleBonus || 0) + (cat === 'cafe' ? cafeSortVerify(b) : (b._verifyScore || 0)) + (b._certScore || 0) + (b._refScore || 0) + (cat === 'cafe' ? cafeDemoteScore(b, smallTown) : 0) - (isTab ? dPen(b, dWeight) : 0);
         if (qa !== qb) return qb - qa;
       }
       /* 놀거리(play)는 방탈출·보드게임·사격·양궁·VR·클라이밍·공방을 최상단으로, 지루한 곳은 뒤로 */
@@ -3389,7 +3404,7 @@ module.exports = async function handler(req, res) {
         out = out.slice(0, limit);
       }
     }
-    out.forEach(function(s, i) { delete s._refScore; delete s._verifyScore; delete s._certScore; delete s._nicafeHit; delete s._sourceUrl; delete s._sourceHost; delete s._query; delete s._hits; delete s._addrAll; s.rank = i + 1; });
+    out.forEach(function(s, i) { delete s._refScore; delete s._verifyScore; delete s._certScore; delete s._nicafeHit; delete s._sourceUrl; delete s._sourceHost; delete s._query; delete s._hits; delete s._addrAll; delete s._stapleBonus; s.rank = i + 1; });
 
     send(res, 200, {
       ok: true,
