@@ -2715,6 +2715,12 @@ function regionTokenOfQuery(q) {
 function computeSignals(out, q, smallTown) {
   var tok = regionTokenOfQuery(q);
   out.forEach(function(p) {
+    /* 별점이 없고 블로그 신호도 없는 가게는 상호 일치만으로 붙은 교차검증 가산을 크게 줄인다
+       (예: '기와집' 같은 흔한 상호가 블로그 글 한 줄에 걸려 1등으로 튀는 오탐 방지) */
+    if (p.rating === null || p.rating === undefined) {
+      var hasBlog = Number(p.blogReviewCount || 0) > 0;
+      if (!hasBlog && p._verifyScore) p._verifyScore = p._verifyScore * 0.2;
+    }
     var hits = Math.max(1, Number(p._hits || 1));
     var s = Math.min(0.45, (hits - 1) * 0.12);
     if (tok) {
@@ -2945,7 +2951,8 @@ module.exports = async function handler(req, res) {
         if (seen[doc.id]) {
           var ex = outById['k' + String(doc.id)];
           if (ex) {
-            ex.hits = (ex.hits || 1) + 1; /* 여러 검색어에 반복 노출된 동네 핵심 가게 신호 */
+            ex.place._hits = (ex.place._hits || 1) + 1; /* 여러 검색어에 반복 노출된 동네 핵심 가게 신호 */
+            ex.hits = ex.place._hits;
             if (tag && ex.place.cat === 'food') { if (tag === 'model') ex.model = true; else ex.gov = true; }
           }
           return;
