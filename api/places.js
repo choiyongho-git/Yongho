@@ -2722,7 +2722,7 @@ function stapleBonusOf(p, smallTown) {
   if (sig < 0.55) return 0;
   if (p.distance !== null && p.distance !== undefined && p.distance > 700) return 0;
   var hasRating = (p.rating !== null && p.rating !== undefined && Number(p.rating) > 0);
-  if (!hasRating) return 0.9;
+  if (!hasRating) return 0.7;
   if (Number(p.reviewCount || 0) <= 2) return 0.55;
   return 0;
 }
