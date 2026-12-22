@@ -2719,11 +2719,11 @@ function stapleBonusOf(p, smallTown) {
   if (!smallTown || !p) return 0;
   if (p.cat !== 'food' && p.cat !== 'cafe') return 0;
   var sig = Number(p.signal || 0) || 0;
-  if (sig < 0.8) return 0;
+  if (sig < 0.55) return 0;
   if (p.distance !== null && p.distance !== undefined && p.distance > 700) return 0;
   var hasRating = (p.rating !== null && p.rating !== undefined && Number(p.rating) > 0);
   if (!hasRating) return 0.55;
-  if (Number(p.reviewCount || 0) <= 2) return 0.15;
+  if (Number(p.reviewCount || 0) <= 2) return 0.35;
   return 0;
 }
 function computeSignals(out, q, smallTown) {

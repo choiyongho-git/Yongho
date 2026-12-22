@@ -1951,7 +1951,7 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
       var st = cands[sti];
       if(st.cat !== 'food' && st.cat !== 'cafe') continue;
       var stSig = Number(st.signal || 0) || 0;
-      if(stSig < 0.8) continue;
+      if(stSig < 0.55) continue;
       var std = (origin && origin.lat) ? distM(origin, st) : (st.distance || 0);
       if(!(std <= 700)) continue;
       var stScore = stSig + Math.max(0, 0.4 - std/2000);
