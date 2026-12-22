@@ -267,6 +267,120 @@ function isShopLikeCenter(c) {
   if (/(식당|칼국수|막국수|국밥|고기|치킨|카페|커피|호프|포차|분식|빵집|베이커리|마트|약국|의원|학원|부동산|미용실|노래방|PC방)/.test(nm) && !/(역|터미널|시장|거리|공원|광장|마을)$/.test(nm)) return true;
   return false;
 }
+/* ---------- 1-b) 행정구역 중심 → 실제 상권(밀집) 중심 보정 ----------
+   주소 검색 중심은 행정구역 경계의 기하학적 중심이라 읍·면·리에서 실제 가게가 몰린
+   도로(상권)와 수 km 어긋날 수 있다. 같은 지역명으로 검색된 실제 음식점·카페 좌표들의
+   최밀집 지점(가중 밀도 피크 + 주변 가중 평균)을 상권 중심으로 잡는다. (전 지역 공통) */
+function _stripTags(s) { return String(s || '').replace(/<[^>]*>/g, '').trim(); }
+function areaTokenOf(qs) {
+  var toks = String(qs || '').trim().split(/\s+/).filter(Boolean);
+  if (!toks.length) return '';
+  var last = toks[toks.length - 1];
+  return last.replace(/\s+/g, '');
+}
+function areaMatchText(name, addr, tok) {
+  if (!tok) return false;
+  var hay = (String(name || '') + ' ' + String(addr || '')).replace(/\s+/g, '');
+  return hay.indexOf(tok) >= 0;
+}
+function densityWeightOf(doc) {
+  var code = String((doc && doc.category_group_code) || '');
+  var cn = String((doc && doc.category_name) || '');
+  if (code === 'FD6' || /음식점/.test(cn)) return 2.0;
+  if (code === 'CE7' || /카페/.test(cn)) return 1.6;
+  if (code === 'AD5' || /숙박/.test(cn)) return 0.6;
+  return 1.0;
+}
+function clusterCenterOf(docs, tok) {
+  var pts = [];
+  docs.forEach(function(d) {
+    var la = parseFloat(d.y), ln = parseFloat(d.x);
+    if (!isFinite(la) || !isFinite(ln)) return;
+    var addr = (d.address_name || d.road_address_name || '');
+    var nm = d.place_name || '';
+    var w = densityWeightOf(d);
+    if (areaMatchText(nm, addr, tok)) w += 0.6;
+    pts.push({ lat: la, lng: ln, w: w });
+  });
+  if (pts.length < 4) return null;
+  var best = null, bestScore = 0;
+  for (var i = 0; i < pts.length; i++) {
+    var sc = 0;
+    for (var j = 0; j < pts.length; j++) {
+      var dd = haversine(pts[i], pts[j]);
+      if (dd <= 300) sc += pts[j].w * (1 - dd / 500);
+    }
+    if (sc > bestScore) { bestScore = sc; best = pts[i]; }
+  }
+  if (!best || bestScore < 5) return null;
+  var sw = 0, slat = 0, slng = 0, members = 0;
+  for (var k = 0; k < pts.length; k++) {
+    var d2 = haversine(best, pts[k]);
+    if (d2 <= 350) {
+      var ww = pts[k].w / (1 + d2 / 150);
+      sw += ww; slat += pts[k].lat * ww; slng += pts[k].lng * ww; members++;
+    }
+  }
+  if (!members || sw <= 0) return null;
+  return { lat: slat / sw, lng: slng / sw, members: members, density: bestScore };
+}
+async function refineCommercialCenter(base, qs, key) {
+  if (!base || !isFinite(base.lat) || !isFinite(base.lng)) return base;
+  var tok = areaTokenOf(qs);
+  if (!tok) return base;
+  try {
+    var qlist = [qs, qs + ' 맛집', qs + ' 식당', qs + ' 카페', qs + ' 치킨', qs + ' 피자'];
+    var rs = await Promise.all(qlist.map(function(kw) {
+      return kakao('keyword', { query: kw, size: 15, page: 1, sort: 'accuracy' }, key, 3000)
+        .then(function(r) { return r; }, function() { return null; });
+    }));
+    var docs = [], seen = {};
+    rs.forEach(function(r) {
+      if (r && (r.status === 401 || r.status === 403)) return;
+      docList(r).forEach(function(d) {
+        if (!d || !d.id || seen[d.id]) return;
+        var la = parseFloat(d.y), ln = parseFloat(d.x);
+        if (!isFinite(la) || !isFinite(ln)) return;
+        var addr = String(d.address_name || '') + ' ' + String(d.road_address_name || '');
+        if (!areaMatchText(d.place_name || '', addr, tok)) return;
+        if (haversine(base, { lat: la, lng: ln }) > 15000) return; /* 동명 타지역 제외 */
+        seen[d.id] = 1; docs.push(d);
+      });
+    });
+    if (docs.length < 5) {
+      /* 키워드만으로 부족하면 원래 중심 반경 6km의 실제 음식점·카페 중 주소 일치분을 보완 */
+      var catSpecs = [['FD6', 1], ['FD6', 2], ['FD6', 3], ['CE7', 1], ['CE7', 2]];
+      var crs = await Promise.all(catSpecs.map(function(p) {
+        return kakao('category', { category_group_code: p[0], x: base.lng, y: base.lat, radius: 6000, size: 15, page: p[1], sort: 'distance' }, key, 3000)
+          .then(function(r) { return r; }, function() { return null; });
+      }));
+      crs.forEach(function(r) {
+        docList(r).forEach(function(d) {
+          if (!d || !d.id || seen[d.id]) return;
+          var addr = String(d.address_name || '') + ' ' + String(d.road_address_name || '');
+          if (!areaMatchText(d.place_name || '', addr, tok)) return;
+          var la = parseFloat(d.y), ln = parseFloat(d.x);
+          if (!isFinite(la) || !isFinite(ln)) return;
+          seen[d.id] = 1; docs.push(d);
+        });
+      });
+    }
+    var ctr = clusterCenterOf(docs, tok);
+    if (!ctr) return base;
+    var shift = haversine(base, ctr);
+    var isVillage = /(리|읍|면)$/.test(tok);
+    if (!isVillage && shift > 5000) return base;
+    if (shift > 12000) return base;
+    return {
+      lat: Math.round(ctr.lat * 1e7) / 1e7,
+      lng: Math.round(ctr.lng * 1e7) / 1e7,
+      addr: base.addr || '', matched: base.matched || qs,
+      region1: base.region1 || '', region2: base.region2 || '', region3: base.region3 || '',
+      commercialRefined: true, commercialShiftM: Math.round(shift), commercialSamples: docs.length
+    };
+  } catch (e) { return base; }
+}
+
 async function resolveCenter(q, key) {
   var qs = String(q || '').trim();
   if (!qs) return null;
@@ -300,7 +414,7 @@ async function resolveCenter(q, key) {
     if (authErr && !exactCands.length && !variantCands.length) return { error: 'invalid_api_key', status: authErr };
     if (exactCands.length) {
       var picked = await pickLivingAreaCandidate(exactCands.slice(0, 5), key);
-      if (picked) { delete picked._rkey; return picked; }
+      if (picked) { delete picked._rkey; return await refineCommercialCenter(picked, qs, key); }
     }
     if (variantCands.length) {
       /* 접미사를 붙여 찾은 행정지명 후보와 키워드 검색 결과(동네 이름·역·가게)를
@@ -311,12 +425,16 @@ async function resolveCenter(q, key) {
       /* 키워드 결과가 가게 상호(예: 김화칼국수)면 행정지명 후보를 우선한다 */
       if (kwC && !isShopLikeCenter(kwC)) pool.push(kwC);
       var picked2 = await pickLivingAreaCandidate(pool, key);
-      if (picked2) { delete picked2._rkey; return picked2; }
+      if (picked2) { delete picked2._rkey; return await refineCommercialCenter(picked2, qs, key); }
     }
   } catch (e) { /* fall through to keyword */ }
 
   /* 1-b) 키워드 검색 폴백: '홍대', '성수' 처럼 행정동명이 아닌 동네 이름 */
-  return await keywordCenterOf(qs, key);
+  var kwCenter = await keywordCenterOf(qs, key);
+  if (kwCenter && !kwCenter.error && !isShopLikeCenter(kwCenter)) {
+    return await refineCommercialCenter(kwCenter, qs, key);
+  }
+  return kwCenter;
 }
 
 /* ---------- 2) 업종 분류 · 정규화 ---------- */
@@ -1054,8 +1172,18 @@ function buildJobs(cat, q, center, radius, tier, admin, regionCtx) {
   }
   /* 검증 맛집 탭: 카테고리 페이지(45곳) 밖의 식당까지 업종 키워드로 넓게 수집 */
   if (cat === 'food') {
-    ['맛집', '식당', '한식', '고기', '국밥', '라멘', '초밥', '돈까스', '파스타', '치킨', '분식', '냉면', '해물', '피자', '백반', '족발'].forEach(function(kw) {
+    ['맛집', '식당', '한식', '고기', '국밥', '라멘', '초밥', '돈까스', '파스타', '치킨', '분식', '냉면', '해물', '피자', '백반', '족발', '중식', '떡볶이', '김밥', '해장국', '보쌈', '버거'].forEach(function(kw) {
       jobs.push({ endpoint: 'keyword', hint: null, params: { query: kw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'distance' } });
+    });
+  }
+  /* 동네명 직접 키워드 검색 병합: 'OO 맛집'·'OO 식당'·'OO 카페'처럼 지역명이 붙은 검색어는
+     FD6 45개 캡 밖의 동네 핵심 가게까지 보완한다 (전 지역 공통) */
+  if (q && (cat === 'all' || cat === 'food' || cat === 'cafe')) {
+    var nq = [q + ' 맛집', q + ' 식당'];
+    if (wantCafe) nq.push(q + ' 카페');
+    if (cat === 'food') nq.push(q + ' 분식', q + ' 치킨', q + ' 피자');
+    nq.forEach(function(nkw) {
+      jobs.push({ endpoint: 'keyword', hint: null, params: { query: nkw, x: center.lng, y: center.lat, radius: radius, size: 15, page: 1, sort: 'accuracy' } });
     });
   }
   if (wantFood && (cat === 'food' || cat === 'all')) {
@@ -1532,6 +1660,11 @@ function pickRatingTargets(out, cat, cap, tier) {
       if (fa !== fb) return fb - fa;
       var ra = a._refScore || 0, rb = b._refScore || 0;
       if (ra !== rb) return rb - ra;
+      /* 여러 검색어에 반복 노출된 곳(동네 핵심 가게)을 평점 조회 우선순위로 올린다 */
+      if (cat === 'all' || cat === 'food' || cat === 'cafe') {
+        var ha = Math.min(4, a._hits || 1), hb = Math.min(4, b._hits || 1);
+        if (ha !== hb) return hb - ha;
+      }
       var da = a.distance === null ? 1e9 : a.distance;
       var db = b.distance === null ? 1e9 : b.distance;
       if (da !== db) return da - db;
@@ -1540,7 +1673,7 @@ function pickRatingTargets(out, cat, cap, tier) {
   }
   var quotas;
   if (cat === 'stay') quotas = { stay: cap };
-  else if (cat === 'all') quotas = { food: 10, cafe: 6, play: 5, see: 2 };
+  else if (cat === 'all') quotas = { food: 16, cafe: 8, play: 5, see: 3 };
   else if (cat === 'food') quotas = { food: 40 };
   else if (cat === 'cafe') quotas = { cafe: 40 };
   else if (cat === 'play') quotas = { play: 30 };
@@ -1572,12 +1705,20 @@ function pickRatingTargets(out, cat, cap, tier) {
    - 리뷰가 너무 적은 5.0 은 4.0 쪽으로 수렴(베이지안 보정)시켜 소수 리뷰 후기가 1등을 차지하지 않게 한다
    - 평점 3.5 미만은 음수로 내려 미조회 식당보다 뒤로 보낸다 */
 function ratingScoreOf(p, smallTown) {
-  if (p.rating === null || p.rating === undefined) return 0;
+  var sig = Number(p.signal || 0) || 0;
+  var blog = Number(p.blogReviewCount || 0) || 0;
+  var blogScore = blog > 0 ? Math.min(0.5, 0.18 * Math.log(blog + 1) / Math.LN10 + 0.12) : 0;
+  if (p.rating === null || p.rating === undefined) {
+    /* 별점이 아직 없는 동네 가게(프랜차이즈·분식·회관·국밥 등)가 무조건 최하위로 밀리지 않도록
+       상권 중심·반복 검색 노출·블로그 리뷰 신호를 반영한다 */
+    return 0.28 + blogScore * 0.7 + sig * (smallTown ? 0.6 : 0.35);
+  }
   var r = Number(p.rating);
-  if (!isFinite(r) || r <= 0) return 0;
+  if (!isFinite(r) || r <= 0) return 0.28 + blogScore * 0.7 + sig * (smallTown ? 0.6 : 0.35);
   var cnt = Math.max(0, Number(p.reviewCount || 0) || 0);
   var wr = (r * cnt + 4.0 * 15) / (cnt + 15);   /* 리뷰 15개 분량의 4.0점 사전분포로 보정 */
   var s = (wr - 3.3) + Math.min(1.6, Math.log(cnt + 1) / Math.LN10) * 0.45;
+  s += blogScore * 0.6 + sig * (smallTown ? 0.45 : 0.25);
   if (r < 3.5) s -= 1.2;   /* 저평점은 미조회(0)보다 뒤로 */
   /* 프랜차이즈는 도심에서도 완만하게(-1점)만 감점, 읍·면·리 소규모 지역에서는 감점 없음 */
   if (!smallTown && CHAIN_RE.test((p.name || '') + ' ' + (p.category_name || ''))) s -= 1.0;
@@ -2175,6 +2316,185 @@ async function naverSearch(kind, query, ms) {
     });
   } catch (e) { return []; }
 }
+/* ---------- 2-c) 네이버 검색 API 최우선(기본) 베이스 ----------
+   NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 이 Vercel에 있으면 네이버 지역·블로그·웹 검색을
+   기본으로 쓴다. 지역 검색은 한 번에 최대 5개라 '지역명+업종 키워드'를 병렬로 조회해 합치고,
+   같은 지역 주소의 실제 가게 좌표를 상권 밀집 클러스터로 계산해 중심·거리·정렬을 보정한다. */
+function hasNaverSearch() {
+  return !!(String(process.env.NAVER_CLIENT_ID || '').trim() && String(process.env.NAVER_CLIENT_SECRET || '').trim());
+}
+async function naverFetchJson(ep, query, opts) {
+  opts = opts || {};
+  var id = String(process.env.NAVER_CLIENT_ID || '').trim();
+  var sec = String(process.env.NAVER_CLIENT_SECRET || '').trim();
+  if (!id || !sec) return { ok: false, status: 503, body: null };
+  var isLocal = ep === 'local';
+  var params = { query: query, display: Math.max(1, Math.min(isLocal ? 5 : 100, opts.display || (isLocal ? 5 : 10))), start: 1 };
+  if (!isLocal) params.sort = opts.sort || 'sim';
+  try {
+    var r = await withTimeout(fetch('https://openapi.naver.com/v1/search/' + ep + '.json?' + buildQuery(params), {
+      method: 'GET',
+      headers: { 'X-Naver-Client-Id': id, 'X-Naver-Client-Secret': sec, Accept: 'application/json' }
+    }), opts.ms || 3000);
+    var body = null;
+    try { body = await r.json(); } catch (e) { body = null; }
+    return { ok: !!r.ok, status: r.status, body: body };
+  } catch (e) {
+    var ee = new Error('naver_net'); ee.status = 0; throw ee;
+  }
+}
+function naverCoords(mapx, mapy) {
+  var x = parseFloat(mapx), y = parseFloat(mapy);
+  if (!isFinite(x) || !isFinite(y)) return null;
+  /* 2023-08-25 이후 지역검색 API는 WGS84 좌표를 1e7배 한 정수로 준다 (예: 1269873882) */
+  if (Math.abs(x) > 1e6 && Math.abs(y) > 1e6) {
+    var lng = x / 1e7, lat = y / 1e7;
+    if (lat >= 33 && lat <= 39 && lng >= 124 && lng <= 132) return { lat: lat, lng: lng };
+  }
+  return null; /* 구버전 KATEC 응답은 좌표를 지어내지 않고 생략 */
+}
+function naverCategoryCode(catTxt) {
+  var t = String(catTxt || '');
+  if (/숙박|호텔|모텔|펜션|리조트|게스트|호스텔|풀빌라/.test(t)) return 'AD5';
+  if (/카페|디저트|제과|베이커리|베이크|빵|아이스크림|찻집|전통차|와인바|칵테일|호프|이자카야|요리주점|주점|펍/.test(t)) return 'CE7';
+  if (/음식점|한식|중식|일식|양식|분식|치킨|피자|고기|구이|국밥|해물|횟집|떡볶이|카레|패스트푸드|뷔페|국수|냉면|족발|보쌈|감자탕|찌개|백반|돈까스|초밥|라멘|샐러드|샌드위치|버거|전골|오리|닭|돼지|소고기|참숯|곱창|막창|순대|해장국|김밥|만두|두부|떡국|맥주/.test(t)) return 'FD6';
+  if (/영화관|공연장|연극|극장|미술관|갤러리|박물관|전시|도서관/.test(t)) return 'CT1';
+  if (/방탈출|보드게임|노래방|PC방|피씨방|피시방|오락|볼링|당구|포켓볼|스크린|클라이밍|만화카페|사격|양궁|소품|편집숍|편집샵|원데이|공방|체험|이색|\bVR\b|카트|탁구|찜질/.test(t)) return '';
+  if (/관광|명소|공원|유적|사찰|궁궐|해변|해수욕장|전망대|폭포|수목원|정원|테마파크|캠핑|휴양림|시장/.test(t)) return 'AT4';
+  return '';
+}
+function naverDocFromItem(it, center, idx) {
+  var name = _stripTags(it && it.title);
+  if (!name) return null;
+  var addr = String((it && it.address) || '').trim();
+  var road = String((it && it.roadAddress) || '').trim();
+  var c = naverCoords(it && it.mapx, it && it.mapy);
+  if (!c) return null;
+  var catTxt = String((it && it.category) || '');
+  var link = String((it && it.link) || '').trim();
+  if (!/^https?:\/\//i.test(link)) link = 'https://map.naver.com/p/search/' + encodeURIComponent(name + ' ' + (road || addr));
+  var code = naverCategoryCode(catTxt);
+  var id = 'nv' + hashKey(name + '|' + (road || addr || (c.lat + ',' + c.lng))).toString(36);
+  return {
+    id: id,
+    place_name: name,
+    category_name: catTxt,
+    category_group_code: code,
+    address_name: addr || road,
+    road_address_name: road,
+    x: c.lng, y: c.lat,
+    place_url: link,
+    phone: String((it && it.telephone) || '').trim(),
+    distance: center ? haversine(center, c) : null,
+    _naverItem: true,
+    _naverDesc: String((it && it.description) || '')
+  };
+}
+function naverQueriesFor(cat, qs, kw) {
+  if (kw) return kwTermsOf(kw).slice(0, 4).map(function(t) { return qs + ' ' + t; });
+  var terms;
+  if (cat === 'stay') terms = ['호텔', '모텔', '펜션', '리조트', '게스트하우스', '풀빌라'];
+  else if (cat === 'cafe') terms = ['카페', '디저트카페', '베이커리', '브런치', '찻집', '와인바', '호프', '이자카야', '칵테일바'];
+  else if (cat === 'food') terms = ['맛집', '식당', '한식', '분식', '치킨', '피자', '국밥', '고기', '중식당', '돈까스', '해물', '냉면', '족발', '백반', '라멘', '초밥', '파스타', '떡볶이'];
+  else if (cat === 'play') terms = ['방탈출', '보드게임', '노래방', '코인노래방', 'PC방', '오락실', '볼링장', '당구장', '공방', '원데이클래스', '클라이밍', '스크린골프', '사격장', '만화카페', '소품샵', '편집숍'];
+  else if (cat === 'see') terms = ['미술관', '갤러리', '박물관', '전시회', '전시관', '공원', '명소', '사찰', '유적', '전망대', '도서관', '서점', '연극장', '소극장'];
+  else if (cat === 'cinema') terms = ['영화관', 'CGV', '롯데시네마', '메가박스', '연극장', '소극장', '공연장', '뮤지컬', '극장'];
+  else if (cat === 'walk') terms = ['산책로', '공원', '둘레길', '하천', '호수공원', '전망대', '숲길', '수변공원', '생태공원', '궁궐', '유원지', '폭포', '해변', '성곽길'];
+  else if (cat === 'event') terms = ['축제', '행사', '팝업스토어', '전시회', '플리마켓', '공연', '페스티벌', '문화행사'];
+  else if (cat === 'solo') terms = ['조용한 카페', '독서 카페', '혼밥', '라멘', '돈까스', '국밥', '백반', '카레', '우동', '덮밥', '만화카페', '코인노래방', '서점', '전시', '미술관', '영화관', '산책로', '공원'];
+  else terms = ['맛집', '식당', '카페', '놀거리', '가볼만한곳', '명소', '전시회', '미술관', '공원', '영화관', '연극장', '방탈출', '축제', '호텔', '모텔', '펜션', '술집', '베이커리'];
+  return terms.map(function(t) { return qs + ' ' + t; });
+}
+async function resolveCenterNaver(qs, key) {
+  var qstr = String(qs || '').trim();
+  if (!qstr) return null;
+  var sq = qstr.replace(/\s+/g, '');
+  var variants = [qstr];
+  if (!RESOLVE_ADMIN_SUFFIX_RE.test(sq) && /^[가-힣]{2,4}$/.test(sq)) {
+    ['리', '읍', '면', '동'].forEach(function(suf) { if (variants.indexOf(sq + suf) < 0) variants.push(sq + suf); });
+  }
+  var queries = variants.slice(0, 4).slice();
+  queries.push(qstr + ' 맛집', qstr + ' 식당', qstr + ' 카페', qstr + ' 편의점');
+  var results;
+  try {
+    results = await Promise.all(queries.map(function(qq) {
+      return naverFetchJson('local', qq, { display: 5, ms: 3500 }).then(function(r) { return { q: qq, r: r }; }, function() { return { q: qq, r: null }; });
+    }));
+  } catch (e) { results = []; }
+  var authErr = null;
+  results.forEach(function(x) { if (x.r && (x.r.status === 401 || x.r.status === 403)) authErr = x.r.status; });
+  if (authErr) return { error: 'invalid_api_key', status: authErr };
+  var tok = areaTokenOf(qstr);
+  var docs = [], seen = {}, addrBest = '', matchedBest = '';
+  results.forEach(function(x) {
+    var items = (x.r && x.r.body && Array.isArray(x.r.body.items)) ? x.r.body.items : [];
+    items.forEach(function(it) {
+      var d = naverDocFromItem(it, null, 0);
+      if (!d) return;
+      var itAddr = String(it.address || '') + ' ' + String(it.roadAddress || '');
+      if (!areaMatchText(d.place_name, itAddr, tok)) return;
+      if (seen[d.id]) return;
+      seen[d.id] = 1;
+      docs.push(d);
+      if (!addrBest) { addrBest = String(it.address || it.roadAddress || '').trim(); matchedBest = d.place_name; }
+    });
+  });
+  if (!docs.length) {
+    var firstItems = (results[0] && results[0].r && results[0].r.body && results[0].r.body.items) || [];
+    for (var fi = 0; fi < firstItems.length; fi++) {
+      var d0 = naverDocFromItem(firstItems[fi], null, 0);
+      if (d0) return { lat: d0.y, lng: d0.x, addr: d0.road_address_name || d0.address_name || '', matched: d0.place_name };
+    }
+    return null;
+  }
+  var rawDocs = docs.map(function(d) {
+    return { x: d.x, y: d.y, place_name: d.place_name, category_name: d.category_name, category_group_code: d.category_group_code,
+      address_name: d.address_name, road_address_name: d.road_address_name };
+  });
+  var ctr = clusterCenterOf(rawDocs, tok);
+  var baseDoc = docs[0];
+  if (ctr) {
+    return { lat: Math.round(ctr.lat * 1e7) / 1e7, lng: Math.round(ctr.lng * 1e7) / 1e7,
+      addr: addrBest || baseDoc.address_name || '', matched: matchedBest || baseDoc.place_name,
+      commercialRefined: true, commercialSamples: docs.length };
+  }
+  return { lat: baseDoc.y, lng: baseDoc.x, addr: addrBest || baseDoc.address_name || '', matched: matchedBest || baseDoc.place_name };
+}
+async function collectNaverRound(qs, cat, center, rd, tier, kw) {
+  var queries = naverQueriesFor(cat, qs || '', kw);
+  var settled = await Promise.all(queries.slice(0, 20).map(function(qq) {
+    return naverFetchJson('local', qq, { display: 5, ms: 3500 }).then(function(r) { return { q: qq, r: r }; }, function() { return { q: qq, r: null }; });
+  }));
+  var authFailed = settled.some(function(x) { return x.r && (x.r.status === 401 || x.r.status === 403); });
+  var anyOk = settled.some(function(x) { return x.r && x.r.ok; });
+  if (!anyOk) return { ok: false, authFailed: authFailed, docs: [], hits: {} };
+  var docs = [], seen = {}, hits = {};
+  settled.forEach(function(x) {
+    var items = (x.r && x.r.body && Array.isArray(x.r.body.items)) ? x.r.body.items : [];
+    items.forEach(function(it) {
+      var d = naverDocFromItem(it, center, 0);
+      if (!d) return;
+      var k = (d.place_name + '|' + (d.road_address_name || d.address_name)).replace(/\s+/g, '');
+      if (seen[k]) { hits[seen[k]] = (hits[seen[k]] || 1) + 1; return; }
+      seen[k] = d.id; hits[d.id] = 1;
+      docs.push(d);
+    });
+  });
+  return { ok: true, docs: docs, hits: hits };
+}
+/* 웹·블로그 검색: 네이버 키가 있으면 네이버 검색 API를 우선 사용하고, 없을 때만 기존 검색으로 보완 */
+async function searchWebDocs(type, query, size, sort, key, ms) {
+  if (hasNaverSearch()) {
+    try {
+      var ep = (type === 'blog' || type === 'cafe') ? type : 'webkr';
+      var r = await naverFetchJson(ep, query, { display: Math.min(20, size || 10), sort: 'sim', ms: ms || 2500 });
+      if (r && r.ok && r.body && Array.isArray(r.body.items) && r.body.items.length) {
+        return r.body.items.map(function(it) { return { title: it.title || '', contents: it.description || '', url: it.link || '' }; });
+      }
+    } catch (e) { /* 네이버 실패 시 임시 보완 경로 */ }
+  }
+  return kakaoWebSearch(type, { query: query, size: size, sort: sort }, key, ms);
+}
 /* 구글 Places API 훅: GOOGLE_PLACES_API_KEY 가 Vercel에 있으면 자동으로 함께 검증한다 */
 async function googlePlacesSearch(query, ms) {
   var key = (process.env.GOOGLE_PLACES_API_KEY || '').trim();
@@ -2221,17 +2541,26 @@ async function collectVerifyDocs(admin, q, key) {
     { kind: 'nicafe', text: area + ' 인스타 카페', src: 'both' }
   ];
   var tasks = [];
-  queries.forEach(function(qq) {
-    if (qq.src === 'both' || qq.src === 'blog') {
-      tasks.push(kakaoWebSearch('blog', { query: qq.text, size: 20, sort: 'accuracy' }, key, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
-    }
-    if (qq.src === 'both' || qq.src === 'web') {
-      tasks.push(kakaoWebSearch('web', { query: qq.text, size: 20, sort: 'accuracy' }, key, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
-    }
-  });
-  if ((process.env.NAVER_CLIENT_ID || '').trim() && (process.env.NAVER_CLIENT_SECRET || '').trim()) {
+  var useNaver = hasNaverSearch();
+  if (!useNaver) {
+    /* 네이버 검색 API 키가 없을 때만 임시 보완 경로(키가 들어오면 네이버만 사용) */
     queries.forEach(function(qq) {
-      tasks.push(naverSearch('blog', qq.text, 2000).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+      if (qq.src === 'both' || qq.src === 'blog') {
+        tasks.push(kakaoWebSearch('blog', { query: qq.text, size: 20, sort: 'accuracy' }, key, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+      }
+      if (qq.src === 'both' || qq.src === 'web') {
+        tasks.push(kakaoWebSearch('web', { query: qq.text, size: 20, sort: 'accuracy' }, key, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+      }
+    });
+  }
+  if (useNaver) {
+    queries.forEach(function(qq) {
+      if (qq.src === 'both' || qq.src === 'blog') {
+        tasks.push(naverSearch('blog', qq.text, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+      }
+      if (qq.src === 'both' || qq.src === 'web') {
+        tasks.push(naverSearch('webkr', qq.text, 2200).then(function(docs) { return { kind: qq.kind, docs: docs || [] }; }, function() { return { kind: qq.kind, docs: [] }; }));
+      }
     });
   }
   if ((process.env.GOOGLE_PLACES_API_KEY || '').trim()) {
@@ -2374,6 +2703,30 @@ function isSmallTownArea(center, q) {
   if (qs && /(읍|면|리)$/.test(qs)) return true;
   return false;
 }
+/* 동네 핵심 가게 신호(0~1): 여러 검색어에 반복 노출 + 지역명 일치 + 블로그 리뷰 수.
+   별점이 없는 가게도 상권 안에서의 존재감을 공정하게 반영하기 위한 공통 지표 */
+function regionTokenOfQuery(q) {
+  var toks = String(q || '').trim().split(/\s+/).filter(Boolean);
+  if (!toks.length) return '';
+  var last = toks[toks.length - 1];
+  if (/^(전체|맛집|식당|카페|놀거리|볼거리|행사|숙소|추천)$/.test(last) && toks.length > 1) last = toks[toks.length - 2];
+  return last.replace(/(리|동|읍|면)$/, '') || last;
+}
+function computeSignals(out, q, smallTown) {
+  var tok = regionTokenOfQuery(q);
+  out.forEach(function(p) {
+    var hits = Math.max(1, Number(p._hits || 1));
+    var s = Math.min(0.45, (hits - 1) * 0.12);
+    if (tok) {
+      var hay = String(p._addrAll || (String(p.name || '') + ' ' + String(p.addr || ''))).replace(/\s+/g, '');
+      if (hay.indexOf(tok) >= 0) s += 0.25;
+    }
+    var blog = Number(p.blogReviewCount || 0) || 0;
+    if (blog > 0) s += Math.min(0.4, 0.16 * Math.log(blog + 1) / Math.LN10 + 0.1);
+    if (smallTown) s = Math.min(1, s * 1.15);
+    p.signal = Math.round(Math.min(1, s) * 100) / 100;
+  });
+}
 
 /* ---------- 4) 핸들러 ---------- */
 module.exports = async function handler(req, res) {
@@ -2388,12 +2741,13 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  var key = process.env.KAKAO_REST_API_KEY;
-  if (!key || !String(key).trim()) {
-    send(res, 503, { ok: false, reason: 'no_api_key', message: 'Vercel 환경변수 KAKAO_REST_API_KEY 를 설정해 주세요.' });
+  var key = String(process.env.KAKAO_REST_API_KEY || '').trim();
+  var naverMode = hasNaverSearch();
+  if (!key && !naverMode) {
+    send(res, 503, { ok: false, reason: 'no_api_key', message: 'Vercel 환경변수 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET(네이버 검색 API)을 설정해 주세요.' });
     return;
   }
-  key = String(key).trim();
+  var provider = naverMode ? 'naver' : 'kakao-temporary';
 
   var qp = parseQuery(req.url || '');
   var q = String(qp.q || '').trim();
@@ -2459,9 +2813,9 @@ module.exports = async function handler(req, res) {
         } catch (e) { /* optional */ }
       }
     } else {
-      center = await resolveCenter(q, key);
+      center = naverMode ? await resolveCenterNaver(q, key) : await resolveCenter(q, key);
       if (center && center.error === 'invalid_api_key') {
-        send(res, 502, { ok: false, reason: 'invalid_api_key', message: '카카오 REST API 키가 올바르지 않아요.' });
+        send(res, 502, { ok: false, reason: 'invalid_api_key', message: '지도 검색 API 키가 올바르지 않아요.' });
         return;
       }
       if (!center) {
@@ -2492,10 +2846,10 @@ module.exports = async function handler(req, res) {
     if (!isKw && (cat === 'event' || cat === 'all')) {
       var evQuery = kstYearMonth() + ' ' + eventRegion + ' 팝업스토어 축제 전시회 미술관 행사';
       var evTasks = [
-        kakaoWebSearch('web', { query: evQuery, size: 20, sort: 'accuracy' }, key, 2500),
-        kakaoWebSearch('blog', { query: evQuery, size: 20, sort: 'accuracy' }, key, 2500)
+        searchWebDocs('web', evQuery, 20, 'accuracy', key, 2500),
+        searchWebDocs('blog', evQuery, 20, 'accuracy', key, 2500)
       ];
-      if ((process.env.NAVER_CLIENT_ID || '').trim() && (process.env.NAVER_CLIENT_SECRET || '').trim()) {
+      if (!naverMode && (process.env.NAVER_CLIENT_ID || '').trim() && (process.env.NAVER_CLIENT_SECRET || '').trim()) {
         evTasks.push(naverSearch('blog', evQuery, 2500));
         evTasks.push(naverSearch('webkr', evQuery, 2500));
       }
@@ -2511,11 +2865,11 @@ module.exports = async function handler(req, res) {
     if (!isKw && (cat === 'see' || cat === 'all' || cat === 'event')) {
       exhibitQuery = kstYearMonth() + ' ' + eventRegion + ' 전시회 미술관 갤러리';
       var exTasks = [
-        kakaoWebSearch('web', { query: exhibitQuery, size: 20, sort: 'accuracy' }, key, 2500),
-        kakaoWebSearch('blog', { query: exhibitQuery, size: 20, sort: 'accuracy' }, key, 2500),
-        kakaoWebSearch('web', { query: kstYearMonth() + ' ' + eventRegion + ' 이번주 전시회 일정', size: 20, sort: 'accuracy' }, key, 2500)
+        searchWebDocs('web', exhibitQuery, 20, 'accuracy', key, 2500),
+        searchWebDocs('blog', exhibitQuery, 20, 'accuracy', key, 2500),
+        searchWebDocs('web', kstYearMonth() + ' ' + eventRegion + ' 이번주 전시회 일정', 20, 'accuracy', key, 2500)
       ];
-      if ((process.env.NAVER_CLIENT_ID || '').trim() && (process.env.NAVER_CLIENT_SECRET || '').trim()) {
+      if (!naverMode && (process.env.NAVER_CLIENT_ID || '').trim() && (process.env.NAVER_CLIENT_SECRET || '').trim()) {
         exTasks.push(naverSearch('blog', exhibitQuery, 2500));
         exTasks.push(naverSearch('webkr', exhibitQuery, 2500));
       }
@@ -2535,8 +2889,39 @@ module.exports = async function handler(req, res) {
     var rawCount = 0;
     var out = [];
 
-    /* 라운드(반경 rd) 하나를 카카오에 병렬 조회해 out 에 합친다. 반경 자동 확장 재조회에도 같은 함수를 쓴다 */
+    /* 라운드(반경 rd) 하나를 조회해 out 에 합친다. 반경 자동 확장 재조회에도 같은 함수를 쓴다 */
     async function collectRound(rd) {
+    /* 네이버 검색 API 키가 있으면 네이버 지역 검색이 기본 베이스다 */
+    if (naverMode) {
+      var nres = await collectNaverRound(q, cat, center, rd, tier, isKw ? kw : '');
+      if (!nres.ok) return { ok: false, authFailed: nres.authFailed, settled: [] };
+      nres.docs.forEach(function(doc) {
+        if (!doc || !doc.id || seen[doc.id]) return;
+        seen[doc.id] = 1;
+        var ndc = isKw ? catOfLoose(doc) : catOf(doc, null);
+        if (!ndc) return;
+        if (cat !== 'all' && ndc !== cat && !isSolo && !isKw) return;
+        if (ndc === 'event' && !localEventInRegion(doc, regionCtx)) return;
+        var ndLat = parseFloat(doc.y), ndLng = parseFloat(doc.x);
+        if (!isFinite(ndLat) || !isFinite(ndLng)) return;
+        var ndist = haversine(center, { lat: ndLat, lng: ndLng });
+        if (!isFinite(ndist) || ndist > rd + 300) return;
+        var nplace = normalize(doc, ndc, ndist);
+        nplace._hits = nres.hits[doc.id] || 1;
+        nplace._addrAll = String(doc.address_name || '') + ' ' + String(doc.road_address_name || '') + ' ' + String(doc.place_name || '');
+        if (isSolo) {
+          if (ndc === 'event' || !soloAllowed(nplace)) return;
+          nplace.realCat = ndc;
+          nplace.soloKind = ndc;
+          nplace.soloTag = soloTagOf(ndc, nplace);
+          nplace.cat = 'solo';
+          nplace.badges = [nplace.soloTag].concat((nplace.badges || []).filter(function(b) { return b !== nplace.soloTag; }));
+        }
+        out.push(nplace);
+        outById[nplace.id] = { place: nplace, model: false, gov: false, review: false, score: 0, hits: nplace._hits };
+      });
+      return { ok: true, authFailed: false };
+    }
     var jobs = isKw ? buildKwJobs(kw, center, rd) : buildJobs(cat, q, center, rd, tier, admin, regionCtx);
     var settled = await Promise.all(jobs.map(function(job) {
       return kakao(job.endpoint, job.params, key, job.timeout || 4000).then(function(r) {
@@ -2559,7 +2944,10 @@ module.exports = async function handler(req, res) {
         var tag = item.job.tag || '';
         if (seen[doc.id]) {
           var ex = outById['k' + String(doc.id)];
-          if (ex && tag && ex.place.cat === 'food') { if (tag === 'model') ex.model = true; else ex.gov = true; }
+          if (ex) {
+            ex.hits = (ex.hits || 1) + 1; /* 여러 검색어에 반복 노출된 동네 핵심 가게 신호 */
+            if (tag && ex.place.cat === 'food') { if (tag === 'model') ex.model = true; else ex.gov = true; }
+          }
           return;
         }
         seen[doc.id] = 1;
@@ -2585,6 +2973,8 @@ module.exports = async function handler(req, res) {
         if (!isFinite(dist)) dist = haversine(center, { lat: dLat, lng: dLng });
         if (dist > limitDist) return;
         var place = normalize(doc, dc, dist);
+        place._hits = 1;
+        place._addrAll = String(doc.address_name || '') + ' ' + String(doc.road_address_name || '') + ' ' + String(doc.place_name || '');
         if (isWalkCompanion) place.walkCompanion = true;
         if (isSolo) {
           /* 혼자 놀기: 다인 위주 장소는 제외하고, 원래 업종을 soloTag로 붙인다 */
@@ -2609,7 +2999,7 @@ module.exports = async function handler(req, res) {
           if (evPer.to) place.to = evPer.to;
         }
         out.push(place);
-        outById[place.id] = { place: place, model: (tag === 'model'), gov: (tag === 'gov'), review: false, score: 0 };
+        outById[place.id] = { place: place, model: (tag === 'model'), gov: (tag === 'gov'), review: false, score: 0, hits: 1 };
       });
     });
     return { ok: true, authFailed: false };
@@ -2618,11 +3008,11 @@ module.exports = async function handler(req, res) {
     var round0 = await collectRound(radius);
     if (!round0.ok) {
       if (round0.authFailed) {
-        send(res, 502, { ok: false, reason: 'invalid_api_key', message: '카카오 REST API 키가 올바르지 않아요.' });
+        send(res, 502, { ok: false, reason: 'invalid_api_key', message: '지도 검색 API 키가 올바르지 않아요.' });
         return;
       }
-      var dbgMsg = String(qp.dbg || '') === '1' ? (' ' + round0.settled.map(function(x) { return (x.r ? x.r.status : 'err'); }).join(',')) : '';
-      send(res, 502, { ok: false, reason: 'upstream_error', message: '카카오 로컬 API 호출에 실패했어요.' + dbgMsg });
+      var dbgMsg = String(qp.dbg || '') === '1' ? (' ' + (round0.settled || []).map(function(x) { return (x.r ? x.r.status : 'err'); }).join(',')) : '';
+      send(res, 502, { ok: false, reason: 'upstream_error', message: '지도 검색 API 호출에 실패했어요.' + dbgMsg });
       return;
     }
 
@@ -2715,8 +3105,8 @@ module.exports = async function handler(req, res) {
       var blogDocs = [];
       try {
         var blogQueries = [
-          kakaoWebSearch('blog', { query: admin + ' 모범음식점', size: 20, sort: 'accuracy' }, key, 2200),
-          kakaoWebSearch('blog', { query: admin + ' 업무추진비 맛집', size: 20, sort: 'accuracy' }, key, 2200)
+          searchWebDocs('blog', admin + ' 모범음식점', 20, 'accuracy', key, 2200),
+          searchWebDocs('blog', admin + ' 업무추진비 맛집', 20, 'accuracy', key, 2200)
         ];
         var blogRes = await Promise.allSettled(blogQueries);
         blogRes.forEach(function(r) {
@@ -2761,7 +3151,7 @@ module.exports = async function handler(req, res) {
     /* 실제 평점·영업시간 조회: 상위 20~40곳(숙소는 60곳)을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다 */
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
-    var ratingCap = (cat === 'stay') ? 60 : (cat === 'all' ? 24 : (cat === 'cinema' ? 90 : 40));
+    var ratingCap = (cat === 'stay') ? 60 : (cat === 'all' ? 32 : (cat === 'cinema' ? 90 : 40));
     var ratingTargets = isKw
       ? out.slice().sort(function(a, b) { return (a.distance === null ? 1e9 : a.distance) - (b.distance === null ? 1e9 : b.distance); }).slice(0, 36)
       : pickRatingTargets(out, cat, ratingCap, tier).filter(function(p) { var id = String(p.id); return id.indexOf('web_ev_') !== 0 && id.indexOf('web_ex_') !== 0; });
@@ -2790,7 +3180,23 @@ module.exports = async function handler(req, res) {
       }
       return true;
     }
-    if (ratingTargets.length) {
+    if (naverMode) {
+      /* 네이버 검색 API에는 별점이 없으므로 별점을 지어내지 않는다.
+         대신 상위 가게의 네이버 블로그 리뷰 수(검색 신호)만 병렬로 조회해 붙인다. */
+      var blogCap = (cat === 'all' || cat === 'food' || cat === 'cafe') ? 14 : 6;
+      var blogTargets = out.slice().sort(function(a, b) {
+        var ha = Math.min(4, a._hits || 1), hb = Math.min(4, b._hits || 1);
+        if (ha !== hb) return hb - ha;
+        return (a.distance === null ? 1e9 : a.distance) - (b.distance === null ? 1e9 : b.distance);
+      }).slice(0, blogCap);
+      await Promise.all(blogTargets.map(function(p) {
+        var bq = (p.name + ' ' + (q || '')).trim();
+        return naverFetchJson('blog', bq, { display: 1, ms: 1800 }).then(function(r) {
+          var total = (r && r.ok && r.body && r.body.total !== undefined) ? parseInt(r.body.total, 10) : NaN;
+          if (isFinite(total) && total >= 0) p.blogReviewCount = total;
+        }, function() {});
+      }));
+    } else if (ratingTargets.length) {
       var ratingRes = await Promise.allSettled(ratingTargets.map(function(p) {
         return kakaoMapRating(String(p.id).replace(/^k/, ''), 2500);
       }));
@@ -2857,6 +3263,9 @@ module.exports = async function handler(req, res) {
       }
       if (nearCount < 12) smallTown = true;
     }
+
+    /* 별점이 없어도 상권 안 존재감(반복 노출·지역명 일치·블로그 리뷰)을 공통 점수로 반영 */
+    computeSignals(out, q, smallTown);
 
     out.sort(function(a, b) {
       /* 개별 탭·키워드 검색은 "근처 가게"가 우선이 되도록 거리 감점을 섞는다 (전체 코스·숙소는 기존 그대로) */
@@ -2969,7 +3378,7 @@ module.exports = async function handler(req, res) {
         out = out.slice(0, limit);
       }
     }
-    out.forEach(function(s, i) { delete s._refScore; delete s._verifyScore; delete s._certScore; delete s._nicafeHit; delete s._sourceUrl; delete s._sourceHost; delete s._query; s.rank = i + 1; });
+    out.forEach(function(s, i) { delete s._refScore; delete s._verifyScore; delete s._certScore; delete s._nicafeHit; delete s._sourceUrl; delete s._sourceHost; delete s._query; delete s._hits; delete s._addrAll; s.rank = i + 1; });
 
     send(res, 200, {
       ok: true,
@@ -2988,13 +3397,20 @@ module.exports = async function handler(req, res) {
       count: out.length,
       rawCount: rawCount,
       admin: admin || null,
+      provider: provider,
+      providerLabel: naverMode ? 'naver' : 'kakao-temporary',
+      naverConnected: naverMode,
+      commercialRefined: center.commercialRefined || undefined,
+      commercialSamples: center.commercialSamples || undefined,
       ratedCount: ratedCount,
       hoursCount: hoursCount,
       premiumEmpty: premiumEmpty,
       message: premiumEmpty ? '이 지역에는 3성급 이상 프리미엄 숙소가 없어요' : undefined,
       dbg: debugRating ? ratingDiag : undefined,
-      ratingInfo: '평점(★)과 리뷰 수는 카카오맵 상세의 실제 별점이며, 실제로 조회된 곳에만 표시해요. 조회되지 않은 곳에는 숫자를 만들지 않습니다.',
-      hoursInfo: '영업시간·영업중 여부는 카카오맵 상세(panel3)의 실제 open_hours 를 현재 KST 시각과 비교한 값이며, 확인되지 않은 곳에는 표시하지 않습니다.',
+      ratingInfo: naverMode
+        ? '네이버 검색 API에는 별점이 없어 별점을 지어내지 않습니다. 상위 가게의 네이버 블로그 리뷰 수만 표시합니다.'
+        : '평점(★)과 리뷰 수는 지도 상세의 실제 별점이며, 실제로 조회된 곳에만 표시해요. 조회되지 않은 곳에는 숫자를 만들지 않습니다.',
+      hoursInfo: '영업시간·영업중 여부는 확인된 곳에만 표시하며, 확인되지 않은 곳에는 표시하지 않습니다.',
       refInfo: '식당 배지(🏛️·🏅)는 해당 지자체 공개자료·모범음식점·리뷰 언급이 실제로 검색된 곳에만 표시되며, 참고용이에요. 방문 전 영업시간을 확인해 주세요.',
       generatedAt: new Date().toISOString(),
       places: out

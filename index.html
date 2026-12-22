@@ -1971,11 +1971,13 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
         }
         var ref = last || origin;
         var d = ref ? distM(ref, s) / 1000 : 0;
-        var score = d;
+        var smallAreaNow = isSmallAreaCtx();
+        var score = d * (smallAreaNow ? 0.45 : 0.9);
         if(variant > 0 && REROLL_SEEN[s.id]) score += 40;
         /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 (읍·면·리 소규모 지역은 감점 없음, 도심은 완만하게) */
-        if(isChainSpot(s)) score += isSmallAreaCtx() ? 0 : 1.0;
-        /* 실제 평점이 높고 리뷰가 많은 식당·카페를 우선 추천 */
+        if(isChainSpot(s)) score += smallAreaNow ? 0 : 1.0;
+        /* 실제 평점이 높고 리뷰가 많은 식당·카페를 우선 추천 + 동네 핵심 신호(반복 노출·지역명·블로그 리뷰)
+           — 별점이 아직 없는 동네 가게(피자스쿨·회관·분식 등)도 상권 안 위치·신호에 따라 충분히 위로 올라오도록 */
         if(s.cat === 'food' || s.cat === 'cafe'){
           var rv = ratingValue(s);
           if(rv !== null && rv >= 3.8){
@@ -1983,6 +1985,10 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
             var conf = Math.min(1, rc / 5);
             score -= Math.min(2.2, (rv - 3.5) * 1.6) * conf + Math.min(0.8, Math.log(rc + 1) / Math.LN10 * 0.4);
           }
+          var sig = Number(s.signal || 0) || 0;
+          score -= sig * (smallAreaNow ? 0.95 : 0.35);
+          var blg = Number(s.blogReviewCount || 0) || 0;
+          if(blg > 0) score -= Math.min(0.45, Math.log(blg + 1) / Math.LN10 * 0.3);
         }
         /* 낮에는 한잔류(칵테일·와인바)를 뒤로 */
         if(dayTime && isNightOnly(s)) score += 30;
@@ -2297,12 +2303,26 @@ function fmtCount(n){
   if(n >= 1000) return (Math.round(n / 100) / 10) + '천';
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
+/* 지도 기준 출처 이름: 네이버 API 키가 연결돼 실제 네이버 데이터면 '네이버지도', 임시 보완 상태면 '지도' */
+function mapSourceName(){
+  try { if(typeof RT !== 'undefined' && RT && RT.provider === 'naver') return '네이버지도'; } catch(e){}
+  return '지도';
+}
 function ratingHTML(s, small){
   var r = ratingValue(s);
-  if(r === null) return '';
+  var srcName = mapSourceName();
+  if(r === null){
+    var bc = Number(s && s.blogReviewCount);
+    if(isFinite(bc) && bc > 0){
+      var lbl2 = '네이버 블로그 리뷰 ' + bc + '건';
+      var cls2 = 'ratepill' + (small === 'over' ? ' over' : (small ? ' sm' : ''));
+      return '<span class="' + cls2 + '" title="' + esc(lbl2) + '" aria-label="' + esc(lbl2) + '"><span class="rt-star">블로그</span>' + fmtCount(bc) + '</span>';
+    }
+    return '';
+  }
   var n = reviewCountOf(s);
   var cnt = (n !== null && n > 0) ? '<span class="rt-cnt">(리뷰 ' + fmtCount(n) + ')</span>' : '';
-  var label = '카카오맵 실제 별점 ' + r.toFixed(1) + (n ? ', 리뷰 ' + n + '개' : '');
+  var label = srcName + ' 실제 별점 ' + r.toFixed(1) + (n ? ', 리뷰 ' + n + '개' : '');
   var cls = 'ratepill' + (small === 'over' ? ' over' : (small ? ' sm' : ''));
   return '<span class="' + cls + '" title="' + esc(label) + '" aria-label="' + esc(label) + '"><span class="rt-star">★</span>' + r.toFixed(1) + cnt + '</span>';
 }
@@ -2444,8 +2464,7 @@ function linksHTML(s){
   var gCls = (pref==='google'||pref==='both') ? ' class="primary google"' : '';
   var naver = '<a'+nCls+' href="'+esc(naverPlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'네이버지도</a>';
   var google = '<a'+gCls+' href="'+esc(googlePlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'구글지도</a>';
-  var kakao = '<a href="'+esc(kakaoLink(s))+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>';
-  var order = (pref==='google') ? (google + naver + kakao) : (naver + google + kakao);
+  var order = (pref==='google') ? (google + naver) : (naver + google);
   var tl = ticketLinkOf(s);
   var tt = tl ? '<a class="'+tl.cls+'" href="'+esc(tl.url)+'" target="_blank" rel="noopener">'+tl.label+'</a>' : '';
   var src = (s.cat === 'event' && s.place_url && /^https?:\/\//i.test(s.place_url)) ? '<a class="primary" href="'+esc(s.place_url)+'" target="_blank" rel="noopener">'+pinIcon()+'행사 출처</a>' : '';
@@ -2497,7 +2516,7 @@ function applyOfficialPhotoToImg(img, url){
     img.setAttribute('data-photo-src', 'official');
     var wrap = img.parentNode;
     var tag = wrap.querySelector('.phototag');
-    if(tag) tag.textContent = '카카오맵 공식 사진';
+    if(tag) tag.textContent = '공식 업체 사진';
   };
   probe.onerror = function(){ /* 깨지면 로컬 대표 이미지(data-fallback) 유지 */ };
   probe.src = url;
@@ -2606,7 +2625,7 @@ function revBoxContentHTML(s){
   var items = '';
   api.forEach(function(r){
     if(!r || !r.text) return;
-    var src = r.source === 'blog' ? '블로그 리뷰' : '카카오맵 리뷰';
+    var src = r.source === 'blog' ? '블로그 리뷰' : (mapSourceName() + ' 리뷰');
     var hasR = (r.rating !== null && r.rating !== undefined && r.rating !== '');
     var stars = hasR ? '<span class="revitem-stars" aria-label="별점 '+esc(r.rating)+'">'+starStr(r.rating)+'</span>' : '';
     var meta = [];
@@ -2640,8 +2659,8 @@ function revBoxContentHTML(s){
   return '<div class="revbox-h"><span>실제 방문자 리뷰 '+(api.length ? api.length + '개' : '(제공된 스니펫 없음)')+'</span><span>내 리뷰 '+mine.length+'개</span></div>'+
     '<div class="revbox-list">'+items+'</div>'+
     '<div class="revlinks">'+
-      '<a href="'+esc(kakaoLink(s))+'" target="_blank" rel="noopener">카카오맵 리뷰 더보기</a>'+
       '<a href="'+esc(naverRev)+'" target="_blank" rel="noopener">네이버 리뷰 더보기</a>'+
+      '<a href="'+esc(naverPlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'네이버지도에서 보기</a>'+
     '</div>'+
     '<div class="revform">'+
       '<div class="revform-t">✍️ 다녀오셨다면 한 줄 리뷰 남기기</div>'+
@@ -3219,11 +3238,11 @@ function rtFail(name, reason){
   render();
 }
 function rtFailCopy(reason){
-  if(reason === 'no_api_key') return '실시간 서버는 준비됐지만 카카오 REST API 키가 아직 연결되지 않았어요. 키를 연결하면 여기에 바로 실제 가게가 뜹니다.';
+  if(reason === 'no_api_key') return '실시간 서버는 준비됐지만 네이버 검색 API 키가 아직 연결되지 않았어요. 키를 연결하면 여기에 바로 실제 가게가 뜹니다.';
   if(reason === 'not_found' || reason === 'bad_json') return '지금 주소에서는 실시간 서버(/api/places)를 찾을 수 없어요. Vercel 주소로 열거나 실시간 서버 주소를 연결하면 여기에 바로 뜹니다.';
   if(reason === 'network') return '실시간 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
   if(reason === 'empty' || reason === 'no_result') return '실시간 검색에서 이 동네 장소를 찾지 못했어요. 「연희동」처럼 동·읍·면 이름으로 다시 검색해 보세요.';
-  if(reason === 'invalid_api_key') return '카카오 REST API 키가 올바르지 않아요. 서버 환경변수를 확인해 주세요.';
+  if(reason === 'invalid_api_key') return '지도 검색 API 키가 올바르지 않아요. 서버 환경변수를 확인해 주세요.';
   return '지금은 실시간 결과를 불러오지 못했어요. 아래 지도 검색으로 바로 찾아볼 수 있어요.';
 }
 function rtLoadingHTML(name){
@@ -3326,7 +3345,7 @@ function goRealtimeCoords(lat, lng, fallbackName, radius){
     GEO.label = displayName;
     state.custom = displayName;
     rtApply(displayName, center, places);
-    if(RT){ RT.loadedCat = data.cat || 'all'; RT.loadedRadius = res.radius || RT_RADIUS; }
+    if(RT){ RT.loadedCat = data.cat || 'all'; RT.loadedRadius = res.radius || RT_RADIUS; RT.provider = data.provider || ''; RT.commercialRefined = !!data.commercialRefined; }
     if(state.when === 'now') runNow(); else runTrip();
   });
 }
@@ -3387,7 +3406,7 @@ function goRealtime(name, radius, recentLabel, coords){
     var center = (data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng))
       ? data.center : {lat:+places[0].lat, lng:+places[0].lng, addr:''};
     rtApply(name, center, places);
-    if(RT){ RT.loadedCat = data.cat || 'all'; RT.loadedRadius = res.radius || RT_RADIUS; }
+    if(RT){ RT.loadedCat = data.cat || 'all'; RT.loadedRadius = res.radius || RT_RADIUS; RT.provider = data.provider || ''; RT.commercialRefined = !!data.commercialRefined; }
     if(state.when === 'now') runNow(); else runTrip();
   });
 }
@@ -3417,6 +3436,7 @@ function rtRefetchCat(newCat){
     var c2 = (data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng)) ? data.center : center;
     rtApply(name, c2, places);
     if(RT){
+      RT.provider = data.provider || RT.provider || '';
       RT.loadedCat = newCat;
       RT.loadedRadius = res.radius || RT_RADIUS;
       RT.tabPlaces = places;
@@ -3452,6 +3472,7 @@ function rtKeywordSearch(term){
     var c2 = (data && data.center && isFinite(+data.center.lat) && isFinite(+data.center.lng)) ? data.center : center;
     rtApply(name, c2, list);
     if(RT){
+      RT.provider = data.provider || RT.provider || '';
       RT.loadedCat='kw'; RT.kw=term; RT.kwPlaces=list;
       var usedRad = (data && isFinite(+data.usedRadius) && +data.usedRadius > 0) ? +data.usedRadius : rad;
       RT.loadedRadius = usedRad;
@@ -3811,7 +3832,7 @@ function kwResultHTML(){
   var metaTxt = a.name + ' ' + radTxt + ' 반경 안에서 ‘' + kw + '’ 실제 검색 결과 ' + list.length + '곳';
   if(terms && terms.length > 1) metaTxt += ' · 함께 찾은 말: ' + terms.join('·');
   if(expanded) metaTxt += ' · ' + (RT.kwReqRadius>=1000?(RT.kwReqRadius/1000)+'km':RT.kwReqRadius+'m') + ' 안에 결과가 적어 ' + radTxt + '까지 넓혔어요';
-  metaTxt += ' · ★ 평점·영업시간은 카카오맵 실제 정보가 확인된 곳만 표시';
+  metaTxt += ' · ★ 평점·영업시간은 ' + mapSourceName() + ' 실제 정보가 확인된 곳만 표시';
   var meta = '<p class="resultmeta">'+esc(metaTxt)+'</p>';
   var cards = list.map(function(p){ return cardHTML({spot:p}, 0, false); }).join('');
   return head + meta + '<div class="timeline">'+cards+'</div>' +
@@ -3849,7 +3870,7 @@ function rtListResultHTML(c){
     return head + '<div class="empty"><b>'+esc(a.name)+'</b> 주변 '+esc(radTxt)+' 안에서 「'+esc(label)+'」에 맞는 곳을 찾지 못했어요.<br>다른 탭을 누르거나, 위 검색창에 키워드를 넣어 찾아보세요.</div>' +
       '<div class="actionbar"><button type="button" class="ab-ghost" data-act="back">조건 바꾸기</button></div>';
   }
-  var metaTxt = a.name + ' ' + radTxt + ' 반경 안 「' + label + '」 ' + list.length + '곳 · 카드의 📍 거리와 ★ 평점을 보고 바로 고르세요 · 평점·영업상태는 카카오맵 실제 정보가 확인된 곳만 표시';
+  var metaTxt = a.name + ' ' + radTxt + ' 반경 안 「' + label + '」 ' + list.length + '곳 · 카드의 📍 거리와 ★ 평점을 보고 바로 고르세요 · 평점·영업상태는 ' + mapSourceName() + ' 실제 정보가 확인된 곳만 표시';
   if(cat === 'see') metaTxt += ' · 🖼️ 미술관·갤러리·전시회를 먼저, 이어서 연극장·명소·서점 순';
   if(cat === 'cinema') metaTxt += ' · 🎬 영화관과 🎭 연극장·소극장을 함께 · 카드의 🎟️ 버튼으로 상영시간표·공연 예매 확인';
   if(cat === 'cafe') metaTxt += ' · ✨ 느좋은 평점 4.0+(또는 리뷰 10+ & 3.8+)와 블로그·특화 확인을 모두 통과한 곳만';
@@ -3920,7 +3941,6 @@ function walkCourseHTML(c){
         '<div class="wc-meta">'+meta.map(function(m){ return '<span>'+esc(m)+'</span>'; }).join('')+'</div>' +
         '<div class="wc-links">' +
           '<a class="naver" href="'+esc(naverPlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'길찾기</a>' +
-          '<a class="kakao" href="'+esc(kakaoLink(s))+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>' +
         '</div>' +
       '</div></div>';
   }
@@ -3978,7 +3998,6 @@ function soloCourseHTML(c){
         '<div class="wc-meta">'+meta.map(function(m){ return '<span>'+esc(m)+'</span>'; }).join('')+'</div>' +
         '<div class="wc-links">' +
           '<a class="naver" href="'+esc(naverPlaceURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'길찾기</a>' +
-          '<a class="kakao" href="'+esc(kakaoLink(s))+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>' +
           (s.bookStore ? '<a href="'+esc(naverSearchURL(s.name + ' 리뷰'))+'" target="_blank" rel="noopener">📖 책 목록·리뷰</a>' : '') +
         '</div></div></div>';
   }
@@ -4146,7 +4165,7 @@ function nowResultHTML(c){
         '<button type="button" class="ab-ghost" data-act="reroll">다른 조합</button></div>'
       : '<div class="actionbar"><button type="button" class="ab-primary" data-act="back">지역 바꾸기</button></div>')+
     (isRt
-      ? '<p class="fineprint">블루리본·지자체·지도 교차 검증으로 찾은 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>에서 시간 제한 없이 추천 장소를 뽑았어요. <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시해요. 방문 전에 영업시간만 확인해 주세요.</p>'
+      ? '<p class="fineprint">블루리본·지자체·지도 교차 검증으로 찾은 <b>'+((RT&&RT.count)||c.poolTotal)+'곳</b>에서 시간 제한 없이 추천 장소를 뽑았어요. <b>★ 평점</b>은 ' + mapSourceName() + ' 실제 별점·리뷰 수가 조회된 곳에만 표시해요. 방문 전에 영업시간만 확인해 주세요.</p>'
       : '<p class="fineprint">장소 정보는 <b>2026-12-18</b>에 지도에서 확인한 값이에요. 시간 제한 없이 보여 드리며, 영업시간은 방문 전에 확인해 주세요.</p>');
 }
 
@@ -4245,7 +4264,7 @@ function tripResultHTML(p){
     '<div class="actionbar"><button type="button" class="ab-primary" data-act="save-trip">이 일정 담기</button>'+
     '<button type="button" class="ab-ghost" data-act="reroll">다시 짜기</button></div>'+
     (isRt
-      ? '<p class="fineprint">블루리본·지자체·지도 교차 검증 결과로 짠 일정이에요. <b>★ 평점</b>은 카카오맵 실제 별점·리뷰 수가 조회된 곳에만 표시돼요. 검색 결과에 영업시간이 없어 <b>09:00~23:00</b> 영업으로 배치했으니 방문 전에 확인해 주세요.</p>'
+      ? '<p class="fineprint">블루리본·지자체·지도 교차 검증 결과로 짠 일정이에요. <b>★ 평점</b>은 ' + mapSourceName() + ' 실제 별점·리뷰 수가 조회된 곳에만 표시돼요. 검색 결과에 영업시간이 없어 <b>09:00~23:00</b> 영업으로 배치했으니 방문 전에 확인해 주세요.</p>'
       : '<p class="fineprint">하루 3~5곳을 골라 카테고리를 섞어 배치했어요. 그날의 <b>요일 휴무</b>는 미리 빼고, 닫는 시간에 맞춰 마지막 코스를 줄입니다.</p>');
 }
 
@@ -4325,7 +4344,7 @@ function renderSaved(){
     if(s.youtuber){
       return '<div class="item"><div class="im"><h3>'+esc(s.name)+'</h3>'+
         '<p>'+esc(s.region||'')+' · 📺 '+esc(ytYoutuberLabel(s.youtuber))+(s.menu?' · '+esc(s.menu):'')+'</p></div>'+
-        '<a class="minibtn" href="'+esc(s.kakaoUrl || naverPlaceURL(s))+'" target="_blank" rel="noopener">지도</a>'+
+        '<a class="minibtn" href="'+esc(naverPlaceURL(s))+'" target="_blank" rel="noopener">지도</a>'+
         '<button type="button" class="minibtn danger" data-act="unwish" data-id="'+esc(s.id)+'">빼기</button></div>';
     }
     return '<div class="item"><div class="im"><h3>'+esc(s.name)+'</h3>'+
@@ -4526,8 +4545,8 @@ function renderAI(){
 }
 function aiErrorCopy(reason, d){
   if(reason === 'no_area' && d && d.message) return d.message;
-  if(reason === 'no_api_key') return 'AI 질문 서버에 카카오 키가 아직 연결되지 않았어요. 잠시 뒤 다시 시도해 주세요.';
-  if(reason === 'invalid_api_key') return '카카오 API 키가 올바르지 않아 지금은 장소를 찾을 수 없어요.';
+  if(reason === 'no_api_key') return 'AI 질문 서버에 지도 검색 API 키가 아직 연결되지 않았어요. 잠시 뒤 다시 시도해 주세요.';
+  if(reason === 'invalid_api_key') return '지도 검색 API 키가 올바르지 않아 지금은 장소를 찾을 수 없어요.';
   if(reason === 'network') return '서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 물어봐 주세요.';
   return '지금 답변을 가져오지 못했어요. 잠시 뒤 다시 물어봐 주세요.';
 }
@@ -4868,7 +4887,6 @@ function rouPlaceExtraHTML(p){
       '<div class="roupl-links">'+ 
         '<a class="naver" href="'+esc(naverPlaceURL(p))+'" target="_blank" rel="noopener">네이버지도</a>'+
         '<a class="google" href="'+esc(googlePlaceURL(p))+'" target="_blank" rel="noopener">구글지도</a>'+
-        '<a class="kakao" href="'+esc(kakaoLink(p))+'" target="_blank" rel="noopener">카카오맵</a>'+
       '</div>'+
     '</div>'+
   '</div>';
@@ -5078,7 +5096,6 @@ function renderRouResult(){
     '<div class="rousum-links">'+
       '<a class="mapbtn naver" href="'+esc(naverPlaceURL(p))+'" target="_blank" rel="noopener">네이버지도</a>'+
       '<a class="mapbtn google" href="'+esc(googlePlaceURL(p))+'" target="_blank" rel="noopener">구글지도</a>'+
-      '<a class="mapbtn kakao" href="'+esc(kakaoLink(p))+'" target="_blank" rel="noopener">카카오맵</a>'+
     '</div>'+
     '<button type="button" class="roucopy" data-act="rou-copy">📋 미션 결과 복사</button>'+
   '</div>';
@@ -5102,7 +5119,7 @@ function rouFetchJSON(url, timeoutMs){
     .catch(function(){ clearTimeout(timer); return {ok:false, reason:'network'}; });
 }
 function rouErrCopy(reason, empty){
-  if(reason === 'no_api_key') return '실시간 서버에 카카오 키가 아직 연결되지 않았어요.';
+  if(reason === 'no_api_key') return '실시간 서버에 지도 검색 API 키가 아직 연결되지 않았어요.';
   if(reason === 'not_found' || reason === 'bad_json') return '지금 주소에서는 실시간 서버를 찾을 수 없어요. Vercel 주소에서 열어 주세요.';
   if(reason === 'network') return '실시간 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
   if(empty || reason === 'empty' || reason === 'no_result') return '이 주변에서 조건에 맞는 장소를 찾지 못했어요. 다른 동네로 다시 돌려보세요.';
@@ -5239,7 +5256,7 @@ function stayShellHTML(){
         '<div id="stayAreaSelectWrap"></div>'+
         '<div class="rounow" id="stayNow"></div>'+
       '</div>'+
-      '<div class="staynote">💡 카카오 로컬 실시간 검색 기준 <b>호텔·모텔·펜션·게스트하우스·리조트</b>를 모두 모은 추천이에요. 실시간 객실 요금은 <b>네이버 호텔·야놀자·여기어때·아고다·트립닷컴</b>에서 확인해 주세요.</div>'+
+      '<div class="staynote">💡 실시간 지도 검색 기준 <b>호텔·모텔·펜션·게스트하우스·리조트</b>를 모두 모은 추천이에요. 실시간 객실 요금은 <b>네이버 호텔·야놀자·여기어때·아고다·트립닷컴</b>에서 확인해 주세요.</div>'+
       '<div id="stayResults"></div>'+
     '</div>'+
   '</div>';
@@ -5321,7 +5338,7 @@ function bootyTierLabel(){ var t = stayTierInfo(); return t ? ' · ' + t.emoji +
 function renderStayResults(){
   var box = document.getElementById('stayResults'); if(!box) return;
   if(STAY.state === 'loading'){
-    box.innerHTML = '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(STAY.label || stayAreaInfo().label)+' 숙소를 찾고 있어요</b><span>실시간 카카오 로컬 검색으로 호텔·모텔·펜션을 넓게 불러옵니다</span></div>';
+    box.innerHTML = '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(STAY.label || stayAreaInfo().label)+' 숙소를 찾고 있어요</b><span>실시간 지도 검색으로 호텔·모텔·펜션을 넓게 불러옵니다</span></div>';
     return;
   }
   if(STAY.state === 'error'){
@@ -5549,7 +5566,7 @@ function ytShellHTML(){
         '<button type="button" class="ytmore-btn" id="ytYouMoreBtn" data-act="yt-you-more" aria-expanded="false" hidden></button>'+
         '<div class="ytchips ytmore-list" id="ytYouMore" hidden></div>'+
         '<div class="ytsummary"><div class="ytnow" id="ytNow"></div><select id="ytSortSel" class="ytsort" aria-label="정렬"></select></div>'+
-        '<div class="ytnote">💡 유튜브 영상·카카오맵 2중 확인 · 2026.12.20 기준 · 방문 전 영업시간 확인</div>'+
+        '<div class="ytnote">💡 유튜브 영상·지도 2중 확인 · 2026.12.20 기준 · 방문 전 영업시간 확인</div>'+
       '</div>'+
       '<div class="rouplaces-h" id="ytResultHead"></div>'+
       '<div id="ytLive"></div>'+
@@ -5607,7 +5624,7 @@ function ytCardHTML(s, d, ref){
   var menuTxt = ytMenuText(s);
   var menu = menuTxt ? '<div class="menu"><span>대표 메뉴</span>'+esc(menuTxt)+'</div>' : '';
   var isOffDay = s.hoursText && !/\d/.test(String(s.hoursText));
-  var hours = s.hoursText ? (isOffDay ? '<div class="yt-hours na">🕒 '+esc(s.hoursText)+' (카카오맵 기준 · 방문 전 확인)</div>' : '<div class="yt-hours">🕒 '+esc(s.hoursText)+'</div>') : '<div class="yt-hours na">🕒 영업시간 미등록 · 방문 전 확인</div>';
+  var hours = s.hoursText ? (isOffDay ? '<div class="yt-hours na">🕒 '+esc(s.hoursText)+' (지도 정보 기준 · 방문 전 확인)</div>' : '<div class="yt-hours">🕒 '+esc(s.hoursText)+'</div>') : '<div class="yt-hours na">🕒 영업시간 미등록 · 방문 전 확인</div>';
   var addr = s.address ? '<div class="ytaddr">'+esc(s.address)+(s.phone ? ' · ☎ '+esc(s.phone) : '')+'</div>' : '';
   var note = s.note ? '<div class="note">'+esc(s.note)+'</div>' : '';
   var ts = s.timestampSec;
@@ -5619,10 +5636,8 @@ function ytCardHTML(s, d, ref){
   var video = (timeChip || s.videoTitle) ? '<div class="ytvideo">'+timeChip+(s.videoTitle ? '<span class="ytvt">'+esc(s.videoTitle)+'</span>' : '')+'</div>' : '';
   var vidHref = ytVideoHref(s);
   var vidBtn = vidHref ? '<a class="ytvid" href="'+esc(vidHref)+'" target="_blank" rel="noopener">'+esc(ytVideoButtonLabel(s))+'</a>' : '';
-  var kakaoHref = s.kakaoUrl || ('https://map.kakao.com/link/search/' + encodeURIComponent(s.name + ' ' + (s.address||'')));
   var naver = '<a class="naver" href="'+esc(ytNaverURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'네이버지도</a>';
   var google = '<a class="google" href="'+esc(ytGoogleURL(s))+'" target="_blank" rel="noopener">'+pinIcon()+'구글지도</a>';
-  var kakao = '<a class="kakao" href="'+esc(kakaoHref)+'" target="_blank" rel="noopener">'+pinIcon()+'카카오맵</a>';
   var dir = '<a class="dir" href="'+esc(ytDirURL(s))+'" target="_blank" rel="noopener">🧭 길찾기</a>';
   var wishOn = isWish(s.id);
   var fav = '<button type="button" class="fav'+(wishOn?' on':'')+'" data-act="wish" data-id="'+esc(s.id)+'" aria-pressed="'+(wishOn?'true':'false')+'" aria-label="찜">'+heartIcon()+'</button>';
@@ -5631,7 +5646,7 @@ function ytCardHTML(s, d, ref){
       '<div class="yt-tags"><span class="ytbadge">📺 '+esc(nameLbl)+(subs ? ' · '+esc(subs) : '')+'</span>'+area+'</div>'+
       '<div class="namerow"><h3>'+esc(s.name)+'</h3>'+rating+dist+'</div>'+
       menu+hours+addr+note+video+
-      '<div class="ytlinks">'+vidBtn+'<span class="ytmaps">'+naver+google+kakao+'</span>'+dir+fav+'</div>'+
+      '<div class="ytlinks">'+vidBtn+'<span class="ytmaps">'+naver+google+'</span>'+dir+fav+'</div>'+
     '</div>'+
   '</div>';
 }
@@ -5647,7 +5662,7 @@ function ytLiveHTML(){
     return '<div class="ytlive"><button type="button" class="ytlive-btn" data-act="yt-live-search"><span class="ytlive-ic" aria-hidden="true">📺</span><span><b>‘'+esc(q)+'’ 유튜브 맛집 실시간으로 찾기</b><small>목록에 없는 유튜버도 유튜브 영상·설명란에서 식당 후보를 바로 찾아요</small></span></button></div>';
   }
   if(L.loading){
-    return '<div class="ytlive"><div class="ytlive-load"><span class="rtspinner" aria-hidden="true"></span><b>‘'+esc(q)+'’ 유튜브 맛집을 찾고 있어요</b><span>유튜브 영상·설명란에서 식당을 찾아 카카오맵으로 확인 중</span></div></div>';
+    return '<div class="ytlive"><div class="ytlive-load"><span class="rtspinner" aria-hidden="true"></span><b>‘'+esc(q)+'’ 유튜브 맛집을 찾고 있어요</b><span>유튜브 영상·설명란에서 식당을 찾아 지도에서 확인 중</span></div></div>';
   }
   if(L.error){
     return '<div class="ytlive"><div class="roumsg"><div><b>실시간 검색에 실패했어요</b>'+esc(L.error)+'<div style="margin-top:8px"><button type="button" class="rousml" data-act="yt-live-search">다시 시도</button></div></div></div></div>';
@@ -5844,7 +5859,7 @@ function renderYtResults(){
   }
   if(liveEl) liveEl.innerHTML = ytLiveHTML();
   var liveHasData = !!(qRaw && YT_STATE.live && YT_STATE.live.q === qRaw && !YT_STATE.live.loading && !YT_STATE.live.error && YT_STATE.live.data);
-  var ytf = '<p class="ytfine">수록 기준: 구독자 30만+ 채널 중심 · 유튜브·카카오맵 2중 확인한 식당 · 2026.12.20 조회 기준</p>';
+  var ytf = '<p class="ytfine">수록 기준: 구독자 30만+ 채널 중심 · 유튜브·지도 2중 확인한 식당 · 2026.12.20 조회 기준</p>';
   if(!items.length){
     box.innerHTML = (liveHasData ? '' : '<div class="roumsg"><div><b>조건에 맞는 식당이 없어요</b>검색어나 지역·유튜버 필터를 바꿔 보세요.<div style="margin-top:8px"><button type="button" class="rousml" data-act="yt-reset">필터 초기화</button></div></div></div>') + ytf;
     return;

@@ -232,6 +232,55 @@ function extractArea(question) {
   return { name: joined, search: search, token: best[0] };
 }
 
+/* 행정구역 중심이 실제 상권과 어긍날 때(읍·면·리 등) 주변 실제 음식점·카페 밀집 지점으로 보정 */
+async function refineAreaCenter(base, query, key) {
+  var toks = String(query || '').trim().split(/\s+/).filter(Boolean);
+  var tok = toks.length ? toks[toks.length - 1].replace(/\s+/g, '') : '';
+  if (!tok) return base;
+  try {
+    var qs = [query, query + ' 맛집', query + ' 식당', query + ' 카페', query + ' 치킨', query + ' 피자'];
+    var rs = await Promise.all(qs.map(function(qq) {
+      return kakaoLocal('keyword', { query: qq, size: 15 }, key).then(function(r) { return r; }, function() { return null; });
+    }));
+    var docs = [], seen = {};
+    rs.forEach(function(r) {
+      docList(r).forEach(function(d) {
+        if (!d || !d.id || seen[d.id]) return;
+        var la = parseFloat(d.y), ln = parseFloat(d.x);
+        if (!isFinite(la) || !isFinite(ln)) return;
+        var hay = ((d.place_name || '') + ' ' + (d.address_name || '') + ' ' + (d.road_address_name || '')).replace(/\s+/g, '');
+        if (hay.indexOf(tok) < 0) return;
+        if (haversine(base, { lat: la, lng: ln }) > 15000) return;
+        seen[d.id] = 1;
+        var code = String(d.category_group_code || '');
+        var w = code === 'FD6' ? 2 : (code === 'CE7' ? 1.6 : 1);
+        docs.push({ lat: la, lng: ln, w: w });
+      });
+    });
+    if (docs.length < 5) return base;
+    var best = null, bs = 0;
+    for (var i = 0; i < docs.length; i++) {
+      var sc = 0;
+      for (var j = 0; j < docs.length; j++) {
+        var dd = haversine(docs[i], docs[j]);
+        if (dd <= 300) sc += docs[j].w * (1 - dd / 500);
+      }
+      if (sc > bs) { bs = sc; best = docs[i]; }
+    }
+    if (!best || bs < 5) return base;
+    var sw = 0, slat = 0, slng = 0;
+    for (var k = 0; k < docs.length; k++) {
+      var d2 = haversine(best, docs[k]);
+      if (d2 <= 350) { var ww = docs[k].w / (1 + d2 / 150); sw += ww; slat += docs[k].lat * ww; slng += docs[k].lng * ww; }
+    }
+    if (!sw) return base;
+    var nlat = slat / sw, nlng = slng / sw, shift = haversine(base, { lat: nlat, lng: nlng });
+    var isV = /(리|읍|면)$/.test(tok);
+    if ((!isV && shift > 5000) || shift > 12000) return base;
+    return { lat: nlat, lng: nlng, addr: base.addr, matched: base.matched };
+  } catch (e) { return base; }
+}
+
 /* ---------- 2) 지역명 → 중심 좌표 ---------- */
 async function resolveArea(q, key) {
   var query = String(q || '').trim();
@@ -244,7 +293,8 @@ async function resolveArea(q, key) {
     if (ad.length) {
       var x = parseFloat(ad[0].x), y = parseFloat(ad[0].y);
       if (isFinite(x) && isFinite(y)) {
-        return { lat: y, lng: x, addr: ad[0].address_name || query, matched: ad[0].address_name || query };
+        var ac = { lat: y, lng: x, addr: ad[0].address_name || query, matched: ad[0].address_name || query };
+        return await refineAreaCenter(ac, query, key);
       }
     }
   } catch (e) { /* fall through to keyword */ }
@@ -521,7 +571,7 @@ function normalize(doc, cat, distM, label) {
     lng: parseFloat(doc.x),
     distM: Math.round(distM),
     distTxt: fmtDist(distM),
-    url: doc.place_url || ('https://map.kakao.com/link/search/' + encodeURIComponent(name + ' ' + (area || ''))),
+    url: doc.place_url || ('https://map.naver.com/p/search/' + encodeURIComponent(name + ' ' + (area || ''))),
     place_url: doc.place_url || '',
     category_name: cn,
     leaf: leaf,
@@ -929,13 +979,13 @@ function buildSmartAnswer(o) {
     lines.push('');
     o.places.forEach(function(p, i) {
       var extra = [];
-      if (ratingTextOf(p)) extra.push('카카오맵 ' + ratingTextOf(p));
+      if (ratingTextOf(p)) extra.push('★ ' + ratingTextOf(p));
       if (p.hoursText) extra.push('오늘 ' + p.hoursText + (p.openStatusText ? ' ' + p.openStatusText : ''));
       lines.push((i + 1) + '. ' + p.name + ' — ' + p.reason + (extra.length ? ' · ' + extra.join(' · ') : ''));
     });
     lines.push('');
     if (o.widened) lines.push('가까운 곳에서 못 찾아 반경 ' + Math.round(o.radius / 1000) + 'km까지 넓혀서 찾았어요.');
-    lines.push('블루리본·지자체·지도·인스타 교차 검증 기준이에요. 별점·영업시간은 카카오맵 기준이며 변동될 수 있으니 방문 전에 한 번 더 확인해 주세요.');
+    lines.push('블루리본·지자체·지도·인스타 교차 검증 기준이에요. 별점·영업시간은 지도 정보 기준이며 변동될 수 있으니 방문 전에 한 번 더 확인해 주세요.');
     lines.push('마음에 드는 곳은 카드의 ♡를 눌러 보관함에 담아 둘 수 있어요.');
   } else {
     lines.push(area + ' 주변 ' + Math.max(1, Math.round(o.radius / 1000)) + 'km 안에서는 "' + what + '"에 맞는 곳을 찾지 못했어요.');
@@ -1252,10 +1302,10 @@ function ratingTextOf(c) {
 /* ---------- 7) LLM (선택) ---------- */
 var LLM_SYSTEM = [
   '너는 한국 전국 놀거리·휴가 가이드 앱 "가는중인곳"의 AI 도우미다.',
-  '반드시 아래에 주어진 실시간 카카오 지도 검색 결과의 장소만 언급하고, 없는 장소나 정보를 지어내지 마라.',
+  '반드시 아래에 주어진 실시간 지도 검색 결과의 장소만 언급하고, 없는 장소나 정보를 지어내지 마라.',
   '한국어 존댓말로 친근하고 간결하게, 인사 → 요약 → 3~5곳 추천 이유와 코스 순서 → 이어서 물어볼 팁 2~3개 순서로 답한다.',
   '마크다운 기호(** 등)는 쓰지 말고 평문과 줄바꿈, 이모지만 사용한다.',
-  '각 장소에 제공된 카카오맵 실제 별점·영업시간·영업중 여부는 그대로 활용하고, 제공되지 않은 평점이나 영업시간은 절대 지어내지 마라.'
+  '각 장소에 제공된 실제 별점·영업시간·영업중 여부는 그대로 활용하고, 제공되지 않은 평점이나 영업시간은 절대 지어내지 마라.'
 ].join(' ');
 
 function buildLLMUserText(info) {
@@ -1267,7 +1317,7 @@ function buildLLMUserText(info) {
   }
   lines.push('요청 해석: ' + info.requestLabel);
   lines.push('');
-  lines.push('실시간 카카오 지도 검색 결과 (이 중에서만 고르세요):');
+  lines.push('실시간 지도 검색 결과 (이 중에서만 고르세요):');
   if (info.places.length) {
     info.places.forEach(function(p, i) {
       lines.push((i + 1) + '. ' + p.name + ' | ' + (p.label || CAT_LABEL[p.cat]) + ' | ' + p.area + ' | ' +
@@ -1373,7 +1423,7 @@ module.exports = async function handler(req, res) {
 
   var key = (process.env.KAKAO_REST_API_KEY || '').trim();
   if (!key) {
-    send(res, 503, { ok: false, reason: 'no_api_key', message: 'Vercel 환경변수 KAKAO_REST_API_KEY 를 설정해 주세요.' });
+    send(res, 503, { ok: false, reason: 'no_api_key', message: 'Vercel 환경변수 지도 검색 API 키(NAVER_CLIENT_ID·KAKAO_REST_API_KEY)를 설정해 주세요.' });
     return;
   }
 
@@ -1402,7 +1452,7 @@ module.exports = async function handler(req, res) {
     if (areaInfo) {
       var resolved = await resolveArea(areaInfo.search, key);
       if (resolved && resolved.error) {
-        send(res, 502, { ok: false, reason: resolved.error, message: '카카오 REST API 키가 올바르지 않아요.' });
+        send(res, 502, { ok: false, reason: resolved.error, message: '지도 검색 API 키가 올바르지 않아요.' });
         return;
       }
       if (resolved) {
@@ -1427,7 +1477,7 @@ module.exports = async function handler(req, res) {
     if (!center && ctxRegion) {
       var r2 = await resolveArea(ctxRegion, key);
       if (r2 && r2.error) {
-        send(res, 502, { ok: false, reason: r2.error, message: '카카오 REST API 키가 올바르지 않아요.' });
+        send(res, 502, { ok: false, reason: r2.error, message: '지도 검색 API 키가 올바르지 않아요.' });
         return;
       }
       if (r2) { center = r2; areaName = ctxRegion; areaAddr = r2.addr || ''; areaSource = 'context'; }
@@ -1438,7 +1488,7 @@ module.exports = async function handler(req, res) {
       if (prevArea) {
         var r3 = await resolveArea(prevArea.search, key);
         if (r3 && r3.error) {
-          send(res, 502, { ok: false, reason: r3.error, message: '카카오 REST API 키가 올바르지 않아요.' });
+          send(res, 502, { ok: false, reason: r3.error, message: '지도 검색 API 키가 올바르지 않아요.' });
           return;
         }
         if (r3) { center = r3; areaName = prevArea.name; areaAddr = r3.addr || ''; areaSource = 'history'; }
