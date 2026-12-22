@@ -1942,11 +1942,11 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
     var shortPlay = 2 - balWant.play;
     if(shortPlay > 0) balWant.seeG = Math.min(2, availG.seeG, balWant.seeG + shortPlay);
   }
-  /* 읍·면·리 소규모 동네: 마을 중심 700m 안에서 반복 검색 노출·블로그 신호가 가장 강한
-     '동네 핵심 가게'(회관·분식·피자·치킨 등) 최대 2곳을 코스에 우선 반영한다 */
+  /* 읍·면·리 소규모 동네: 마을 중심 700m 안에서 반복 검색 노출·블로그 신호가 강한
+     ① 무평점 생활밀착·프랜차이즈 핵심가게 1곳 + ② 동네 회관·식당·분식 로컬 핵심 1곳을 코스에 우선 반영 */
   var stapleBoosts = {};
   if(allMix && isSmallAreaCtx()){
-    var stapleCand = [];
+    var unratedSt = [], hallSt = [];
     for(var sti=0; sti<cands.length; sti++){
       var st = cands[sti];
       if(st.cat !== 'food' && st.cat !== 'cafe') continue;
@@ -1955,13 +1955,19 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
       var std = (origin && origin.lat) ? distM(origin, st) : (st.distance || 0);
       if(!(std <= 700)) continue;
       var stScore = stSig + Math.max(0, 0.4 - std/2000);
-      if(ratingValue(st) === null) stScore += 0.3; /* 별점이 없어
-        목록에서 밀리기 쉬운 동네 생활밀착·프랜차이즈 가게를 우선 */
-      if(isChainSpot(st)) stScore += 0.2;
-      stapleCand.push({id:st.id, sc:stScore});
+      var stRv = ratingValue(st);
+      if(stRv === null){
+        var scU = stScore + 0.3 + (isChainSpot(st) ? 0.2 : 0);
+        unratedSt.push({id:st.id, sc:scU});
+      } else if((reviewCountOf(st) || 0) <= 3 && /(회관|식당|분식|국밥|백반|김밥|떡볶이|막국수|칼국수|순대국|해장국|밥집|밥상)/.test(st.name || '')){
+        var stBlog = Number(st.blogReviewCount || 0) || 0;
+        hallSt.push({id:st.id, sc:stScore + 0.1 + Math.min(0.6, stBlog > 0 ? Math.log(stBlog + 1) / Math.LN10 * 0.45 : 0)});
+      }
     }
-    stapleCand.sort(function(a,b){ return b.sc - a.sc; });
-    stapleCand.slice(0,2).forEach(function(it){ stapleBoosts[it.id] = 1; });
+    unratedSt.sort(function(a,b){ return b.sc - a.sc; });
+    hallSt.sort(function(a,b){ return b.sc - a.sc; });
+    if(unratedSt[0]) stapleBoosts[unratedSt[0].id] = 1;
+    if(hallSt[0] && !stapleBoosts[hallSt[0].id]) stapleBoosts[hallSt[0].id] = 1;
   }
   while(out.length < need){
     var dayTime = (((t % 1440) + 1440) % 1440) < 1020; /* 17:00 이전 */

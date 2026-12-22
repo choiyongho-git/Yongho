@@ -2297,46 +2297,65 @@ function ymdFromDate(d) {
   function p(n) { return n < 10 ? ('0' + n) : String(n); }
   return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
 }
-/* 네이버 검색 API 훅: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 이 Vercel에 있으면 자동으로 함께 검증한다 */
+/* 네이버 검색 API 훅: 네이버 키(openapi 또는 NCP API HUB)가 있으면 자동으로 함께 검증한다 */
 async function naverSearch(kind, query, ms) {
-  var id = (process.env.NAVER_CLIENT_ID || '').trim();
-  var sec = (process.env.NAVER_CLIENT_SECRET || '').trim();
-  if (!id || !sec) return [];
+  if (!hasNaverSearch()) return [];
   try {
     var ep = kind === 'local' ? 'local' : (kind === 'blog' ? 'blog' : (kind === 'cafe' ? 'cafe' : 'webkr'));
-    var url = 'https://openapi.naver.com/v1/search/' + ep + '.json?' + buildQuery({ query: query, display: 20, sort: 'sim' });
-    var r = await withTimeout(fetch(url, {
-      method: 'GET',
-      headers: { 'X-Naver-Client-Id': id, 'X-Naver-Client-Secret': sec, Accept: 'application/json' }
-    }), ms || 2000);
-    if (!r.ok) return [];
-    var b = await r.json().catch(function() { return null; });
-    var items = (b && Array.isArray(b.items)) ? b.items : [];
-    return items.map(function(it) {
+    var r = await naverFetchJson(ep, query, { display: 20, sort: 'sim', ms: ms || 2000 });
+    if (!r || !r.ok) return [];
+    return naverItemsOf(r.body).map(function(it) {
       return { title: it.title || '', contents: (it.description || it.content || ''), url: it.link || it.url || '' };
     });
   } catch (e) { return []; }
 }
-/* ---------- 2-c) 네이버 검색 API 최우선(기본) 베이스 ----------
-   NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 이 Vercel에 있으면 네이버 지역·블로그·웹 검색을
-   기본으로 쓴다. 지역 검색은 한 번에 최대 5개라 '지역명+업종 키워드'를 병렬로 조회해 합치고,
-   같은 지역 주소의 실제 가게 좌표를 상권 밀집 클러스터로 계산해 중심·거리·정렬을 보정한다. */
+/* 네이버 검색 API 설정:
+   ① NCP NAVER API HUB 키(NCP_API_KEY_ID / NCP_API_KEY 또는 NAVER_API_HUB_KEY_ID / NAVER_API_HUB_KEY)
+      → https://naverapihub.apigw.ntruss.com/search/v1/{local|blog|webkr}
+   ② 기존 NAVER_CLIENT_ID / NAVER_CLIENT_SECRET → https://openapi.naver.com/v1/search/{local|blog|webkr}.json
+   ③ NAVER_API_MODE=hub 이면 NAVER_CLIENT_ID/SECRET 도 hub 키로 사용 */
+function naverApiConfig() {
+  var mode = String(process.env.NAVER_API_MODE || '').trim().toLowerCase();
+  var ncpId = String(process.env.NCP_API_KEY_ID || process.env.NAVER_API_HUB_KEY_ID || '').trim();
+  var ncpKey = String(process.env.NCP_API_KEY || process.env.NAVER_API_HUB_KEY || '').trim();
+  var cid = String(process.env.NAVER_CLIENT_ID || '').trim();
+  var csec = String(process.env.NAVER_CLIENT_SECRET || '').trim();
+  if (ncpId && ncpKey) return { hub: true, id: ncpId, key: ncpKey };
+  if (mode === 'hub') {
+    if (cid && csec) return { hub: true, id: cid, key: csec };
+    return null;
+  }
+  if (cid && csec) return { hub: false, id: cid, key: csec };
+  return null;
+}
 function hasNaverSearch() {
-  return !!(String(process.env.NAVER_CLIENT_ID || '').trim() && String(process.env.NAVER_CLIENT_SECRET || '').trim());
+  return !!naverApiConfig();
+}
+function naverItemsOf(body) {
+  if (!body) return [];
+  if (Array.isArray(body.items)) return body.items;
+  if (Array.isArray(body.documents)) return body.documents;
+  if (body.result && Array.isArray(body.result.items)) return body.result.items;
+  return [];
 }
 async function naverFetchJson(ep, query, opts) {
   opts = opts || {};
-  var id = String(process.env.NAVER_CLIENT_ID || '').trim();
-  var sec = String(process.env.NAVER_CLIENT_SECRET || '').trim();
-  if (!id || !sec) return { ok: false, status: 503, body: null };
+  var cfg = naverApiConfig();
+  if (!cfg) return { ok: false, status: 503, body: null };
   var isLocal = ep === 'local';
-  var params = { query: query, display: Math.max(1, Math.min(isLocal ? 5 : 100, opts.display || (isLocal ? 5 : 10))), start: 1 };
+  var display = Math.max(1, Math.min(isLocal ? 5 : 100, opts.display || (isLocal ? 5 : 10)));
+  var params = { query: query, display: display, start: 1 };
   if (!isLocal) params.sort = opts.sort || 'sim';
+  var url, headers;
+  if (cfg.hub) {
+    url = 'https://naverapihub.apigw.ntruss.com/search/v1/' + ep + '?' + buildQuery(params);
+    headers = { 'X-NCP-APIGW-API-KEY-ID': cfg.id, 'X-NCP-APIGW-API-KEY': cfg.key, Accept: 'application/json' };
+  } else {
+    url = 'https://openapi.naver.com/v1/search/' + ep + '.json?' + buildQuery(params);
+    headers = { 'X-Naver-Client-Id': cfg.id, 'X-Naver-Client-Secret': cfg.key, Accept: 'application/json' };
+  }
   try {
-    var r = await withTimeout(fetch('https://openapi.naver.com/v1/search/' + ep + '.json?' + buildQuery(params), {
-      method: 'GET',
-      headers: { 'X-Naver-Client-Id': id, 'X-Naver-Client-Secret': sec, Accept: 'application/json' }
-    }), opts.ms || 3000);
+    var r = await withTimeout(fetch(url, { method: 'GET', headers: headers }), opts.ms || 3000);
     var body = null;
     try { body = await r.json(); } catch (e) { body = null; }
     return { ok: !!r.ok, status: r.status, body: body };
@@ -2428,7 +2447,7 @@ async function resolveCenterNaver(qs, key) {
   var tok = areaTokenOf(qstr);
   var docs = [], seen = {}, addrBest = '', matchedBest = '';
   results.forEach(function(x) {
-    var items = (x.r && x.r.body && Array.isArray(x.r.body.items)) ? x.r.body.items : [];
+    var items = naverItemsOf(x.r && x.r.body);
     items.forEach(function(it) {
       var d = naverDocFromItem(it, null, 0);
       if (!d) return;
@@ -2441,7 +2460,7 @@ async function resolveCenterNaver(qs, key) {
     });
   });
   if (!docs.length) {
-    var firstItems = (results[0] && results[0].r && results[0].r.body && results[0].r.body.items) || [];
+    var firstItems = naverItemsOf(results[0] && results[0].r && results[0].r.body);
     for (var fi = 0; fi < firstItems.length; fi++) {
       var d0 = naverDocFromItem(firstItems[fi], null, 0);
       if (d0) return { lat: d0.y, lng: d0.x, addr: d0.road_address_name || d0.address_name || '', matched: d0.place_name };
@@ -2471,7 +2490,7 @@ async function collectNaverRound(qs, cat, center, rd, tier, kw) {
   if (!anyOk) return { ok: false, authFailed: authFailed, docs: [], hits: {} };
   var docs = [], seen = {}, hits = {};
   settled.forEach(function(x) {
-    var items = (x.r && x.r.body && Array.isArray(x.r.body.items)) ? x.r.body.items : [];
+    var items = naverItemsOf(x.r && x.r.body);
     items.forEach(function(it) {
       var d = naverDocFromItem(it, center, 0);
       if (!d) return;
@@ -2489,8 +2508,8 @@ async function searchWebDocs(type, query, size, sort, key, ms) {
     try {
       var ep = (type === 'blog' || type === 'cafe') ? type : 'webkr';
       var r = await naverFetchJson(ep, query, { display: Math.min(20, size || 10), sort: 'sim', ms: ms || 2500 });
-      if (r && r.ok && r.body && Array.isArray(r.body.items) && r.body.items.length) {
-        return r.body.items.map(function(it) { return { title: it.title || '', contents: it.description || '', url: it.link || '' }; });
+      if (r && r.ok && r.body && naverItemsOf(r.body).length) {
+        return naverItemsOf(r.body).map(function(it) { return { title: it.title || '', contents: it.description || '', url: it.link || '' }; });
       }
     } catch (e) { /* 네이버 실패 시 임시 보완 경로 */ }
   }
@@ -2767,7 +2786,7 @@ module.exports = async function handler(req, res) {
   var key = String(process.env.KAKAO_REST_API_KEY || '').trim();
   var naverMode = hasNaverSearch();
   if (!key && !naverMode) {
-    send(res, 503, { ok: false, reason: 'no_api_key', message: 'Vercel 환경변수 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET(네이버 검색 API)을 설정해 주세요.' });
+    send(res, 503, { ok: false, reason: 'no_api_key', message: 'Vercel 환경변수에 네이버 검색 API 키(NCP API HUB: NCP_API_KEY_ID·NCP_API_KEY 또는 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET)를 설정해 주세요.' });
     return;
   }
   var provider = naverMode ? 'naver' : 'kakao-temporary';
@@ -3216,7 +3235,7 @@ module.exports = async function handler(req, res) {
       await Promise.all(blogTargets.map(function(p) {
         var bq = (p.name + ' ' + (q || '')).trim();
         return naverFetchJson('blog', bq, { display: 1, ms: 1800 }).then(function(r) {
-          var total = (r && r.ok && r.body && r.body.total !== undefined) ? parseInt(r.body.total, 10) : NaN;
+          var total = (r && r.ok && r.body) ? parseInt((r.body.total !== undefined ? r.body.total : (r.body.meta && (r.body.meta.totalCount !== undefined ? r.body.meta.totalCount : r.body.meta.total))), 10) : NaN;
           if (isFinite(total) && total >= 0) p.blogReviewCount = total;
         }, function() {});
       }));
