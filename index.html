@@ -1860,6 +1860,9 @@ function partyScore(s, p){
 
 var CHAIN_RE = /메가MGC|메가커피|컴포즈|빽다방|더벤티|매머드|바나프레소|이디야|스타벅스|투썸플레이스|커피빈|할리스|탐앤탐스|엔제리너스|파스쿠찌|폴바셋|공차|배스킨라빈스|던킨|파리바게뜨|뚜레쥬르|크리스피|설빙|맥도날드|버거킹|롯데리아|KFC|맘스터치|서브웨이|이삭토스트|김밥천국|고봉민|바르다김선생|싸움의고수|한솥|본죽|명랑핫도그|탕후루|올리브영|다이소|피자스쿨|도미노피자|피자헛|파파존스|또래오래|처갓집|자담치킨|굽네|네네치킨|BBQ|BHC|교촌|슈퍼크리스피|빈스킹|땅스부대찌개|놀부|푸라닭|60계|페리카나|호식이|위메프오|죠스떡볶이|신전떡볶이|엽기떡볶이|삼첩분식/;
 var REROLL_SEEN = {};
+var REROLL_SEEN_NAMES = {}; /* 같은 상호(동일 가게가 두 번 등록된 경우)도 직전·최근 조합에서 피한다 */
+var REROLL_USED_AT = {}; /* 장소 id → 마지막으로 코스에 나온 조합 번호(최근 사용 후순위용) */
+function spotNameKey(s){ return String((s && s.name) || '').replace(/\s+/g, ' ').trim(); }
 function isChainSpot(s){
   return CHAIN_RE.test((s.name||'') + ' ' + (s.category_name||''));
 }
@@ -1915,23 +1918,67 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
   var t = snap30(base), last = null, out = [], used = {}, cats = {};
   var allMix = (cat === 'all' || cat === undefined || cat === null);
   var gcats = {}, cafeOver = 0;
-  if(variant === 0) REROLL_SEEN = {};
-  if(variant > 0 && state.course && state.course.steps){
-    state.course.steps.forEach(function(st){ if(st && st.spot) REROLL_SEEN[st.spot.id] = 1; });
+  var prevSet = {}, prevNames = {};
+  if(variant === 0){
+    REROLL_SEEN = {}; REROLL_SEEN_NAMES = {}; REROLL_USED_AT = {};
+  } else if(state.course && state.course.steps){
+    state.course.steps.forEach(function(st){
+      if(st && st.spot){
+        var nmk = spotNameKey(st.spot);
+        prevSet[st.spot.id] = 1; prevNames[nmk] = 1;
+        REROLL_SEEN[st.spot.id] = 1; REROLL_SEEN_NAMES[nmk] = 1; REROLL_USED_AT[st.spot.id] = variant - 1;
+      }
+    });
   }
-  var unseenCount = cands.filter(function(s){ return !REROLL_SEEN[s.id]; }).length;
-  if(variant > 0 && unseenCount < 6) REROLL_SEEN = {};
+  /* 다른 조합 규칙
+     · 직전 조합(prevSet)은 항상 후보에서 제외하고, 후보가 남아 있는 한 이전 조합 이력(REROLL_SEEN)도 모두 피한다.
+     · 누적 이력으로 채울 후보가 6곳 미만으로 바닥나면 앞선 이력은 풀고 '직전 6곳'만 제외한 풀을 재개한다.
+     · 그래도 직전 조합을 빼고 6곳을 채울 수 없는 극소형(전체 후보 12곳 미만)에서만
+       비직전 후보를 최대한 먼저 쓰고 모자란 칸만 직전 후보로 채운다(겹침 최소화). */
+  var wantNeed = Math.min(cands.length, Math.max(needCount(minutes), 6));
+  var pool = cands, reopenMode = false, overlapMode = false, nonPrev = null;
+  if(variant > 0){
+    /* 1순위: 이전 조합 이력(아이디 + 같은 상호) 어디에도 없는 후보 */
+    var fresh = cands.filter(function(s){ return !REROLL_SEEN[s.id] && !REROLL_SEEN_NAMES[spotNameKey(s)]; });
+    if(fresh.length >= wantNeed){
+      pool = fresh;
+    } else {
+      /* 상호 중복만 걸리는 경우에는 직전·이전 조합 회피를 계속 유지 */
+      var freshId = cands.filter(function(s){ return !REROLL_SEEN[s.id]; });
+      if(freshId.length >= wantNeed){
+        pool = freshId;
+      } else {
+        /* 이력이 바닥남: 앞선 이력은 풀고 직전 조합(아이디 + 상호)만 제외한 풀 재개 */
+        var nonPrevBoth = cands.filter(function(s){ return !prevSet[s.id] && !prevNames[spotNameKey(s)]; });
+        if(nonPrevBoth.length >= wantNeed){
+          pool = nonPrevBoth; nonPrev = nonPrevBoth; reopenMode = true;
+        } else {
+          nonPrev = cands.filter(function(s){ return !prevSet[s.id]; });
+          if(nonPrev.length >= wantNeed){
+            pool = nonPrev; reopenMode = true;
+          } else {
+            /* 극소형(전체 후보 12곳 미만): 비직전 후보 최대 채택 + 모자란 칸만 직전 후보 */
+            pool = nonPrev.concat(cands.filter(function(s){ return prevSet[s.id]; }));
+            overlapMode = true;
+          }
+        }
+      }
+    }
+  }
   var skipped = {closed:0, late:0, open:0, night:0};
-  var need = Math.min(cands.length, Math.max(needCount(minutes), 6));
+  var need = Math.min(pool.length, Math.max(needCount(minutes), 6));
   /* 매 코스마다 방탈출·보드게임 같은 찐 놀거리(play) 최소 2곳 우선 편성 */
-  var playAvail = cands.filter(function(s){ return s.cat === 'play'; }).length;
+  var playAvail = pool.filter(function(s){ return s.cat === 'play'; }).length;
   var wantPlay = Math.min(2, playAvail, need);
   /* 전체 코스: 카페는 코스당 최대 1곳(다른 카테고리 후보가 모자랄 때만 예외),
      놀거리 2곳 · 맛집 1~2곳 · 전시·볼거리·영화·공연·산책·행사 1~2곳을 고르게 채운다. */
   var balWant = null;
   if(allMix){
+    /* 카테고리 균형은 이번에 실제로 뽑을 수 있는 풀을 기준으로 계산 —
+       직전 조합을 빼서 사라진 카테고리를 억지로 다시 채우지 않는다(0곳 겹침 우선) */
+    var balG = overlapMode ? nonPrev : pool;
     var availG = {cafe:0, play:0, food:0, seeG:0};
-    for(var ai=0; ai<cands.length; ai++){ var ag = courseGroup(cands[ai].cat); if(availG[ag] !== undefined) availG[ag]++; }
+    for(var ai=0; ai<balG.length; ai++){ var ag = courseGroup(balG[ai].cat); if(availG[ag] !== undefined) availG[ag]++; }
     balWant = {
       cafe: Math.min(1, availG.cafe),
       play: Math.min(2, availG.play),
@@ -1947,8 +1994,8 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
   var stapleBoosts = {};
   if(allMix && isSmallAreaCtx()){
     var unratedSt = [], hallSt = [];
-    for(var sti=0; sti<cands.length; sti++){
-      var st = cands[sti];
+    for(var sti=0; sti<pool.length; sti++){
+      var st = pool[sti];
       if(st.cat !== 'food' && st.cat !== 'cafe') continue;
       var stSig = Number(st.signal || 0) || 0;
       if(stSig < 0.55) continue;
@@ -1981,13 +2028,17 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
         defs[gk] = df; deficitSum += df;
       }
       mustFill = (remaining <= deficitSum);
-      for(var ni=0; ni<cands.length; ni++){ if(!used[cands[ni].id] && cands[ni].cat !== 'cafe') nonCafeLeft++; }
+      for(var ni=0; ni<pool.length; ni++){
+        if(used[pool[ni].id] || pool[ni].cat === 'cafe') continue;
+        if(overlapMode && prevSet[pool[ni].id]) continue; /* 비직전 후보를 먼저 쓰도록 극소형에서는 직전 후보를 카페 상한 판단에서 뺀다 */
+        nonCafeLeft++;
+      }
     }
     var ranked = [];
     for(var pass=0; pass<2; pass++){
       ranked = [];
-      for(var i=0;i<cands.length;i++){
-        var s = cands[i];
+      for(var i=0;i<pool.length;i++){
+        var s = pool[i];
         if(used[s.id]) continue;
         var sg = allMix ? courseGroup(s.cat) : null;
         if(allMix){
@@ -2000,7 +2051,12 @@ function buildCourse(cands, base, wd, minutes, mode, variant, origin, cat){
         var d = ref ? distM(ref, s) / 1000 : 0;
         var smallAreaNow = isSmallAreaCtx();
         var score = d * (smallAreaNow ? 0.45 : 0.9);
-        if(variant > 0 && REROLL_SEEN[s.id]) score += 40;
+        if(overlapMode && prevSet[s.id]) score += 10000; /* 직전 후보는 최후순위(겹침 최소화) */
+        else if(REROLL_USED_AT[s.id] !== undefined){
+          /* 이력이 바닥나 재순환할 때는 가장 오래전에 나온 조합부터 다시 쓰도록 최근 사용일수록 뒤로 */
+          var usedAge = (variant - 1) - REROLL_USED_AT[s.id];
+          score += Math.max(0, 6 - usedAge) * 0.9;
+        }
         /* 프랜차이즈보다 특색 있는 로컬 가게를 우선 추천 (읍·면·리 소규모 지역은 감점 없음, 도심은 완만하게) */
         if(isChainSpot(s)) score += smallAreaNow ? 0 : 1.0;
         /* 실제 평점이 높고 리뷰가 많은 식당·카페를 우선 추천 + 동네 핵심 신호(반복 노출·지역명·블로그 리뷰)
@@ -2112,14 +2168,28 @@ function planNow(opts){
   for(var i=0;i<loads.length;i++){
     counts.push({r:loads[i], n:pool.filter(function(s){ return distM(anchor,s) <= loads[i] && !closedOn(s,wd); }).length});
   }
-  var res = null, usedR = 1000;
+  var res = null, usedR = 1000, bestRank = -1e18;
+  var prevNow = {};
+  if((opts.variant||0) > 0 && state.course && state.course.steps){
+    state.course.steps.forEach(function(st){ if(st && st.spot) prevNow[st.spot.id] = 1; });
+  }
   for(i=0;i<loads.length;i++){
     var near = pool.filter(function(s){ return distM(anchor,s) <= loads[i]; });
     var attempt = buildCourse(near, base, wd, opts.minutes, opts.move, opts.variant||0, anchor, cat);
-    /* 6곳을 채우면서 카페 예외(2곳 이상)까지 필요했던 반경은 건너뛰고, 넓은 반경에서
-       카페 1곳으로 균형 있게 채울 수 있으면 그 반경을 쓴다 */
-    if(attempt.steps.length >= 6 && !attempt.cafeOver){ res = attempt; usedR = loads[i]; break; }
-    if(!res || attempt.steps.length > res.steps.length || (attempt.steps.length === res.steps.length && res.cafeOver && !attempt.cafeOver)){ res = attempt; usedR = loads[i]; }
+    if(opts.variant > 0){
+      /* 다른 조합: 넓은 반경에서 직전 조합과 0곳 겹치는 조합을 만들 수 있으면
+         카페·카테고리 균형보다 0곳 겹침을 우선해 그 반경을 쓴다 */
+      var ov = 0;
+      attempt.steps.forEach(function(st){ if(st && st.spot && prevNow[st.spot.id]) ov++; });
+      var rank = -ov * 100000 + (attempt.steps.length >= 6 ? 10000 : 0) + (attempt.cafeOver ? 0 : 5000) + attempt.steps.length * 100;
+      if(attempt.steps.length >= 6 && !attempt.cafeOver && ov === 0){ res = attempt; usedR = loads[i]; break; }
+      if(rank > bestRank){ bestRank = rank; res = attempt; usedR = loads[i]; }
+    } else {
+      /* 6곳을 채우면서 카페 예외(2곳 이상)까지 필요했던 반경은 건너뛰고, 넓은 반경에서
+         카페 1곳으로 균형 있게 채울 수 있으면 그 반경을 쓴다 */
+      if(attempt.steps.length >= 6 && !attempt.cafeOver){ res = attempt; usedR = loads[i]; break; }
+      if(!res || attempt.steps.length > res.steps.length || (attempt.steps.length === res.steps.length && res.cafeOver && !attempt.cafeOver)){ res = attempt; usedR = loads[i]; }
+    }
   }
   if(!res || res.steps.length === 0){
     var tomorrow = addDays(at,1);
@@ -2172,8 +2242,9 @@ function daySlots(type){
   if(type==='last')  return [{cat:'cafe', at:9*60+30}, {cat:'play', at:0}, {cat:'see', at:0}, {cat:'food', at:0}];
   return [{cat:'cafe', at:9*60+30}, {cat:'play', at:0}, {cat:'food', at:0}, {cat:'play', at:0}, {cat:'see', at:0}, {cat:'event', at:0}];
 }
-function planDay(zone, type, date, cat, move, prevAnchor, cluster, usedGlobal){
+function planDay(zone, type, date, cat, move, prevAnchor, cluster, usedGlobal, variant, avoidIds){
   var wd = date.getDay(), iso = isoOf(date);
+  variant = variant || 0; avoidIds = avoidIds || {};
   var pool = poolFor(zone, cat==='all'?'all':cat, iso);
   if(cluster){
     var cp = pool.filter(function(s){
@@ -2191,12 +2262,14 @@ function planDay(zone, type, date, cat, move, prevAnchor, cluster, usedGlobal){
     var want = slots[si];
     var cands = pool.filter(function(s){
       if(used[s.id] || usedGlobal[s.id]) return false;
+      if(avoidIds[s.id]) return false;
       if(want.cat==='event') return s.cat==='event';
       if(cat!=='all' && s.cat!==cat) return false;
       return s.cat===want.cat || (want.cat==='event');
     });
     if(!cands.length){
-      var alt = pool.filter(function(s){ return !used[s.id] && !usedGlobal[s.id]; });
+      var alt = pool.filter(function(s){ return !used[s.id] && !usedGlobal[s.id] && !avoidIds[s.id]; });
+      if(!alt.length && variant > 0) alt = pool.filter(function(s){ return !used[s.id] && !usedGlobal[s.id]; });
       if(alt.length) cands = alt;
     }
     if(!cands.length) break;
@@ -2207,7 +2280,9 @@ function planDay(zone, type, date, cat, move, prevAnchor, cluster, usedGlobal){
       var pb = (want.cat==='event' && b.cat==='event') ? -2 : 0;
       var fa = want.cat==='play' ? (isFunPlay(a) ? -4 : (BORING_RE.test((a.name||'')+' '+(a.note||'')) ? 3 : 0)) : 0;
       var fb = want.cat==='play' ? (isFunPlay(b) ? -4 : (BORING_RE.test((b.name||'')+' '+(b.note||'')) ? 3 : 0)) : 0;
-      return (da+pa+fa+((hashStr(a.id)+si*11)%70)/220) - (db+pb+fb+((hashStr(b.id)+si*11)%70)/220);
+      var ha = variant > 0 ? ((hashStr(a.id + ':' + variant)+si*11)%70)/220 : ((hashStr(a.id)+si*11)%70)/220;
+      var hb = variant > 0 ? ((hashStr(b.id + ':' + variant)+si*11)%70)/220 : ((hashStr(b.id)+si*11)%70)/220;
+      return (da+pa+fa+ha) - (db+pb+fb+hb);
     });
     var picked = null;
     for(var i=0;i<cands.length;i++){
@@ -2250,6 +2325,12 @@ function planTrip(opts){
   if(!regions.length) regions = ['cheorwon'];
   var nights = (opts.nights === 0 ? 0 : (opts.nights || 1)), days = nights+1;
   var start = opts.start ? dateOfIso(opts.start) : new Date();
+  var variant = opts.variant || 0;
+  /* 다른 일정(다시 짜기): 직전 일정에 나온 장소는 가능한 한 후보에서 빼고 메시지를 섞어 새 조합을 만든다 */
+  var avoidIds = {};
+  if(variant > 0 && state.plan && state.plan.plan){
+    state.plan.plan.forEach(function(pd){ (pd.steps||[]).forEach(function(st){ if(st && st.spot) avoidIds[st.spot.id] = 1; }); });
+  }
   var assign = allocateDays(regions, days, nights);
   var out = [], prevAnchor = null, usedGlobal = {};
   var tick = {};
@@ -2267,7 +2348,7 @@ function planTrip(opts){
       }).length;
       if(nUn > bestN){ bestN = nUn; cluster = an.id; }
     }
-    var day = planDay(zone, type, d, opts.cat||'all', opts.move||'car', prevAnchor, cluster, usedGlobal);
+    var day = planDay(zone, type, d, opts.cat||'all', opts.move||'car', prevAnchor, cluster, usedGlobal, variant, avoidIds);
     day.cluster = cluster;
     day.steps.forEach(function(st){ usedGlobal[st.spot.id] = 1; });
     if(day.steps.length) prevAnchor = day.steps[day.steps.length-1].spot;
@@ -6197,7 +6278,7 @@ function runTrip(){
   if(!state.trip.regions.length) state.trip.regions = [currentRegion().id];
   if(!state.trip.start) state.trip.start = isoOf(new Date());
   state.plan = planTrip({regions:state.trip.regions, nights:state.trip.nights, start:state.trip.start,
-                         move:state.trip.move, cat:state.cat});
+                         move:state.trip.move, cat:state.cat, variant:state.variant});
   state.course = null;
   state.screen = 'result';
   render();
