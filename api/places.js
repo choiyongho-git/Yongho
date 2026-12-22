@@ -2404,7 +2404,7 @@ function naverQueriesFor(cat, qs, kw) {
   else if (cat === 'event') terms = ['축제', '행사', '팝업스토어', '전시회', '플리마켓', '공연', '페스티벌', '문화행사'];
   else if (cat === 'solo') terms = ['조용한 카페', '독서 카페', '혼밥', '라멘', '돈까스', '국밥', '백반', '카레', '우동', '덮밥', '만화카페', '코인노래방', '서점', '전시', '미술관', '영화관', '산책로', '공원'];
   else terms = ['맛집', '식당', '카페', '놀거리', '가볼만한곳', '명소', '전시회', '미술관', '공원', '영화관', '연극장', '방탈출', '축제', '호텔', '모텔', '펜션', '술집', '베이커리'];
-  return terms.map(function(t) { return qs + ' ' + t; });
+  return [qs].concat(terms.map(function(t) { return qs + ' ' + t; }));
 }
 async function resolveCenterNaver(qs, key) {
   var qstr = String(qs || '').trim();
