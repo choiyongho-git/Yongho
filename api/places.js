@@ -448,12 +448,13 @@ async function refineCommercialCenter(base, qs, key, preKwPromise) {
 async function resolveCenter(q, key) {
   var qs = String(q || '').trim();
   if (!qs) return null;
-  /* 상권 중심 보정용 키워드 검색은 기준 좌표가 필요 없으므로 주소 검색과 동시에 시작한다
-     (콜드 스타트에서 순차 대기 한 단계를 줄인다) */
+  /* 상권 중심 보정용 키워드 검색과 키워드 중심 조회는 주소 검색 결과를 기다릴 필요가 없어
+     주소 검색과 동시에 시작한다(콜드 스타트에서 순차 대기 단계를 줄인다) */
   var preKwPromise = Promise.all([qs, qs + ' 맛집', qs + ' 식당', qs + ' 카페', qs + ' 치킨', qs + ' 피자'].map(function(kw) {
     return kakao('keyword', { query: kw, size: 15, page: 1, sort: 'accuracy' }, key, 3000)
       .then(function(r) { return r; }, function() { return null; });
   }));
+  var preKwCenterPromise = keywordCenterOf(qs, key);
   var sq = qs.replace(/\s+/g, '');
   var variants = [qs];
   /* '내대'처럼 행정 접미사가 없는 짧은 이름은 '리·읍·면·동'을 붙여 행정지명으로 먼저 찾아본다
@@ -489,7 +490,7 @@ async function resolveCenter(q, key) {
     if (variantCands.length) {
       /* 접미사를 붙여 찾은 행정지명 후보와 키워드 검색 결과(동네 이름·역·가게)를
          생활권 밀도로 비교한다. '신촌'(서울)이 '신촌리'(시골)로 튀지 않게 하기 위함. */
-      var kwC = await keywordCenterOf(qs, key);
+      var kwC = await preKwCenterPromise;
       if (kwC && kwC.error === 'invalid_api_key') return kwC;
       var pool = variantCands.slice(0, 4).slice();
       /* 키워드 결과가 가게 상호(예: 김화칼국수)면 행정지명 후보를 우선한다 */
@@ -500,7 +501,7 @@ async function resolveCenter(q, key) {
   } catch (e) { /* fall through to keyword */ }
 
   /* 1-b) 키워드 검색 폴백: '홍대', '성수' 처럼 행정동명이 아닌 동네 이름 */
-  var kwCenter = await keywordCenterOf(qs, key);
+  var kwCenter = await preKwCenterPromise;
   if (kwCenter && !kwCenter.error && !isShopLikeCenter(kwCenter)) {
     return await refineCommercialCenter(kwCenter, qs, key, preKwPromise);
   }
@@ -3323,12 +3324,12 @@ async function handlePlaces(req, res) {
         }, function() {});
       }));
     } else if (ratingTargets.length) {
-      /* 32곳을 한꺼번에 보내면 콜드 스타트에서 TLS 핸드셰이크가 몰려 일부가 2.5초를 넘긴다.
-         16개씩 나눠 보내 연결을 재사용하고, 실패분만 짧게 한 번 더 시도한다. */
+      /* panel3 상세(30~40KB)는 한 건에 1초 이상 걸리므로 동시 수를 줄이면 파도가 늘어 오히려 느리다.
+         전부 병렬로 보내고, 타임아웃·실패분만 1초 예산으로 짧게 한 번 더 시도한다. */
       var ratingPassT0 = Date.now();
-      var ratingRes = await mapWithLimit(ratingTargets, 16, function(p) {
+      var ratingRes = await Promise.allSettled(ratingTargets.map(function(p) {
         return kakaoMapRating(String(p.id).replace(/^k/, ''), 2500);
-      });
+      }));
       timings.ratingPass1 = Date.now() - ratingPassT0;
       var retryList = [];
       ratingRes.forEach(function(r, i) {
