@@ -1215,6 +1215,9 @@
   html{overflow-x:clip; overscroll-behavior-x:none}
   body{overflow-x:clip}
   @media (max-width:768px){
+    /* iOS 자동 확대 방지: 모든 입력·선택·텍스트영역 16px 이상 (홈 검색·우리집·리뷰·AI·룰렛·숙소·유튜버·수상작 포함) */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]),
+    select, textarea{font-size:16px !important}
     .awwrap input, .awwrap select, .awwrap textarea,
     .ytwrap .yt-search input, .ytsort{font-size:16px}
     .awwrap .aw-search input{font-size:16px}

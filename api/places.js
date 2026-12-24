@@ -108,6 +108,8 @@ var CORS = {
   'Access-Control-Allow-Headers': 'Content-Type, Accept',
   'Access-Control-Max-Age': '86400'
 };
+/* 정상(ok:true·장소 있음) 200 응답에만 붙는 짧은 엣지 캐시 — 오류·빈 응답은 no-store */
+var OK_CACHE_HEADER = 'public, max-age=0, s-maxage=180, stale-while-revalidate=600';
 
 /* ---------- 응답/요청 유틸 ---------- */
 function send(res, status, body, cache) {
@@ -116,6 +118,13 @@ function send(res, status, body, cache) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', cache || 'no-store');
   res.end(JSON.stringify(body));
+}
+function writeJsonRaw(res, status, raw, cache) {
+  res.statusCode = status;
+  Object.keys(CORS).forEach(function(k) { res.setHeader(k, CORS[k]); });
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', cache || 'no-store');
+  res.end(raw);
 }
 
 function parseQuery(urlStr) {
@@ -172,15 +181,40 @@ function withTimeout(promise, ms) {
   });
 }
 
+/* 카카오 로컬 응답 짧은 메모리 캐시(성공 응답만 · 동일 요청 동시 실행 병합)
+   같은 요청 안/연속 요청에서 같은 주소·카테고리·키워드 조회가 두 번 나가지 않게 한다. */
+var KAKAO_MEM_TTL = 90 * 1000;
+var KAKAO_MEM_MAX = 400;
+var KAKAO_MEM = {};
+var KAKAO_MEM_INFLIGHT = {};
 async function kakao(endpoint, params, key, ms) {
-  var url = KAKAO_BASE + endpoint + '.json?' + buildQuery(params);
-  var r = await withTimeout(fetch(url, {
-    method: 'GET',
-    headers: { Authorization: 'KakaoAK ' + key, Accept: 'application/json' }
-  }), ms || 5000);
-  var body = null;
-  try { body = await r.json(); } catch (e) { body = null; }
-  return { status: r.status, ok: !!r.ok, body: body };
+  var qs = buildQuery(params);
+  var ck = endpoint + '?' + qs;
+  var hit = KAKAO_MEM[ck];
+  if (hit && (Date.now() - hit.t) < KAKAO_MEM_TTL) return hit.r;
+  var flight = KAKAO_MEM_INFLIGHT[ck];
+  if (!flight) {
+    flight = (async function() {
+      var url = KAKAO_BASE + endpoint + '.json?' + qs;
+      var r = await withTimeout(fetch(url, {
+        method: 'GET',
+        headers: { Authorization: 'KakaoAK ' + key, Accept: 'application/json' }
+      }), ms || 5000);
+      var body = null;
+      try { body = await r.json(); } catch (e) { body = null; }
+      return { status: r.status, ok: !!r.ok, body: body };
+    })();
+    KAKAO_MEM_INFLIGHT[ck] = flight;
+    flight.then(function(res) {
+      delete KAKAO_MEM_INFLIGHT[ck];
+      if (res && res.ok && res.body) {
+        var keys = Object.keys(KAKAO_MEM);
+        if (keys.length >= KAKAO_MEM_MAX) delete KAKAO_MEM[keys[0]];
+        KAKAO_MEM[ck] = { t: Date.now(), r: res };
+      }
+    }, function() { delete KAKAO_MEM_INFLIGHT[ck]; });
+  }
+  return await flight;
 }
 
 function docList(r) {
@@ -330,10 +364,20 @@ async function refineCommercialCenter(base, qs, key) {
   if (!tok) return base;
   try {
     var qlist = [qs, qs + ' 맛집', qs + ' 식당', qs + ' 카페', qs + ' 치킨', qs + ' 피자'];
-    var rs = await Promise.all(qlist.map(function(kw) {
+    /* 읍·면·리는 키워드만으로 5곳을 못 채우는 경우가 대부분이라
+       보완용 카테고리 조회(반경 6km)를 처음부터 함께 병렬로 보낸다. */
+    var isVillageTok = /(리|읍|면)$/.test(tok);
+    var catSpecs = [['FD6', 1], ['FD6', 2], ['FD6', 3], ['CE7', 1], ['CE7', 2]];
+    var kwPromises = qlist.map(function(kw) {
       return kakao('keyword', { query: kw, size: 15, page: 1, sort: 'accuracy' }, key, 3000)
         .then(function(r) { return r; }, function() { return null; });
-    }));
+    });
+    var catPromises = isVillageTok ? catSpecs.map(function(p) {
+      return kakao('category', { category_group_code: p[0], x: base.lng, y: base.lat, radius: 6000, size: 15, page: p[1], sort: 'distance' }, key, 3000)
+        .then(function(r) { return r; }, function() { return null; });
+    }) : null;
+    var rs = await Promise.all(kwPromises);
+    var crs = catPromises ? await Promise.all(catPromises) : null;
     var docs = [], seen = {};
     rs.forEach(function(r) {
       if (r && (r.status === 401 || r.status === 403)) return;
@@ -349,11 +393,12 @@ async function refineCommercialCenter(base, qs, key) {
     });
     if (docs.length < 5) {
       /* 키워드만으로 부족하면 원래 중심 반경 6km의 실제 음식점·카페 중 주소 일치분을 보완 */
-      var catSpecs = [['FD6', 1], ['FD6', 2], ['FD6', 3], ['CE7', 1], ['CE7', 2]];
-      var crs = await Promise.all(catSpecs.map(function(p) {
-        return kakao('category', { category_group_code: p[0], x: base.lng, y: base.lat, radius: 6000, size: 15, page: p[1], sort: 'distance' }, key, 3000)
-          .then(function(r) { return r; }, function() { return null; });
-      }));
+      if (!crs) {
+        crs = await Promise.all(catSpecs.map(function(p) {
+          return kakao('category', { category_group_code: p[0], x: base.lng, y: base.lat, radius: 6000, size: 15, page: p[1], sort: 'distance' }, key, 3000)
+            .then(function(r) { return r; }, function() { return null; });
+        }));
+      }
       crs.forEach(function(r) {
         docList(r).forEach(function(d) {
           if (!d || !d.id || seen[d.id]) return;
@@ -919,17 +964,44 @@ function adminOf(addr, q) {
   for (var j = 0; j < toks.length; j++) { if (/시$/.test(toks[j])) return toks[j]; }
   return String(q || '').replace(/\s+/g, ' ').trim();
 }
+/* 카카오 웹·블로그 검색 짧은 메모리 캐시(성공·비어 있지 않은 응답만 · 동일 요청 동시 실행 병합)
+   검증·행사·전시 보강 검색은 지역(구·군) 단위로 반복되므로 웜 인스턴스에서 재사용한다. */
+var WEB_MEM_TTL = 120 * 1000;
+var WEB_MEM_MAX = 200;
+var WEB_MEM = {};
+var WEB_MEM_INFLIGHT = {};
 async function kakaoWebSearch(type, params, key, ms) {
-  try {
-    var url = 'https://dapi.kakao.com/v2/search/' + type + '.json?' + buildQuery(params);
-    var r = await withTimeout(fetch(url, {
-      method: 'GET',
-      headers: { Authorization: 'KakaoAK ' + key, Accept: 'application/json' }
-    }), ms || 2200);
-    var body = null;
-    try { body = await r.json(); } catch (e) { body = null; }
-    return (body && Array.isArray(body.documents)) ? body.documents : [];
-  } catch (e) { return []; }
+  var qs = buildQuery(params);
+  var ck = type + '?' + qs;
+  var hit = WEB_MEM[ck];
+  if (hit && (Date.now() - hit.t) < WEB_MEM_TTL) return hit.docs;
+  var flight = WEB_MEM_INFLIGHT[ck];
+  if (!flight) {
+    flight = (async function() {
+      try {
+        var url = 'https://dapi.kakao.com/v2/search/' + type + '.json?' + qs;
+        var r = await withTimeout(fetch(url, {
+          method: 'GET',
+          headers: { Authorization: 'KakaoAK ' + key, Accept: 'application/json' }
+        }), ms || 2200);
+        var body = null;
+        try { body = await r.json(); } catch (e) { body = null; }
+        var docs = (body && Array.isArray(body.documents)) ? body.documents : [];
+        return { ok: !!r.ok, docs: docs };
+      } catch (e) { return { ok: false, docs: [] }; }
+    })();
+    WEB_MEM_INFLIGHT[ck] = flight;
+    flight.then(function(res) {
+      delete WEB_MEM_INFLIGHT[ck];
+      if (res && res.ok && res.docs && res.docs.length) {
+        var keys = Object.keys(WEB_MEM);
+        if (keys.length >= WEB_MEM_MAX) delete WEB_MEM[keys[0]];
+        WEB_MEM[ck] = { t: Date.now(), docs: res.docs };
+      }
+    }, function() { delete WEB_MEM_INFLIGHT[ck]; });
+  }
+  var out = await flight;
+  return (out && Array.isArray(out.docs)) ? out.docs : [];
 }
 function flattenDoc(d) {
   return [d.title, d.contents, d.url].join(' ').replace(/<[^>]+>/g, ' ');
@@ -2771,7 +2843,7 @@ function computeSignals(out, q, smallTown) {
 }
 
 /* ---------- 4) 핸들러 ---------- */
-module.exports = async function handler(req, res) {
+async function handlePlaces(req, res) {
   if (req.method === 'OPTIONS') {
     res.statusCode = 204;
     Object.keys(CORS).forEach(function(k) { res.setHeader(k, CORS[k]); });
@@ -2822,6 +2894,7 @@ module.exports = async function handler(req, res) {
 
   try {
     var tStart = Date.now();
+    var timings = {};
     var center = null;
     if (hasPoint) {
       center = { lat: lat, lng: lng, addr: q || '', matched: q || '' };
@@ -2881,6 +2954,7 @@ module.exports = async function handler(req, res) {
       });
       return;
     }
+    timings.center = Date.now() - tStart;
 
     /* 실시간 행사 보강: 현재 연·월(KST) + 기준 지역(시·구·군·동) 웹·블로그 검색 (로컬 검색과 병렬 실행) */
     var eventRegion = (regionCtx && regionCtx.queryRegion) ? regionCtx.queryRegion : String(q || center.matched || center.addr || admin || '').trim();
@@ -2924,6 +2998,22 @@ module.exports = async function handler(req, res) {
 
     /* 교차 검증: 블루리본·지자체 업무추진비·네이버/구글·인스타 핫플 (로컬 검색과 병렬 실행) */
     var verifyPromise = (!isKw && !isSolo && cat !== 'stay' && cat !== 'event' && cat !== 'cinema' && cat !== 'walk') ? collectVerifyDocs(admin, q, key) : Promise.resolve([]);
+
+    /* 지자체 모범음식점·업무추진비 블로그 보강: 기준 행정구역(admin)만 알면 바로 병렬 조회를 시작한다
+       (기존에는 로컬 검색·검증이 끝난 뒤 순차로 기다려 응답이 그만큼 늦어졌다) */
+    var blogRefPromise = null;
+    if (!isKw && admin && (cat === 'all' || cat === 'food')) {
+      blogRefPromise = Promise.allSettled([
+        searchWebDocs('blog', admin + ' 모범음식점', 20, 'accuracy', key, 2200),
+        searchWebDocs('blog', admin + ' 업무추진비 맛집', 20, 'accuracy', key, 2200)
+      ]).then(function(br) {
+        var docs = [];
+        br.forEach(function(r) {
+          if (r.status === 'fulfilled' && Array.isArray(r.value)) docs = docs.concat(r.value);
+        });
+        return docs;
+      }, function() { return []; });
+    }
 
     var seen = {};
     var outById = {};
@@ -3096,65 +3186,29 @@ module.exports = async function handler(req, res) {
       out = out.filter(function(p) { return p.distance === null || p.distance === undefined || p.distance <= usedRadius + 30; });
     }
 
-    /* 실시간 웹·블로그에서 찾은 행사 보강 (중복 제거) */
-    if (eventWebPromise) {
-      try {
-        var evDocs = await eventWebPromise;
-        if (evDocs && evDocs.length) {
-          var webEvs = buildWebEvents(evDocs, center, eventRegion, evQuery, regionCtx);
-          var evKeys = {};
-          out.forEach(function(p) { if (p.cat === 'event') evKeys[normalizeEventKey(p.name)] = 1; });
-          webEvs.forEach(function(ev) {
-            var k = normalizeEventKey(ev.name);
-            if (!k || evKeys[k]) return;
-            evKeys[k] = 1;
-            out.push(ev);
-          });
-        }
-      } catch (e) { /* 행사 보강 실패해도 기본 결과 유지 */ }
-    }
+    /* (행사·전시 웹 보강 결과는 교차 검증·블로그 보강 뒤, 평점 조회와 병렬로 합친다) */
 
-    /* 실시간 웹·블로그에서 찾은 전시회 보강 (중복 제거) */
-    if (exhibitWebPromise) {
-      try {
-        var exDocs = await exhibitWebPromise;
-        if (exDocs && exDocs.length) {
-          var webExs = buildWebExhibits(exDocs, center, eventRegion, exhibitQuery, regionCtx);
-          var exKeys = {};
-          out.forEach(function(p) { exKeys[normalizeEventKey(p.name)] = 1; });
-          webExs.forEach(function(ex) {
-            var k = normalizeEventKey(ex.name);
-            if (!k || exKeys[k]) return;
-            exKeys[k] = 1;
-            if (cat === 'event') {
-              /* 지금 행사 탭에서도 전시회 웹 결과를 행사 카드로 보여 준다 */
-              ex.cat = 'event';
-              ex.stay = 60;
-              ex.img = './assets/event_festival.jpg';
-              ex.id = 'web_ev_' + String(ex.id).replace(/^web_ex_/, '');
-            }
-            out.push(ex);
-          });
-        }
-      } catch (e) { /* 전시 보강 실패해도 기본 결과 유지 */ }
-    }
+    /* 교차 검증 배지·가산점 반영 (행사·전시 웹 보강보다 먼저 반영해 평점 조회 우선순위를 정한다) */
+    var verifyGroups = [];
+    try { verifyGroups = await verifyPromise; applyVerifyToPlaces(out, verifyGroups); } catch (e) { /* 검증 실패해도 기본 결과 유지 */ }
+    timings.verify = Date.now() - tStart;
 
-    /* 교차 검증 배지·가산점 반영 */
-    try { applyVerifyToPlaces(out, await verifyPromise); } catch (e) { /* 검증 실패해도 기본 결과 유지 */ }
-
-    /* 지자체 회계·모범음식점·리뷰 언급을 짧은 타임아웃으로 병렬 확인 (실패해도 기본 결과 유지) */
+    /* 지자체 회계·모범음식점·리뷰 언급 (앞서 로컬 검색과 병렬로 시작해 둔 결과를 반영 · 실패해도 기본 결과 유지) */
     var foodRecs = out.filter(function(p) { return p.cat === 'food'; });
     if (foodRecs.length && admin && cat !== 'walk' && cat !== 'cinema' && !isSolo && !isKw) {
       var blogDocs = [];
       try {
-        var blogQueries = [
-          searchWebDocs('blog', admin + ' 모범음식점', 20, 'accuracy', key, 2200),
-          searchWebDocs('blog', admin + ' 업무추진비 맛집', 20, 'accuracy', key, 2200)
-        ];
-        var blogRes = await Promise.allSettled(blogQueries);
-        blogRes.forEach(function(r) {
-          if (r.status === 'fulfilled' && Array.isArray(r.value)) blogDocs = blogDocs.concat(r.value);
-        });
+        if (blogRefPromise) {
+          blogDocs = await blogRefPromise;
+        } else {
+          var blogRes = await Promise.allSettled([
+            searchWebDocs('blog', admin + ' 모범음식점', 20, 'accuracy', key, 2200),
+            searchWebDocs('blog', admin + ' 업무추진비 맛집', 20, 'accuracy', key, 2200)
+          ]);
+          blogRes.forEach(function(r) {
+            if (r.status === 'fulfilled' && Array.isArray(r.value)) blogDocs = blogDocs.concat(r.value);
+          });
+        }
       } catch (e) { blogDocs = []; }
       if (blogDocs.length) {
         blogDocs.forEach(function(d) {
@@ -3191,7 +3245,9 @@ module.exports = async function handler(req, res) {
       out.forEach(function(p) { var meta = outById[p.id]; if (meta) p._refScore = (meta.model ? 2 : 0) + (meta.gov ? 2 : 0); });
     }
 
-    /* 실제 평점·영업시간 조회: 상위 20~40곳(숙소는 60곳)을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다 */
+    /* 실제 평점·영업시간 조회: 상위 20~40곳(숙소는 60곳)을 2.5초 타임아웃으로 병렬 조회하고, 조회된 곳에만 붙인다
+       행사·전시 웹 보강을 기다리지 않고 바로 시작해 두 작업을 병렬로 진행한다. */
+    timings.blog = Date.now() - tStart;
     var debugRating = String(qp.dbg || '') === '1';
     var ratingDiag = [];
     var ratingCap = (cat === 'stay') ? 60 : (cat === 'all' ? 32 : (cat === 'cinema' ? 90 : 40));
@@ -3223,6 +3279,7 @@ module.exports = async function handler(req, res) {
       }
       return true;
     }
+    var ratingPromise = (async function() {
     if (naverMode) {
       /* 네이버 검색 API에는 별점이 없으므로 별점을 지어내지 않는다.
          대신 상위 가게의 네이버 블로그 리뷰 수(검색 신호)만 병렬로 조회해 붙인다. */
@@ -3257,6 +3314,55 @@ module.exports = async function handler(req, res) {
         });
       }
     }
+    })().catch(function() {});
+
+    /* 실시간 웹·블로그에서 찾은 행사 보강 (평점 조회와 병렬로 진행 후 중복 제거) */
+    if (eventWebPromise) {
+      try {
+        var evDocs = await eventWebPromise;
+        if (evDocs && evDocs.length) {
+          var webEvs = buildWebEvents(evDocs, center, eventRegion, evQuery, regionCtx);
+          var evKeys = {};
+          out.forEach(function(p) { if (p.cat === 'event') evKeys[normalizeEventKey(p.name)] = 1; });
+          webEvs.forEach(function(ev) {
+            var k = normalizeEventKey(ev.name);
+            if (!k || evKeys[k]) return;
+            evKeys[k] = 1;
+            out.push(ev);
+          });
+        }
+      } catch (e) { /* 행사 보강 실패해도 기본 결과 유지 */ }
+    }
+
+    /* 실시간 웹·블로그에서 찾은 전시회 보강 (평점 조회와 병렬로 진행 후 중복 제거) */
+    if (exhibitWebPromise) {
+      try {
+        var exDocs = await exhibitWebPromise;
+        if (exDocs && exDocs.length) {
+          var webExs = buildWebExhibits(exDocs, center, eventRegion, exhibitQuery, regionCtx);
+          var exKeys = {};
+          out.forEach(function(p) { exKeys[normalizeEventKey(p.name)] = 1; });
+          /* 평점 조회를 시작한 뒤 합쳐지는 웹 전시 카드에도 교차 검증 배지를 똑같이 적용 */
+          try { if (verifyGroups && verifyGroups.length) applyVerifyToPlaces(webExs, verifyGroups); } catch (e2) { /* ignore */ }
+          webExs.forEach(function(ex) {
+            var k = normalizeEventKey(ex.name);
+            if (!k || exKeys[k]) return;
+            exKeys[k] = 1;
+            if (cat === 'event') {
+              /* 지금 행사 탭에서도 전시회 웹 결과를 행사 카드로 보여 준다 */
+              ex.cat = 'event';
+              ex.stay = 60;
+              ex.img = './assets/event_festival.jpg';
+              ex.id = 'web_ev_' + String(ex.id).replace(/^web_ex_/, '');
+            }
+            out.push(ex);
+          });
+        }
+      } catch (e) { /* 전시 보강 실패해도 기본 결과 유지 */ }
+    }
+
+    await ratingPromise;
+    timings.rating = Date.now() - tStart;
 
     /* 방탈출(빠방 인기·대표 브랜드) 추천 가산점 */
     applyPlayRecommend(out);
@@ -3424,6 +3530,7 @@ module.exports = async function handler(req, res) {
       }
     }
     out.forEach(function(s, i) { delete s._refScore; delete s._verifyScore; delete s._certScore; delete s._nicafeHit; delete s._sourceUrl; delete s._sourceHost; delete s._query; delete s._hits; delete s._addrAll; delete s._stapleBonus; s.rank = i + 1; });
+    timings.total = Date.now() - tStart;
 
     send(res, 200, {
       ok: true,
@@ -3452,6 +3559,7 @@ module.exports = async function handler(req, res) {
       premiumEmpty: premiumEmpty,
       message: premiumEmpty ? '이 지역에는 3성급 이상 프리미엄 숙소가 없어요' : undefined,
       dbg: debugRating ? ratingDiag : undefined,
+      timings: debugRating ? timings : undefined,
       ratingInfo: naverMode
         ? '네이버 검색 API에는 별점이 없어 별점을 지어내지 않습니다. 상위 가게의 네이버 블로그 리뷰 수만 표시합니다.'
         : '평점(★)과 리뷰 수는 지도 상세의 실제 별점이며, 실제로 조회된 곳에만 표시해요. 조회되지 않은 곳에는 숫자를 만들지 않습니다.',
@@ -3459,8 +3567,98 @@ module.exports = async function handler(req, res) {
       refInfo: '식당 배지(🏛️·🏅)는 해당 지자체 공개자료·모범음식점·리뷰 언급이 실제로 검색된 곳에만 표시되며, 참고용이에요. 방문 전 영업시간을 확인해 주세요.',
       generatedAt: new Date().toISOString(),
       places: out
-    }, 'public, max-age=0, s-maxage=120, stale-while-revalidate=300');
+    }, (out.length ? OK_CACHE_HEADER : 'no-store'));
   } catch (e) {
     send(res, 500, { ok: false, reason: 'server_error', message: String((e && e.message) || e) });
   }
+}
+
+/* ---------- 5) 모듈 내부 핫 캐시(짧은 TTL) + 동일 요청 병합 ----------
+   · 정상 응답(ok:true 이고 places 가 비어 있지 않거나 geocode)만 캐시한다. 오류·빈 응답은 캐시하지 않는다.
+   · Vercel 엣지 캐시(s-maxage=180, stale-while-revalidate=600) 앞단의 웜 인스턴스용 아주 짧은 캐시다. */
+var HOT_TTL = 45 * 1000;
+var HOT_MAX = 60;
+var HOT_CACHE = {};
+var HOT_INFLIGHT = {};
+function hotCacheKeyOf(qp) {
+  if (String(qp.dbg || '') === '1') return '';
+  var keys = Object.keys(qp).sort();
+  if (!keys.length) return '';
+  return keys.map(function(k) { return k + '=' + String(qp[k]).trim(); }).join('&');
+}
+function makeRecorderRes() {
+  var rec = { status: 200, headers: {}, body: '', done: false, waiters: [] };
+  var res = {
+    set statusCode(v) { rec.status = v; },
+    get statusCode() { return rec.status; },
+    setHeader: function(k, v) { rec.headers[String(k).toLowerCase()] = v; },
+    getHeader: function(k) { return rec.headers[String(k).toLowerCase()]; },
+    end: function(chunk) {
+      rec.body = (chunk === undefined || chunk === null) ? '' : String(chunk);
+      rec.done = true;
+      var ws = rec.waiters; rec.waiters = [];
+      ws.forEach(function(fn) { fn(); });
+    }
+  };
+  return { rec: rec, res: res };
+}
+module.exports = async function handler(req, res) {
+  if (req.method === 'OPTIONS' || (req.method && req.method !== 'GET' && req.method !== 'HEAD')) {
+    return handlePlaces(req, res);
+  }
+  var qp = parseQuery(req.url || '');
+  var hk = hotCacheKeyOf(qp);
+  if (!hk) return handlePlaces(req, res);
+  var now = Date.now();
+  var hit = HOT_CACHE[hk];
+  if (hit) {
+    if ((now - hit.t) < HOT_TTL) { writeJsonRaw(res, hit.status, hit.raw, hit.cache); return; }
+    delete HOT_CACHE[hk];
+  }
+  var run = HOT_INFLIGHT[hk];
+  if (!run) {
+    var made = makeRecorderRes();
+    var rec = made.rec;
+    var finished = new Promise(function(resolve) {
+      rec.waiters.push(function() { resolve(rec); });
+    });
+    run = Promise.resolve().then(function() { return handlePlaces(req, made.res); }).then(function() {
+      return rec.done ? rec : finished;
+    }, function(err) {
+      if (!rec.done) {
+        rec.status = 500;
+        rec.headers['cache-control'] = 'no-store';
+        rec.body = JSON.stringify({ ok: false, reason: 'server_error', message: String((err && err.message) || err) });
+        rec.done = true;
+      }
+      return rec;
+    }).then(function(r) {
+      var cache = r.headers['cache-control'] || 'no-store';
+      var cacheable = false;
+      if (r.status === 200 && r.body) {
+        try {
+          var parsed = JSON.parse(r.body);
+          if (parsed && parsed.ok === true && ((Array.isArray(parsed.places) && parsed.places.length > 0) || parsed.geocode === true)) cacheable = true;
+        } catch (e) { cacheable = false; }
+      }
+      if (cacheable) {
+        cache = OK_CACHE_HEADER;
+        var keys = Object.keys(HOT_CACHE);
+        if (keys.length >= HOT_MAX) delete HOT_CACHE[keys[0]];
+        HOT_CACHE[hk] = { t: Date.now(), status: 200, raw: r.body, cache: cache };
+      }
+      return { status: r.status, raw: r.body, cache: cache };
+    });
+    HOT_INFLIGHT[hk] = run;
+    run.then(function() { delete HOT_INFLIGHT[hk]; }, function() { delete HOT_INFLIGHT[hk]; });
+  }
+  var outv;
+  try { outv = await run; }
+  catch (e) {
+    if (!res.headersSent) {
+      writeJsonRaw(res, 500, JSON.stringify({ ok: false, reason: 'server_error', message: String((e && e.message) || e) }), 'no-store');
+    }
+    return;
+  }
+  writeJsonRaw(res, outv.status, outv.raw, outv.cache);
 };
