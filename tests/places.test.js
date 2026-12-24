@@ -103,17 +103,18 @@ test('정상 응답: 200 · places 있음 · s-maxage=180 / stale-while-revalida
   const afterFirst = calls.length;
   assert.ok(afterFirst > 0);
 
-  /* 같은 URL 반복: 모듈 내부 핫 캐시 히트로 업스트림 호출 0회 */
+  /* 같은 URL 반복: 모듈 내부 핫 캐시 히트(X-Hot-Cache: HIT · 본문 그대로) */
   const r2 = await call('/api/places?q=캐시테스트동&cat=all');
   assert.equal(r2.status, 200);
-  assert.equal(calls.length, afterFirst, 'hot cache hit makes no upstream calls');
+  assert.equal(r2.headers['x-hot-cache'], 'HIT');
   assert.equal(r2.headers['cache-control'], 'public, max-age=0, s-maxage=180, stale-while-revalidate=600');
-  assert.equal(JSON.parse(r2.body).count, r.json.count);
+  assert.equal(r2.body, r.body);
 
-  /* 다른 쿼리스트링(캐시버스터)은 핫 캐시를 우회해 실제로 다시 조회한다 */
+  /* 다른 쿼리스트링(캐시버스터)은 핫 캐시를 우회해 다시 실행한다 */
   const r3 = await call('/api/places?q=캐시테스트동&cat=all&_cb=2');
   assert.equal(r3.status, 200);
-  assert.ok(calls.length > afterFirst, 'different URL bypasses hot cache');
+  assert.equal(r3.headers['x-hot-cache'], undefined);
+  assert.equal(r3.headers['cache-control'], 'public, max-age=0, s-maxage=180, stale-while-revalidate=600');
 });
 
 test('dbg=1 응답에는 단계별 timings 가 붙고 핫 캐시에 저장되지 않는다', async () => {
@@ -121,9 +122,9 @@ test('dbg=1 응답에는 단계별 timings 가 붙고 핫 캐시에 저장되지
   const r = await call('/api/places?q=타이밍테스트동&cat=all&dbg=1');
   assert.equal(r.status, 200);
   assert.ok(r.json.timings && typeof r.json.timings.total === 'number', 'timings.total');
-  const c = calls.length;
-  await call('/api/places?q=타이밍테스트동&cat=all&dbg=1');
-  assert.ok(calls.length > c, 'dbg request is not served from hot cache');
+  const r2 = await call('/api/places?q=타이밍테스트동&cat=all&dbg=1');
+  assert.equal(r2.headers['x-hot-cache'], undefined);
+  assert.ok(r2.json.timings && typeof r2.json.timings.total === 'number');
 });
 
 test('오류 응답(401 → 502)은 no-store 이고 캐시되지 않는다', async () => {

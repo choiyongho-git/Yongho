@@ -180,10 +180,29 @@ function withTimeout(promise, ms) {
     });
   });
 }
+/* 동시 실행 수를 제한해 한 호스트로의 TLS 연결 폭주를 막는다(연결 재사용으로 콜드 스타트 응답 단축).
+   반환 형태는 Promise.allSettled 와 같은 [{status:'fulfilled'|'rejected', value|reason}] */
+async function mapWithLimit(items, limit, fn) {
+  var results = new Array(items.length);
+  var next = 0;
+  async function worker() {
+    while (true) {
+      var i = next++;
+      if (i >= items.length) return;
+      try { results[i] = { status: 'fulfilled', value: await fn(items[i], i) }; }
+      catch (e) { results[i] = { status: 'rejected', reason: e }; }
+    }
+  }
+  var workers = [];
+  var n = Math.min(limit || 1, items.length);
+  for (var w = 0; w < n; w++) workers.push(worker());
+  await Promise.all(workers);
+  return results;
+}
 
 /* 카카오 로컬 응답 짧은 메모리 캐시(성공 응답만 · 동일 요청 동시 실행 병합)
    같은 요청 안/연속 요청에서 같은 주소·카테고리·키워드 조회가 두 번 나가지 않게 한다. */
-var KAKAO_MEM_TTL = 90 * 1000;
+var KAKAO_MEM_TTL = 10 * 60 * 1000;
 var KAKAO_MEM_MAX = 400;
 var KAKAO_MEM = {};
 var KAKAO_MEM_INFLIGHT = {};
@@ -358,7 +377,7 @@ function clusterCenterOf(docs, tok) {
   if (!members || sw <= 0) return null;
   return { lat: slat / sw, lng: slng / sw, members: members, density: bestScore };
 }
-async function refineCommercialCenter(base, qs, key) {
+async function refineCommercialCenter(base, qs, key, preKwPromise) {
   if (!base || !isFinite(base.lat) || !isFinite(base.lng)) return base;
   var tok = areaTokenOf(qs);
   if (!tok) return base;
@@ -368,15 +387,15 @@ async function refineCommercialCenter(base, qs, key) {
        보완용 카테고리 조회(반경 6km)를 처음부터 함께 병렬로 보낸다. */
     var isVillageTok = /(리|읍|면)$/.test(tok);
     var catSpecs = [['FD6', 1], ['FD6', 2], ['FD6', 3], ['CE7', 1], ['CE7', 2]];
-    var kwPromises = qlist.map(function(kw) {
+    var kwPromise = preKwPromise || Promise.all(qlist.map(function(kw) {
       return kakao('keyword', { query: kw, size: 15, page: 1, sort: 'accuracy' }, key, 3000)
         .then(function(r) { return r; }, function() { return null; });
-    });
+    }));
     var catPromises = isVillageTok ? catSpecs.map(function(p) {
       return kakao('category', { category_group_code: p[0], x: base.lng, y: base.lat, radius: 6000, size: 15, page: p[1], sort: 'distance' }, key, 3000)
         .then(function(r) { return r; }, function() { return null; });
     }) : null;
-    var rs = await Promise.all(kwPromises);
+    var rs = await kwPromise;
     var crs = catPromises ? await Promise.all(catPromises) : null;
     var docs = [], seen = {};
     rs.forEach(function(r) {
@@ -429,6 +448,12 @@ async function refineCommercialCenter(base, qs, key) {
 async function resolveCenter(q, key) {
   var qs = String(q || '').trim();
   if (!qs) return null;
+  /* 상권 중심 보정용 키워드 검색은 기준 좌표가 필요 없으므로 주소 검색과 동시에 시작한다
+     (콜드 스타트에서 순차 대기 한 단계를 줄인다) */
+  var preKwPromise = Promise.all([qs, qs + ' 맛집', qs + ' 식당', qs + ' 카페', qs + ' 치킨', qs + ' 피자'].map(function(kw) {
+    return kakao('keyword', { query: kw, size: 15, page: 1, sort: 'accuracy' }, key, 3000)
+      .then(function(r) { return r; }, function() { return null; });
+  }));
   var sq = qs.replace(/\s+/g, '');
   var variants = [qs];
   /* '내대'처럼 행정 접미사가 없는 짧은 이름은 '리·읍·면·동'을 붙여 행정지명으로 먼저 찾아본다
@@ -459,7 +484,7 @@ async function resolveCenter(q, key) {
     if (authErr && !exactCands.length && !variantCands.length) return { error: 'invalid_api_key', status: authErr };
     if (exactCands.length) {
       var picked = await pickLivingAreaCandidate(exactCands.slice(0, 5), key);
-      if (picked) { delete picked._rkey; return await refineCommercialCenter(picked, qs, key); }
+      if (picked) { delete picked._rkey; return await refineCommercialCenter(picked, qs, key, preKwPromise); }
     }
     if (variantCands.length) {
       /* 접미사를 붙여 찾은 행정지명 후보와 키워드 검색 결과(동네 이름·역·가게)를
@@ -470,14 +495,14 @@ async function resolveCenter(q, key) {
       /* 키워드 결과가 가게 상호(예: 김화칼국수)면 행정지명 후보를 우선한다 */
       if (kwC && !isShopLikeCenter(kwC)) pool.push(kwC);
       var picked2 = await pickLivingAreaCandidate(pool, key);
-      if (picked2) { delete picked2._rkey; return await refineCommercialCenter(picked2, qs, key); }
+      if (picked2) { delete picked2._rkey; return await refineCommercialCenter(picked2, qs, key, preKwPromise); }
     }
   } catch (e) { /* fall through to keyword */ }
 
   /* 1-b) 키워드 검색 폴백: '홍대', '성수' 처럼 행정동명이 아닌 동네 이름 */
   var kwCenter = await keywordCenterOf(qs, key);
   if (kwCenter && !kwCenter.error && !isShopLikeCenter(kwCenter)) {
-    return await refineCommercialCenter(kwCenter, qs, key);
+    return await refineCommercialCenter(kwCenter, qs, key, preKwPromise);
   }
   return kwCenter;
 }
@@ -966,7 +991,7 @@ function adminOf(addr, q) {
 }
 /* 카카오 웹·블로그 검색 짧은 메모리 캐시(성공·비어 있지 않은 응답만 · 동일 요청 동시 실행 병합)
    검증·행사·전시 보강 검색은 지역(구·군) 단위로 반복되므로 웜 인스턴스에서 재사용한다. */
-var WEB_MEM_TTL = 120 * 1000;
+var WEB_MEM_TTL = 5 * 60 * 1000;
 var WEB_MEM_MAX = 200;
 var WEB_MEM = {};
 var WEB_MEM_INFLIGHT = {};
@@ -987,13 +1012,13 @@ async function kakaoWebSearch(type, params, key, ms) {
         var body = null;
         try { body = await r.json(); } catch (e) { body = null; }
         var docs = (body && Array.isArray(body.documents)) ? body.documents : [];
-        return { ok: !!r.ok, docs: docs };
+        return { ok: !!r.ok && !!body, docs: docs };
       } catch (e) { return { ok: false, docs: [] }; }
     })();
     WEB_MEM_INFLIGHT[ck] = flight;
     flight.then(function(res) {
       delete WEB_MEM_INFLIGHT[ck];
-      if (res && res.ok && res.docs && res.docs.length) {
+      if (res && res.ok && Array.isArray(res.docs)) {
         var keys = Object.keys(WEB_MEM);
         if (keys.length >= WEB_MEM_MAX) delete WEB_MEM[keys[0]];
         WEB_MEM[ck] = { t: Date.now(), docs: res.docs };
@@ -3297,18 +3322,20 @@ async function handlePlaces(req, res) {
         }, function() {});
       }));
     } else if (ratingTargets.length) {
-      var ratingRes = await Promise.allSettled(ratingTargets.map(function(p) {
+      /* 32곳을 한꺼번에 보내면 콜드 스타트에서 TLS 핸드셰이크가 몰려 일부가 2.5초를 넘긴다.
+         10개씩 나눠 보내 연결을 재사용하고, 실패분만 짧게 한 번 더 시도한다. */
+      var ratingRes = await mapWithLimit(ratingTargets, 10, function(p) {
         return kakaoMapRating(String(p.id).replace(/^k/, ''), 2500);
-      }));
+      });
       var retryList = [];
       ratingRes.forEach(function(r, i) {
         if (r.status !== 'fulfilled' || !applyRatingValue(ratingTargets[i], r.value)) retryList.push(ratingTargets[i]);
       });
       /* 서버리스 콜드 스타트에서 첫 병렬 조회가 느려 타임아웃된 곳만 한 번 더 시도 (전체 6.5초 예산 안에서) */
       if (retryList.length && (Date.now() - tStart) < 6500) {
-        var retryRes = await Promise.allSettled(retryList.map(function(p) {
+        var retryRes = await mapWithLimit(retryList, 8, function(p) {
           return kakaoMapRating(String(p.id).replace(/^k/, ''), 1500);
-        }));
+        });
         retryRes.forEach(function(r, i) {
           if (r.status === 'fulfilled') applyRatingValue(retryList[i], r.value);
         });
@@ -3576,7 +3603,7 @@ async function handlePlaces(req, res) {
 /* ---------- 5) 모듈 내부 핫 캐시(짧은 TTL) + 동일 요청 병합 ----------
    · 정상 응답(ok:true 이고 places 가 비어 있지 않거나 geocode)만 캐시한다. 오류·빈 응답은 캐시하지 않는다.
    · Vercel 엣지 캐시(s-maxage=180, stale-while-revalidate=600) 앞단의 웜 인스턴스용 아주 짧은 캐시다. */
-var HOT_TTL = 45 * 1000;
+var HOT_TTL = 120 * 1000;
 var HOT_MAX = 60;
 var HOT_CACHE = {};
 var HOT_INFLIGHT = {};
@@ -3612,7 +3639,11 @@ module.exports = async function handler(req, res) {
   var now = Date.now();
   var hit = HOT_CACHE[hk];
   if (hit) {
-    if ((now - hit.t) < HOT_TTL) { writeJsonRaw(res, hit.status, hit.raw, hit.cache); return; }
+    if ((now - hit.t) < HOT_TTL) {
+      res.setHeader('X-Hot-Cache', 'HIT');
+      writeJsonRaw(res, hit.status, hit.raw, hit.cache);
+      return;
+    }
     delete HOT_CACHE[hk];
   }
   var run = HOT_INFLIGHT[hk];
