@@ -1,0 +1,7727 @@
+{
+ "meta": {
+  "title": "블루리본 서베이 — 공개된 공식 명단 기준",
+  "source": "https://www.bluer.co.kr/magazine",
+  "officialSearchUrl": "https://www.bluer.co.kr/search?searchMode=ribbonType",
+  "lastChecked": "2026-12-24",
+  "editions": "2020~2027년판 서울 3리본 전체 공개 명단 + 2024~2027 주목할 만한 새 맛집 + 2025~2026 전국 3리본 + 2026 전국 2리본(광역시 51곳)·서울 카페·디저트 2리본(44곳)",
+  "banner": "공식 매거진에 공개된 역대 리본 3개·주요 선정작 기준 (전체 2만 8천여 곳은 블루리본 공식 사이트에서 로그인 후 확인)",
+  "note": "1리본·2리본 전체 명단(매년 수백~천 곳)은 책자·로그인 후 검색에서만 공개되어 이 데이터에는 공개 기사에 실린 항목만 수록합니다.",
+  "totalRestaurants": 230,
+  "byDistinction": {
+   "3리본": 74,
+   "2리본": 95,
+   "새 맛집": 61
+  },
+  "byYear": {
+   "2020": 35,
+   "2021": 39,
+   "2022": 37,
+   "2023": 41,
+   "2024": 68,
+   "2025": 55,
+   "2026": 151,
+   "2027": 61
+  }
+ },
+ "restaurants": [
+  {
+   "id": "aw-96969902",
+   "name": "가겐",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "일식",
+   "address": "서울 강남구 압구정로80길 19-1",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1618063021",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f100d33e",
+   "name": "강민철레스토랑",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "프렌치 컨템퍼러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%AF%BC%EC%B2%A0%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-50fc447e",
+   "name": "고료리켄",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템퍼러리",
+   "address": "서울 강남구 언주로152길 15-3",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%A0%EB%A3%8C%EB%A6%AC%EC%BC%84%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2a324a8f",
+   "name": "권숙수",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B6%8C%EC%88%99%EC%88%98%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7c5c1816",
+   "name": "기가스",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "지중해식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%B0%EA%B0%80%EC%8A%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-44a864dc",
+   "name": "다이닝마",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "일반중식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EB%8B%9D%EB%A7%88%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-10ea3c37",
+   "name": "더그린테이블",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8D%94%EA%B7%B8%EB%A6%B0%ED%85%8C%EC%9D%B4%EB%B8%94%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-bf28b804",
+   "name": "도림",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "일반중식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8F%84%EB%A6%BC%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f043bdf6",
+   "name": "도원",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "일반중식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8F%84%EC%9B%90%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-12e0dec7",
+   "name": "라망시크레",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "컨템퍼러리",
+   "address": "서울 중구 퇴계로 67",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EB%A7%9D%EC%8B%9C%ED%81%AC%EB%A0%88%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9f136ba1",
+   "name": "라미띠에",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프렌치",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EB%AF%B8%EB%9D%A0%EC%97%90%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-8555f15c",
+   "name": "라연",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EC%97%B0%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c688cdfd",
+   "name": "레스쁘아뒤이부",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프랑스식",
+   "address": "서울 강남구 도산대로56길 10",
+   "phone": null,
+   "hours": "11:30 ~ 22:00",
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/13400580",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-84520e3c",
+   "name": "모수서울",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "용산구",
+   "cuisine": "모던 요리",
+   "address": "서울 용산구 회나무로41길 4",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A8%EC%88%98%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-47826eac",
+   "name": "무오키",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템퍼러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AC%B4%EC%98%A4%ED%82%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9a9bfa31",
+   "name": "미토우",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "일식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AF%B8%ED%86%A0%EC%9A%B0%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-aa77d39e",
+   "name": "미피아체",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "이탈리아식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AF%B8%ED%94%BC%EC%95%84%EC%B2%B4%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3c6e2d3a",
+   "name": "밍글스",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "한식",
+   "address": "서울 강남구 도산대로67길 19",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/35215752",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-35e47d28",
+   "name": "벽제갈비더청담",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "소고기구이",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B2%BD%EC%A0%9C%EA%B0%88%EB%B9%84%EB%8D%94%EC%B2%AD%EB%8B%B4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7f1bc37a",
+   "name": "본앤브레드",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "성동구",
+   "cuisine": "소고기구이",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B8%EC%95%A4%EB%B8%8C%EB%A0%88%EB%93%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b4d5b0ef",
+   "name": "봉래헌",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강서구",
+   "cuisine": "한정식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B4%89%EB%9E%98%ED%97%8C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f6b4cc21",
+   "name": "비스트로드욘트빌",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%84%EC%8A%A4%ED%8A%B8%EB%A1%9C%EB%93%9C%EC%9A%98%ED%8A%B8%EB%B9%8C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-088ab2e8",
+   "name": "삼원가든",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "소갈비",
+   "address": "서울 강남구 언주로 835 (신사동)",
+   "phone": "02-548-3030",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%BC%EC%9B%90%EA%B0%80%EB%93%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0591d5c5",
+   "name": "세븐스도어",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "코리안 컨템퍼러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%84%B8%EB%B8%90%EC%8A%A4%EB%8F%84%EC%96%B4%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2700c021",
+   "name": "소수헌",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EC%88%98%ED%97%8C%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-313a6b22",
+   "name": "소울다이닝",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "모던한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EC%9A%B8%EB%8B%A4%EC%9D%B4%EB%8B%9D%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-38812c1e",
+   "name": "솔밤",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "컨템퍼러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%94%EB%B0%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-6a9a4a30",
+   "name": "스시조",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%A1%B0%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-692945be",
+   "name": "스와니예",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "컨템퍼러리",
+   "address": "서울 서초구 반포대로39길 46",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%99%80%EB%8B%88%EC%98%88%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-324ffe22",
+   "name": "아리아께",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EB%A6%AC%EC%95%84%EA%BB%98%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9c50d592",
+   "name": "알라프리마",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "이노베이티브",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%8C%EB%9D%BC%ED%94%84%EB%A6%AC%EB%A7%88%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-53179a9d",
+   "name": "오프레",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%ED%94%84%EB%A0%88%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ce9f3dee",
+   "name": "온지음",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A8%EC%A7%80%EC%9D%8C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1c9c9905",
+   "name": "이타닉가든",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "코리안 컨템퍼러리",
+   "address": "서울 강남구 소월로 2길 33",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%ED%83%80%EB%8B%89%EA%B0%80%EB%93%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-965e5f73",
+   "name": "정식당",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템퍼러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EC%8B%9D%EB%8B%B9%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2461fe11",
+   "name": "제로컴플렉스",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "이노베이티브",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EB%A1%9C%EC%BB%B4%ED%94%8C%EB%A0%89%EC%8A%A4%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5132f9b8",
+   "name": "쵸이닷",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "이탈리아식",
+   "address": "서울 강남구 도산대로 457",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%B5%B8%EC%9D%B4%EB%8B%B7%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b7f9e952",
+   "name": "콘티넨탈",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%BD%98%ED%8B%B0%EB%84%A8%ED%83%88%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2f957c90",
+   "name": "테이블포포",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "이탈리아식",
+   "address": "서울 서초구 사평대로14길 11",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%85%8C%EC%9D%B4%EB%B8%94%ED%8F%AC%ED%8F%AC%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-88c63773",
+   "name": "팔선",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "일반중식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%94%EC%84%A0%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b1a3829f",
+   "name": "한국의집",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "한정식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2025": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%9C%EA%B5%AD%EC%9D%98%EC%A7%91%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-30261df2",
+   "name": "호빈",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "중식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%98%B8%EB%B9%88%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3bbb55d5",
+   "name": "홍보각",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "일반중식",
+   "address": "서울 강남구 봉은사로 130",
+   "phone": null,
+   "hours": "12:00 ~ 21:30",
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024,
+    2025,
+    2026,
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ],
+    "2027": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1151061731",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f84dc806",
+   "name": "낙원",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강서구",
+   "cuisine": "소갈비",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%82%99%EC%9B%90%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c32d9979",
+   "name": "명월관",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "소갈비",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%85%EC%9B%94%EA%B4%80%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b3cc2ef8",
+   "name": "모리",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": "일식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A8%EB%A6%AC%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/634",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-61aa1860",
+   "name": "오공공구일일",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "대구",
+   "area": "대구 수성구",
+   "cuisine": "가이세키",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%EA%B3%B5%EA%B3%B5%EA%B5%AC%EC%9D%BC%EC%9D%BC%20%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/634",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-da14bf8a",
+   "name": "파씨오네",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%8C%EC%94%A8%EC%98%A4%EB%84%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-cd799a05",
+   "name": "팔레트",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": "컨템퍼러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%94%EB%A0%88%ED%8A%B8%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/634",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-07f6d05f",
+   "name": "하네",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%98%EB%84%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-57ff8eb9",
+   "name": "화이트크리스마스",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "충북",
+   "area": "충북 청주시",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2025": [
+     "3리본"
+    ],
+    "2026": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%EC%9D%B4%ED%8A%B8%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EC%B6%A9%EB%B6%81%20%EC%B2%AD%EC%A3%BC%EC%8B%9C",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/634",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-499d781b",
+   "name": "무궁화",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "모던한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AC%B4%EA%B6%81%ED%99%94%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-48eed286",
+   "name": "수운",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "한정식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024,
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%88%98%EC%9A%B4%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e9b3a527",
+   "name": "코자차",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "이노베이티브퀴진",
+   "address": "서울 강남구 압구정로 343",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024,
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2024": [
+     "3리본"
+    ],
+    "2025": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%BD%94%EC%9E%90%EC%B0%A8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3913f854",
+   "name": "백리향",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "영등포구",
+   "cuisine": "일반중식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B0%B1%EB%A6%AC%ED%96%A5%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f395fd63",
+   "name": "벽제갈비",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "송파구",
+   "cuisine": "소갈비",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B2%BD%EC%A0%9C%EA%B0%88%EB%B9%84%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e9d492e6",
+   "name": "스시마츠모토",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "3리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EB%A7%88%EC%B8%A0%EB%AA%A8%ED%86%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-72af0445",
+   "name": "스시효",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%ED%9A%A8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-cb932f8c",
+   "name": "주옥",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "뉴코리안",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A3%BC%EC%98%A5%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-02e95825",
+   "name": "키즈나",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2023,
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%82%A4%EC%A6%88%EB%82%98%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5f6b596c",
+   "name": "톡톡",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ],
+    "2024": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%86%A1%ED%86%A1%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-6de0cd47",
+   "name": "모모야마",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "가이세키",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "latestYear": 2023,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A8%EB%AA%A8%EC%95%BC%EB%A7%88%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/299",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9fe59a38",
+   "name": "스시선수",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "latestYear": 2023,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%84%A0%EC%88%98%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/299",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-64a76aab",
+   "name": "스시인",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2021,
+    2022,
+    2023
+   ],
+   "latestYear": 2023,
+   "distinctionByYear": {
+    "2021": [
+     "3리본"
+    ],
+    "2022": [
+     "3리본"
+    ],
+    "2023": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%9D%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/299",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3e1fafb9",
+   "name": "두레유",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "모던한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2021
+   ],
+   "latestYear": 2021,
+   "distinctionByYear": {
+    "2021": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%91%90%EB%A0%88%EC%9C%A0%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/186",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-dfb1d35d",
+   "name": "랩트웬티포",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021
+   ],
+   "latestYear": 2021,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9E%A9%ED%8A%B8%EC%9B%AC%ED%8B%B0%ED%8F%AC%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/186",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-29621987",
+   "name": "류니끄",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "분자요리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021
+   ],
+   "latestYear": 2021,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A5%98%EB%8B%88%EB%81%84%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/186",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f0eaae66",
+   "name": "테이블34",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020,
+    2021
+   ],
+   "latestYear": 2021,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ],
+    "2021": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%85%8C%EC%9D%B4%EB%B8%9434%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/186",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-641a024b",
+   "name": "한식공간",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "모던한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2021
+   ],
+   "latestYear": 2021,
+   "distinctionByYear": {
+    "2021": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%9C%EC%8B%9D%EA%B3%B5%EA%B0%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/186",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c3d2f990",
+   "name": "다이닝인스페이스",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020
+   ],
+   "latestYear": 2020,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EB%8B%9D%EC%9D%B8%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/138",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-8779e1fe",
+   "name": "두가헌",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "와인바",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020
+   ],
+   "latestYear": 2020,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%91%90%EA%B0%80%ED%97%8C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/138",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-6536d3e2",
+   "name": "뚜또베네",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "이탈리아식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020
+   ],
+   "latestYear": 2020,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9A%9C%EB%98%90%EB%B2%A0%EB%84%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/138",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-259459cb",
+   "name": "팔레드고몽",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프랑스식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020
+   ],
+   "latestYear": 2020,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%94%EB%A0%88%EB%93%9C%EA%B3%A0%EB%AA%BD%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/138",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1d783f42",
+   "name": "품서울",
+   "distinction": "3리본",
+   "latestDistinction": "3리본",
+   "ribbon": 3,
+   "region": "서울",
+   "area": "용산구",
+   "cuisine": "모던한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2020
+   ],
+   "latestYear": 2020,
+   "distinctionByYear": {
+    "2020": [
+     "3리본"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%92%88%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/138",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b2179a81",
+   "name": "JL디저트바",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/JL%EB%94%94%EC%A0%80%ED%8A%B8%EB%B0%94%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-568a5bfc",
+   "name": "거대갈비",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 달맞이길 22 (중동)",
+   "phone": null,
+   "hours": "11:00~22:00 (브레이크 타임 15:00~17:00) (마지막 주문 21:00)",
+   "breakTime": "브레이크 타임 15:00~17:00",
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B1%B0%EB%8C%80%EA%B0%88%EB%B9%84%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c5ead41f",
+   "name": "거대곰탕",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 부산진구",
+   "cuisine": null,
+   "address": "부산광역시 부산진구 중앙대로 672 (부전동) 삼정타워 5층 501호",
+   "phone": null,
+   "hours": "11:00~21:00 (마지막 주문 20:00)",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B1%B0%EB%8C%80%EA%B3%B0%ED%83%95%20%EB%B6%80%EC%82%B0%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b6b40fbf",
+   "name": "경인미술관전통다원",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%BD%EC%9D%B8%EB%AF%B8%EC%88%A0%EA%B4%80%EC%A0%84%ED%86%B5%EB%8B%A4%EC%9B%90%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-44b24431",
+   "name": "고래명가",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "울산",
+   "area": "울산 남구",
+   "cuisine": null,
+   "address": "울산광역시 남구 장생포고래로 207 (장생포동)",
+   "phone": null,
+   "hours": "10:00~22:00",
+   "breakTime": null,
+   "closedDays": "매주 월요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%A0%EB%9E%98%EB%AA%85%EA%B0%80%20%EC%9A%B8%EC%82%B0%20%EB%82%A8%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-81af5c44",
+   "name": "기욤",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%B0%EC%9A%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b67225fe",
+   "name": "김씨부인",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B9%80%EC%94%A8%EB%B6%80%EC%9D%B8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-713e55df",
+   "name": "김영모과자점",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": "서울 강남구 언주로30길 10 (도곡동)",
+   "phone": "02-2058-3620",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B9%80%EC%98%81%EB%AA%A8%EA%B3%BC%EC%9E%90%EC%A0%90%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-722ca908",
+   "name": "나무사이로내자",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%82%98%EB%AC%B4%EC%82%AC%EC%9D%B4%EB%A1%9C%EB%82%B4%EC%9E%90%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7941731e",
+   "name": "나폴레옹과자점",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": "서울 성북구 성북로 7 (성북동1가)",
+   "phone": "02-744-2266",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%82%98%ED%8F%B4%EB%A0%88%EC%98%B9%EA%B3%BC%EC%9E%90%EC%A0%90%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-53738a00",
+   "name": "남풍",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 해운대해변로 296 (중동) 파라다이스호텔부산 신관 3층",
+   "phone": null,
+   "hours": "월~금 12:00~21:30 / 토·일 12:00~22:00 (브레이크 타임 14:30~18:00)",
+   "breakTime": "브레이크 타임 14:30~18:00",
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%92%8D%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-637588b6",
+   "name": "내당",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 동래구",
+   "cuisine": null,
+   "address": "부산광역시 동래구 금강공원로20번길 23 (온천동) 호텔농심 별관 1층",
+   "phone": null,
+   "hours": "월~금 12:00~21:30 / 토·일 11:30~21:30",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%82%B4%EB%8B%B9%20%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5b4126e9",
+   "name": "노다웃",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "대구",
+   "area": "대구 달서구",
+   "cuisine": null,
+   "address": "대구광역시 달서구 서당로7길 64 (신당동) 1층",
+   "phone": null,
+   "hours": "월~금 10:00~21:30 / 토·일 12:00~18:00",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%85%B8%EB%8B%A4%EC%9B%83%20%EB%8C%80%EA%B5%AC%20%EB%8B%AC%EC%84%9C%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-65a26f65",
+   "name": "다만프레르",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%A4%EB%A7%8C%ED%94%84%EB%A0%88%EB%A5%B4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9746587a",
+   "name": "다크에디션커피",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "서대문구",
+   "cuisine": "커피전문점",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024,
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ],
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%A4%ED%81%AC%EC%97%90%EB%94%94%EC%85%98%EC%BB%A4%ED%94%BC%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-407fb51d",
+   "name": "당옥",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%B9%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5ab441ca",
+   "name": "동경밥상",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 수영구",
+   "cuisine": "장어",
+   "address": "부산광역시 수영구 남천바다로 34-6 (남천동) 1층",
+   "phone": null,
+   "hours": "11:30~21:00 (브레이크 타임 15:00~17:30)",
+   "breakTime": "브레이크 타임 15:00~17:30",
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8F%99%EA%B2%BD%EB%B0%A5%EC%83%81%20%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-119061d7",
+   "name": "동남횟집",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 기장군",
+   "cuisine": null,
+   "address": "부산광역시 기장군 기장읍 공수해안길 15 (기장읍)",
+   "phone": null,
+   "hours": "12:30~21:30 (브레이크 타임 15:00~17:00)",
+   "breakTime": "브레이크 타임 15:00~17:00",
+   "closedDays": "화요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8F%99%EB%82%A8%ED%9A%9F%EC%A7%91%20%EB%B6%80%EC%82%B0%20%EA%B8%B0%EC%9E%A5%EA%B5%B0",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-229c1d44",
+   "name": "동래할매파전",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 동래구",
+   "cuisine": null,
+   "address": "부산광역시 동래구 명륜로94번길 43-10 (복천동)",
+   "phone": null,
+   "hours": "11:30~21:30 (브레이크 타임 15:00~17:00)",
+   "breakTime": "브레이크 타임 15:00~17:00",
+   "closedDays": "매주 월요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8F%99%EB%9E%98%ED%95%A0%EB%A7%A4%ED%8C%8C%EC%A0%84%20%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-bb0012d4",
+   "name": "동백섬횟집",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 해운대해변로209번나길 17 (우동)",
+   "phone": null,
+   "hours": "12:00~22:00 (브레이크 타임 14:00~16:00)",
+   "breakTime": "브레이크 타임 14:00~16:00",
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8F%99%EB%B0%B1%EC%84%AC%ED%9A%9F%EC%A7%91%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4f85c3d9",
+   "name": "듀자미",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%93%80%EC%9E%90%EB%AF%B8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b311c37c",
+   "name": "디폴트밸류",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%94%94%ED%8F%B4%ED%8A%B8%EB%B0%B8%EB%A5%98%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0cc30c22",
+   "name": "딥블루레이크",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%94%A5%EB%B8%94%EB%A3%A8%EB%A0%88%EC%9D%B4%ED%81%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-52b52cd0",
+   "name": "램지",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 수영구",
+   "cuisine": null,
+   "address": "부산광역시 수영구 광안해변로284번길 38 (민락동)",
+   "phone": null,
+   "hours": "12:00~22:00 (브레이크 타임 15:00~18:00)",
+   "breakTime": "브레이크 타임 15:00~18:00",
+   "closedDays": "매주 월·화요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9E%A8%EC%A7%80%20%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ad399902",
+   "name": "랩24바이쿠무다",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 송정광어골로 41 (송정동) 쿠무다명상문화센터 4층",
+   "phone": null,
+   "hours": "11:30~22:00 (브레이크 타임 15:00~17:30)",
+   "breakTime": "브레이크 타임 15:00~17:30",
+   "closedDays": "매주 월요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9E%A924%EB%B0%94%EC%9D%B4%EC%BF%A0%EB%AC%B4%EB%8B%A4%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b269ee5a",
+   "name": "레썽스",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 수영구",
+   "cuisine": null,
+   "address": "부산광역시 수영구 광남로22번길 17 (남천동) 3층",
+   "phone": null,
+   "hours": "수요일 17:30~23:00 / 목~일 12:00~23:00 (브레이크 타임 14:30~17:30)",
+   "breakTime": "브레이크 타임 14:30~17:30",
+   "closedDays": "매주 월·화요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A0%88%EC%8D%BD%EC%8A%A4%20%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1c4d488c",
+   "name": "르도헤",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": "코리안 컨템퍼러리",
+   "address": "부산광역시 해운대구 마린시티3로 37 (우동) 한일오르듀 213호, 214호",
+   "phone": null,
+   "hours": "12:30~22:00 (브레이크 타임 14:30~17:00)",
+   "breakTime": "브레이크 타임 14:30~17:00",
+   "closedDays": "매주 월·화요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A5%B4%EB%8F%84%ED%97%A4%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-65f0a93a",
+   "name": "르빵",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A5%B4%EB%B9%B5%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-834c38f8",
+   "name": "리치몬드과자점",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A6%AC%EC%B9%98%EB%AA%AC%EB%93%9C%EA%B3%BC%EC%9E%90%EC%A0%90%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-d1d7be7b",
+   "name": "마얘",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A7%88%EC%96%98%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0772909e",
+   "name": "머스트루",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 좌동순환로433번길 29 (중동)",
+   "phone": null,
+   "hours": "12:00~21:30",
+   "breakTime": null,
+   "closedDays": "매주 월·화요일, 명절 연휴 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A8%B8%EC%8A%A4%ED%8A%B8%EB%A3%A8%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-807b099a",
+   "name": "먼스커피바",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 부산진구",
+   "cuisine": null,
+   "address": "부산광역시 부산진구 동성로87번길 5 (전포동) 1층",
+   "phone": null,
+   "hours": "월, 수~금 11:00~19:00 / 토·일 11:00~20:00",
+   "breakTime": null,
+   "closedDays": "매주 화요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A8%BC%EC%8A%A4%EC%BB%A4%ED%94%BC%EB%B0%94%20%EB%B6%80%EC%82%B0%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c75e67ab",
+   "name": "메쉬커피",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A9%94%EC%89%AC%EC%BB%A4%ED%94%BC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5a9c2206",
+   "name": "메종엠오",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A9%94%EC%A2%85%EC%97%A0%EC%98%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1d92de03",
+   "name": "모모스커피본점",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 금정구",
+   "cuisine": null,
+   "address": "부산광역시 금정구 오시게로 20 (부곡동)",
+   "phone": null,
+   "hours": "07:30~18:00 (마지막 주문 17:30)",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A8%EB%AA%A8%EC%8A%A4%EC%BB%A4%ED%94%BC%EB%B3%B8%EC%A0%90%20%EB%B6%80%EC%82%B0%20%EA%B8%88%EC%A0%95%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a107d30f",
+   "name": "목장원",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 영도구",
+   "cuisine": null,
+   "address": "부산광역시 영도구 절영로 355 (동삼동)",
+   "phone": null,
+   "hours": "11:30~21:30 (마지막 주문 20:20)",
+   "breakTime": null,
+   "closedDays": "명절 연휴 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A9%EC%9E%A5%EC%9B%90%20%EB%B6%80%EC%82%B0%20%EC%98%81%EB%8F%84%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ec3fa330",
+   "name": "밀갸또",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B0%80%EA%B0%B8%EB%98%90%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-d05b56df",
+   "name": "베르크로스터스",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 수영구",
+   "cuisine": null,
+   "address": "부산광역시 수영구 수영로 566 (광안동)",
+   "phone": null,
+   "hours": "10:00~18:30 (마지막 주문 18:00)",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B2%A0%EB%A5%B4%ED%81%AC%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4%20%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0452593a",
+   "name": "브리앙",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 동래구",
+   "cuisine": null,
+   "address": "부산광역시 동래구 온천장로119번길 26 (온천동) 1층",
+   "phone": null,
+   "hours": "12:00~17:00",
+   "breakTime": null,
+   "closedDays": "매주 월·화요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B8%8C%EB%A6%AC%EC%95%99%20%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-83ef1567",
+   "name": "블랙업커피서면본점",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 부산진구",
+   "cuisine": null,
+   "address": "부산광역시 부산진구 서전로10번길 41 (부전동)",
+   "phone": null,
+   "hours": "09:00~22:00",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B8%94%EB%9E%99%EC%97%85%EC%BB%A4%ED%94%BC%EC%84%9C%EB%A9%B4%EB%B3%B8%EC%A0%90%20%EB%B6%80%EC%82%B0%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-654d8fcc",
+   "name": "비비비당",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 달맞이길 239-16 (중동) 4층",
+   "phone": null,
+   "hours": "월~금 10:30~21:30 / 토·일 10:30~22:00",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%84%EB%B9%84%EB%B9%84%EB%8B%B9%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c4e3d741",
+   "name": "비원떡집",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%84%EC%9B%90%EB%96%A1%EC%A7%91%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5cc03b32",
+   "name": "삐아프",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%90%EC%95%84%ED%94%84%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ed8aa21b",
+   "name": "사까에",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 해운대해변로 296 (중동) 파라다이스호텔부산 본관 3층",
+   "phone": null,
+   "hours": "12:00~21:30 (브레이크 타임 14:30~18:00)",
+   "breakTime": "브레이크 타임 14:30~18:00",
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%AC%EA%B9%8C%EC%97%90%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-24d09b57",
+   "name": "삼송빵집",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "대구",
+   "area": "대구 중구",
+   "cuisine": null,
+   "address": "대구광역시 중구 중앙대로 397 (동성로3가)",
+   "phone": null,
+   "hours": "08:00~22:00",
+   "breakTime": null,
+   "closedDays": "명절 당일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%BC%EC%86%A1%EB%B9%B5%EC%A7%91%20%EB%8C%80%EA%B5%AC%20%EC%A4%91%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2c90d2de",
+   "name": "성심당",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "대전",
+   "area": "대전 중구",
+   "cuisine": null,
+   "address": "대전광역시 중구 대종로480번길 15 (은행동)",
+   "phone": null,
+   "hours": "08:00~22:00",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%84%B1%EC%8B%AC%EB%8B%B9%20%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7f4744dd",
+   "name": "센츠",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 수영구",
+   "cuisine": null,
+   "address": "부산광역시 수영구 수영로427번길 11 (남천동) 지하1층",
+   "phone": null,
+   "hours": "17:00~24:00 (마지막 주문 22:00)",
+   "breakTime": null,
+   "closedDays": "매주 월·화요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%84%BC%EC%B8%A0%20%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-d8f85632",
+   "name": "소금집델리",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EA%B8%88%EC%A7%91%EB%8D%B8%EB%A6%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-6b01cf5c",
+   "name": "스몰배치서울",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EB%AA%B0%EB%B0%B0%EC%B9%98%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-97aeaf7c",
+   "name": "스시호산",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "대전",
+   "area": "대전 서구",
+   "cuisine": null,
+   "address": "대전광역시 서구 대덕대로 366 (만년동) 해가든센트럴파크 1층",
+   "phone": null,
+   "hours": "19:00~22:00",
+   "breakTime": null,
+   "closedDays": "매주 월·금·토·일요일, 명절 연휴 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%ED%98%B8%EC%82%B0%20%EB%8C%80%EC%A0%84%20%EC%84%9C%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7401c7ef",
+   "name": "스위트에삐",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%9C%84%ED%8A%B8%EC%97%90%EC%82%90%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9db8d947",
+   "name": "스트럿커피",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 부산진구",
+   "cuisine": null,
+   "address": "부산광역시 부산진구 동성로39번길 28 (전포동)",
+   "phone": null,
+   "hours": "월~금 08:30~19:00 / 토·일 09:30~19:00",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%ED%8A%B8%EB%9F%BF%EC%BB%A4%ED%94%BC%20%EB%B6%80%EC%82%B0%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-09c5f1e9",
+   "name": "스틱윗미",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "초콜릿",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024,
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ],
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%ED%8B%B1%EC%9C%97%EB%AF%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9df3a66d",
+   "name": "아도르",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EB%8F%84%EB%A5%B4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9a009abd",
+   "name": "아오모리",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 센텀3로 20 (우동) 해운대센텀호텔 3층",
+   "phone": null,
+   "hours": "화~금 12:00~21:50 / 토·일 12:00~21:50",
+   "breakTime": null,
+   "closedDays": "매주 월요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EC%98%A4%EB%AA%A8%EB%A6%AC%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-220b817c",
+   "name": "아이덴티티커피랩",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EC%9D%B4%EB%8D%B4%ED%8B%B0%ED%8B%B0%EC%BB%A4%ED%94%BC%EB%9E%A9%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-6d642b26",
+   "name": "앨리스프로젝트",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%A8%EB%A6%AC%EC%8A%A4%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-37333481",
+   "name": "어니언(안국점)",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%96%B4%EB%8B%88%EC%96%B8%28%EC%95%88%EA%B5%AD%EC%A0%90%29%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-db3cd53c",
+   "name": "언양기와집불고기",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "울산",
+   "area": "울산 울주군",
+   "cuisine": null,
+   "address": "울산광역시 울주군 언양읍 헌양길 86 (언양읍)",
+   "phone": null,
+   "hours": "11:00~20:50 (마지막 주문 20:00)",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%96%B8%EC%96%91%EA%B8%B0%EC%99%80%EC%A7%91%EB%B6%88%EA%B3%A0%EA%B8%B0%20%EC%9A%B8%EC%82%B0%20%EC%9A%B8%EC%A3%BC%EA%B5%B0",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-81712eb4",
+   "name": "언양불고기부산집",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 수영구",
+   "cuisine": null,
+   "address": "부산광역시 수영구 남천바다로 32 (남천동)",
+   "phone": null,
+   "hours": "월~금·일 11:00~21:30 / 토 11:00~22:00",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/11603911",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2ef22f0d",
+   "name": "에프엠커피",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 부산진구",
+   "cuisine": null,
+   "address": "부산광역시 부산진구 전포대로199번길 26 (전포동) 1층",
+   "phone": null,
+   "hours": "09:00~22:00 (마지막 주문 21:00)",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%97%90%ED%94%84%EC%97%A0%EC%BB%A4%ED%94%BC%20%EB%B6%80%EC%82%B0%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-be3d581e",
+   "name": "엘카페커피로스터스",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%97%98%EC%B9%B4%ED%8E%98%EC%BB%A4%ED%94%BC%EB%A1%9C%EC%8A%A4%ED%84%B0%EC%8A%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e322c94e",
+   "name": "영남돼지",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 해운대해변로209번가길 13 (우동)",
+   "phone": null,
+   "hours": "11:30~22:30 (마지막 주문 22:00)",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%81%EB%82%A8%EB%8F%BC%EC%A7%80%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3d7d58be",
+   "name": "옛날오막집",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 서구",
+   "cuisine": null,
+   "address": "부산광역시 서구 구덕로274번길 14 (동대신동1가)",
+   "phone": null,
+   "hours": "12:00~21:30 (마지막 주문 20:30)",
+   "breakTime": null,
+   "closedDays": "월요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%9B%EB%82%A0%EC%98%A4%EB%A7%89%EC%A7%91%20%EB%B6%80%EC%82%B0%20%EC%84%9C%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a8670998",
+   "name": "오뗄두스",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%EB%97%84%EB%91%90%EC%8A%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-865db7e9",
+   "name": "오월의종",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%EC%9B%94%EC%9D%98%EC%A2%85%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4dddea7a",
+   "name": "왕거미식당",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "대구",
+   "area": "대구 중구",
+   "cuisine": null,
+   "address": "대구광역시 중구 국채보상로 696-8 (동인동4가)",
+   "phone": null,
+   "hours": "월~목·토 16:00~21:00 / 금 15:00~21:00",
+   "breakTime": null,
+   "closedDays": "매주 일요일, 명절 연휴 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/12795963",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-81a632d0",
+   "name": "우미",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 마린시티2로 33 (우동) 해운대두산위브더제니스 A동 127-1",
+   "phone": null,
+   "hours": "12:00~22:30 (브레이크 타임 14:00~18:00)",
+   "breakTime": "브레이크 타임 14:00~18:00",
+   "closedDays": "매주 일요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9A%B0%EB%AF%B8%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-93e7af9d",
+   "name": "우스블랑",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9A%B0%EC%8A%A4%EB%B8%94%EB%9E%91%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a3a3e08f",
+   "name": "원조현풍박소선할매집곰탕",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "대구",
+   "area": "대구 달성군",
+   "cuisine": null,
+   "address": "대구광역시 달성군 현풍읍 현풍중앙로 56-1 (현풍읍)",
+   "phone": null,
+   "hours": "09:00~20:30 (마지막 주문 20:00)",
+   "breakTime": null,
+   "closedDays": "명절 연휴 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9B%90%EC%A1%B0%ED%98%84%ED%92%8D%EB%B0%95%EC%86%8C%EC%84%A0%ED%95%A0%EB%A7%A4%EC%A7%91%EA%B3%B0%ED%83%95%20%EB%8C%80%EA%B5%AC%20%EB%8B%AC%EC%84%B1%EA%B5%B0",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b78fd6e4",
+   "name": "율링",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 달맞이길62번길 28 (중동) 미포오션사이드호텔 2층 3-1호",
+   "phone": null,
+   "hours": "12:00~21:30 (브레이크 타임 14:00~17:40)",
+   "breakTime": "브레이크 타임 14:00~17:40",
+   "closedDays": "매주 수요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9C%A8%EB%A7%81%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f15f5883",
+   "name": "은해갈치",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 수영구",
+   "cuisine": null,
+   "address": "부산광역시 수영구 광안해변로295번길 4-7 (민락동) 1층",
+   "phone": null,
+   "hours": "11:00~21:00 (브레이크 타임 15:30~16:30)",
+   "breakTime": "브레이크 타임 15:30~16:30",
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%80%ED%95%B4%EA%B0%88%EC%B9%98%20%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b6313b0b",
+   "name": "이레옥",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 마린시티3로 51 (우동) 마린시티 더샵아델리스 상가 1층",
+   "phone": null,
+   "hours": "24시간 영업",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%EB%A0%88%EC%98%A5%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1193b01d",
+   "name": "임페리얼트레져",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "인천",
+   "area": "인천 중구",
+   "cuisine": null,
+   "address": "인천광역시 중구 영종해안남로321번길 186 (운서동) 파라다이스시티 1층",
+   "phone": null,
+   "hours": "12:00~22:00 (브레이크 타임 15:00~18:00)",
+   "breakTime": "브레이크 타임 15:00~18:00",
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9E%84%ED%8E%98%EB%A6%AC%EC%96%BC%ED%8A%B8%EB%A0%88%EC%A0%B8%20%EC%9D%B8%EC%B2%9C%20%EC%A4%91%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-17f708f8",
+   "name": "장원식당",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "대구",
+   "area": "대구 중구",
+   "cuisine": null,
+   "address": "대구광역시 중구 태평로 256-4 (동인동1가)",
+   "phone": null,
+   "hours": "17:00~21:00",
+   "breakTime": null,
+   "closedDays": "매주 토·일요일, 공휴일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9E%A5%EC%9B%90%EC%8B%9D%EB%8B%B9%20%EB%8C%80%EA%B5%AC%20%EC%A4%91%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-6d1b9ebf",
+   "name": "젠제로",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%A0%EC%A0%9C%EB%A1%9C%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e5cc7139",
+   "name": "쥬가정효",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": "일식",
+   "address": "부산광역시 해운대구 해운대로 620 (우동) 해운대 라뮤에뜨 3층",
+   "phone": null,
+   "hours": "18:00~23:00 (마지막 주문 22:00)",
+   "breakTime": null,
+   "closedDays": "매주 화·수요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A5%AC%EA%B0%80%EC%A0%95%ED%9A%A8%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-fb4bf424",
+   "name": "커피리브레",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%BB%A4%ED%94%BC%EB%A6%AC%EB%B8%8C%EB%A0%88%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0d378c45",
+   "name": "커피몽타주",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%BB%A4%ED%94%BC%EB%AA%BD%ED%83%80%EC%A3%BC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-10a5459e",
+   "name": "크레미엘",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%81%AC%EB%A0%88%EB%AF%B8%EC%97%98%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1e610695",
+   "name": "크로마이트커피",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "인천",
+   "area": "인천 연수구",
+   "cuisine": null,
+   "address": "인천광역시 연수구 청량로155번길 39-5 (옥련동)",
+   "phone": null,
+   "hours": "월~토 12:00~22:00 / 일 12:00~21:30",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%81%AC%EB%A1%9C%EB%A7%88%EC%9D%B4%ED%8A%B8%EC%BB%A4%ED%94%BC%20%EC%9D%B8%EC%B2%9C%20%EC%97%B0%EC%88%98%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-dd304054",
+   "name": "톨드어스토리",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "대전",
+   "area": "대전 서구",
+   "cuisine": null,
+   "address": "대전광역시 서구 갈마역로25번길 31 (갈마동) 1층",
+   "phone": null,
+   "hours": "월~금 10:30~18:30 / 토·일 11:00~19:00",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%86%A8%EB%93%9C%EC%96%B4%EC%8A%A4%ED%86%A0%EB%A6%AC%20%EB%8C%80%EC%A0%84%20%EC%84%9C%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-97a94fa0",
+   "name": "트웰브키친",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "대구",
+   "area": "대구 수성구",
+   "cuisine": null,
+   "address": "대구광역시 수성구 무학로11길 10 (상동) 1층",
+   "phone": null,
+   "hours": "11:30~22:00 (브레이크 타임 15:00~17:00)",
+   "breakTime": "브레이크 타임 15:00~17:00",
+   "closedDays": "명절 당일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8A%B8%EC%9B%B0%EB%B8%8C%ED%82%A4%EC%B9%9C%20%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b9e9b328",
+   "name": "팔레드신",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 해운대해변로 292 (중동) 그랜드조선부산 호텔 5층",
+   "phone": null,
+   "hours": "12:00~21:30 (브레이크 타임 14:30~18:00)",
+   "breakTime": "브레이크 타임 14:30~18:00",
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%94%EB%A0%88%EB%93%9C%EC%8B%A0%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4f3e6b6c",
+   "name": "펠앤콜",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8E%A0%EC%95%A4%EC%BD%9C%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-6883f15b",
+   "name": "펠트커피(청계천점)",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8E%A0%ED%8A%B8%EC%BB%A4%ED%94%BC%28%EC%B2%AD%EA%B3%84%EC%B2%9C%EC%A0%90%29%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0d49dd5b",
+   "name": "폴앤폴리나",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8F%B4%EC%95%A4%ED%8F%B4%EB%A6%AC%EB%82%98%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c730c3d1",
+   "name": "프레드므아청담",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "샌드위치",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025,
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ],
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%94%84%EB%A0%88%EB%93%9C%EB%AF%80%EC%95%84%EC%B2%AD%EB%8B%B4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-67d63a26",
+   "name": "프릳츠",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%94%84%EB%A6%B3%EC%B8%A0%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c3dd3a58",
+   "name": "피에트라",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%94%BC%EC%97%90%ED%8A%B8%EB%9D%BC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7cc34a3b",
+   "name": "피오또",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": "이탤리언 컨템퍼러리",
+   "address": "부산광역시 해운대구 달맞이길117번가길 219 (중동) 에케 2층 H호",
+   "phone": null,
+   "hours": "17:00~22:00",
+   "breakTime": null,
+   "closedDays": "매주 월·화요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%94%BC%EC%98%A4%EB%98%90%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f08d1e64",
+   "name": "하레마",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 마린시티2로 33 (우동) 해운대두산위브더제니스 지하 1층 106호",
+   "phone": null,
+   "hours": "수요일 17:00~22:00 / 목~일 12:00~22:00",
+   "breakTime": null,
+   "closedDays": "매주 월·화요일 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%98%EB%A0%88%EB%A7%88%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b2d442cc",
+   "name": "합",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "서울",
+   "area": "",
+   "cuisine": "카페·디저트",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/577",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-29f5adc7",
+   "name": "해운대암소갈비집",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": null,
+   "address": "부산광역시 해운대구 해운대해변로 333 (중동)",
+   "phone": null,
+   "hours": "11:30~22:00 (브레이크 타임 15:00~17:00)",
+   "breakTime": "브레이크 타임 15:00~17:00",
+   "closedDays": "명절 연휴 휴무",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%EC%95%94%EC%86%8C%EA%B0%88%EB%B9%84%EC%A7%91%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a9883aed",
+   "name": "히떼로스터리강서점",
+   "distinction": "2리본",
+   "latestDistinction": "2리본",
+   "ribbon": 2,
+   "region": "부산",
+   "area": "부산 강서구",
+   "cuisine": null,
+   "address": "부산광역시 강서구 공항로 475 (대저2동) 2층",
+   "phone": null,
+   "hours": "10:00~20:00 (마지막 주문 19:00)",
+   "breakTime": null,
+   "closedDays": "연중무휴",
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "2리본"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%9E%88%EB%96%BC%EB%A1%9C%EC%8A%A4%ED%84%B0%EB%A6%AC%EA%B0%95%EC%84%9C%EC%A0%90%20%EB%B6%80%EC%82%B0%20%EA%B0%95%EC%84%9C%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/637",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-d181dca4",
+   "name": "가온가옥",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "모던한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EA%B0%80%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1efce5c0",
+   "name": "노뜨르",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "프렌치비스트로",
+   "address": "서울 강남구 선릉로155길 13",
+   "phone": null,
+   "hours": "18:00 ~ 23:30",
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/2078649255",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-42bff100",
+   "name": "누와",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "일반중식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%88%84%EC%99%80%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-29c6b045",
+   "name": "바카라바서울",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "위스키바",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B0%94%EC%B9%B4%EB%9D%BC%EB%B0%94%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c23f0818",
+   "name": "번들",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "우드파이어그릴",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B2%88%EB%93%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f5c51e8a",
+   "name": "베수비오",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "이탈리아식",
+   "address": "서울 중구 다산로24길 28",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1018077796",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-fafbe750",
+   "name": "보타르가비노",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "이탈리아식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%ED%83%80%EB%A5%B4%EA%B0%80%EB%B9%84%EB%85%B8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2b7dcc12",
+   "name": "붓처스피어(삼성점)",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "스테이크",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B6%93%EC%B2%98%EC%8A%A4%ED%94%BC%EC%96%B4%28%EC%82%BC%EC%84%B1%EC%A0%90%29%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0a53474a",
+   "name": "사피드서울",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "컨템포러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%AC%ED%94%BC%EB%93%9C%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9a1ecfe4",
+   "name": "스이",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "컨템포러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%9D%B4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3f22f18c",
+   "name": "아라유",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "가이세키",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EB%9D%BC%EC%9C%A0%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3bd6c07f",
+   "name": "아사달",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "모던한식",
+   "address": "서울 종로구 세종대로 178",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/2034393096",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1a9fea74",
+   "name": "언페이지",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "커피전문점",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%96%B8%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2024769b",
+   "name": "컴플레",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "컨템포러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%BB%B4%ED%94%8C%EB%A0%88%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f39e62ed",
+   "name": "콩두50",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "모던한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%BD%A9%EB%91%9050%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1c9fbfd4",
+   "name": "텐쇼2018",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "덴푸라",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%85%90%EC%87%BC2018%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-55717c8c",
+   "name": "티티그릴",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "태국식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8B%B0%ED%8B%B0%EA%B7%B8%EB%A6%B4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-686824cf",
+   "name": "파블로그릴앤바",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "그릴",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2027
+   ],
+   "latestYear": 2027,
+   "distinctionByYear": {
+    "2027": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%8C%EB%B8%94%EB%A1%9C%EA%B7%B8%EB%A6%B4%EC%95%A4%EB%B0%94%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/675",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-13ce3b18",
+   "name": "기와강",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "코리안 컨템퍼러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%B0%EC%99%80%EA%B0%95%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1e6bcdeb",
+   "name": "리틀앤머치",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "베이커리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A6%AC%ED%8B%80%EC%95%A4%EB%A8%B8%EC%B9%98%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-01550315",
+   "name": "묵정서울",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "뉴코리안",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AC%B5%EC%A0%95%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5c17828c",
+   "name": "비움",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "모던한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%84%EC%9B%80%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b8301006",
+   "name": "스미스앤월렌스키",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "스테이크",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EB%AF%B8%EC%8A%A4%EC%95%A4%EC%9B%94%EB%A0%8C%EC%8A%A4%ED%82%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e1110051",
+   "name": "스시고킨",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EA%B3%A0%ED%82%A8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-21787c2a",
+   "name": "칠흑",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "돼지고기구이",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%B9%A0%ED%9D%91%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-cc51c3dc",
+   "name": "파티세리뮤흐",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "디저트전문점",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%8C%ED%8B%B0%EC%84%B8%EB%A6%AC%EB%AE%A4%ED%9D%90%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0ae567b8",
+   "name": "하쿠시",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "일식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%98%EC%BF%A0%EC%8B%9C%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c4e282bc",
+   "name": "히노츠키",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "가이세키",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2026
+   ],
+   "latestYear": 2026,
+   "distinctionByYear": {
+    "2026": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%9E%88%EB%85%B8%EC%B8%A0%ED%82%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/572",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-98da9288",
+   "name": "꼴라쥬",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "프렌치 컨템퍼러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%BC%B4%EB%9D%BC%EC%A5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f4a6dc72",
+   "name": "달리아다이닝",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "비건",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%AC%EB%A6%AC%EC%95%84%EB%8B%A4%EC%9D%B4%EB%8B%9D%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4588ee74",
+   "name": "레스토랑산",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "이노베이티브",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%EC%82%B0%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4ce60e03",
+   "name": "미가키",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "가이세키",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AF%B8%EA%B0%80%ED%82%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f3691fc5",
+   "name": "뻬를라",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "피자",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%BB%AC%EB%A5%BC%EB%9D%BC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-54256a74",
+   "name": "산로",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "가이세키",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%B0%EB%A1%9C%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-820b5f3d",
+   "name": "스시사이토쥬욘",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%82%AC%EC%9D%B4%ED%86%A0%EC%A5%AC%EC%9A%98%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1d0fc220",
+   "name": "이드커피",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "커피전문점",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%EB%93%9C%EC%BB%A4%ED%94%BC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3da05bdb",
+   "name": "이테르라클라스",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "이탈리아식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%ED%85%8C%EB%A5%B4%EB%9D%BC%ED%81%B4%EB%9D%BC%EC%8A%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a5a1f5ab",
+   "name": "키라메키",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "가이세키",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%82%A4%EB%9D%BC%EB%A9%94%ED%82%A4%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2ba7ed0c",
+   "name": "포노부오노",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "",
+   "cuisine": "이탈리아식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2025
+   ],
+   "latestYear": 2025,
+   "distinctionByYear": {
+    "2025": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8F%AC%EB%85%B8%EB%B6%80%EC%98%A4%EB%85%B8%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/471",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-8676a241",
+   "name": "더형제",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "생선회",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%98%95%EC%A0%9C%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0190f16a",
+   "name": "떼르드카페",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "커피전문점",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%96%BC%EB%A5%B4%EB%93%9C%EC%B9%B4%ED%8E%98%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1ae7d074",
+   "name": "레귬",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "비건",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A0%88%EA%B7%AC%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ac9b470d",
+   "name": "로스옥한남점",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "용산구",
+   "cuisine": "소고기구이",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A1%9C%EC%8A%A4%EC%98%A5%ED%95%9C%EB%82%A8%EC%A0%90%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e438d998",
+   "name": "로익스커피",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "마포구",
+   "cuisine": "커피전문점",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A1%9C%EC%9D%B5%EC%8A%A4%EC%BB%A4%ED%94%BC%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-07524469",
+   "name": "리알토",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "이탈리아식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A6%AC%EC%95%8C%ED%86%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-75ff7a9b",
+   "name": "버치커피",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "성동구",
+   "cuisine": "커피전문점",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B2%84%EC%B9%98%EC%BB%A4%ED%94%BC%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1290ec66",
+   "name": "부르",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템포러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B6%80%EB%A5%B4%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-41fa804d",
+   "name": "부어끄",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "모던한식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B6%80%EC%96%B4%EB%81%84%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e10d1593",
+   "name": "블그레",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "모던한식",
+   "address": "서울 강남구 논현로175길 101-4",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B8%94%EA%B7%B8%EB%A0%88%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-89d6fb2b",
+   "name": "살롱뒤부케",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "와인바",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%B4%EB%A1%B1%EB%92%A4%EB%B6%80%EC%BC%80%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-59f2144b",
+   "name": "스시성북",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "성북구",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%84%B1%EB%B6%81%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9296cabd",
+   "name": "아츠클럽서울",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "다이닝바",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EC%B8%A0%ED%81%B4%EB%9F%BD%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3ea6cdb0",
+   "name": "에이프릴커피",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "용산구",
+   "cuisine": "커피전문점",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%97%90%EC%9D%B4%ED%94%84%EB%A6%B4%EC%BB%A4%ED%94%BC%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ca99514c",
+   "name": "영동포차나",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "태국식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%81%EB%8F%99%ED%8F%AC%EC%B0%A8%EB%82%98%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ebda04f0",
+   "name": "이목스모크다이닝",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "바비큐",
+   "address": "서울 강남구 압구정로2길 6",
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%EB%AA%A9%EC%8A%A4%EB%AA%A8%ED%81%AC%EB%8B%A4%EC%9D%B4%EB%8B%9D%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c71af1de",
+   "name": "이스트",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템퍼러리",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "영업중",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%EC%8A%A4%ED%8A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-95e72739",
+   "name": "정대",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "스시",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EB%8C%80%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-d378716b",
+   "name": "캐롤스",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "송파구",
+   "cuisine": "미국식",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%BA%90%EB%A1%A4%EC%8A%A4%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3a80ffdc",
+   "name": "퍼센트아라비카커피",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "커피전문점",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8D%BC%EC%84%BC%ED%8A%B8%EC%95%84%EB%9D%BC%EB%B9%84%EC%B9%B4%EC%BB%A4%ED%94%BC%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-59943e88",
+   "name": "피라타",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "그릴",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%94%BC%EB%9D%BC%ED%83%80%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-95332df2",
+   "name": "휴135다온반상",
+   "distinction": "새 맛집",
+   "latestDistinction": "새 맛집",
+   "ribbon": 0,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "솥밥",
+   "address": null,
+   "phone": null,
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "years": [
+    2024
+   ],
+   "latestYear": 2024,
+   "distinctionByYear": {
+    "2024": [
+     "새 맛집"
+    ]
+   },
+   "status": "확인필요",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%9C%B4135%EB%8B%A4%EC%98%A8%EB%B0%98%EC%83%81%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "sourceUrl": "https://www.bluer.co.kr/magazine/366",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  }
+ ]
+}

@@ -1,0 +1,4822 @@
+{
+ "meta": {
+  "title": "미쉐린 가이드 서울 & 부산 — 공식 발표 기준",
+  "source": "https://guide.michelin.com/kr/ko",
+  "officialSearchUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+  "lastChecked": "2026-12-24",
+  "editions": "2020~2026 스타(3·2·1스타) 전체 공개 명단 + 빕 구르망 2020·2022·2024·2026 공개분(2026년 71곳 전체 포함)",
+  "note": "2027년판은 2026년 8·11월 선공개 6곳만 공개(스타 등급 미발표)되어 수록하지 않았습니다. 부산은 2024년판부터 포함. 폐업 확인된 식당(가온·코지마·소설한남·다이닝 인 스페이스)은 제외.",
+  "totalRestaurants": 170,
+  "byDistinction": {
+   "3스타": 3,
+   "2스타": 10,
+   "1스타": 51,
+   "빕 구르망": 106
+  },
+  "latest2026ByDistinction": {
+   "2스타": 10,
+   "3스타": 1,
+   "1스타": 34,
+   "빕 구르망": 71
+  },
+  "byYear": {
+   "2020": 72,
+   "2021": 30,
+   "2022": 45,
+   "2023": 32,
+   "2024": 106,
+   "2025": 38,
+   "2026": 116
+  }
+ },
+ "restaurants": [
+  {
+   "id": "aw-8555f15c",
+   "name": "라연",
+   "distinction": "3스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "한식",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "3스타",
+    "2021": "3스타",
+    "2022": "3스타",
+    "2023": "2스타",
+    "2024": "2스타",
+    "2025": "2스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/la-yeon",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EC%97%B0%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-84520e3c",
+   "name": "모수서울",
+   "distinction": "3스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "용산구",
+   "cuisine": "모던 요리",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "2스타",
+    "2021": "2스타",
+    "2022": "2스타",
+    "2023": "3스타",
+    "2024": "3스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mosu",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A8%EC%88%98%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3c6e2d3a",
+   "name": "밍글스",
+   "distinction": "3스타",
+   "latestDistinction": "3스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "한식",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "2스타",
+    "2021": "2스타",
+    "2022": "2스타",
+    "2023": "2스타",
+    "2024": "2스타",
+    "2025": "3스타",
+    "2026": "3스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mingles",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/35215752",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2a324a8f",
+   "name": "권숙수",
+   "distinction": "2스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "한식",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "2스타",
+    "2021": "2스타",
+    "2022": "2스타",
+    "2023": "2스타",
+    "2024": "2스타",
+    "2025": "2스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/kwonsooksoo",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B6%8C%EC%88%99%EC%88%98%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ec7e3a7a",
+   "name": "레스토랑알렌",
+   "distinction": "2스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2023": "1스타",
+    "2024": "2스타",
+    "2025": "2스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/restaurant-allen",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%EC%95%8C%EB%A0%8C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9a9bfa31",
+   "name": "미토우",
+   "distinction": "2스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "일식",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "2스타",
+    "2025": "2스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mitou",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AF%B8%ED%86%A0%EC%9A%B0%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2700c021",
+   "name": "소수헌",
+   "distinction": "2스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "스시",
+   "years": [
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2025": "1스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/sosuheon",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EC%88%98%ED%97%8C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-692945be",
+   "name": "스와니예",
+   "distinction": "2스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "2스타",
+    "2024": "2스타",
+    "2025": "2스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/soigne",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%99%80%EB%8B%88%EC%98%88%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9c50d592",
+   "name": "알라프리마",
+   "distinction": "2스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "이노베이티브",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "2스타",
+    "2021": "2스타",
+    "2022": "2스타",
+    "2023": "2스타",
+    "2024": "2스타",
+    "2025": "2스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/alla-prima",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%8C%EB%9D%BC%ED%94%84%EB%A6%AC%EB%A7%88%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-178f9a4e",
+   "name": "에빗",
+   "distinction": "2스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "이노베이티브",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "2스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/evett",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%97%90%EB%B9%97%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-965e5f73",
+   "name": "정식당",
+   "distinction": "2스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "2스타",
+    "2021": "2스타",
+    "2022": "2스타",
+    "2023": "2스타",
+    "2024": "2스타",
+    "2025": "2스타",
+    "2026": "2스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jungsik511965",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EC%8B%9D%EB%8B%B9%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a8de1f6e",
+   "name": "임프레션",
+   "distinction": "2스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2021,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "2스타",
+    "2021": "2스타",
+    "2024": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9E%84%ED%94%84%EB%A0%88%EC%85%98%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-cb932f8c",
+   "name": "주옥",
+   "distinction": "2스타",
+   "latestDistinction": "2스타",
+   "latestYear": 2023,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "뉴코리안",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "2스타",
+    "2023": "2스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A3%BC%EC%98%A5%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-96969902",
+   "name": "가겐",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "일식",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gaggen",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/1618063021",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f100d33e",
+   "name": "강민철레스토랑",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "프렌치 컨템퍼러리",
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/kang-minchul-restaurant",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%95%EB%AF%BC%EC%B2%A0%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-50fc447e",
+   "name": "고료리켄",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/goryori-ken",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%A0%EB%A3%8C%EB%A6%AC%EC%BC%84%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7c5c1816",
+   "name": "기가스",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "지중해식",
+   "years": [
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gigas",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%B0%EA%B0%80%EC%8A%A4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-13ce3b18",
+   "name": "기와강",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "코리안 컨템퍼러리",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/giwakang",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%B0%EC%99%80%EA%B0%95%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-98da9288",
+   "name": "꼴라쥬",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "프렌치 컨템퍼러리",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/collage",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%BC%B4%EB%9D%BC%EC%A5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-28324dfc",
+   "name": "뚜뚜아멍",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "프렌치",
+   "years": [
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/tutoiement",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9A%9C%EB%9A%9C%EC%95%84%EB%A9%8D%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-12e0dec7",
+   "name": "라망시크레",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/l-amant-secret",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EB%A7%9D%EC%8B%9C%ED%81%AC%EB%A0%88%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9f136ba1",
+   "name": "라미띠에",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "프렌치",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/l-amitie",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9D%BC%EB%AF%B8%EB%9D%A0%EC%97%90%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1ae7d074",
+   "name": "레귬",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "비건",
+   "years": [
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/legume",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A0%88%EA%B7%AC%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4588ee74",
+   "name": "레스토랑산",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "이노베이티브",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/san",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%EC%82%B0%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5d55286c",
+   "name": "레스토랑주은",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "한식",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/restaurant-jueun",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%EC%A3%BC%EC%9D%80%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1c4d488c",
+   "name": "르도헤",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": "코리안 컨템퍼러리",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/le-dorer",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A5%B4%EB%8F%84%ED%97%A4%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "hours": "12:30~22:00 (브레이크 타임 14:30~17:00)",
+   "breakTime": "브레이크 타임 14:30~17:00",
+   "closedDays": "매주 월·화요일 휴무",
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b3cc2ef8",
+   "name": "모리",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": "일식",
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/mori",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A8%EB%A6%AC%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-62b26891",
+   "name": "무니",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "일식",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/muni",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AC%B4%EB%8B%88%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-47826eac",
+   "name": "무오키",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/muoki",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AC%B4%EC%98%A4%ED%82%A4%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-d691e127",
+   "name": "비채나",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "한식",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/bicena",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%84%EC%B1%84%EB%82%98%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-21f89dac",
+   "name": "빈호",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/vinho",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%88%ED%98%B8%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0591d5c5",
+   "name": "세븐스도어",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "코리안 컨템퍼러리",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/7th-door",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%84%B8%EB%B8%90%EC%8A%A4%EB%8F%84%EC%96%B4%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-981cafdc",
+   "name": "소울",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/soul-dining",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EC%9A%B8%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-38812c1e",
+   "name": "솔밤",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/solbam",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%94%EB%B0%A4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e9d492e6",
+   "name": "스시마츠모토",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "스시",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/sushi-matsumoto-1195338",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EB%A7%88%EC%B8%A0%EB%AA%A8%ED%86%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f7298181",
+   "name": "스시카네사카",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "스시",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/sushi-kanesaka-1244365",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%B9%B4%EB%84%A4%EC%82%AC%EC%B9%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-907490b7",
+   "name": "에스콘디도",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "멕시칸",
+   "years": [
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/escondido",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%97%90%EC%8A%A4%EC%BD%98%EB%94%94%EB%8F%84%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ce9f3dee",
+   "name": "온지음",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "한식",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/onjium",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A8%EC%A7%80%EC%9D%8C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-26a987bb",
+   "name": "유유안",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "중식",
+   "years": [
+    2020,
+    2021,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yu-yuan",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9C%A0%EC%9C%A0%EC%95%88%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a93679ad",
+   "name": "윤서울",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "한식",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yun",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9C%A4%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c71af1de",
+   "name": "이스트",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/y-east",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%EC%8A%A4%ED%8A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1c9c9905",
+   "name": "이타닉가든",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "코리안 컨템퍼러리",
+   "years": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/eatanic-garden",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%ED%83%80%EB%8B%89%EA%B0%80%EB%93%A0%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e57783e1",
+   "name": "익스퀴진",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/exquisine",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B5%EC%8A%A4%ED%80%B4%EC%A7%84%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2461fe11",
+   "name": "제로컴플렉스",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "중구",
+   "cuisine": "이노베이티브",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/zero-complex",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EB%A1%9C%EC%BB%B4%ED%94%8C%EB%A0%89%EC%8A%A4%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-cd799a05",
+   "name": "팔레트",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": "컨템퍼러리",
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/palate",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%94%EB%A0%88%ED%8A%B8%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7cc34a3b",
+   "name": "피오또",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "부산 해운대구",
+   "cuisine": "이탤리언 컨템퍼러리",
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "1스타",
+    "2025": "1스타",
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/fiotto",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%94%BC%EC%98%A4%EB%98%90%20%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC",
+   "hours": "17:00~22:00",
+   "breakTime": null,
+   "closedDays": "매주 월·화요일 휴무",
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0ae567b8",
+   "name": "하쿠시",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "일식",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/hakusi",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%98%EC%BF%A0%EC%8B%9C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-07f6d05f",
+   "name": "하네",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2025,
+   "region": "서울",
+   "area": "",
+   "cuisine": "스시",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "distinctionByYear": {
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타",
+    "2025": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%98%EB%84%A4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://www.newswire.co.kr/newsRead.php?no=935275",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-30261df2",
+   "name": "호빈",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2025,
+   "region": "서울",
+   "area": "",
+   "cuisine": "중식",
+   "years": [
+    2024,
+    2025
+   ],
+   "distinctionByYear": {
+    "2024": "1스타",
+    "2025": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%98%B8%EB%B9%88%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-unveils-seoul-and-busan-2024-selections-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e9b3a527",
+   "name": "코자차",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "강남구",
+   "cuisine": "이노베이티브퀴진",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "distinctionByYear": {
+    "2022": "1스타",
+    "2023": "1스타",
+    "2024": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%BD%94%EC%9E%90%EC%B0%A8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://www.newswire.co.kr/newsRead.php?no=935275",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-032af69b",
+   "name": "묘미",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2023,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AC%98%EB%AF%B8%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f658f9a9",
+   "name": "일판",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2023,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2023
+   ],
+   "distinctionByYear": {
+    "2023": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%BC%ED%8C%90%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/michelin_guide_seoul_2023_selection_announcement",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-71824fca",
+   "name": "피에르가니에르",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2023,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타",
+    "2023": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%94%BC%EC%97%90%EB%A5%B4%EA%B0%80%EB%8B%88%EC%97%90%EB%A5%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c4dfdc63",
+   "name": "떼레노",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2022,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2021,
+    2022
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%96%BC%EB%A0%88%EB%85%B8%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-6d9d8b7a",
+   "name": "스시상현",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2022,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2022
+   ],
+   "distinctionByYear": {
+    "2022": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EC%8B%9C%EC%83%81%ED%98%84%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://www.newswire.co.kr/newsRead.php?no=935275",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-53179a9d",
+   "name": "오프레",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2022,
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "프랑스식",
+   "years": [
+    2020,
+    2021,
+    2022
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%ED%94%84%EB%A0%88%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2f957c90",
+   "name": "테이블포포",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2022,
+   "region": "서울",
+   "area": "서초구",
+   "cuisine": "이탈리아식",
+   "years": [
+    2020,
+    2021,
+    2022
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타",
+    "2022": "1스타"
+   },
+   "status": "영업중",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%85%8C%EC%9D%B4%EB%B8%94%ED%8F%AC%ED%8F%AC%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-27c3c37a",
+   "name": "보트르메종",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2021,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2021
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B3%B4%ED%8A%B8%EB%A5%B4%EB%A9%94%EC%A2%85%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-670e9458",
+   "name": "스테이",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2021,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2021
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-fbc8f019",
+   "name": "품",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2021,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2021
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%92%88%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-641a024b",
+   "name": "한식공간",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2021,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "모던한식",
+   "years": [
+    2020,
+    2021
+   ],
+   "distinctionByYear": {
+    "2020": "1스타",
+    "2021": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%9C%EC%8B%9D%EA%B3%B5%EA%B0%84%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-465c1779",
+   "name": "곳간",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%B3%EA%B0%84%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c3d2f990",
+   "name": "다이닝인스페이스",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "종로구",
+   "cuisine": "프랑스식",
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EB%8B%9D%EC%9D%B8%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-6e304d31",
+   "name": "도사",
+   "distinction": "1스타",
+   "latestDistinction": "1스타",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "1스타"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8F%84%EC%82%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9905ce03",
+   "name": "3대삼계장인",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "삼계탕",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/3rd-samgyetang",
+   "naverMapUrl": "https://map.naver.com/p/search/3%EB%8C%80%EC%82%BC%EA%B3%84%EC%9E%A5%EC%9D%B8%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-d90f7cda",
+   "name": "개성만두궁",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "만두",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gaeseong-mandu-koong",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B0%9C%EC%84%B1%EB%A7%8C%EB%91%90%EA%B6%81%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0e21cd9d",
+   "name": "게방식당",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "게장",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gebang-sikdang",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B2%8C%EB%B0%A9%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9efbf934",
+   "name": "계월",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "곰탕",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/kyewol-gomtang",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%84%EC%9B%94%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3de635fb",
+   "name": "고사리익스프레스",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "비건",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gosari-express",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%A0%EC%82%AC%EB%A6%AC%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9e43f8b9",
+   "name": "곰탕랩",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "곰탕",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/gomtang-lab",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%B0%ED%83%95%EB%9E%A9%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3d2c7edc",
+   "name": "교다이야",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "우동",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/kyodaiya",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B5%90%EB%8B%A4%EC%9D%B4%EC%95%BC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-68c655e6",
+   "name": "금돼지식당",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "바비큐",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/geumdwaeji-sikdang",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/37869877",
+   "hours": "11:30 ~ 23:00",
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2699d959",
+   "name": "꿉당",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "바비큐",
+   "years": [
+    2022,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2022": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/ggupdang",
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%BF%89%EB%8B%B9%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-bdf65904",
+   "name": "나가하마만게츠",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "라멘",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/nagahama-mangetsu",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%82%98%EA%B0%80%ED%95%98%EB%A7%88%EB%A7%8C%EA%B2%8C%EC%B8%A0%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4bb8633d",
+   "name": "뉴러우멘관즈",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "타이완",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/niurou-mian-guan-zi",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%89%B4%EB%9F%AC%EC%9A%B0%EB%A9%98%EA%B4%80%EC%A6%88%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-12a63041",
+   "name": "능동미나리",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "곰탕",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/neungdong-minari",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-643adfbd",
+   "name": "니시무라멘",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "라멘",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/nishimuramen",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%88%EC%8B%9C%EB%AC%B4%EB%9D%BC%EB%A9%98%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-71ef6821",
+   "name": "담택",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "라멘",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/damtaek",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%B4%ED%83%9D%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a2901221",
+   "name": "대성집",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "도가니탕",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/daesungjip",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8C%80%EC%84%B1%EC%A7%91%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5ab441ca",
+   "name": "동경밥상",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "부산 수영구",
+   "cuisine": "장어",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/tokyo-babsang",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8F%99%EA%B2%BD%EB%B0%A5%EC%83%81%20%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC",
+   "hours": "11:30~21:00 (브레이크 타임 15:00~17:30)",
+   "breakTime": "브레이크 타임 15:00~17:30",
+   "closedDays": "연중무휴",
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e09a44e2",
+   "name": "마포옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "설렁탕",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mapo-ok",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A7%88%ED%8F%AC%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0d77c65e",
+   "name": "만두집",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "만두",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mandujip",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A7%8C%EB%91%90%EC%A7%91%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1eb78d10",
+   "name": "맷돌",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "멕시칸",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mattdol",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A7%B7%EB%8F%8C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-32e91c2b",
+   "name": "면서울",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "국수",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/myeon-seoul",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A9%B4%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-62306d5d",
+   "name": "뫼밀집",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "메밀국수",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/moemiljip",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AB%BC%EB%B0%80%EC%A7%91%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-36b308c7",
+   "name": "미진",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "메밀국수",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mijin",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AF%B8%EC%A7%84%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ed9ace7e",
+   "name": "미필담",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "만두",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/mipildam",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AF%B8%ED%95%84%EB%8B%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-97825a39",
+   "name": "바오하우스",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "타이완",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/bao-haus",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B0%94%EC%98%A4%ED%95%98%EC%9A%B0%EC%8A%A4%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-108fbb8f",
+   "name": "백일평냉",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "냉면",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/100-1-pyeongnaeng",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B0%B1%EC%9D%BC%ED%8F%89%EB%83%89%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-e0ad9f3e",
+   "name": "베이스이즈나이스",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "베지테리안",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/base-is-nice",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B2%A0%EC%9D%B4%EC%8A%A4%EC%9D%B4%EC%A6%88%EB%82%98%EC%9D%B4%EC%8A%A4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0a6170dc",
+   "name": "부다면옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "냉면",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/buda-myeonoak",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B6%80%EB%8B%A4%EB%A9%B4%EC%98%A5%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-562299d1",
+   "name": "비비재",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "비빔밥",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/bibijae",
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B9%84%EB%B9%84%EC%9E%AC%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5a480a1d",
+   "name": "사루카메",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "라멘",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/sarukame",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%AC%EB%A3%A8%EC%B9%B4%EB%A9%94%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ddebb3bd",
+   "name": "삼청동수제비",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "수제비",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/samcheongdong-sujebi",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%82%BC%EC%B2%AD%EB%8F%99%EC%88%98%EC%A0%9C%EB%B9%84%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7a0e5a0f",
+   "name": "서교난면방",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "국수",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/seokyonanmyunbang",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%84%9C%EA%B5%90%EB%82%9C%EB%A9%B4%EB%B0%A9%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4af8297c",
+   "name": "서령",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "메밀국수",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/seoryung",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%84%9C%EB%A0%B9%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-65086380",
+   "name": "소바키리스즈",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "소바",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/sobakeeri-suzu",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EB%B0%94%ED%82%A4%EB%A6%AC%EC%8A%A4%EC%A6%88%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5c2253b5",
+   "name": "송헌집",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "한식",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/songheonjip",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%A1%ED%97%8C%EC%A7%91%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7301c1be",
+   "name": "슌사이쿠보",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "장어",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/shunsai-kubo",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%8C%EC%82%AC%EC%9D%B4%EC%BF%A0%EB%B3%B4%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c87d1186",
+   "name": "스바루",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "소바",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/subaru",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%8A%A4%EB%B0%94%EB%A3%A8%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a1dd3a72",
+   "name": "아르프",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "비건",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/arp",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%84%EB%A5%B4%ED%94%84%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-648c7431",
+   "name": "안덕",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "한식",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/andeok",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%88%EB%8D%95%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-64afebc6",
+   "name": "안목",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "돼지국밥",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/anmok",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%88%EB%AA%A9%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a00017af",
+   "name": "안암",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "돼지국밥",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/anam",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%88%EC%95%94%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a506400f",
+   "name": "알트에이",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "비건",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/alt-a",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%8C%ED%8A%B8%EC%97%90%EC%9D%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-82ccb3b5",
+   "name": "야키토리온정",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "야키토리",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/yakitori-onjung",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%95%BC%ED%82%A4%ED%86%A0%EB%A6%AC%EC%98%A8%EC%A0%95%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5bcd3c9e",
+   "name": "양양메밀막국수",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "메밀국수",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yangyang-memil-makguksu",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%96%91%EB%A9%94%EB%B0%80%EB%A7%89%EA%B5%AD%EC%88%98%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2550b8c4",
+   "name": "역전회관",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "불고기",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yukjeon-hoekwan",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%97%AD%EC%A0%84%ED%9A%8C%EA%B4%80%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-70d24203",
+   "name": "오레노라멘",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "라멘",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/oreno-ramen",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%EB%A0%88%EB%85%B8%EB%9D%BC%EB%A9%98%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-640c3163",
+   "name": "오일제",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "한식",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/oilje",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%EC%9D%BC%EC%A0%9C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2bcef5ee",
+   "name": "옥돌현옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "냉면",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/okdol-heyonok",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A5%EB%8F%8C%ED%98%84%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-7cd18dfd",
+   "name": "옥동식",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "돼지국밥",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/okdongsik",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A5%EB%8F%99%EC%8B%9D%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-31452084",
+   "name": "용금옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "추어탕",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yonggeumok",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/12968683",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-eab3e715",
+   "name": "우래옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "냉면",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/woo-lae-oak",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9A%B0%EB%9E%98%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-745bcf69",
+   "name": "유림면",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "메밀국수",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/yurimmyeon",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9C%A0%EB%A6%BC%EB%A9%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-11778b4a",
+   "name": "유한",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "타이",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/youhan",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9C%A0%ED%95%9C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-739275fb",
+   "name": "임병주산동칼국수",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "칼국수",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/limbyungjoo-sandong-kalguksu",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9E%84%EB%B3%91%EC%A3%BC%EC%82%B0%EB%8F%99%EC%B9%BC%EA%B5%AD%EC%88%98%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-8b2991e4",
+   "name": "자하손만두",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "만두",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jaha-son-mandu",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9E%90%ED%95%98%EC%86%90%EB%A7%8C%EB%91%90%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1864df34",
+   "name": "정면",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "국수",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jeongmyeon",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EB%A9%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-aaad9072",
+   "name": "정인면옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "냉면",
+   "years": [
+    2020,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jungin-myeonok",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EC%9D%B8%EB%A9%B4%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-eb18d9a2",
+   "name": "정짓간",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "돼지국밥",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/jeongjitgan",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EC%A7%93%EA%B0%84%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-74cc41d9",
+   "name": "진진",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "중식",
+   "years": [
+    2020,
+    2022,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jin-jin",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EC%A7%84%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-8364676a",
+   "name": "코르파스타바",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "이탤리언",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/cor-pasta-bar",
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%BD%94%EB%A5%B4%ED%8C%8C%EC%8A%A4%ED%83%80%EB%B0%94%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-26a1d679",
+   "name": "평양집",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "만두",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/pyeongyangjip",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8F%89%EC%96%91%EC%A7%91%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-5c767838",
+   "name": "피리피리",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "타이",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/pili-pili",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%94%BC%EB%A6%AC%ED%94%BC%EB%A6%AC%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-cb0bd17a",
+   "name": "필동면옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "냉면",
+   "years": [
+    2020,
+    2022,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/pildong-myeonok",
+   "naverMapUrl": "https://map.naver.com/p/entry/place/11678838",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-72fb870f",
+   "name": "한월관",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "곰탕",
+   "years": [
+    2026
+   ],
+   "distinctionByYear": {
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/hanwolgwan",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%9C%EC%9B%94%EA%B4%80%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-540785a7",
+   "name": "할매집",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "한식",
+   "years": [
+    2020,
+    2022,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/halmaejip",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A0%EB%A7%A4%EC%A7%91%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c162a008",
+   "name": "합정옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "곰탕",
+   "years": [
+    2020,
+    2022,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/hapjeongok",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%A0%95%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-fb0ebe3e",
+   "name": "합천국밥집",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "돼지국밥",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/hapcheon-gukbapjip",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%A9%EC%B2%9C%EA%B5%AD%EB%B0%A5%EC%A7%91%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-13c02ada",
+   "name": "해목",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "부산",
+   "area": "",
+   "cuisine": "일식",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/busan-region/busan_1025838/restaurant/haemok",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%B4%EB%AA%A9%20%EB%B6%80%EC%82%B0",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-1a527638",
+   "name": "호라파",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "타이",
+   "years": [
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/horapa",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%98%B8%EB%9D%BC%ED%8C%8C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-055153db",
+   "name": "화해당",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "게장",
+   "years": [
+    2022,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2022": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/hwa-hae-dang",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%99%94%ED%95%B4%EB%8B%B9%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3ab48978",
+   "name": "황금콩밭",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "두부",
+   "years": [
+    2020,
+    2022,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/hwanggeum-kongbat",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%99%A9%EA%B8%88%EC%BD%A9%EB%B0%AD%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b1a575b0",
+   "name": "황생가칼국수",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2026,
+   "region": "서울",
+   "area": "",
+   "cuisine": "칼국수",
+   "years": [
+    2020,
+    2022,
+    2024,
+    2026
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망",
+    "2026": "빕 구르망"
+   },
+   "status": "영업중",
+   "michelinUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/hwangsaengga-kalguksu",
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%99%A9%EC%83%9D%EA%B0%80%EC%B9%BC%EA%B5%AD%EC%88%98%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3628441b",
+   "name": "계월곰탕",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B3%84%EC%9B%94%EA%B3%B0%ED%83%95%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-323bfc00",
+   "name": "광화문국밥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-95945203",
+   "name": "교양식사",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B5%90%EC%96%91%EC%8B%9D%EC%82%AC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b5a22f16",
+   "name": "구복만두",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B5%AC%EB%B3%B5%EB%A7%8C%EB%91%90%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ed40bdbc",
+   "name": "꽃,밥에피다",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2022,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%BD%83%2C%EB%B0%A5%EC%97%90%ED%94%BC%EB%8B%A4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4bbe5e96",
+   "name": "남포면옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%82%A8%ED%8F%AC%EB%A9%B4%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-751cd3ac",
+   "name": "담미옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%B4%EB%AF%B8%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9e415cda",
+   "name": "러브얼스",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%9F%AC%EB%B8%8C%EC%96%BC%EC%8A%A4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-789c5754",
+   "name": "만족오향족발",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A7%8C%EC%A1%B1%EC%98%A4%ED%96%A5%EC%A1%B1%EB%B0%9C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2069e9f6",
+   "name": "멘텐",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%A9%98%ED%85%90%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-0b12b3c3",
+   "name": "명동교자",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-06f5a519",
+   "name": "봉산옥",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B4%89%EC%82%B0%EC%98%A5%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4cf0d16b",
+   "name": "부촌육회",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%B6%80%EC%B4%8C%EC%9C%A1%ED%9A%8C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-c6c2d1ac",
+   "name": "소이연남마오",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%86%8C%EC%9D%B4%EC%97%B0%EB%82%A8%EB%A7%88%EC%98%A4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b9f9a0d2",
+   "name": "에그앤플라워",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%97%90%EA%B7%B8%EC%95%A4%ED%94%8C%EB%9D%BC%EC%9B%8C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-bddd4814",
+   "name": "우육면관",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9A%B0%EC%9C%A1%EB%A9%B4%EA%B4%80%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-f4255056",
+   "name": "원디그리노스",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9B%90%EB%94%94%EA%B7%B8%EB%A6%AC%EB%85%B8%EC%8A%A4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-2757a46e",
+   "name": "정육면체",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EC%9C%A1%EB%A9%B4%EC%B2%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a039e373",
+   "name": "진미평양냉면",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%A7%84%EB%AF%B8%ED%8F%89%EC%96%91%EB%83%89%EB%A9%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-07b6285b",
+   "name": "툭툭누들타이",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2022,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%88%AD%ED%88%AD%EB%88%84%EB%93%A4%ED%83%80%EC%9D%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9a73d382",
+   "name": "팀호완",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2024
+   ],
+   "distinctionByYear": {
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%80%ED%98%B8%EC%99%84%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3055bee9",
+   "name": "팩피",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2022,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%8C%A9%ED%94%BC%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ec584454",
+   "name": "하동관",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2022,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%98%EB%8F%99%EA%B4%80%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-995699cd",
+   "name": "현우동",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2024,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2022,
+    2024
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망",
+    "2024": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%98%84%EC%9A%B0%EB%8F%99%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-cfbd693d",
+   "name": "충무로쭈꾸미불고기",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2022,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2022
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%B6%A9%EB%AC%B4%EB%A1%9C%EC%AD%88%EA%BE%B8%EB%AF%B8%EB%B6%88%EA%B3%A0%EA%B8%B0%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-d8cc6e77",
+   "name": "피양콩할마니",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2022,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020,
+    2022
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망",
+    "2022": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%94%BC%EC%96%91%EC%BD%A9%ED%95%A0%EB%A7%88%EB%8B%88%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-a4ca329e",
+   "name": "금산제면소",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%EC%A0%9C%EB%A9%B4%EC%86%8C%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-b77dca4e",
+   "name": "목천집",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A9%EC%B2%9C%EC%A7%91%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-59fd50d5",
+   "name": "어메이징타이",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%96%B4%EB%A9%94%EC%9D%B4%EC%A7%95%ED%83%80%EC%9D%B4%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-3ac8a205",
+   "name": "오통영",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%98%A4%ED%86%B5%EC%98%81%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-ebc5f96a",
+   "name": "우육미엔",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9A%B0%EC%9C%A1%EB%AF%B8%EC%97%94%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-11121ee9",
+   "name": "이나니와요스케",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%EB%82%98%EB%8B%88%EC%99%80%EC%9A%94%EC%8A%A4%EC%BC%80%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-aa9edd0a",
+   "name": "이문설농탕",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": "노포·백년가게",
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%B4%EB%AC%B8%EC%84%A4%EB%86%8D%ED%83%95%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-4e5fa928",
+   "name": "일호식",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": null,
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%EC%9D%BC%ED%98%B8%EC%8B%9D%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  },
+  {
+   "id": "aw-9fe285a2",
+   "name": "한일관",
+   "distinction": "빕 구르망",
+   "latestDistinction": "빕 구르망",
+   "latestYear": 2020,
+   "region": "서울",
+   "area": "",
+   "cuisine": "노포·백년가게",
+   "years": [
+    2020
+   ],
+   "distinctionByYear": {
+    "2020": "빕 구르망"
+   },
+   "status": "확인필요",
+   "michelinUrl": null,
+   "naverMapUrl": "https://map.naver.com/p/search/%ED%95%9C%EC%9D%BC%EA%B4%80%20%EC%84%9C%EC%9A%B8",
+   "hours": null,
+   "breakTime": null,
+   "closedDays": null,
+   "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
+   "lastChecked": "2026-12-24",
+   "verified": true
+  }
+ ]
+}

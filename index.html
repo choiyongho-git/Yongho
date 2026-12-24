@@ -1176,6 +1176,54 @@
   .nb-note{margin:9px 2px 0; font-size:10.5px; color:var(--muted); line-height:1.5; word-break:keep-all}
   .nb-note b{color:var(--ink); font-weight:700}
 
+  /* ---------- 🎀 블루리본 · ⭐ 미쉐린 · 🏅 인증·방송 ---------- */
+  .awwrap .aw-banner{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:10px 12px; border-radius:14px; background:var(--blue-soft); margin:2px 0 9px}
+  .awwrap .aw-banner p{flex:1 1 100%; margin:0; font-size:11px; color:var(--ink); line-height:1.5; word-break:keep-all}
+  .awwrap .aw-banner a{display:inline-flex; align-items:center; padding:5px 10px; border-radius:999px; background:var(--sign); color:var(--sign-ink); font-size:11px; font-weight:800; text-decoration:none; white-space:nowrap}
+  .awwrap .awchips{display:flex; flex-wrap:wrap; gap:5px; min-width:0; flex:1}
+  .awwrap .awchips.scrollx{flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .awwrap .awchips.scrollx::-webkit-scrollbar{display:none}
+  .awwrap .awchip{flex:none; padding:6px 9px; border-radius:999px; border:1px solid var(--line); background:var(--card2); color:var(--ink); font-size:11.5px; font-weight:700; white-space:nowrap; line-height:1.3; min-height:30px}
+  .awwrap .awchip small{margin-left:3px; font-size:10px; font-weight:600; color:var(--muted)}
+  .awwrap .awchip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+  .awwrap .awchip[aria-pressed="true"] small{color:rgba(255,255,255,.65)}
+  [data-theme="dark"] .awwrap .awchip[aria-pressed="true"] small{color:rgba(9,11,18,.62)}
+  .awcard{margin-bottom:9px; border-radius:18px}
+  .awcard .body{padding:13px 14px 14px}
+  .aw-badges{display:flex; flex-wrap:wrap; align-items:center; gap:4px}
+  .aw-badge{display:inline-flex; align-items:center; gap:3px; padding:3px 8px; border-radius:999px; font-size:10.5px; font-weight:800; line-height:1.4; white-space:nowrap; border:1px solid transparent}
+  .aw-badge b{font-weight:800}
+  .aw-badge.guide{background:var(--blue-soft); color:var(--sign)}
+  .aw-badge.broadcast{background:var(--red-soft); color:var(--red)}
+  .aw-badge.youtube{background:var(--cafe-soft); color:var(--cafe)}
+  .aw-badge.public{background:var(--green-soft); color:var(--green)}
+  .aw-badge.more{background:var(--card2); color:var(--muted); border-color:var(--line); min-height:24px}
+  .awcard .namerow{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; margin-top:6px}
+  .awcard h3{font-size:17px; line-height:1.22; margin:0; word-break:keep-all; color:var(--ink)}
+  .aw-yearchip{font-size:10px; font-weight:800; color:var(--sign); background:var(--blue-soft); padding:2px 7px; border-radius:999px; white-space:nowrap}
+  .aw-meta{margin-top:4px; font-size:11px; color:var(--muted); font-weight:600; word-break:keep-all}
+  .aw-hours{margin-top:5px; font-size:11px; color:var(--ink); font-weight:600; line-height:1.45; word-break:keep-all}
+  .aw-hours small{display:block; font-size:10.5px; color:var(--muted); font-weight:500}
+  .aw-status{display:inline-flex; margin-top:5px; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:800; background:var(--cafe-soft); color:var(--cafe)}
+  .awlinks{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:9px}
+  .awlinks a{display:inline-flex; align-items:center; gap:4px; text-decoration:none; font-size:11px; font-weight:700; padding:7px 10px; border-radius:9px; border:1px solid var(--line); background:var(--card2); color:var(--ink); white-space:nowrap; min-height:34px}
+  .awlinks a.naver{background:#03C75A; border-color:#03C75A; color:#fff; font-weight:800}
+  .awlinks a.src{color:var(--sign); border-color:var(--line)}
+  .awmore-items{display:block; width:100%; margin:4px 0 2px; padding:11px 0; border-radius:14px; border:1px dashed var(--line); background:var(--card2); color:var(--ink); font-size:12px; font-weight:800}
+  .awfine{margin-top:10px; font-size:10.5px; color:var(--muted); line-height:1.55; word-break:keep-all}
+  /* iOS: 입력창 16px 확대 방지 · 가로 넘침 방지 */
+  html{overflow-x:clip; overscroll-behavior-x:none}
+  body{overflow-x:clip}
+  @media (max-width:768px){
+    .awwrap input, .awwrap select, .awwrap textarea,
+    .ytwrap .yt-search input, .ytsort{font-size:16px}
+    .awwrap .aw-search input{font-size:16px}
+    .awlinks a, .awwrap .awchip, .ytwrap .ytchip{min-height:44px}
+    .awlinks a{min-height:44px; padding-top:11px; padding-bottom:11px}
+    .awwrap .aw-banner a{min-height:44px; padding:0 14px}
+    .ytwrap .yt-search-x, .awwrap .aw-search-x{width:36px; height:36px}
+  }
+
 </style>
 </head>
 <body>
@@ -1205,6 +1253,9 @@
   <nav class="mainnav" id="mainNav" aria-label="주요 메뉴">
     <button type="button" class="mainnavbtn" data-act="nav-setup" data-nav="setup" aria-pressed="true">🏠 추천</button>
     <button type="button" class="mainnavbtn" data-act="open-youtuber" data-nav="youtuber" aria-pressed="false">📺 유튜버</button>
+    <button type="button" class="mainnavbtn" data-act="open-blueribbon" data-nav="blueribbon" aria-pressed="false">🎀 블루리본</button>
+    <button type="button" class="mainnavbtn" data-act="open-michelin" data-nav="michelin" aria-pressed="false">⭐ 미쉐린</button>
+    <button type="button" class="mainnavbtn" data-act="open-awards" data-nav="awards" aria-pressed="false">🏅 인증·방송</button>
     <button type="button" class="mainnavbtn" data-act="open-stay" data-nav="stay" aria-pressed="false">🏨 숙소</button>
     <button type="button" class="mainnavbtn" data-act="open-roulette" data-nav="roulette" aria-pressed="false">🎰 룰렛</button>
     <button type="button" class="mainnavbtn" data-act="open-ai" data-nav="ai" aria-pressed="false">✨ AI</button>
@@ -1227,6 +1278,9 @@
     <section id="s-saved" hidden></section>
     <section id="s-stay" hidden></section>
     <section id="s-youtuber" hidden></section>
+    <section id="s-blueribbon" hidden></section>
+    <section id="s-michelin" hidden></section>
+    <section id="s-awards" hidden></section>
   </main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -5978,6 +6032,312 @@ function renderYtResults(){
   box.innerHTML = items.map(function(it){ return ytCardHTML(it.s, it.d, ref); }).join('') + ytf;
 }
 
+
+/* ---------- 🎀 블루리본 · ⭐ 미쉐린 · 🏅 인증·방송 맛집 ---------- */
+var AW = {
+  loaded:false, loading:false, error:'', meta:null, restaurants:[], expanded:{},
+  views:{
+    blueribbon:{screen:'blueribbon', kind:'blueribbon', query:'', dist:'all', region:'all', year:'all', sort:'multi', limit:60},
+    michelin:{screen:'michelin', kind:'michelin', query:'', dist:'all', region:'all', year:'all', sort:'multi', limit:60},
+    awards:{screen:'awards', kind:'awards', query:'', dist:'all', cat:'all', label:'all', region:'all', year:'all', sort:'multi', limit:60}
+  }
+};
+var AW_YEARS = [2027,2026,2025,2024,2023,2022,2021,2020];
+function awView(kind){ return AW.views[kind] || AW.views.awards; }
+function awAllAwards(r){ return (r.awards || []).concat(r.mediaAppearances || []); }
+function awViewAwards(r, kind){
+  var all = awAllAwards(r);
+  if(kind === 'blueribbon') return all.filter(function(a){ return a.source === '블루리본 서베이'; });
+  if(kind === 'michelin') return all.filter(function(a){ return a.source === '미쉐린 가이드'; });
+  return all;
+}
+function awRegionLabel(r){ return r.region || '전국'; }
+function awBadgeHTML(r){
+  var all = awAllAwards(r);
+  var html = '', shown = 0, total = all.length;
+  var exp = !!AW.expanded[r.id];
+  all.forEach(function(a, i){
+    if(!exp && total > 2 && i >= 2) return;
+    var cls = a.category === '방송' ? 'broadcast' : (a.category === '유튜브' ? 'youtube' : (a.category === '공공인증' ? 'public' : 'guide'));
+    var icon = a.category === '방송' ? '📡' : (a.category === '유튜브' ? '📺' : (a.category === '공공인증' ? '🏅' : (a.source === '미쉐린 가이드' ? '⭐' : '🎀')));
+    var txt = '';
+    if(a.source === '블루리본 서베이') txt = '블루리본 ' + a.distinction;
+    else if(a.source === '미쉐린 가이드') txt = '미쉐린 ' + a.distinction;
+    else if(a.category === '공공인증') txt = a.label;
+    else txt = a.label;
+    html += '<span class="aw-badge '+cls+'" title="'+esc(a.source + ' · ' + a.distinction + ' · ' + (a.years||[]).join(', '))+'">'+icon+' <b>'+esc(txt)+'</b></span>';
+    shown++;
+  });
+  if(total > 2){
+    html += '<button type="button" class="aw-badge more" data-act="aw-badges" data-id="'+esc(r.id)+'" aria-expanded="'+(exp?'true':'false')+'">'+(exp ? '접기' : '+'+ (total - shown))+'</button>';
+  }
+  return html;
+}
+function awYearsLabel(r){
+  var ys = [];
+  awAllAwards(r).forEach(function(a){ (a.years || []).forEach(function(y){ if(ys.indexOf(y) < 0) ys.push(y); }); });
+  if(!ys.length) return '';
+  ys.sort(function(a,b){ return a-b; });
+  var mn = ys[0], mx = ys[ys.length-1];
+  return (mn === mx ? String(mn) : (mn + '~' + mx)) + ' · ' + ys.length + '년';
+}
+function awSourceLinks(r, kind){
+  var seen = {}, out = '';
+  awViewAwards(r, kind).forEach(function(a){
+    var key = a.source;
+    if(seen[key]) return; seen[key] = 1;
+    if(!a.sourceUrl) return;
+    var label = a.source === '미쉐린 가이드' ? '⭐ 미쉐린 공식' : (a.source === '블루리본 서베이' ? '🎀 블루리본 매거진' : (a.category === '유튜브' ? '▶ 유튜브 영상' : '📄 출처'));
+    out += '<a class="src" href="'+esc(a.sourceUrl)+'" target="_blank" rel="noopener">'+label+'</a>';
+  });
+  if(r.michelinUrl && kind !== 'blueribbon') out += '<a class="src" href="'+esc(r.michelinUrl)+'" target="_blank" rel="noopener">⭐ 미쉐린 상세</a>';
+  return out;
+}
+function awCardHTML(r, kind){
+  var metaBits = [];
+  metaBits.push(awRegionLabel(r) + (r.area ? ' ' + r.area : ''));
+  if(r.cuisine) metaBits.push(r.cuisine);
+  var hours = '';
+  if(r.hours){
+    hours = '<div class="aw-hours">🕒 '+esc(r.hours)+
+      (r.breakTime ? '<small>· '+esc(r.breakTime)+'</small>' : '')+
+      (r.closedDays ? '<small>· '+esc(r.closedDays)+'</small>' : '')+'</div>';
+  }
+  var yr = awYearsLabel(r);
+  var naver = '<a class="naver" href="'+esc(r.naverMapUrl || ('https://map.naver.com/p/search/' + encodeURIComponent(r.name)))+'" target="_blank" rel="noopener">'+pinIcon()+'네이버지도</a>';
+  var status = r.status === '확인필요' ? '<span class="aw-status" title="최근 공식 명단에 없어 영업 상태를 별도로 확인하지 못했어요">영업 상태 확인필요</span>' : '';
+  return '<div class="awcard spot" data-aw-id="'+esc(r.id)+'">'+
+    '<div class="body">'+
+      '<div class="aw-badges">'+awBadgeHTML(r)+'</div>'+
+      '<div class="namerow"><h3>'+esc(r.name)+'</h3>'+(yr ? '<span class="aw-yearchip">'+esc(yr)+'</span>' : '')+'</div>'+
+      '<div class="aw-meta">'+esc(metaBits.join(' · '))+'</div>'+
+      (r.address ? '<div class="ytaddr">'+esc(r.address)+(r.phone ? ' · ☎ '+esc(r.phone) : '')+'</div>' : '')+
+      hours + status +
+      '<div class="awlinks">'+naver+awSourceLinks(r, kind)+'</div>'+
+    '</div>'+
+  '</div>';
+}
+function awBannerHTML(kind){
+  if(kind === 'blueribbon'){
+    return '<div class="aw-banner"><p>🎀 <b>공식 매거진에 공개된 명단 기준</b> — 2020~2027년판 서울 3리본 · 2024~2027 새 맛집 · 2025~2026 전국 3리본 · 2026 전국 2리본(광역시)·서울 카페 디저트 2리본을 수록했어요. 1리본·2리본 전체(매년 수백~천 곳, 전체 2만 8천여 곳)는 블루리본 공식 사이트에서 <b>로그인 후 확인</b>할 수 있어요.</p><a href="https://www.bluer.co.kr/search?searchMode=ribbonType" target="_blank" rel="noopener">🎀 블루리본 공식에서 전체 검색 →</a></div>';
+  }
+  if(kind === 'michelin'){
+    return '<div class="aw-banner"><p>⭐ <b>미쉐린 가이드 서울 &amp; 부산 공식 발표 기준</b> — 2020~2026 스타(3·2·1스타) 공개 명단 전체와 빕 구르망 공개분(2026년 71곳 전체 포함)을 수록했어요. 2027년판은 선공개 6곳만 발표되어 아직 등급이 없어요.</p><a href="https://guide.michelin.com/kr/ko" target="_blank" rel="noopener">⭐ 미쉐린 가이드 공식 →</a></div>';
+  }
+  return '<div class="aw-banner"><p>🏅 <b>공개 자료로 확인된 인증·방송·유튜브 맛집</b> — 가이드(미쉐린·블루리본), 방송(생활의 달인·백반기행·흑백요리사), 유튜브(먹을텐데·또간집 등 728곳), 공공인증(중소벤처기업부 백년가게)을 한 곳에 모았어요. 같은 식당은 한 장으로 합치고 배지로 표시해요.</p><a href="https://www.bluer.co.kr/search?searchMode=ribbonType" target="_blank" rel="noopener">🎀 블루리본 공식 전체 검색 →</a></div>';
+}
+function awConfig(kind){
+  if(kind === 'blueribbon'){
+    return { title:'🎀 블루리본', sub:'블루리본 서베이 공개 명단 · 2020~2027',
+      placeholder:'식당·지역·음식 검색 (예: 밍글스, 강남구, 스시)',
+      dists:[{id:'all',label:'전체'},{id:'3리본',label:'3리본'},{id:'2리본',label:'2리본'},{id:'새 맛집',label:'새 맛집'}],
+      fine:'수록 기준: 공식 매거진 공개 명단(2020~2027년판) · 2026.12.24 확인 · 방문 전 영업시간 확인' };
+  }
+  if(kind === 'michelin'){
+    return { title:'⭐ 미쉐린', sub:'미쉐린 가이드 서울 & 부산 공식 발표 · 2020~2026',
+      placeholder:'식당·지역·음식 검색 (예: 밍글스, 부산, 스시)',
+      dists:[{id:'all',label:'전체'},{id:'3스타',label:'3스타'},{id:'2스타',label:'2스타'},{id:'1스타',label:'1스타'},{id:'빕 구르망',label:'빕 구르망'}],
+      fine:'수록 기준: 미쉐린 가이드 공식 발표(2020~2026년판) · 2026.12.24 확인 · 폐업 확인 식당 제외' };
+  }
+  return { title:'🏅 인증·방송 맛집', sub:'가이드·방송·유튜브·공공인증 통합',
+    placeholder:'식당·지역·음식·프로그램 검색 (예: 백년가게, 또간집, 성수)',
+    dists:[{id:'all',label:'전체'},{id:'가이드',label:'가이드'},{id:'방송',label:'방송'},{id:'유튜브',label:'유튜브'},{id:'공공인증',label:'공공인증'}],
+    fine:'수록 기준: 공식 가이드·방영 목록·공공데이터 확인 항목 · 2026.12.24 확인 · 확인된 폐업 제외' };
+}
+function awShellHTML(kind){
+  var cfg = awConfig(kind);
+  return '<div class="rouwrap ytwrap awwrap">'+
+    '<div class="rhead"><button type="button" class="back" data-act="back"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>첫 화면으로</button>'+
+      '<h1 class="rtitle">'+cfg.title+'</h1><p class="rsub">'+esc(cfg.sub)+'</p></div>'+
+    '<div class="roupanel">'+
+      '<div class="rouctl">'+
+        '<div class="yt-search aw-search"><span class="yt-search-ic" aria-hidden="true">🔍</span><input id="aw-'+kind+'-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(cfg.placeholder)+'" aria-label="'+esc(cfg.placeholder)+'"><button type="button" class="yt-search-x" id="aw-'+kind+'-x" data-act="aw-clear" data-kind="'+kind+'" aria-label="검색어 지우기" hidden>×</button></div>'+
+        '<div class="ytline"><span class="rlbl">'+(kind === 'awards' ? '유형' : '등급')+'</span><div class="awchips scrollx" id="aw-'+kind+'-dist"></div></div>'+
+        (kind === 'awards' ? '<div class="ytline"><span class="rlbl">배지</span><div class="awchips scrollx" id="aw-'+kind+'-label"></div></div>' : '')+
+        '<div class="ytline"><span class="rlbl">지역</span><div class="awchips scrollx" id="aw-'+kind+'-region"></div></div>'+
+        '<div class="ytline"><span class="rlbl">연도</span><div class="awchips scrollx" id="aw-'+kind+'-year"></div></div>'+
+        '<div class="ytsummary"><div class="ytnow" id="aw-'+kind+'-now"></div><select id="aw-'+kind+'-sort" class="ytsort" data-kind="'+kind+'" aria-label="정렬"></select></div>'+
+      '</div>'+
+      '<div class="rouplaces-h" id="aw-'+kind+'-head"></div>'+
+      '<div id="aw-'+kind+'-results"></div>'+
+    '</div>'+
+  '</div>';
+}
+function awEnsureShell(kind){
+  var el = document.getElementById('s-' + kind); if(!el) return null;
+  if(!el.getAttribute('data-built')){ el.innerHTML = awShellHTML(kind); el.setAttribute('data-built', '1'); }
+  return el;
+}
+function awLoad(){
+  if(AW.loaded || AW.loading) return;
+  AW.loading = true;
+  awRenderAll();
+  fetch('./data/verified-awards.json', { headers:{'Accept':'application/json'} })
+    .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function(d){
+      AW.meta = d.meta || {}; AW.restaurants = (d && d.restaurants) || [];
+      AW.loaded = true; AW.loading = false; AW.error = '';
+      awRenderAll();
+    })
+    .catch(function(){
+      AW.loading = false; AW.error = '인증·방송 맛집 데이터를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      awRenderAll();
+    });
+}
+function awOpen(kind){
+  var screen = kind;
+  if(state.screen === screen) return;
+  state.prev = state.screen;
+  show(screen);
+  awEnsureShell(kind);
+  awLoad();
+  awRender(kind);
+}
+function awRenderAll(){
+  ['blueribbon','michelin','awards'].forEach(function(k){ if(state.screen === k) awRender(k); });
+}
+function awSortList(a, b, sort){
+  if(sort === 'name') return String(a.name).localeCompare(String(b.name), 'ko');
+  if(sort === 'recent') return (b.latestYear || 0) - (a.latestYear || 0) || (b.badgeCount || 0) - (a.badgeCount || 0);
+  return (b.badgeCount || 0) - (a.badgeCount || 0) || (b.latestYear || 0) - (a.latestYear || 0);
+}
+function awMatches(r, kind, v){
+  var aws = awViewAwards(r, kind);
+  if(!aws.length) return false;
+  if(v.cat && v.cat !== 'all'){
+    if(!aws.some(function(a){ return a.category === v.cat; })) return false;
+  }
+  if(v.label && v.label !== 'all'){
+    if(!aws.some(function(a){ return a.label === v.label; })) return false;
+  }
+  if(v.dist && v.dist !== 'all'){
+    if(kind === 'awards'){
+      if(!aws.some(function(a){ return a.category === v.dist; })) return false;
+    } else {
+      if(!aws.some(function(a){ return a.distinction === v.dist; })) return false;
+    }
+  }
+  if(v.region && v.region !== 'all' && r.region !== v.region) return false;
+  if(v.year && v.year !== 'all'){
+    var yy = +v.year;
+    if(!aws.some(function(a){ return (a.years || []).indexOf(yy) >= 0; })) return false;
+  }
+  var q = String(v.query || '').trim().toLowerCase();
+  if(q){
+    var tokens = q.split(/\s+/).filter(Boolean);
+    var hay = [r.name, r.region, r.area, r.cuisine, r.address].concat(aws.map(function(a){ return (a.source || '') + ' ' + (a.label || '') + ' ' + (a.distinction || ''); })).join(' ').toLowerCase();
+    var hayC = hay.replace(/\s+/g, '');
+    for(var i=0;i<tokens.length;i++){
+      var tk = tokens[i];
+      if(hay.indexOf(tk) < 0 && hayC.indexOf(tk.replace(/\s+/g, '')) < 0) return false;
+    }
+  }
+  return true;
+}
+function awRender(kind){
+  var v = awView(kind); var el = awEnsureShell(kind); if(!el) return;
+  var box = document.getElementById('aw-' + kind + '-results'); if(!box) return;
+  var cfg = awConfig(kind);
+  var distEl = document.getElementById('aw-' + kind + '-dist');
+  var labelEl = document.getElementById('aw-' + kind + '-label');
+  var regEl = document.getElementById('aw-' + kind + '-region');
+  var yrEl = document.getElementById('aw-' + kind + '-year');
+  var nowEl = document.getElementById('aw-' + kind + '-now');
+  var headEl = document.getElementById('aw-' + kind + '-head');
+  var sortEl = document.getElementById('aw-' + kind + '-sort');
+  if(AW.loading && !AW.loaded){
+    box.innerHTML = '<div class="rtloading"><span class="rtspinner" aria-hidden="true"></span><b>'+esc(cfg.title)+' 데이터를 불러오고 있어요</b><span>공개된 공식 명단을 정리 중입니다</span></div>';
+    return;
+  }
+  if(AW.error){
+    box.innerHTML = '<div class="roumsg"><div><b>데이터를 불러오지 못했어요</b>'+esc(AW.error)+'<div style="margin-top:8px"><button type="button" class="rousml" data-act="aw-retry">다시 시도</button></div></div></div>';
+    return;
+  }
+  if(!AW.loaded) return;
+  // pool = restaurants that have an award for this view
+  var pool = AW.restaurants.filter(function(r){ return awViewAwards(r, kind).length > 0; });
+  // counts
+  var dc = { all: pool.length };
+  var rc = { all: pool.length };
+  var yc = { all: pool.length };
+  var lc = { all: pool.length };
+  pool.forEach(function(r){
+    var aws = awViewAwards(r, kind);
+    if(kind === 'awards'){
+      var cats = {}; aws.forEach(function(a){ cats[a.category] = 1; });
+      Object.keys(cats).forEach(function(c){ dc[c] = (dc[c] || 0) + 1; });
+      var ls = {}; aws.forEach(function(a){ ls[a.label] = 1; });
+      Object.keys(ls).forEach(function(l){ lc[l] = (lc[l] || 0) + 1; });
+    } else {
+      aws.forEach(function(a){ if(a.distinction) dc[a.distinction] = (dc[a.distinction] || 0) + 1; });
+    }
+    var rg = r.region || '전국'; rc[rg] = (rc[rg] || 0) + 1;
+    var yseen = {}; aws.forEach(function(a){ (a.years || []).forEach(function(y){ yseen[y] = 1; }); });
+    Object.keys(yseen).forEach(function(y){ yc[y] = (yc[y] || 0) + 1; });
+  });
+  if(distEl){
+    distEl.innerHTML = cfg.dists.filter(function(d){ return d.id === 'all' || (dc[d.id] || 0) > 0; }).map(function(d){
+      return '<button type="button" class="awchip" data-act="aw-dist" data-kind="'+kind+'" data-v="'+esc(d.id)+'" aria-pressed="'+(v.dist===d.id)+'">'+esc(d.label)+' <small>'+(dc[d.id]||0)+'</small></button>';
+    }).join('');
+  }
+  if(labelEl){
+    var labels = [];
+    pool.forEach(function(r){ awViewAwards(r, kind).forEach(function(a){ if(labels.indexOf(a.label) < 0) labels.push(a.label); }); });
+    labels.sort(function(a,b){ return (lc[b]||0) - (lc[a]||0); });
+    labelEl.innerHTML = '<button type="button" class="awchip" data-act="aw-label" data-kind="'+kind+'" data-v="all" aria-pressed="'+(v.label==='all')+'">전체 <small>'+pool.length+'</small></button>' +
+      labels.map(function(l){ return '<button type="button" class="awchip" data-act="aw-label" data-kind="'+kind+'" data-v="'+esc(l)+'" aria-pressed="'+(v.label===l)+'">'+esc(l)+' <small>'+(lc[l]||0)+'</small></button>'; }).join('');
+  }
+  if(regEl){
+    var regs = Object.keys(rc).filter(function(k){ return k !== 'all'; }).sort(function(a,b){ return rc[b] - rc[a]; });
+    regEl.innerHTML = '<button type="button" class="awchip" data-act="aw-region" data-kind="'+kind+'" data-v="all" aria-pressed="'+(v.region==='all')+'">전체 <small>'+pool.length+'</small></button>' +
+      regs.map(function(rg){ return '<button type="button" class="awchip" data-act="aw-region" data-kind="'+kind+'" data-v="'+esc(rg)+'" aria-pressed="'+(v.region===rg)+'">'+esc(rg)+' <small>'+rc[rg]+'</small></button>'; }).join('');
+  }
+  if(yrEl){
+    var yrMax = (kind === 'michelin') ? 2026 : 2027;
+    yrEl.innerHTML = '<button type="button" class="awchip" data-act="aw-year" data-kind="'+kind+'" data-v="all" aria-pressed="'+(v.year==='all')+'">전체</button>' +
+      AW_YEARS.filter(function(y){ return y <= yrMax && (yc[y] || 0) > 0; }).map(function(y){
+        return '<button type="button" class="awchip" data-act="aw-year" data-kind="'+kind+'" data-v="'+y+'" aria-pressed="'+(String(v.year)===String(y))+'">'+y+' <small>'+(yc[y]||0)+'</small></button>';
+      }).join('');
+  }
+  if(sortEl){
+    if(!sortEl.options.length){
+      sortEl.innerHTML = '<option value="multi">🏅 다중 인증 우선</option><option value="recent">🆕 최신 연도순</option><option value="name">가나다순</option>';
+    }
+    sortEl.value = v.sort;
+  }
+  var items = pool.filter(function(r){ return awMatches(r, kind, v); });
+  items.sort(function(a,b){ return awSortList(a, b, v.sort); });
+  if(nowEl){
+    var bits = ['<b>'+items.length+'곳</b>'];
+    if(v.dist !== 'all') bits.push((kind === 'awards' ? '유형 ' : '등급 ') + '<b>' + esc(v.dist) + '</b>');
+    if(v.label && v.label !== 'all') bits.push('배지 <b>' + esc(v.label) + '</b>');
+    if(v.region !== 'all') bits.push('지역 <b>' + esc(v.region) + '</b>');
+    if(v.year !== 'all') bits.push('연도 <b>' + esc(v.year) + '</b>');
+    if(String(v.query || '').trim()) bits.push('검색어 <b>"' + esc(String(v.query).trim()) + '"</b>');
+    nowEl.innerHTML = bits.join(' · ') + ' · <span style="color:var(--muted)">'+esc(AW.meta && AW.meta.lastChecked ? '2026.12.24 확인' : '')+'</span>';
+  }
+  if(headEl){
+    headEl.innerHTML = '<b>'+cfg.title+' '+items.length+'곳</b><span>공식 명단 기준 · 중복 식당은 한 장으로 합침</span>';
+  }
+  var banner = awBannerHTML(kind);
+  var fine = '<p class="awfine">'+esc(cfg.fine)+'</p>';
+  if(!items.length){
+    box.innerHTML = banner + '<div class="roumsg"><div><b>조건에 맞는 식당이 없어요</b>검색어나 등급·지역·연도 필터를 바꿔 보세요.<div style="margin-top:8px"><button type="button" class="rousml" data-act="aw-reset" data-kind="'+kind+'">필터 초기화</button></div></div></div>' + fine;
+    return;
+  }
+  var shown = items.slice(0, v.limit);
+  var more = items.length > shown.length ? '<button type="button" class="awmore-items" data-act="aw-more-items" data-kind="'+kind+'">더 보기 ('+(items.length - shown.length)+'곳 더)</button>' : '';
+  box.innerHTML = banner + shown.map(function(r){ return awCardHTML(r, kind); }).join('') + more + fine;
+}
+function awReset(kind){
+  var v = awView(kind);
+  v.query = ''; v.dist = 'all'; if(kind === 'awards'){ v.cat = 'all'; v.label = 'all'; }
+  v.region = 'all'; v.year = 'all'; v.sort = 'multi'; v.limit = 60;
+  var inp = document.getElementById('aw-' + kind + '-q'); if(inp) inp.value = '';
+  var x = document.getElementById('aw-' + kind + '-x'); if(x) x.hidden = true;
+  awRender(kind);
+}
+
 /* ---------- 🗺️ 전국 다트 ---------- */
 var DART_FILTERS = [
   {id:'all', label:'전국 전체'},
@@ -6210,7 +6570,7 @@ function saveAppReview(){
   toast('후기를 남겼어요. 감사합니다!');
 }
 function renderMainNav(){
-  var map = { setup:'setup', result:'setup', saved:'setup', stay:'stay', roulette:'roulette', ai:'ai', youtuber:'youtuber' };
+  var map = { setup:'setup', result:'setup', saved:'setup', stay:'stay', roulette:'roulette', ai:'ai', youtuber:'youtuber', blueribbon:'blueribbon', michelin:'michelin', awards:'awards' };
   var cur = map[state.screen] || 'setup';
   var nav = document.getElementById('mainNav');
   if(!nav) return;
@@ -6222,7 +6582,7 @@ function renderMainNav(){
 function show(screen, fromPop){
   var prev = state.screen;
   state.screen = screen;
-  ['setup','roulette','ai','result','saved','stay','youtuber'].forEach(function(s){
+  ['setup','roulette','ai','result','saved','stay','youtuber','blueribbon','michelin','awards'].forEach(function(s){
     var el = document.getElementById('s-'+s);
     if(el) el.hidden = (s!==screen);
   });
@@ -6230,7 +6590,8 @@ function show(screen, fromPop){
   if(screen === 'ai') renderAI();
   if(screen === 'stay') renderStay();
   if(screen === 'youtuber') renderYouTube();
-  if(screen === 'result' || screen === 'stay' || screen === 'ai' || screen === 'youtuber') autoUserLoc();
+  if(screen === 'blueribbon' || screen === 'michelin' || screen === 'awards') awRender(screen);
+  if(screen === 'result' || screen === 'stay' || screen === 'ai' || screen === 'youtuber' || screen === 'blueribbon' || screen === 'michelin' || screen === 'awards') autoUserLoc();
   renderTabs();
   syncResultSearch();
   renderMainNav();
@@ -6257,6 +6618,7 @@ function render(){
   else if(state.screen==='roulette'){ renderRoulette(); }
   else if(state.screen==='stay'){ renderStay(); }
   else if(state.screen==='youtuber'){ renderYouTube(); }
+  else if(state.screen==='blueribbon' || state.screen==='michelin' || state.screen==='awards'){ awEnsureShell(state.screen); awRender(state.screen); }
   else { renderSetup(); }
   show(state.screen);
 }
@@ -6452,6 +6814,26 @@ document.addEventListener('click', function(ev){
   if(act==='open-stay'){ openStay(); return; }
   if(act==='theme-toggle'){ toggleTheme(); return; }
   if(act==='open-youtuber'){ openYoutuber(); return; }
+  if(act==='open-blueribbon'){ awOpen('blueribbon'); return; }
+  if(act==='open-michelin'){ awOpen('michelin'); return; }
+  if(act==='open-awards'){ awOpen('awards'); return; }
+  if(act==='aw-dist' || act==='aw-label' || act==='aw-region' || act==='aw-year'){
+    var awk = el.getAttribute('data-kind'); var awv = el.getAttribute('data-v') || 'all'; var awvw = awView(awk);
+    if(act==='aw-dist') awvw.dist = awv;
+    else if(act==='aw-label') awvw.label = awv;
+    else if(act==='aw-region') awvw.region = awv;
+    else awvw.year = awv;
+    awvw.limit = 60; awRender(awk); return;
+  }
+  if(act==='aw-clear'){
+    var awck = el.getAttribute('data-kind'); awView(awck).query = '';
+    var awci = document.getElementById('aw-' + awck + '-q'); if(awci){ awci.value = ''; awci.focus(); }
+    el.hidden = true; awRender(awck); return;
+  }
+  if(act==='aw-reset'){ awReset(el.getAttribute('data-kind')); return; }
+  if(act==='aw-more-items'){ var awmk = el.getAttribute('data-kind'); awView(awmk).limit += 60; awRender(awmk); return; }
+  if(act==='aw-badges'){ var awbid = el.getAttribute('data-id'); AW.expanded[awbid] = !AW.expanded[awbid]; awRenderAll(); return; }
+  if(act==='aw-retry'){ AW.error = ''; AW.loaded = false; AW.loading = false; awLoad(); return; }
   if(act==='yt-region'){ YT_STATE.region = el.getAttribute('data-v') || 'all'; renderYtResults(); return; }
   if(act==='yt-you'){
     YT_STATE.youtuber = el.getAttribute('data-v') || 'all';
@@ -6656,6 +7038,11 @@ document.addEventListener('input', function(ev){
     if(c) c.hidden = !ev.target.value;
     return;
   }
+  if(ev.target && ev.target.id && ev.target.id.indexOf('aw-') === 0 && /-q$/.test(ev.target.id)){
+    var awk2 = ev.target.id.slice(3, -2); awView(awk2).query = ev.target.value || '';
+    var awx = document.getElementById('aw-' + awk2 + '-x'); if(awx) awx.hidden = !ev.target.value;
+    awView(awk2).limit = 60; awRender(awk2); return;
+  }
   if(ev.target && ev.target.id==='ytSearchInput'){
     YT_STATE.query = ev.target.value || '';
     var yc = document.getElementById('ytSearchClear');
@@ -6673,6 +7060,7 @@ document.addEventListener('change', function(ev){
     return;
   }
   if(ev.target && ev.target.id==='ytSortSel'){ YT_STATE.sort = ev.target.value || 'default'; renderYtResults(); return; }
+  if(ev.target && ev.target.id && ev.target.id.indexOf('aw-') === 0 && /-sort$/.test(ev.target.id)){ var awsk = ev.target.id.slice(3, -5); awView(awsk).sort = ev.target.value || 'multi'; awRender(awsk); return; }
   if(ev.target && ev.target.id==='rouAreaSelect'){ rouSelectArea(ev.target.value); return; }
   if(ev.target && ev.target.id==='stayAreaSelect'){ staySelectArea(ev.target.value); return; }
 });
@@ -6688,6 +7076,10 @@ document.addEventListener('keydown', function(ev){
   }
   if(ev.target && ev.target.id==='rsearchInput' && ev.key === 'Escape'){
     ev.preventDefault(); rtClearKeyword(); return;
+  }
+  if(ev.target && ev.target.id && ev.target.id.indexOf('aw-') === 0 && /-q$/.test(ev.target.id) && ev.key === 'Escape'){
+    ev.preventDefault(); var awkk = ev.target.id.slice(3, -2); awView(awkk).query = ''; ev.target.value = '';
+    var awxe = document.getElementById('aw-' + awkk + '-x'); if(awxe) awxe.hidden = true; awRender(awkk); return;
   }
   if(ev.target && ev.target.id==='ytSearchInput' && ev.key === 'Escape'){
     ev.preventDefault(); YT_STATE.query = ''; ev.target.value = '';
