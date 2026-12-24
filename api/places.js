@@ -3210,6 +3210,7 @@ async function handlePlaces(req, res) {
       }
       out = out.filter(function(p) { return p.distance === null || p.distance === undefined || p.distance <= usedRadius + 30; });
     }
+    timings.collect = Date.now() - tStart;
 
     /* (행사·전시 웹 보강 결과는 교차 검증·블로그 보강 뒤, 평점 조회와 병렬로 합친다) */
 
@@ -3323,22 +3324,27 @@ async function handlePlaces(req, res) {
       }));
     } else if (ratingTargets.length) {
       /* 32곳을 한꺼번에 보내면 콜드 스타트에서 TLS 핸드셰이크가 몰려 일부가 2.5초를 넘긴다.
-         10개씩 나눠 보내 연결을 재사용하고, 실패분만 짧게 한 번 더 시도한다. */
-      var ratingRes = await mapWithLimit(ratingTargets, 10, function(p) {
+         16개씩 나눠 보내 연결을 재사용하고, 실패분만 짧게 한 번 더 시도한다. */
+      var ratingPassT0 = Date.now();
+      var ratingRes = await mapWithLimit(ratingTargets, 16, function(p) {
         return kakaoMapRating(String(p.id).replace(/^k/, ''), 2500);
       });
+      timings.ratingPass1 = Date.now() - ratingPassT0;
       var retryList = [];
       ratingRes.forEach(function(r, i) {
         if (r.status !== 'fulfilled' || !applyRatingValue(ratingTargets[i], r.value)) retryList.push(ratingTargets[i]);
       });
+      timings.ratingRetryN = retryList.length;
       /* 서버리스 콜드 스타트에서 첫 병렬 조회가 느려 타임아웃된 곳만 한 번 더 시도 (전체 6.5초 예산 안에서) */
       if (retryList.length && (Date.now() - tStart) < 6500) {
+        var retryT0 = Date.now();
         var retryRes = await mapWithLimit(retryList, 8, function(p) {
-          return kakaoMapRating(String(p.id).replace(/^k/, ''), 1500);
+          return kakaoMapRating(String(p.id).replace(/^k/, ''), 1000);
         });
         retryRes.forEach(function(r, i) {
           if (r.status === 'fulfilled') applyRatingValue(retryList[i], r.value);
         });
+        timings.ratingRetry = Date.now() - retryT0;
       }
     }
     })().catch(function() {});
