@@ -212,7 +212,7 @@ def get_rec(name, **kw):
     return r
 
 
-def add_award(key, category, source, label, distinction, years, source_url, status=None):
+def add_award(key, category, source, label, distinction, years, source_url, status=None, extra=None):
     if key not in STORE:
         return
     r = STORE[key]
@@ -223,6 +223,8 @@ def add_award(key, category, source, label, distinction, years, source_url, stat
         "sourceUrl": source_url, "lastChecked": LAST_CHECKED,
         "status": status or r["status"], "verified": True,
     }
+    if extra:
+        a.update(extra)
     if category == "유튜브" or category == "방송":
         r["mediaAppearances"].append(a)
     else:
@@ -279,8 +281,11 @@ for key, ymap in michelin_years.items():
     r = STORE[key]
     latest_year = max(ymap)
     latest_dist = ymap[latest_year]
-    add_award(key, "가이드", "미쉐린 가이드", "미쉐린", latest_dist, list(ymap.keys()), michelin_source.get(key),
-              status="영업중" if 2026 in ymap else "확인필요")
+    best_year = max(ymap, key=lambda y: (DIST_RANK.get(ymap[y], 0), y))
+    best_dist = ymap[best_year]
+    add_award(key, "가이드", "미쉐린 가이드", "미쉐린", best_dist, list(ymap.keys()), michelin_source.get(key),
+              status="영업중" if 2026 in ymap else "확인필요",
+              extra={"latestDistinction": latest_dist})
     r["naverMapUrl"] = r["naverMapUrl"]
     best = max(ymap.values(), key=lambda d: DIST_RANK.get(d, 0))
     r["_michelinBest"] = best

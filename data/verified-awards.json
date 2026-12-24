@@ -2,7 +2,7 @@
  "meta": {
   "title": "인증·방송 맛집 — 가이드·방송·유튜브·공공인증 통합 데이터",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-24T20:55:50+09:00",
+  "generatedAt": "2026-12-24T21:03:49+09:00",
   "lastChecked": "2026-12-24",
   "coverage": "2020~2027 발간·방영분 중 공식 공개 목록으로 확인된 항목",
   "verificationRules": [
@@ -85,7 +85,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     },
     {
      "category": "가이드",
@@ -182,7 +183,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "3스타"
     }
    ],
    "mediaAppearances": [
@@ -274,7 +276,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [
@@ -354,7 +357,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [
@@ -420,7 +424,7 @@
      "category": "가이드",
      "source": "미쉐린 가이드",
      "label": "미쉐린",
-     "distinction": "2스타",
+     "distinction": "3스타",
      "year": 2026,
      "years": [
       2020,
@@ -433,7 +437,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [
@@ -505,7 +510,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     },
     {
      "category": "가이드",
@@ -586,7 +592,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [
@@ -674,7 +681,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -735,7 +743,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [
@@ -813,7 +822,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [
@@ -958,7 +968,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [
@@ -1084,7 +1095,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     },
     {
      "category": "공공인증",
@@ -1242,7 +1254,8 @@
      "sourceUrl": "https://www.newswire.co.kr/newsRead.php?no=935275",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [
@@ -1317,7 +1330,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -1384,7 +1398,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [],
@@ -1439,7 +1454,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -1562,7 +1578,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -1612,7 +1629,7 @@
      "category": "가이드",
      "source": "미쉐린 가이드",
      "label": "미쉐린",
-     "distinction": "2스타",
+     "distinction": "3스타",
      "year": 2026,
      "years": [
       2020,
@@ -1626,7 +1643,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [],
@@ -1754,7 +1772,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -1815,7 +1834,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [],
@@ -1992,7 +2012,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -2051,7 +2072,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -2171,7 +2193,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [],
@@ -2237,7 +2260,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -2304,7 +2328,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [],
@@ -2371,7 +2396,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -2490,7 +2516,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-unveils-seoul-and-busan-2024-selections-korean",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -2530,7 +2557,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     },
     {
      "category": "공공인증",
@@ -2697,7 +2725,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [
@@ -2767,7 +2796,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -2862,7 +2892,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     },
     {
      "category": "가이드",
@@ -3134,7 +3165,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     },
     {
      "category": "가이드",
@@ -3188,7 +3220,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     },
     {
      "category": "가이드",
@@ -3256,7 +3289,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -3312,7 +3346,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -3463,7 +3498,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [
@@ -3579,7 +3615,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     },
     {
      "category": "가이드",
@@ -3803,7 +3840,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [
@@ -3968,7 +4006,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [
@@ -4137,7 +4176,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [
@@ -4248,7 +4288,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     },
     {
      "category": "가이드",
@@ -4583,7 +4624,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [
@@ -4656,7 +4698,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -4766,7 +4809,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -4809,7 +4853,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [
@@ -4882,7 +4927,8 @@
      "sourceUrl": "https://www.newswire.co.kr/newsRead.php?no=935275",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -4936,7 +4982,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -4979,7 +5026,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [
@@ -5035,7 +5083,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     },
     {
      "category": "공공인증",
@@ -5146,7 +5195,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     },
     {
      "category": "공공인증",
@@ -5334,7 +5384,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [],
@@ -5389,7 +5440,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -5443,7 +5495,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -7526,7 +7579,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -7808,7 +7862,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -8128,7 +8183,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -8408,7 +8464,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -8608,7 +8665,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -8890,7 +8948,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -9892,7 +9951,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -10053,7 +10113,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -11299,7 +11360,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -11379,7 +11441,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -11419,7 +11482,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -11820,7 +11884,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -12022,7 +12087,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -13703,7 +13769,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -14066,7 +14133,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "2스타"
     }
    ],
    "mediaAppearances": [],
@@ -14106,7 +14174,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -15108,7 +15177,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -15230,7 +15300,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -15711,7 +15782,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -16031,7 +16103,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -16872,7 +16945,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -16997,7 +17071,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -17438,7 +17513,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -17598,7 +17674,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -17919,7 +17996,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -18279,7 +18357,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -18520,7 +18599,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -19401,7 +19481,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -20001,7 +20082,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -20167,7 +20249,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -20209,7 +20292,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -20570,7 +20654,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -21051,7 +21136,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -21491,7 +21577,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -21571,7 +21658,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -22571,7 +22659,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -22931,7 +23020,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -23492,7 +23582,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -23693,7 +23784,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -23813,7 +23905,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -25254,7 +25347,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -25574,7 +25668,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -25655,7 +25750,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -25736,7 +25832,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -25816,7 +25913,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -26137,7 +26235,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -26298,7 +26397,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -26499,7 +26599,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -26781,7 +26882,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -27823,7 +27925,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -28143,7 +28246,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -28423,7 +28527,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -29184,7 +29289,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -30507,7 +30613,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -30547,7 +30654,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -30711,7 +30819,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -31517,7 +31626,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -31759,7 +31869,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -32001,7 +32112,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -32562,7 +32674,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -32764,7 +32877,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -32804,7 +32918,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -35725,7 +35840,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -37491,7 +37607,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -37972,7 +38089,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -38692,7 +38810,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -38895,7 +39014,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -39098,7 +39218,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -39139,7 +39260,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -39260,7 +39382,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -39981,7 +40104,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -40624,7 +40748,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -40667,7 +40792,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/selection/south-korea/restaurants",
      "lastChecked": "2026-12-24",
      "status": "영업중",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -45432,7 +45558,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -45473,7 +45600,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -45514,7 +45642,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -45555,7 +45684,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -45637,7 +45767,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -45678,7 +45809,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -45798,7 +45930,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -45958,7 +46091,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -46118,7 +46252,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -46158,7 +46293,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -46198,7 +46334,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -46406,7 +46543,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -46526,7 +46664,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -46727,7 +46866,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -47011,7 +47151,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -47251,7 +47392,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -47291,7 +47433,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -47403,7 +47546,7 @@
      "category": "가이드",
      "source": "미쉐린 가이드",
      "label": "미쉐린",
-     "distinction": "1스타",
+     "distinction": "2스타",
      "year": 2024,
      "years": [
       2020,
@@ -47413,7 +47556,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -47494,7 +47638,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -47615,7 +47760,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -47862,7 +48008,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -47982,7 +48129,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/the-michelin-guide-seoul-and-busan-2024-bib-gourmand-selection-korean",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -48024,7 +48172,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -48146,7 +48295,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -48188,7 +48338,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -48354,7 +48505,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -48479,7 +48631,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/michelin_guide_seoul_2023_selection_announcement",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -48522,7 +48675,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -48564,7 +48718,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -48604,7 +48759,8 @@
      "sourceUrl": "https://www.newswire.co.kr/newsRead.php?no=935275",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -48645,7 +48801,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -48686,7 +48843,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -48849,7 +49007,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -48890,7 +49049,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -48972,7 +49132,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -49012,7 +49173,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -49052,7 +49214,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -49092,7 +49255,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "1스타"
     }
    ],
    "mediaAppearances": [],
@@ -49212,7 +49376,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -49252,7 +49417,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -49292,7 +49458,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -49332,7 +49499,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -49372,7 +49540,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
@@ -49412,7 +49581,8 @@
      "sourceUrl": "https://guide.michelin.com/kr/ko/article/news-and-views/2020",
      "lastChecked": "2026-12-24",
      "status": "확인필요",
-     "verified": true
+     "verified": true,
+     "latestDistinction": "빕 구르망"
     }
    ],
    "mediaAppearances": [],
