@@ -75,8 +75,16 @@
 - **문서**: `data/README.md` (스키마·검증 규칙·추가 템플릿).
 - **테스트**: `tests/awards.test.js` 추가 (JSON 무결성·연도·출처·병합·검색/필터 시뮬레이션).
 
-## 5. 검증
+## 5. 검증 (2026-12-24 완료)
 
-- `node --test tests/*.test.js` → 22/22 통과 (기존 llm.test.js 13 + awards.test.js 9)
-- 인라인 스크립트 `node --check` 통과
-- 배포 후 Playwright 실기기 뷰포트 375 / 390 / 430px · 라이트/다크 · 실서비스 `https://place.choiyongho.kr`에서 버튼·데이터 로드·필터·검색·초기화·네이버지도 링크·가로 넘침 0·콘솔 오류 0 확인 (스크린샷: `/workspace/screenshots/ganeunjung-ribbons-michelin/`)
+- **커밋**: `e9b9842` (데이터·UI·문서·테스트) → `f496258` (미쉐린 대표 등급 정렬 수정) · `choiyongho-git/Yongho` `main` 푸시 → Vercel 자동 배포 확인
+- **단위 테스트**: `/workspace/.local/bin/node --test tests/*.test.js` → **22/22 통과** (기존 llm 13 + 신규 awards 9)
+- **문법 검사**: 인라인 JS `node --check` 통과
+- **실서비스 Playwright** (`https://place.choiyongho.kr`, 375·390·430px × 라이트/다크 = 6회):
+  - 메인 메뉴 `🎀 블루리본`·`⭐ 미쉐린`·`🏅 인증·방송` 모두 보이고 정상 진입
+  - 데이터 로드: 블루리본 230곳(3리본 74·2리본 95·새 맛집 67) / 미쉐린 170곳(3스타 3·2스타 10·1스타 51·빕 구르망 106) / 인증·방송 1,184곳
+  - 필터·검색·초기화 동작: 블루리본 `3리본` 74 → `밍글스` 검색 1곳 → `2리본` 95 → `2020` 빈 결과 안내 정상 / 미슐랭 `빕 구르망` 106 → `부산` 20 → `2026` 20 / 인증·방송 `백년가게` 88 → `+유튜브` 7 → `먹을텐데` 54 → `강남` 검색 4곳 → `2020` 97곳
+  - `+N` 배지 접기/펼치기(`+2` → `접기`) 동작, 네이버지도 링크(`https://map.naver.com/p/search/...`)·공식 출처 링크 정상
+  - **가로 넘침 0px** (3폭 × 3화면 × 라이트/다크), **콘솔 오류 0건**
+  - 기존 기능 확인: 홈 지역 검색에 `문혜리` 입력 시 `🔥 문혜리 강원 철원군 · 갈말읍 문혜리` 드롭다운 정상 (기존 추천·유튜버·다른 조합 코드 무변경)
+- **스크린샷**: `/workspace/screenshots/ganeunjung-ribbons-michelin/` (30장: `blueribbon_*`, `blueribbon_search_*`, `michelin_*`, `michelin_bib_busan_*`, `awards_*`, `awards_search_*` × 3폭 × 라이트/다크)
